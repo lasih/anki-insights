@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import re
 import warnings
-from typing import TYPE_CHECKING, Any, Optional, Protocol, Set, cast
+from collections.abc import Iterable, Iterator
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
 if TYPE_CHECKING:
     from spacy.language import Language
@@ -65,7 +66,7 @@ class SpacyTokenizer:
             self._nlp: Language = spacy.load(model_name)
 
         except OSError:
-            language_code: Optional[str] = _MODEL_LANGUAGE_MAP.get(model_name)
+            language_code: str | None = _MODEL_LANGUAGE_MAP.get(model_name)
 
             if language_code is None:
                 raise
@@ -90,15 +91,18 @@ class SpacyTokenizer:
         return _strip_non_word_edges(normalized)
 
     def tokenize(self, text: str) -> set[str]:
-        tokens: set[str] = set()
+        return {
+            normalized
+            for token in self._nlp(text or "")
+            if (normalized := self._normalize(token))
+        }
 
-        for token in self._nlp(text or ""):
-            normalized: str = self._normalize(token)
-
-            if normalized:
-                tokens.add(normalized)
-
-        return tokens
+    def tokenize_many(self, texts: Iterable[str]) -> Iterator[set[str]]:
+        """Run spaCy's pipeline in bounded batches without altering normalization."""
+        for doc in self._nlp.pipe((text or "" for text in texts), batch_size=128):
+            yield {
+                normalized for token in doc if (normalized := self._normalize(token))
+            }
 
 
 class IndonesianTokenizer:
@@ -138,7 +142,7 @@ class MandarinTokenizer:
 
         self._jieba = jieba
         self._char_fallback: bool = char_fallback
-        self._converter: Optional[Any] = None
+        self._converter: Any | None = None
         if use_opencc:
             try:
                 from opencc import OpenCC
@@ -232,7 +236,7 @@ class JapaneseTokenizer:
 
         return normalized.lower()
 
-    def tokenize(self, text: str) -> Set[str]:
+    def tokenize(self, text: str) -> set[str]:
         return {
             normalized
             for morpheme in self._tokenizer.tokenize(

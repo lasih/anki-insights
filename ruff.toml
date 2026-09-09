@@ -1,8 +1,0 @@
-line-length = 88
-
-[lint]
-select = ["E", "F", "W", "I", "B", "C", "Q"]
-ignore = []
-
-[lint.flake8-bugbear]
-extend-immutable-calls = ["typer.Option"]

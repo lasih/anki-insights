@@ -1,14 +1,14 @@
 [project]
 name = "anki-insights"
 version = "2.0.0"
-description = "Vocabulary insights and collection maintenance for English and Mandarin Anki learners"
+description = "Deduplicate, invert, and prune Anki decks through AnkiConnect."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
     { name = "lasih" },
 ]
-keywords = ["anki", "deduplication", "spaced-repetition", "tokenizer"]
+keywords = ["anki", "deduplication", "inversion", "pruning", "tokenizer"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -26,42 +26,15 @@ dependencies = [
     "typer>=0.12",
 ]
 
-[project.urls]
-Homepage = "https://github.com/lasih/anki-insights"
-Repository = "https://github.com/lasih/anki-insights"
-Issues = "https://github.com/lasih/anki-insights/issues"
-
-[tool.setuptools.packages.find]
-where = ["src"]
-
 [project.optional-dependencies]
 japanese = ["sudachipy>=0.6.10", "sudachidict-core"]
 vietnamese = ["underthesea>=9.5.0,<10"]
 languages = ["sudachipy>=0.6.10", "sudachidict-core", "underthesea>=9.5.0,<10"]
-docs = ["mkdocs>=1.6", "mkdocs-material>=9.0", "mkdocstrings[python]>=0.25"]
 
-testing = [
-    "pytest>=8.0",
-    "pytest-cov>=5.0",
-    "mypy>=1.9",
-    "ruff>=0.1",
-    "pre-commit>=3.0",
-    "black>=24.0",
-    "build>=1.2",
-    "twine>=5",
-]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = "-ra"
-
-[tool.coverage.run]
-source = ["anki_insights"]
-
-[tool.coverage.report]
-show_missing = true
-skip_covered = true
+[project.urls]
+Homepage = "https://github.com/lasih/anki-insights"
+Repository = "https://github.com/lasih/anki-insights"
+Issues = "https://github.com/lasih/anki-insights/issues"
 
 [project.scripts]
 anki-insights = "anki_insights.cli:main"
@@ -69,5 +42,9 @@ anki-insights = "anki_insights.cli:main"
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.setuptools.package-data]
-anki_insights = ["py.typed", "templates/*.html", "templates/*.css", "templates/*.js"]
+anki_insights = ["py.typed"]

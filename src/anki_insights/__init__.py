@@ -1,32 +1,44 @@
-"""Public package exports for anki_insights (src layout).
+"""Public package exports for anki_insights.
 
-This module re-exports the high-level API for convenience.
+Only the domain and integration surface is imported here; the ``cli``
+subpackage keeps typer isolated from library users.
 """
 
-from .anki import AnkiClient, AnkiClientError
-from .collection import load_notes, snapshot_notes
-from .config import Profile, load_profiles
-from .deduplicate import (
-    AnalysisResult,
-    DedupConfig,
-    Deduplicator,
-    dedup_texts,
-    export_csv,
-    run_deduplication,
+from anki_insights.anki import (
+    AnkiBatchError,
+    AnkiClient,
+    AnkiClientError,
+    AnkiTransportError,
 )
-from .html_utils import normalize_whitespace, strip_html
-from .insights import DeckInsights, NoteInsight, analyze_deck
-from .invert import InvertConfig, Inverter
-from .planner import StudyItem, StudyPlan, plan_study
-from .prune import (
+from anki_insights.core import (
+    AnalysisResult,
     CardLengthFilter,
+    DedupConfig,
+    DedupSummary,
+    DeduplicationStream,
+    Deduplicator,
+    InvertConfig,
+    Inverter,
     PruneCandidate,
     PruneConfig,
     PruneResult,
+    ReportRow,
+    dedup_texts,
+    dedup_to_csv,
+    export_csv,
     prune_long_cards,
+    run_deduplication,
+    stream_deduplication,
 )
-from .reports import render_html, write_report
-from .tokenizers import (
+from anki_insights.core.collection import (
+    iter_notes,
+    load_notes,
+    snapshot_notes,
+    validated_notes,
+)
+from anki_insights.core.html_utils import normalize_whitespace, strip_html
+from anki_insights.core.models import AnkiField, AnkiNote
+from anki_insights.tokenizers import (
     IndonesianTokenizer,
     JapaneseTokenizer,
     MandarinTokenizer,
@@ -36,41 +48,44 @@ from .tokenizers import (
     build_tokenizer,
 )
 
+__version__ = "2.0.0"
+
 __all__ = [
-    "Profile",
-    "load_profiles",
-    "StudyItem",
-    "StudyPlan",
-    "plan_study",
-    "dedup_texts",
-    "build_tokenizer",
-    "VietnameseTokenizer",
-    "DeckInsights",
-    "NoteInsight",
-    "analyze_deck",
-    "write_report",
-    "render_html",
-    "load_notes",
-    "snapshot_notes",
+    "AnkiBatchError",
     "AnkiClient",
     "AnkiClientError",
-    "DedupConfig",
-    "Deduplicator",
+    "AnkiTransportError",
     "AnalysisResult",
-    "export_csv",
-    "run_deduplication",
-    "normalize_whitespace",
-    "strip_html",
+    "AnkiField",
+    "AnkiNote",
+    "CardLengthFilter",
+    "DedupConfig",
+    "DedupSummary",
+    "Deduplicator",
+    "DeduplicationStream",
+    "ReportRow",
     "InvertConfig",
     "Inverter",
-    "CardLengthFilter",
     "PruneCandidate",
     "PruneConfig",
     "PruneResult",
-    "prune_long_cards",
-    "IndonesianTokenizer",
-    "MandarinTokenizer",
-    "JapaneseTokenizer",
-    "SpacyTokenizer",
     "Tokenizer",
+    "build_tokenizer",
+    "dedup_texts",
+    "dedup_to_csv",
+    "export_csv",
+    "iter_notes",
+    "load_notes",
+    "normalize_whitespace",
+    "prune_long_cards",
+    "run_deduplication",
+    "snapshot_notes",
+    "stream_deduplication",
+    "strip_html",
+    "validated_notes",
+    "IndonesianTokenizer",
+    "JapaneseTokenizer",
+    "MandarinTokenizer",
+    "SpacyTokenizer",
+    "VietnameseTokenizer",
 ]

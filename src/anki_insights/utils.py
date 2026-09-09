@@ -15,7 +15,7 @@ from typing import Any, TextIO, TypeVar, cast
 
 def now_ts() -> str:
     """Return a timestamp string with microsecond precision to avoid collisions."""
-    return datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f")
+    return datetime.now().astimezone().strftime("%Y-%m-%d_%H-%M-%S_%f")
 
 
 @contextmanager

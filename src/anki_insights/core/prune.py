@@ -99,9 +99,7 @@ class CardLengthFilter:
                 else _word_count(text)
             )
 
-            if count > self._max_words and (
-                best is None or count > best.word_count
-            ):
+            if count > self._max_words and (best is None or count > best.word_count):
                 best = PruneCandidate(
                     note_id=note_id,
                     field_name=field_name,
@@ -166,9 +164,7 @@ def prune_long_cards(config: PruneConfig) -> PruneResult:
 
     backup = ""
     if removed_ids and not config.dry_run:
-        backup = snapshot_notes(
-            list(selected.values()), config.backup_root, "prune"
-        )
+        backup = snapshot_notes(list(selected.values()), config.backup_root, "prune")
         client.delete_notes(removed_ids)
 
     _log_summary(config.deck_name, checked, len(removed_ids), config.dry_run)

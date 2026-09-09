@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import logging
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -17,8 +16,6 @@ from anki_insights.utils import (
     save_json,
     search_term,
 )
-
-logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)

@@ -20,32 +20,17 @@ Requires Python 3.11+ and Anki with AnkiConnect enabled (`http://localhost:8765`
 
 ## Usage
 
-### dedup — offline or live
+> 📄 Concise, copy-paste command reference for every purpose: **[USAGE.md](USAGE.md)**
+
+Quick start:
 
 ```bash
-# Offline: analyze a CSV/TXT/JSON/JSONL of notes, no Anki needed
-anki-insights dedup --input notes.csv --language en
-
-# Live: analyze a deck; tag duplicates and persist the token cache
-anki-insights dedup --deck "MyDeck" --language en \
-    --tag-duplicates --cache-path token-cache.json
-
-# Supported languages: en, zh/cn/mandarin, ja, vi, id, fr, es
+anki-insights dedup --deck "MyDeck" --language en            # flag no-new-vocab notes
+anki-insights invert --source-deck "MyDeck" --target-deck "MyDeck::Rev" --apply   # reversed copies
+anki-insights prune --deck "MyDeck" --max-words 15 --apply   # delete over-long notes
 ```
 
-### invert — preview by default, create with --apply
-
-```bash
-anki-insights invert --source-deck "MyDeck" --target-deck "MyDeck::Inverted"
-anki-insights invert --source-deck "MyDeck" --target-deck "MyDeck::Inverted" --apply
-```
-
-### prune — preview by default, delete with --apply
-
-```bash
-anki-insights prune --deck "MyDeck" --max-words 15
-anki-insights prune --deck "MyDeck" --max-words 15 --apply
-```
+Preview-first: **`dedup`/`prune`/`invert` write nothing destructive unless `--tag-duplicates`/`--apply` is given.**
 
 ## Library
 

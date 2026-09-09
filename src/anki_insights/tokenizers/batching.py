@@ -51,15 +51,11 @@ class CachedTokenizer:
         self.max_entries = max_entries
         self.max_chars = max_chars
         self._cache: OrderedDict[str, frozenset[str]] = OrderedDict()
-        self.hits = 0
-        self.misses = 0
 
     def tokenize(self, text: str) -> set[str]:
         if text in self._cache:
-            self.hits += 1
             self._cache.move_to_end(text)
             return set(self._cache[text])
-        self.misses += 1
         tokens = self.tokenizer.tokenize(text)
         self._remember(text, tokens)
         return set(tokens)
@@ -86,14 +82,5 @@ class CachedTokenizer:
             ):
                 found[text] = tokens
                 self._remember(text, tokens)
-            self.misses += len(missing)
-            self.hits += len(batch) - len(missing)
             for text in batch:
                 yield set(found[text])
-
-    def clear(self) -> None:
-        self._cache.clear()
-        self.hits = self.misses = 0
-
-    def __len__(self) -> int:
-        return len(self._cache)

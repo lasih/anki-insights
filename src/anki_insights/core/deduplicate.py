@@ -11,7 +11,7 @@ from typing import TypedDict
 from anki_insights.anki import AnkiClient
 from anki_insights.core.collection import validated_notes
 from anki_insights.core.html_utils import normalize_whitespace, strip_html
-from anki_insights.core.models import AnkiField, AnkiNote, field_value
+from anki_insights.core.models import AnkiNote, field_value
 from anki_insights.core.ports import DedupGateway
 from anki_insights.tokenizers import Tokenizer
 from anki_insights.tokenizers.batching import CachedTokenizer
@@ -331,18 +331,17 @@ def stream_deduplication(config: DedupConfig, tokenizer: Tokenizer) -> DedupSumm
 
 
 __all__ = [
-    "AnkiField",
-    "AnkiNote",
     "AnalysisResult",
+    "AnkiNote",
     "DedupConfig",
-    "Deduplicator",
-    "ReportRow",
-    "export_csv",
-    "run_deduplication",
-    "dedup_texts",
     "DedupSummary",
     "DeduplicationStream",
+    "Deduplicator",
+    "ReportRow",
+    "dedup_texts",
     "dedup_to_csv",
+    "export_csv",
+    "run_deduplication",
     "stream_deduplication",
 ]
 

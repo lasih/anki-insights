@@ -6,25 +6,14 @@ import logging
 import os
 import time
 from collections.abc import Callable, Iterable, Iterator, Sequence
-from typing import Any
+from typing import Any, Self
 
 import requests
 
 from anki_insights.utils import batches
 
 logger = logging.getLogger(__name__)
-_READ_ACTIONS = frozenset(
-    {
-        "version",
-        "deckNames",
-        "modelNames",
-        "modelFieldNames",
-        "findNotes",
-        "notesInfo",
-        "findCards",
-        "cardsInfo",
-    }
-)
+_READ_ACTIONS = frozenset({"findNotes", "notesInfo"})
 
 
 class AnkiClientError(RuntimeError):
@@ -182,9 +171,6 @@ class AnkiClient:
                 raise AnkiClientError("notesInfo returned missing or unexpected notes")
             yield from (by_id[note_id] for note_id in batch)
 
-    def get_notes(self, note_ids: Iterable[int]) -> list[dict[str, Any]]:
-        return list(self.iter_notes(note_ids))
-
     def add_notes(self, notes: Iterable[dict[str, Any]]) -> list[int | None]:
         completed: list[int | None] = []
         for index, batch in enumerate(batches(notes, self.batch_size), 1):
@@ -230,33 +216,10 @@ class AnkiClient:
             self._session.close()
         self._closed = True
 
-    def __enter__(self) -> AnkiClient:
+    def __enter__(self) -> Self:
         if self._closed:
             raise AnkiClientError("AnkiClient is closed")
         return self
 
-    def __exit__(self, *args: Any) -> None:
+    def __exit__(self, *args: object) -> None:
         self.close()
-
-    def version(self) -> int:
-        result = self._invoke("version")
-        if type(result) is not int or result < 1:
-            raise AnkiClientError("Invalid version result")
-        return result
-
-    def _names(self, action: str, **params: Any) -> list[str]:
-        result = self._invoke(action, **params)
-        if not isinstance(result, list) or any(
-            not isinstance(name, str) for name in result
-        ):
-            raise AnkiClientError(f"Invalid {action} result")
-        return result
-
-    def deck_names(self) -> list[str]:
-        return self._names("deckNames")
-
-    def model_names(self) -> list[str]:
-        return self._names("modelNames")
-
-    def model_field_names(self, model_name: str) -> list[str]:
-        return self._names("modelFieldNames", modelName=model_name)

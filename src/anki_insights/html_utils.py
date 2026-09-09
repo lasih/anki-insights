@@ -18,10 +18,12 @@ class HTMLStripper(HTMLParser):
 
 
 def strip_html(text: str) -> str:
+    """Strip HTML tags from ``text`` and unescape HTML entities."""
     stripper = HTMLStripper()
-    stripper.feed(html.unescape(text or ""))
+    stripper.feed(html.unescape(text))
     return stripper.get_data()
 
 
 def normalize_whitespace(text: str) -> str:
-    return re.sub(r"\s+", " ", (text or "")).strip()
+    """Collapse runs of whitespace into a single space and strip edges."""
+    return re.sub(r"\s+", " ", text).strip()

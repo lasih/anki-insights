@@ -1,18 +1,9 @@
-# Contributing to anki-insights
+# Contributing
 
-Thanks for your interest! Please read these guidelines before submitting issues or pull requests.
+Install with `python -m pip install -e '.[testing,docs]'`. Run `pytest`, `ruff check src tests`, `ruff format --check src tests`, `mypy src/anki_insights`, and `mkdocs build --strict` before submitting a change.
 
-1. Run tests and linters locally:
+Keep pure analysis separate from Anki writes. Use fixtures and fake clients in tests; automated tests must not touch a live collection. Write outputs under pytest's `tmp_path`.
 
-```bash
-pip install -e .[testing]
-pre-commit install
-pre-commit run --all-files
-pytest -q
-```
+Deduplication compatibility is a core requirement. The golden fixtures in `tests/fixtures/dedup_legacy.json` were captured before the version 2 revamp. Do not regenerate them to accommodate changed results without explicitly documenting and reviewing the behavioral change.
 
-2. Follow the coding style: `ruff` (see `ruff.toml`).
-
-3. Add tests for new features and ensure mypy passes.
-
-4. Use small, focused PRs with clear descriptions and include screenshots or sample output when relevant.
+When adding language support, define token normalization and fallback behavior. Do not infer word counts from unique token sets. Ship any required report assets in wheels and test outside the repository directory.

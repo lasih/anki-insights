@@ -1,24 +1,15 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Optional, Protocol, cast
+import warnings
+from typing import TYPE_CHECKING, Any, Optional, Protocol, Set, cast
 
-import jieba
-import spacy
-from spacy.language import Language
-from spacy.tokens import Token
-from underthesea import word_tokenize
+if TYPE_CHECKING:
+    from spacy.language import Language
+    from spacy.tokens import Token
 
-try:
-    from opencc import OpenCC
-except ImportError:  # pragma: no cover
-    OpenCC = None
-
-try:
-    from sudachipy import Dictionary, SplitMode
-except ImportError:  # pragma: no cover
-    Dictionary = None
-    SplitMode = None
+_CHINESE_RE: re.Pattern[str] = re.compile(r"[\u4e00-\u9fff]")
+_NON_WORD_EDGES_RE: re.Pattern[str] = re.compile(r"^[^\w]+|[^\w]+$")
 
 
 class Tokenizer(Protocol):
@@ -26,7 +17,7 @@ class Tokenizer(Protocol):
 
 
 def build_tokenizer(language: str) -> Tokenizer:
-    """Create a tokenizer for a supported language without silent fallback."""
+    """Create a language tokenizer, loading dependencies only when needed."""
     normalized: str = language.lower().strip()
 
     if normalized in {"zh", "cn", "chinese", "mandarin"}:
@@ -59,8 +50,17 @@ _MODEL_LANGUAGE_MAP: dict[str, str] = {
 }
 
 
+def _strip_non_word_edges(text: str) -> str:
+    """Remove leading/trailing non-word characters from a token."""
+    return _NON_WORD_EDGES_RE.sub("", text)
+
+
 class SpacyTokenizer:
     def __init__(self, model_name: str) -> None:
+        import spacy
+
+        self.model_name = model_name
+        self.uses_lemmas = True
         try:
             self._nlp: Language = spacy.load(model_name)
 
@@ -71,6 +71,14 @@ class SpacyTokenizer:
                 raise
 
             self._nlp = spacy.blank(language_code)
+            self.uses_lemmas = False
+            warnings.warn(
+                f"spaCy model '{model_name}' is not installed; using surface words "
+                f"without lemmatization. Install with: python -m spacy download "
+                f"{model_name}",
+                UserWarning,
+                stacklevel=2,
+            )
 
     def _normalize(self, token: Token) -> str:
         if token.is_space or token.is_punct or token.like_num:
@@ -79,11 +87,7 @@ class SpacyTokenizer:
         raw: str = token.lemma_ or token.text
         normalized: str = raw.lower().strip()
 
-        return re.sub(
-            r"^[^\w]+|[^\w]+$",
-            "",
-            normalized,
-        )
+        return _strip_non_word_edges(normalized)
 
     def tokenize(self, text: str) -> set[str]:
         tokens: set[str] = set()
@@ -99,6 +103,8 @@ class SpacyTokenizer:
 
 class IndonesianTokenizer:
     def __init__(self) -> None:
+        import spacy
+
         self._nlp: Language = spacy.blank("id")
 
     def _normalize(self, token: Token) -> str:
@@ -107,11 +113,7 @@ class IndonesianTokenizer:
 
         normalized: str = token.text.lower().strip()
 
-        return re.sub(
-            r"^[^\w]+|[^\w]+$",
-            "",
-            normalized,
-        )
+        return _strip_non_word_edges(normalized)
 
     def tokenize(self, text: str) -> set[str]:
         tokens: set[str] = set()
@@ -126,19 +128,29 @@ class IndonesianTokenizer:
 
 
 class MandarinTokenizer:
-    _chinese_re: re.Pattern[str] = re.compile(r"[\u4e00-\u9fff]")
-
     def __init__(
         self,
         use_opencc: bool = True,
         opencc_config: str = "t2s",
         char_fallback: bool = True,
     ) -> None:
-        self._char_fallback: bool = char_fallback
+        import jieba
 
-        self._converter: Optional[Any] = (
-            OpenCC(opencc_config) if use_opencc and OpenCC else None
-        )
+        self._jieba = jieba
+        self._char_fallback: bool = char_fallback
+        self._converter: Optional[Any] = None
+        if use_opencc:
+            try:
+                from opencc import OpenCC
+            except ImportError:
+                warnings.warn(
+                    "OpenCC is unavailable; traditional characters will not be "
+                    "normalized. Install opencc-python-reimplemented.",
+                    UserWarning,
+                    stacklevel=2,
+                )
+            else:
+                self._converter = OpenCC(opencc_config)
 
     def _normalize_script(self, text: str) -> str:
         if self._converter is not None:
@@ -147,7 +159,7 @@ class MandarinTokenizer:
         return text
 
     def _contains_chinese(self, text: str) -> bool:
-        return bool(self._chinese_re.search(text))
+        return bool(_CHINESE_RE.search(text))
 
     def tokenize(self, text: str) -> set[str]:
         normalized: str = self._normalize_script(text or "")
@@ -156,7 +168,7 @@ class MandarinTokenizer:
 
         words: list[str] = [
             str(word)
-            for word in jieba.lcut(
+            for word in self._jieba.lcut(
                 normalized,
                 cut_all=False,
             )
@@ -180,11 +192,13 @@ class MandarinTokenizer:
 
 class JapaneseTokenizer:
     def __init__(self) -> None:
-        if Dictionary is None or SplitMode is None:
+        try:
+            from sudachipy import Dictionary, SplitMode
+        except ImportError as exc:
             raise ImportError(
                 "SudachiPy is required for Japanese tokenization. "
                 "Install it with: pip install sudachipy sudachidict-core"
-            )
+            ) from exc
 
         self._tokenizer = Dictionary().create()
         self._split_mode = SplitMode.C
@@ -199,7 +213,7 @@ class JapaneseTokenizer:
             or 0x4E00 <= code <= 0x9FFF  # Kanji
         )
 
-    def _normalize(self, morpheme) -> str:
+    def _normalize(self, morpheme: Any) -> str:
         surface = morpheme.surface().strip()
 
         if not surface:
@@ -211,7 +225,7 @@ class JapaneseTokenizer:
         if all(not c.isalnum() and not self._is_japanese(c) for c in surface):
             return ""
 
-        normalized = morpheme.dictionary_form()
+        normalized = cast(str, morpheme.dictionary_form())
 
         if normalized == "*":
             normalized = surface
@@ -239,13 +253,11 @@ class VietnameseTokenizer:
         if normalized.isnumeric():
             return ""
 
-        return re.sub(
-            r"^[^\w]+|[^\w]+$",
-            "",
-            normalized,
-        )
+        return _strip_non_word_edges(normalized)
 
     def tokenize(self, text: str) -> set[str]:
+        from underthesea import word_tokenize
+
         segmented: str = cast(
             str,
             word_tokenize(

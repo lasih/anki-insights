@@ -1,0 +1,3717 @@
+[
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {}
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "run apple run run"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "running <b>word</b> 你好 世界 run <b>word</b> apple"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "&amp; 学习 你好 [sound:a.mp3] [sound:a.mp3] <b>word</b> run"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": "apple [sound:a.mp3] <b>word</b>"
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "[sound:a.mp3]",
+      "apple",
+      "hello<br>world"
+    ],
+    "expected": {
+      "keep_ids": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "duplicate_ids": [
+        1,
+        6
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "word",
+          "tokens": "word",
+          "new_tokens": "word"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "run apple run run",
+          "tokens": "apple | run",
+          "new_tokens": "run"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "KEEP",
+          "text": "running word 你好 世界 run word apple",
+          "tokens": "apple | run | running | word | 世界 | 你好",
+          "new_tokens": "running | 世界 | 你好"
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "KEEP",
+          "text": "& 学习 你好 [sound:a.mp3] [sound:a.mp3] word run",
+          "tokens": "& | [sound:a.mp3] | run | word | 你好 | 学习",
+          "new_tokens": "& | 学习"
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "DUPLICATE",
+          "text": "apple [sound:a.mp3] word",
+          "tokens": "[sound:a.mp3] | apple | word",
+          "new_tokens": ""
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "[sound:a.mp3]",
+        "apple",
+        "hello<br>world",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": "running"
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "banana &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> banana 世界 [sound:a.mp3] 学习"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "你好 你好 [sound:a.mp3] &amp; [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": "你好 <b>word</b> 世界 hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": "你好 你好 banana apple hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "run running"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": "running [sound:a.mp3] =formula 学习 =formula"
+          }
+        }
+      }
+    ],
+    "initial_seen": [],
+    "expected": {
+      "keep_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duplicate_ids": [
+        2
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "KEEP",
+          "text": "running",
+          "tokens": "running",
+          "new_tokens": "running"
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "word",
+          "tokens": "word",
+          "new_tokens": "word"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "KEEP",
+          "text": "word banana 世界 [sound:a.mp3] 学习",
+          "tokens": "[sound:a.mp3] | banana | word | 世界 | 学习",
+          "new_tokens": "[sound:a.mp3] | banana | 世界 | 学习"
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "KEEP",
+          "text": "你好 你好 [sound:a.mp3] & [sound:a.mp3]",
+          "tokens": "& | [sound:a.mp3] | 你好",
+          "new_tokens": "& | 你好"
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "KEEP",
+          "text": "你好 word 世界 helloworld",
+          "tokens": "helloworld | word | 世界 | 你好",
+          "new_tokens": "helloworld"
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "KEEP",
+          "text": "你好 你好 banana apple helloworld",
+          "tokens": "apple | banana | helloworld | 你好",
+          "new_tokens": "apple"
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "KEEP",
+          "text": "run running",
+          "tokens": "run | running",
+          "new_tokens": "run"
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "KEEP",
+          "text": "running [sound:a.mp3] =formula 学习 =formula",
+          "tokens": "=formula | [sound:a.mp3] | running | 学习",
+          "new_tokens": "=formula"
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> 世界 =formula 你好 hello<br>world banana hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "&amp; run <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "学习 hello<br>world <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] <b>word</b> apple banana 学习"
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "running",
+      "你好",
+      "学习"
+    ],
+    "expected": {
+      "keep_ids": [
+        1,
+        2,
+        4
+      ],
+      "duplicate_ids": [
+        3
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "KEEP",
+          "text": "word 世界 =formula 你好 helloworld banana helloworld",
+          "tokens": "=formula | banana | helloworld | word | 世界 | 你好",
+          "new_tokens": "=formula | banana | helloworld | word | 世界"
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "& run word",
+          "tokens": "& | run | word",
+          "new_tokens": "& | run"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "DUPLICATE",
+          "text": "学习 helloworld word",
+          "tokens": "helloworld | word | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "KEEP",
+          "text": "[sound:a.mp3] word apple banana 学习",
+          "tokens": "[sound:a.mp3] | apple | banana | word | 学习",
+          "new_tokens": "[sound:a.mp3] | apple"
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": "apple"
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "你好 世界 running 学习 =formula running 世界"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "=formula apple <b>word</b> [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "你好 学习 apple 学习 <b>word</b> 你好"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "apple 学习 &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": "=formula <b>word</b> hello<br>world 学习 apple apple hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "世界 hello<br>world =formula apple run [sound:a.mp3] <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": "你好 apple 学习 run"
+          }
+        }
+      },
+      {
+        "noteId": 10,
+        "fields": {
+          "Front": {
+            "value": "=formula =formula &amp; apple 世界 <b>word</b>"
+          }
+        }
+      }
+    ],
+    "initial_seen": [],
+    "expected": {
+      "keep_ids": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        10
+      ],
+      "duplicate_ids": [
+        4,
+        5,
+        6,
+        9
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "KEEP",
+          "text": "apple",
+          "tokens": "apple",
+          "new_tokens": "apple"
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "你好 世界 running 学习 =formula running 世界",
+          "tokens": "=formula | running | 世界 | 你好 | 学习",
+          "new_tokens": "=formula | running | 世界 | 你好 | 学习"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "=formula apple word [sound:a.mp3]",
+          "tokens": "=formula | [sound:a.mp3] | apple | word",
+          "new_tokens": "[sound:a.mp3] | word"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "DUPLICATE",
+          "text": "你好 学习 apple 学习 word 你好",
+          "tokens": "apple | word | 你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "KEEP",
+          "text": "=formula word helloworld 学习 apple apple helloworld",
+          "tokens": "=formula | apple | helloworld | word | 学习",
+          "new_tokens": "helloworld"
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "KEEP",
+          "text": "世界 helloworld =formula apple run [sound:a.mp3] word",
+          "tokens": "=formula | [sound:a.mp3] | apple | helloworld | run | word | 世界",
+          "new_tokens": "run"
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "DUPLICATE",
+          "text": "你好 apple 学习 run",
+          "tokens": "apple | run | 你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 10,
+          "note_id": 10,
+          "status": "KEEP",
+          "text": "=formula =formula & apple 世界 word",
+          "tokens": "& | =formula | apple | word | 世界",
+          "new_tokens": "&"
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {}
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world 世界 run running 世界 [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "学习 世界 apple 你好 世界 世界 running"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "run 你好 世界 世界"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "banana =formula &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": "run apple [sound:a.mp3] 你好 =formula 学习"
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] &amp; =formula =formula running =formula [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 10,
+        "fields": {
+          "Front": {
+            "value": "banana apple"
+          }
+        }
+      },
+      {
+        "noteId": 11,
+        "fields": {
+          "Front": {
+            "value": "banana"
+          }
+        }
+      },
+      {
+        "noteId": 12,
+        "fields": {
+          "Front": {
+            "value": "banana =formula 你好"
+          }
+        }
+      },
+      {
+        "noteId": 13,
+        "fields": {
+          "Front": {
+            "value": "学习"
+          }
+        }
+      },
+      {
+        "noteId": 14,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world <b>word</b> =formula 你好 running <b>word</b> <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 15,
+        "fields": {
+          "Front": {
+            "value": "世界"
+          }
+        }
+      },
+      {
+        "noteId": 16,
+        "fields": {
+          "Front": {
+            "value": "&amp;"
+          }
+        }
+      },
+      {
+        "noteId": 17,
+        "fields": {
+          "Front": {
+            "value": "&amp; running banana banana"
+          }
+        }
+      },
+      {
+        "noteId": 18,
+        "fields": {
+          "Front": {
+            "value": "running [sound:a.mp3] banana running [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 19,
+        "fields": {
+          "Front": {
+            "value": "学习 apple =formula running running <b>word</b> hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 20,
+        "fields": {
+          "Front": {
+            "value": "run <b>word</b> apple 你好 <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 21,
+        "fields": {
+          "Front": {
+            "value": "running banana"
+          }
+        }
+      },
+      {
+        "noteId": 22,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> run &amp; banana 你好 世界"
+          }
+        }
+      },
+      {
+        "noteId": 23,
+        "fields": {
+          "Front": {
+            "value": "&amp; 学习 <b>word</b> 你好 run banana"
+          }
+        }
+      }
+    ],
+    "initial_seen": [],
+    "expected": {
+      "keep_ids": [
+        2,
+        3,
+        6,
+        8,
+        9,
+        10
+      ],
+      "duplicate_ids": [
+        1,
+        4,
+        5,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "helloworld 世界 run running 世界 [sound:a.mp3]",
+          "tokens": "[sound:a.mp3] | helloworld | run | running | 世界",
+          "new_tokens": "[sound:a.mp3] | helloworld | run | running | 世界"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "学习 世界 apple 你好 世界 世界 running",
+          "tokens": "apple | running | 世界 | 你好 | 学习",
+          "new_tokens": "apple | 你好 | 学习"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "DUPLICATE",
+          "text": "run 你好 世界 世界",
+          "tokens": "run | 世界 | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "KEEP",
+          "text": "run apple [sound:a.mp3] 你好 =formula 学习",
+          "tokens": "=formula | [sound:a.mp3] | apple | run | 你好 | 学习",
+          "new_tokens": "=formula"
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "KEEP",
+          "text": "word",
+          "tokens": "word",
+          "new_tokens": "word"
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "KEEP",
+          "text": "[sound:a.mp3] & =formula =formula running =formula [sound:a.mp3]",
+          "tokens": "& | =formula | [sound:a.mp3] | running",
+          "new_tokens": "&"
+        },
+        {
+          "order": 10,
+          "note_id": 10,
+          "status": "KEEP",
+          "text": "banana apple",
+          "tokens": "apple | banana",
+          "new_tokens": "banana"
+        },
+        {
+          "order": 11,
+          "note_id": 11,
+          "status": "DUPLICATE",
+          "text": "banana",
+          "tokens": "banana",
+          "new_tokens": ""
+        },
+        {
+          "order": 12,
+          "note_id": 12,
+          "status": "DUPLICATE",
+          "text": "banana =formula 你好",
+          "tokens": "=formula | banana | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 13,
+          "note_id": 13,
+          "status": "DUPLICATE",
+          "text": "学习",
+          "tokens": "学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 14,
+          "note_id": 14,
+          "status": "DUPLICATE",
+          "text": "helloworld word =formula 你好 running word word",
+          "tokens": "=formula | helloworld | running | word | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 15,
+          "note_id": 15,
+          "status": "DUPLICATE",
+          "text": "世界",
+          "tokens": "世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 16,
+          "note_id": 16,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 17,
+          "note_id": 17,
+          "status": "DUPLICATE",
+          "text": "& running banana banana",
+          "tokens": "& | banana | running",
+          "new_tokens": ""
+        },
+        {
+          "order": 18,
+          "note_id": 18,
+          "status": "DUPLICATE",
+          "text": "running [sound:a.mp3] banana running [sound:a.mp3]",
+          "tokens": "[sound:a.mp3] | banana | running",
+          "new_tokens": ""
+        },
+        {
+          "order": 19,
+          "note_id": 19,
+          "status": "DUPLICATE",
+          "text": "学习 apple =formula running running word helloworld",
+          "tokens": "=formula | apple | helloworld | running | word | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 20,
+          "note_id": 20,
+          "status": "DUPLICATE",
+          "text": "run word apple 你好 word",
+          "tokens": "apple | run | word | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 21,
+          "note_id": 21,
+          "status": "DUPLICATE",
+          "text": "running banana",
+          "tokens": "banana | running",
+          "new_tokens": ""
+        },
+        {
+          "order": 22,
+          "note_id": 22,
+          "status": "DUPLICATE",
+          "text": "word run & banana 你好 世界",
+          "tokens": "& | banana | run | word | 世界 | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 23,
+          "note_id": 23,
+          "status": "DUPLICATE",
+          "text": "& 学习 word 你好 run banana",
+          "tokens": "& | banana | run | word | 你好 | 学习",
+          "new_tokens": ""
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": "apple hello<br>world <b>word</b> =formula 世界 你好"
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] 世界 =formula 你好 running"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "你好 running run 世界 run 学习"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "世界 running run run &amp; [sound:a.mp3] <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": "你好 banana banana 学习 running <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": "&amp; 世界 run"
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "=formula 世界 世界 hello<br>world 你好"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": "&amp; 你好 &amp; banana =formula hello<br>world running"
+          }
+        }
+      },
+      {
+        "noteId": 10,
+        "fields": {
+          "Front": {
+            "value": "你好 &amp; &amp; running"
+          }
+        }
+      },
+      {
+        "noteId": 11,
+        "fields": {
+          "Front": {
+            "value": "你好"
+          }
+        }
+      },
+      {
+        "noteId": 12,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] banana =formula hello<br>world 世界"
+          }
+        }
+      },
+      {
+        "noteId": 13,
+        "fields": {
+          "Front": {
+            "value": "世界 =formula banana <b>word</b> running banana"
+          }
+        }
+      },
+      {
+        "noteId": 14,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> banana hello<br>world &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 15,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world =formula apple [sound:a.mp3] apple"
+          }
+        }
+      },
+      {
+        "noteId": 16,
+        "fields": {
+          "Front": {
+            "value": "apple &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 17,
+        "fields": {
+          "Front": {
+            "value": "apple =formula run 世界 世界"
+          }
+        }
+      },
+      {
+        "noteId": 18,
+        "fields": {
+          "Front": {
+            "value": "run"
+          }
+        }
+      },
+      {
+        "noteId": 19,
+        "fields": {
+          "Front": {
+            "value": "=formula apple apple"
+          }
+        }
+      },
+      {
+        "noteId": 20,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 21,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 22,
+        "fields": {
+          "Front": {
+            "value": "&amp; 学习 apple run <b>word</b> 学习 学习"
+          }
+        }
+      },
+      {
+        "noteId": 23,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 24,
+        "fields": {
+          "Front": {
+            "value": "banana 学习 running 世界 [sound:a.mp3]"
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "banana",
+      "hello<br>world",
+      "你好"
+    ],
+    "expected": {
+      "keep_ids": [
+        1,
+        2,
+        3,
+        5,
+        14
+      ],
+      "duplicate_ids": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "KEEP",
+          "text": "apple helloworld word =formula 世界 你好",
+          "tokens": "=formula | apple | helloworld | word | 世界 | 你好",
+          "new_tokens": "=formula | apple | helloworld | word | 世界"
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "[sound:a.mp3] 世界 =formula 你好 running",
+          "tokens": "=formula | [sound:a.mp3] | running | 世界 | 你好",
+          "new_tokens": "[sound:a.mp3] | running"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "你好 running run 世界 run 学习",
+          "tokens": "run | running | 世界 | 你好 | 学习",
+          "new_tokens": "run | 学习"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "DUPLICATE",
+          "text": "[sound:a.mp3]",
+          "tokens": "[sound:a.mp3]",
+          "new_tokens": ""
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "KEEP",
+          "text": "世界 running run run & [sound:a.mp3] word",
+          "tokens": "& | [sound:a.mp3] | run | running | word | 世界",
+          "new_tokens": "&"
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "DUPLICATE",
+          "text": "你好 banana banana 学习 running word",
+          "tokens": "banana | running | word | 你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "DUPLICATE",
+          "text": "& 世界 run",
+          "tokens": "& | run | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "DUPLICATE",
+          "text": "=formula 世界 世界 helloworld 你好",
+          "tokens": "=formula | helloworld | 世界 | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "DUPLICATE",
+          "text": "& 你好 & banana =formula helloworld running",
+          "tokens": "& | =formula | banana | helloworld | running | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 10,
+          "note_id": 10,
+          "status": "DUPLICATE",
+          "text": "你好 & & running",
+          "tokens": "& | running | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 11,
+          "note_id": 11,
+          "status": "DUPLICATE",
+          "text": "你好",
+          "tokens": "你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 12,
+          "note_id": 12,
+          "status": "DUPLICATE",
+          "text": "[sound:a.mp3] banana =formula helloworld 世界",
+          "tokens": "=formula | [sound:a.mp3] | banana | helloworld | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 13,
+          "note_id": 13,
+          "status": "DUPLICATE",
+          "text": "世界 =formula banana word running banana",
+          "tokens": "=formula | banana | running | word | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 14,
+          "note_id": 14,
+          "status": "KEEP",
+          "text": "word banana hello",
+          "tokens": "banana | hello | word",
+          "new_tokens": "hello"
+        },
+        {
+          "order": 15,
+          "note_id": 15,
+          "status": "DUPLICATE",
+          "text": "helloworld =formula apple [sound:a.mp3] apple",
+          "tokens": "=formula | [sound:a.mp3] | apple | helloworld",
+          "new_tokens": ""
+        },
+        {
+          "order": 16,
+          "note_id": 16,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 17,
+          "note_id": 17,
+          "status": "DUPLICATE",
+          "text": "apple =formula run 世界 世界",
+          "tokens": "=formula | apple | run | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 18,
+          "note_id": 18,
+          "status": "DUPLICATE",
+          "text": "run",
+          "tokens": "run",
+          "new_tokens": ""
+        },
+        {
+          "order": 19,
+          "note_id": 19,
+          "status": "DUPLICATE",
+          "text": "=formula apple apple",
+          "tokens": "=formula | apple",
+          "new_tokens": ""
+        },
+        {
+          "order": 20,
+          "note_id": 20,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 21,
+          "note_id": 21,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 22,
+          "note_id": 22,
+          "status": "DUPLICATE",
+          "text": "& 学习 apple run word 学习 学习",
+          "tokens": "& | apple | run | word | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 23,
+          "note_id": 23,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 24,
+          "note_id": 24,
+          "status": "DUPLICATE",
+          "text": "banana 学习 running 世界 [sound:a.mp3]",
+          "tokens": "[sound:a.mp3] | banana | running | 世界 | 学习",
+          "new_tokens": ""
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "hello",
+        "hello<br>world",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": "学习 running =formula"
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "banana run <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "running <b>word</b> =formula 世界 banana apple"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> 学习 世界 run running hello<br>world 你好"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": "=formula"
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": "世界 =formula"
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] banana =formula apple [sound:a.mp3] <b>word</b> hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> run banana"
+          }
+        }
+      },
+      {
+        "noteId": 10,
+        "fields": {
+          "Front": {
+            "value": "apple <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 11,
+        "fields": {
+          "Front": {
+            "value": "banana banana hello<br>world [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 12,
+        "fields": {
+          "Front": {
+            "value": "你好 run 世界"
+          }
+        }
+      },
+      {
+        "noteId": 13,
+        "fields": {
+          "Front": {
+            "value": "banana <b>word</b> run running &amp; hello<br>world hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 14,
+        "fields": {
+          "Front": {
+            "value": "banana 学习 &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 15,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 16,
+        "fields": {
+          "Front": {
+            "value": "apple running banana &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 17,
+        "fields": {
+          "Front": {
+            "value": "=formula 你好 世界 run run =formula hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 18,
+        "fields": {
+          "Front": {
+            "value": "=formula run &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 19,
+        "fields": {
+          "Front": {
+            "value": "banana run 你好 banana &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 20,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 21,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 22,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> <b>word</b> banana banana running 你好 &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 23,
+        "fields": {
+          "Front": {
+            "value": "run running 世界 running"
+          }
+        }
+      },
+      {
+        "noteId": 24,
+        "fields": {
+          "Front": {
+            "value": "running running"
+          }
+        }
+      },
+      {
+        "noteId": 25,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] 你好 <b>word</b> <b>word</b> 学习 =formula"
+          }
+        }
+      },
+      {
+        "noteId": 26,
+        "fields": {
+          "Front": {
+            "value": "你好 [sound:a.mp3] running 你好 &amp; apple"
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "学习"
+    ],
+    "expected": {
+      "keep_ids": [
+        1,
+        3,
+        4,
+        5,
+        8,
+        13
+      ],
+      "duplicate_ids": [
+        2,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "KEEP",
+          "text": "学习 running =formula",
+          "tokens": "=formula | running | 学习",
+          "new_tokens": "=formula | running"
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "banana run word",
+          "tokens": "banana | run | word",
+          "new_tokens": "banana | run | word"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "KEEP",
+          "text": "running word =formula 世界 banana apple",
+          "tokens": "=formula | apple | banana | running | word | 世界",
+          "new_tokens": "apple | 世界"
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "KEEP",
+          "text": "word 学习 世界 run running helloworld 你好",
+          "tokens": "helloworld | run | running | word | 世界 | 你好 | 学习",
+          "new_tokens": "helloworld | 你好"
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "DUPLICATE",
+          "text": "=formula",
+          "tokens": "=formula",
+          "new_tokens": ""
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "DUPLICATE",
+          "text": "世界 =formula",
+          "tokens": "=formula | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "KEEP",
+          "text": "[sound:a.mp3] banana =formula apple [sound:a.mp3] word helloworld",
+          "tokens": "=formula | [sound:a.mp3] | apple | banana | helloworld | word",
+          "new_tokens": "[sound:a.mp3]"
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "DUPLICATE",
+          "text": "word run banana",
+          "tokens": "banana | run | word",
+          "new_tokens": ""
+        },
+        {
+          "order": 10,
+          "note_id": 10,
+          "status": "DUPLICATE",
+          "text": "apple word",
+          "tokens": "apple | word",
+          "new_tokens": ""
+        },
+        {
+          "order": 11,
+          "note_id": 11,
+          "status": "DUPLICATE",
+          "text": "banana banana helloworld [sound:a.mp3]",
+          "tokens": "[sound:a.mp3] | banana | helloworld",
+          "new_tokens": ""
+        },
+        {
+          "order": 12,
+          "note_id": 12,
+          "status": "DUPLICATE",
+          "text": "你好 run 世界",
+          "tokens": "run | 世界 | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 13,
+          "note_id": 13,
+          "status": "KEEP",
+          "text": "banana word run running & helloworld helloworld",
+          "tokens": "& | banana | helloworld | run | running | word",
+          "new_tokens": "&"
+        },
+        {
+          "order": 14,
+          "note_id": 14,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 15,
+          "note_id": 15,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 16,
+          "note_id": 16,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 17,
+          "note_id": 17,
+          "status": "DUPLICATE",
+          "text": "=formula 你好 世界 run run =formula helloworld",
+          "tokens": "=formula | helloworld | run | 世界 | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 18,
+          "note_id": 18,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 19,
+          "note_id": 19,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 20,
+          "note_id": 20,
+          "status": "DUPLICATE",
+          "text": "word",
+          "tokens": "word",
+          "new_tokens": ""
+        },
+        {
+          "order": 21,
+          "note_id": 21,
+          "status": "DUPLICATE",
+          "text": "[sound:a.mp3]",
+          "tokens": "[sound:a.mp3]",
+          "new_tokens": ""
+        },
+        {
+          "order": 22,
+          "note_id": 22,
+          "status": "DUPLICATE",
+          "text": "word word",
+          "tokens": "word",
+          "new_tokens": ""
+        },
+        {
+          "order": 23,
+          "note_id": 23,
+          "status": "DUPLICATE",
+          "text": "run running 世界 running",
+          "tokens": "run | running | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 24,
+          "note_id": 24,
+          "status": "DUPLICATE",
+          "text": "running running",
+          "tokens": "running",
+          "new_tokens": ""
+        },
+        {
+          "order": 25,
+          "note_id": 25,
+          "status": "DUPLICATE",
+          "text": "[sound:a.mp3] 你好 word word 学习 =formula",
+          "tokens": "=formula | [sound:a.mp3] | word | 你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 26,
+          "note_id": 26,
+          "status": "DUPLICATE",
+          "text": "你好 [sound:a.mp3] running 你好 & apple",
+          "tokens": "& | [sound:a.mp3] | apple | running | 你好",
+          "new_tokens": ""
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "你好 =formula"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "学习 =formula hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "学习 你好 学习 banana 世界"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": "run [sound:a.mp3] 学习 &amp; banana =formula run"
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": "你好"
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "=formula running 你好 &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> <b>word</b> run"
+          }
+        }
+      },
+      {
+        "noteId": 10,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 11,
+        "fields": {
+          "Front": {
+            "value": "世界 hello<br>world <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 12,
+        "fields": {
+          "Front": {
+            "value": "学习 你好"
+          }
+        }
+      },
+      {
+        "noteId": 13,
+        "fields": {
+          "Front": {
+            "value": "running running 学习 学习 世界"
+          }
+        }
+      },
+      {
+        "noteId": 14,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world <b>word</b> 学习 run [sound:a.mp3] =formula"
+          }
+        }
+      },
+      {
+        "noteId": 15,
+        "fields": {
+          "Front": {
+            "value": "世界 学习 hello<br>world 世界 banana banana"
+          }
+        }
+      },
+      {
+        "noteId": 16,
+        "fields": {
+          "Front": {
+            "value": "run"
+          }
+        }
+      },
+      {
+        "noteId": 17,
+        "fields": {
+          "Front": {
+            "value": "running &amp; run"
+          }
+        }
+      },
+      {
+        "noteId": 18,
+        "fields": {
+          "Front": {
+            "value": "你好 apple"
+          }
+        }
+      },
+      {
+        "noteId": 19,
+        "fields": {
+          "Front": {
+            "value": "世界 &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 20,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world 你好 =formula apple"
+          }
+        }
+      },
+      {
+        "noteId": 21,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> 你好 学习 banana"
+          }
+        }
+      },
+      {
+        "noteId": 22,
+        "fields": {
+          "Front": {
+            "value": "run 学习 banana &amp; apple banana"
+          }
+        }
+      },
+      {
+        "noteId": 23,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world hello<br>world 你好 [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 24,
+        "fields": {
+          "Front": {
+            "value": "apple apple [sound:a.mp3] 学习 <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 25,
+        "fields": {
+          "Front": {
+            "value": "run <b>word</b>"
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "run"
+    ],
+    "expected": {
+      "keep_ids": [
+        2,
+        4,
+        5,
+        6,
+        9,
+        13,
+        18
+      ],
+      "duplicate_ids": [
+        1,
+        3,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "你好 =formula",
+          "tokens": "=formula | 你好",
+          "new_tokens": "=formula | 你好"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "KEEP",
+          "text": "学习 =formula helloworld",
+          "tokens": "=formula | helloworld | 学习",
+          "new_tokens": "helloworld | 学习"
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "KEEP",
+          "text": "学习 你好 学习 banana 世界",
+          "tokens": "banana | 世界 | 你好 | 学习",
+          "new_tokens": "banana | 世界"
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "KEEP",
+          "text": "run [sound:a.mp3] 学习 & banana =formula run",
+          "tokens": "& | =formula | [sound:a.mp3] | banana | run | 学习",
+          "new_tokens": "& | [sound:a.mp3]"
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "DUPLICATE",
+          "text": "你好",
+          "tokens": "你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "KEEP",
+          "text": "word word run",
+          "tokens": "run | word",
+          "new_tokens": "word"
+        },
+        {
+          "order": 10,
+          "note_id": 10,
+          "status": "DUPLICATE",
+          "text": "helloworld helloworld",
+          "tokens": "helloworld",
+          "new_tokens": ""
+        },
+        {
+          "order": 11,
+          "note_id": 11,
+          "status": "DUPLICATE",
+          "text": "世界 helloworld word",
+          "tokens": "helloworld | word | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 12,
+          "note_id": 12,
+          "status": "DUPLICATE",
+          "text": "学习 你好",
+          "tokens": "你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 13,
+          "note_id": 13,
+          "status": "KEEP",
+          "text": "running running 学习 学习 世界",
+          "tokens": "running | 世界 | 学习",
+          "new_tokens": "running"
+        },
+        {
+          "order": 14,
+          "note_id": 14,
+          "status": "DUPLICATE",
+          "text": "helloworld word 学习 run [sound:a.mp3] =formula",
+          "tokens": "=formula | [sound:a.mp3] | helloworld | run | word | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 15,
+          "note_id": 15,
+          "status": "DUPLICATE",
+          "text": "世界 学习 helloworld 世界 banana banana",
+          "tokens": "banana | helloworld | 世界 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 16,
+          "note_id": 16,
+          "status": "DUPLICATE",
+          "text": "run",
+          "tokens": "run",
+          "new_tokens": ""
+        },
+        {
+          "order": 17,
+          "note_id": 17,
+          "status": "DUPLICATE",
+          "text": "running & run",
+          "tokens": "& | run | running",
+          "new_tokens": ""
+        },
+        {
+          "order": 18,
+          "note_id": 18,
+          "status": "KEEP",
+          "text": "你好 apple",
+          "tokens": "apple | 你好",
+          "new_tokens": "apple"
+        },
+        {
+          "order": 19,
+          "note_id": 19,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 20,
+          "note_id": 20,
+          "status": "DUPLICATE",
+          "text": "helloworld 你好 =formula apple",
+          "tokens": "=formula | apple | helloworld | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 21,
+          "note_id": 21,
+          "status": "DUPLICATE",
+          "text": "word 你好 学习 banana",
+          "tokens": "banana | word | 你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 22,
+          "note_id": 22,
+          "status": "DUPLICATE",
+          "text": "run 学习 banana & apple banana",
+          "tokens": "& | apple | banana | run | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 23,
+          "note_id": 23,
+          "status": "DUPLICATE",
+          "text": "helloworld helloworld 你好 [sound:a.mp3]",
+          "tokens": "[sound:a.mp3] | helloworld | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 24,
+          "note_id": 24,
+          "status": "DUPLICATE",
+          "text": "apple apple [sound:a.mp3] 学习 word",
+          "tokens": "[sound:a.mp3] | apple | word | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 25,
+          "note_id": 25,
+          "status": "DUPLICATE",
+          "text": "run word",
+          "tokens": "run | word",
+          "new_tokens": ""
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {}
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "apple &amp; banana 世界 世界 banana"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "run banana &amp; apple running [sound:a.mp3]"
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "&amp;",
+      "running"
+    ],
+    "expected": {
+      "keep_ids": [
+        2,
+        4
+      ],
+      "duplicate_ids": [
+        1,
+        3
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "apple & banana 世界 世界 banana",
+          "tokens": "& | apple | banana | 世界",
+          "new_tokens": "& | apple | banana | 世界"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "KEEP",
+          "text": "run banana & apple running [sound:a.mp3]",
+          "tokens": "& | [sound:a.mp3] | apple | banana | run | running",
+          "new_tokens": "[sound:a.mp3] | run"
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "&amp;",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "run",
+        "running",
+        "世界"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": "学习 &amp; [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "世界 =formula banana 世界"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "banana run <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "&amp; banana 学习 你好 <b>word</b> =formula"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] 世界 =formula [sound:a.mp3] =formula [sound:a.mp3] [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "running 你好 &amp; running running [sound:a.mp3] &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 10,
+        "fields": {
+          "Front": {
+            "value": "你好 [sound:a.mp3] run running &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 11,
+        "fields": {
+          "Front": {
+            "value": "running running =formula hello<br>world 世界 apple"
+          }
+        }
+      },
+      {
+        "noteId": 12,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "=formula"
+    ],
+    "expected": {
+      "keep_ids": [
+        1,
+        2,
+        3,
+        4,
+        11
+      ],
+      "duplicate_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "KEEP",
+          "text": "学习 & [sound:a.mp3]",
+          "tokens": "& | [sound:a.mp3] | 学习",
+          "new_tokens": "& | [sound:a.mp3] | 学习"
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "世界 =formula banana 世界",
+          "tokens": "=formula | banana | 世界",
+          "new_tokens": "banana | 世界"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "banana run word",
+          "tokens": "banana | run | word",
+          "new_tokens": "run | word"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "KEEP",
+          "text": "& banana 学习 你好 word =formula",
+          "tokens": "& | =formula | banana | word | 你好 | 学习",
+          "new_tokens": "你好"
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "DUPLICATE",
+          "text": "[sound:a.mp3] 世界 =formula [sound:a.mp3] =formula [sound:a.mp3] [sound:a.mp3]",
+          "tokens": "=formula | [sound:a.mp3] | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 10,
+          "note_id": 10,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 11,
+          "note_id": 11,
+          "status": "KEEP",
+          "text": "running running =formula helloworld 世界 apple",
+          "tokens": "=formula | apple | helloworld | running | 世界",
+          "new_tokens": "apple | helloworld | running"
+        },
+        {
+          "order": 12,
+          "note_id": 12,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] 世界 &amp; =formula run 世界"
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "&amp;"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "学习 世界 banana 学习"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world =formula apple running 世界"
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": "apple running 世界"
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": "&amp; 世界 &amp; [sound:a.mp3] 你好 你好"
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "&amp; =formula [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": "banana running hello<br>world apple"
+          }
+        }
+      },
+      {
+        "noteId": 10,
+        "fields": {
+          "Front": {
+            "value": "世界 hello<br>world &amp; running <b>word</b> hello<br>world 世界"
+          }
+        }
+      },
+      {
+        "noteId": 11,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 12,
+        "fields": {
+          "Front": {
+            "value": "世界 running running 你好 世界 running 学习"
+          }
+        }
+      },
+      {
+        "noteId": 13,
+        "fields": {
+          "Front": {
+            "value": "banana 学习 &amp; hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 14,
+        "fields": {
+          "Front": {
+            "value": "banana"
+          }
+        }
+      },
+      {
+        "noteId": 15,
+        "fields": {
+          "Front": {
+            "value": "run 世界"
+          }
+        }
+      },
+      {
+        "noteId": 16,
+        "fields": {
+          "Front": {
+            "value": "run banana <b>word</b> apple"
+          }
+        }
+      },
+      {
+        "noteId": 17,
+        "fields": {
+          "Front": {
+            "value": "学习 running hello<br>world &amp; =formula run <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 18,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> [sound:a.mp3] <b>word</b> hello<br>world <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 19,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 20,
+        "fields": {
+          "Front": {
+            "value": "学习 &amp; running hello<br>world run apple"
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "世界"
+    ],
+    "expected": {
+      "keep_ids": [
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "duplicate_ids": [
+        2,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "KEEP",
+          "text": "[sound:a.mp3] 世界 & =formula run 世界",
+          "tokens": "& | =formula | [sound:a.mp3] | run | 世界",
+          "new_tokens": "& | =formula | [sound:a.mp3] | run"
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "学习 世界 banana 学习",
+          "tokens": "banana | 世界 | 学习",
+          "new_tokens": "banana | 学习"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "KEEP",
+          "text": "helloworld =formula apple running 世界",
+          "tokens": "=formula | apple | helloworld | running | 世界",
+          "new_tokens": "apple | helloworld | running"
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "DUPLICATE",
+          "text": "apple running 世界",
+          "tokens": "apple | running | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "KEEP",
+          "text": "word helloworld",
+          "tokens": "helloworld | word",
+          "new_tokens": "word"
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "KEEP",
+          "text": "& 世界 & [sound:a.mp3] 你好 你好",
+          "tokens": "& | [sound:a.mp3] | 世界 | 你好",
+          "new_tokens": "你好"
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "DUPLICATE",
+          "text": "& =formula [sound:a.mp3]",
+          "tokens": "& | =formula | [sound:a.mp3]",
+          "new_tokens": ""
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "DUPLICATE",
+          "text": "banana running helloworld apple",
+          "tokens": "apple | banana | helloworld | running",
+          "new_tokens": ""
+        },
+        {
+          "order": 10,
+          "note_id": 10,
+          "status": "DUPLICATE",
+          "text": "世界 helloworld & running word helloworld 世界",
+          "tokens": "& | helloworld | running | word | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 11,
+          "note_id": 11,
+          "status": "DUPLICATE",
+          "text": "word word",
+          "tokens": "word",
+          "new_tokens": ""
+        },
+        {
+          "order": 12,
+          "note_id": 12,
+          "status": "DUPLICATE",
+          "text": "世界 running running 你好 世界 running 学习",
+          "tokens": "running | 世界 | 你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 13,
+          "note_id": 13,
+          "status": "DUPLICATE",
+          "text": "banana 学习 & helloworld",
+          "tokens": "& | banana | helloworld | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 14,
+          "note_id": 14,
+          "status": "DUPLICATE",
+          "text": "banana",
+          "tokens": "banana",
+          "new_tokens": ""
+        },
+        {
+          "order": 15,
+          "note_id": 15,
+          "status": "DUPLICATE",
+          "text": "run 世界",
+          "tokens": "run | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 16,
+          "note_id": 16,
+          "status": "DUPLICATE",
+          "text": "run banana word apple",
+          "tokens": "apple | banana | run | word",
+          "new_tokens": ""
+        },
+        {
+          "order": 17,
+          "note_id": 17,
+          "status": "DUPLICATE",
+          "text": "学习 running helloworld & =formula run word",
+          "tokens": "& | =formula | helloworld | run | running | word | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 18,
+          "note_id": 18,
+          "status": "DUPLICATE",
+          "text": "word [sound:a.mp3] word helloworld word",
+          "tokens": "[sound:a.mp3] | helloworld | word",
+          "new_tokens": ""
+        },
+        {
+          "order": 19,
+          "note_id": 19,
+          "status": "DUPLICATE",
+          "text": "word",
+          "tokens": "word",
+          "new_tokens": ""
+        },
+        {
+          "order": 20,
+          "note_id": 20,
+          "status": "DUPLICATE",
+          "text": "学习 & running helloworld run apple",
+          "tokens": "& | apple | helloworld | run | running | 学习",
+          "new_tokens": ""
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  },
+  {
+    "notes": [
+      {
+        "noteId": 1,
+        "fields": {
+          "Front": {
+            "value": "世界 run"
+          }
+        }
+      },
+      {
+        "noteId": 2,
+        "fields": {
+          "Front": {
+            "value": "running"
+          }
+        }
+      },
+      {
+        "noteId": 3,
+        "fields": {
+          "Front": {
+            "value": "&amp; 你好"
+          }
+        }
+      },
+      {
+        "noteId": 4,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 5,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 6,
+        "fields": {
+          "Front": {
+            "value": "世界 [sound:a.mp3] run &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 7,
+        "fields": {
+          "Front": {
+            "value": "running"
+          }
+        }
+      },
+      {
+        "noteId": 8,
+        "fields": {
+          "Front": {
+            "value": "banana 学习 &amp; =formula 学习 =formula <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 9,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] banana running &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 10,
+        "fields": {
+          "Front": {
+            "value": "run running"
+          }
+        }
+      },
+      {
+        "noteId": 11,
+        "fields": {
+          "Front": {
+            "value": "apple 学习 =formula &amp; 你好"
+          }
+        }
+      },
+      {
+        "noteId": 12,
+        "fields": {
+          "Front": {
+            "value": "apple [sound:a.mp3]"
+          }
+        }
+      },
+      {
+        "noteId": 13,
+        "fields": {
+          "Front": {
+            "value": "running apple"
+          }
+        }
+      },
+      {
+        "noteId": 14,
+        "fields": {
+          "Front": {
+            "value": "run run banana =formula banana 你好"
+          }
+        }
+      },
+      {
+        "noteId": 15,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> apple running hello<br>world hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 16,
+        "fields": {
+          "Front": {
+            "value": "&amp;"
+          }
+        }
+      },
+      {
+        "noteId": 17,
+        "fields": {
+          "Front": {
+            "value": "run banana =formula 学习 =formula banana banana"
+          }
+        }
+      },
+      {
+        "noteId": 18,
+        "fields": {
+          "Front": {
+            "value": "世界 你好 <b>word</b> 学习 你好"
+          }
+        }
+      },
+      {
+        "noteId": 19,
+        "fields": {
+          "Front": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "noteId": 20,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] hello<br>world run 学习 <b>word</b> hello<br>world 学习"
+          }
+        }
+      },
+      {
+        "noteId": 21,
+        "fields": {
+          "Front": {
+            "value": "你好 run hello<br>world hello<br>world hello<br>world 学习"
+          }
+        }
+      },
+      {
+        "noteId": 22,
+        "fields": {
+          "Front": {
+            "value": "banana"
+          }
+        }
+      },
+      {
+        "noteId": 23,
+        "fields": {
+          "Front": {
+            "value": "run"
+          }
+        }
+      },
+      {
+        "noteId": 24,
+        "fields": {
+          "Front": {
+            "value": "apple 你好 <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 25,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world 你好"
+          }
+        }
+      },
+      {
+        "noteId": 26,
+        "fields": {
+          "Front": {
+            "value": "hello<br>world <b>word</b> running &amp; <b>word</b>"
+          }
+        }
+      },
+      {
+        "noteId": 27,
+        "fields": {
+          "Front": {
+            "value": "run banana <b>word</b> hello<br>world"
+          }
+        }
+      },
+      {
+        "noteId": 28,
+        "fields": {
+          "Front": {
+            "value": "run banana run apple banana"
+          }
+        }
+      },
+      {
+        "noteId": 29,
+        "fields": {
+          "Front": {
+            "value": "apple"
+          }
+        }
+      },
+      {
+        "noteId": 30,
+        "fields": {
+          "Front": {
+            "value": "<b>word</b> 你好 <b>word</b> 学习 banana run &amp;"
+          }
+        }
+      },
+      {
+        "noteId": 31,
+        "fields": {
+          "Front": {
+            "value": "[sound:a.mp3] 世界 apple =formula running"
+          }
+        }
+      },
+      {
+        "noteId": 32,
+        "fields": {
+          "Front": {
+            "value": "&amp; 世界 running [sound:a.mp3] 世界"
+          }
+        }
+      },
+      {
+        "noteId": 33,
+        "fields": {
+          "Front": {
+            "value": "running 世界 世界 apple 学习"
+          }
+        }
+      },
+      {
+        "noteId": 34,
+        "fields": {
+          "Front": {
+            "value": "=formula apple"
+          }
+        }
+      },
+      {
+        "noteId": 35,
+        "fields": {
+          "Front": {
+            "value": "banana apple run running"
+          }
+        }
+      },
+      {
+        "noteId": 36,
+        "fields": {
+          "Front": {
+            "value": "=formula"
+          }
+        }
+      }
+    ],
+    "initial_seen": [
+      "=formula"
+    ],
+    "expected": {
+      "keep_ids": [
+        1,
+        2,
+        3,
+        8,
+        11,
+        12,
+        15
+      ],
+      "duplicate_ids": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "rows": [
+        {
+          "order": 1,
+          "note_id": 1,
+          "status": "KEEP",
+          "text": "世界 run",
+          "tokens": "run | 世界",
+          "new_tokens": "run | 世界"
+        },
+        {
+          "order": 2,
+          "note_id": 2,
+          "status": "KEEP",
+          "text": "running",
+          "tokens": "running",
+          "new_tokens": "running"
+        },
+        {
+          "order": 3,
+          "note_id": 3,
+          "status": "KEEP",
+          "text": "& 你好",
+          "tokens": "& | 你好",
+          "new_tokens": "& | 你好"
+        },
+        {
+          "order": 4,
+          "note_id": 4,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 5,
+          "note_id": 5,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 6,
+          "note_id": 6,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 7,
+          "note_id": 7,
+          "status": "DUPLICATE",
+          "text": "running",
+          "tokens": "running",
+          "new_tokens": ""
+        },
+        {
+          "order": 8,
+          "note_id": 8,
+          "status": "KEEP",
+          "text": "banana 学习 & =formula 学习 =formula word",
+          "tokens": "& | =formula | banana | word | 学习",
+          "new_tokens": "banana | word | 学习"
+        },
+        {
+          "order": 9,
+          "note_id": 9,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 10,
+          "note_id": 10,
+          "status": "DUPLICATE",
+          "text": "run running",
+          "tokens": "run | running",
+          "new_tokens": ""
+        },
+        {
+          "order": 11,
+          "note_id": 11,
+          "status": "KEEP",
+          "text": "apple 学习 =formula & 你好",
+          "tokens": "& | =formula | apple | 你好 | 学习",
+          "new_tokens": "apple"
+        },
+        {
+          "order": 12,
+          "note_id": 12,
+          "status": "KEEP",
+          "text": "apple [sound:a.mp3]",
+          "tokens": "[sound:a.mp3] | apple",
+          "new_tokens": "[sound:a.mp3]"
+        },
+        {
+          "order": 13,
+          "note_id": 13,
+          "status": "DUPLICATE",
+          "text": "running apple",
+          "tokens": "apple | running",
+          "new_tokens": ""
+        },
+        {
+          "order": 14,
+          "note_id": 14,
+          "status": "DUPLICATE",
+          "text": "run run banana =formula banana 你好",
+          "tokens": "=formula | banana | run | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 15,
+          "note_id": 15,
+          "status": "KEEP",
+          "text": "word apple running helloworld helloworld",
+          "tokens": "apple | helloworld | running | word",
+          "new_tokens": "helloworld"
+        },
+        {
+          "order": 16,
+          "note_id": 16,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 17,
+          "note_id": 17,
+          "status": "DUPLICATE",
+          "text": "run banana =formula 学习 =formula banana banana",
+          "tokens": "=formula | banana | run | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 18,
+          "note_id": 18,
+          "status": "DUPLICATE",
+          "text": "世界 你好 word 学习 你好",
+          "tokens": "word | 世界 | 你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 19,
+          "note_id": 19,
+          "status": "EMPTY",
+          "text": "",
+          "tokens": "",
+          "new_tokens": ""
+        },
+        {
+          "order": 20,
+          "note_id": 20,
+          "status": "DUPLICATE",
+          "text": "[sound:a.mp3] helloworld run 学习 word helloworld 学习",
+          "tokens": "[sound:a.mp3] | helloworld | run | word | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 21,
+          "note_id": 21,
+          "status": "DUPLICATE",
+          "text": "你好 run helloworld helloworld helloworld 学习",
+          "tokens": "helloworld | run | 你好 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 22,
+          "note_id": 22,
+          "status": "DUPLICATE",
+          "text": "banana",
+          "tokens": "banana",
+          "new_tokens": ""
+        },
+        {
+          "order": 23,
+          "note_id": 23,
+          "status": "DUPLICATE",
+          "text": "run",
+          "tokens": "run",
+          "new_tokens": ""
+        },
+        {
+          "order": 24,
+          "note_id": 24,
+          "status": "DUPLICATE",
+          "text": "apple 你好 word",
+          "tokens": "apple | word | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 25,
+          "note_id": 25,
+          "status": "DUPLICATE",
+          "text": "helloworld 你好",
+          "tokens": "helloworld | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 26,
+          "note_id": 26,
+          "status": "DUPLICATE",
+          "text": "helloworld word running & word",
+          "tokens": "& | helloworld | running | word",
+          "new_tokens": ""
+        },
+        {
+          "order": 27,
+          "note_id": 27,
+          "status": "DUPLICATE",
+          "text": "run banana word helloworld",
+          "tokens": "banana | helloworld | run | word",
+          "new_tokens": ""
+        },
+        {
+          "order": 28,
+          "note_id": 28,
+          "status": "DUPLICATE",
+          "text": "run banana run apple banana",
+          "tokens": "apple | banana | run",
+          "new_tokens": ""
+        },
+        {
+          "order": 29,
+          "note_id": 29,
+          "status": "DUPLICATE",
+          "text": "apple",
+          "tokens": "apple",
+          "new_tokens": ""
+        },
+        {
+          "order": 30,
+          "note_id": 30,
+          "status": "DUPLICATE",
+          "text": "word 你好 word",
+          "tokens": "word | 你好",
+          "new_tokens": ""
+        },
+        {
+          "order": 31,
+          "note_id": 31,
+          "status": "DUPLICATE",
+          "text": "[sound:a.mp3] 世界 apple =formula running",
+          "tokens": "=formula | [sound:a.mp3] | apple | running | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 32,
+          "note_id": 32,
+          "status": "DUPLICATE",
+          "text": "& 世界 running [sound:a.mp3] 世界",
+          "tokens": "& | [sound:a.mp3] | running | 世界",
+          "new_tokens": ""
+        },
+        {
+          "order": 33,
+          "note_id": 33,
+          "status": "DUPLICATE",
+          "text": "running 世界 世界 apple 学习",
+          "tokens": "apple | running | 世界 | 学习",
+          "new_tokens": ""
+        },
+        {
+          "order": 34,
+          "note_id": 34,
+          "status": "DUPLICATE",
+          "text": "=formula apple",
+          "tokens": "=formula | apple",
+          "new_tokens": ""
+        },
+        {
+          "order": 35,
+          "note_id": 35,
+          "status": "DUPLICATE",
+          "text": "banana apple run running",
+          "tokens": "apple | banana | run | running",
+          "new_tokens": ""
+        },
+        {
+          "order": 36,
+          "note_id": 36,
+          "status": "DUPLICATE",
+          "text": "=formula",
+          "tokens": "=formula",
+          "new_tokens": ""
+        }
+      ],
+      "seen_tokens": [
+        "&",
+        "=formula",
+        "[sound:a.mp3]",
+        "apple",
+        "banana",
+        "helloworld",
+        "run",
+        "running",
+        "word",
+        "世界",
+        "你好",
+        "学习"
+      ]
+    }
+  }
+]

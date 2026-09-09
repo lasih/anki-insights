@@ -2,7 +2,10 @@ site_name: anki-insights
 nav:
   - Home: index.md
   - Getting Started: getting_started.md
+  - Workflows: workflows.md
+  - Migration: migration.md
   - API:
+    - Insights and planning: api/insights.md
     - Tokenizers: api/tokenizers.md
     - Deduplicator: api/deduplicate.md
     - Inverter: api/invert.md

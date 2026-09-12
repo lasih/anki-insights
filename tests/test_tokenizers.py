@@ -27,6 +27,7 @@ def test_build_tokenizer_rejects_unsupported_language():
 
 
 def test_indonesian_tokenizer():
+    pytest.importorskip("spacy")
     tokenizer = IndonesianTokenizer()
     tokens = tokenizer.tokenize("Saya makan nasi putih.")
     assert "saya" in tokens
@@ -36,6 +37,7 @@ def test_indonesian_tokenizer():
 
 
 def test_mandarin_tokenizer():
+    pytest.importorskip("jieba")
     tokenizer = MandarinTokenizer(char_fallback=True)
     tokens = tokenizer.tokenize("你好，世界")
     assert "你好" in tokens or "你" in tokens
@@ -43,8 +45,31 @@ def test_mandarin_tokenizer():
 
 
 def test_japanese_tokenizer():
+    pytest.importorskip("sudachipy")
+    pytest.importorskip("sudachidict_core")
     tokenizer = JapaneseTokenizer()
     tokens = tokenizer.tokenize("私は日本語を勉強しています")
     assert "日本語" in tokens
     assert "勉強" in tokens
     assert "する" in tokens
+
+
+def test_spacy_falls_back_to_blank_without_model(monkeypatch):
+    spacy = pytest.importorskip("spacy")
+    from anki_insights.tokenizers import SpacyTokenizer
+
+    def missing_model(name):
+        raise OSError("model missing")
+
+    monkeypatch.setattr(spacy, "load", missing_model)
+    assert SpacyTokenizer("en_core_web_sm").tokenize("Apple apple, 123!") == {"apple"}
+    with pytest.raises(OSError, match="model missing"):
+        SpacyTokenizer("unknown_model")
+
+
+def test_vietnamese_tokenizer():
+    pytest.importorskip("underthesea")
+    from anki_insights.tokenizers import VietnameseTokenizer
+
+    tokens = VietnameseTokenizer().tokenize("học sinh học sinh")
+    assert tokens == {"học_sinh"}

@@ -1,42 +1,29 @@
-"""Command-line interface for anki-insights.
+"""Small CLI adapters for the public Python operations."""
 
-Provides a minimal Typer app so the package entrypoint works after `src/` layout.
-"""
-
-from __future__ import annotations
-
-import sys
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as package_version
 from pathlib import Path
-from typing import Optional
+from typing import Literal
 
 import typer
 
-from .deduplicate import Deduplicator
+from .anki import AnkiClientError
+from .deduplicate import DedupConfig, dedup_texts, run_deduplication
+from .invert import InvertConfig, Inverter
+from .prune import run_word_flag
 from .tokenizers import build_tokenizer
 
-app = typer.Typer(name="anki-insights", add_completion=False)
-
-
-def _resolve_tokenizer(language: str):
-    try:
-        return build_tokenizer(language)
-    except (OSError, ValueError) as exc:
-        raise typer.BadParameter(
-            f"Unable to configure tokenizer for language '{language}': {exc}"
-        ) from exc
+app = typer.Typer(name="anki-insights", add_completion=False, no_args_is_help=True)
+ANKI_URL = "http://localhost:8765"
 
 
 @app.command()
 def version() -> None:
     """Print package version."""
-    # Import locally to avoid importing heavy deps at CLI startup
     try:
-        from importlib.metadata import version as _version
-
-        v = _version("anki-insights")
-    except Exception:
-        v = "0.0.0"
-    typer.echo(v)
+        typer.echo(package_version("anki-insights"))
+    except PackageNotFoundError:
+        typer.echo("unknown (not installed)")
 
 
 @app.command()
@@ -44,59 +31,129 @@ def dedup(
     language: str = "en",
     field: str = "Front",
     deck: str = "",
-    anki_url: str = "http://localhost:8765",
+    anki_url: str = ANKI_URL,
     tag_duplicates: bool = True,
     output_dir: str = "reports",
     cache_path: str | None = None,
 ) -> None:
-    """Deduplicate a deck from AnkiConnect or run the bundled offline demo."""
-    import json
-
+    """Tag notes adding no new vocabulary, or run an offline demo without --deck."""
+    try:
+        tokenizer = build_tokenizer(language)
+    except ImportError as exc:
+        raise typer.BadParameter(
+            "Missing tokenizer dependency; install with pip install 'anki-insights[nlp]'"
+        ) from exc
+    except (OSError, ValueError) as exc:
+        raise typer.BadParameter(f"Unable to configure tokenizer: {exc}") from exc
     if deck:
-        from .core.deduplicate import DedupConfig, run_deduplication
-
-        tokenizer = _resolve_tokenizer(language)
-
-        report_path = (
-            Path(output_dir) / f"dedup_{deck.replace(' ', '_').lower()}_report.csv"
+        slug = "".join(c if c.isalnum() or c in "-_" else "_" for c in deck.lower())
+        result = run_deduplication(
+            DedupConfig(
+                anki_url=anki_url,
+                deck_name=deck,
+                front_field=field,
+                export_csv_path=str(Path(output_dir) / f"dedup_{slug}_report.csv"),
+                tag_duplicates=tag_duplicates,
+                token_cache_path=cache_path,
+            ),
+            tokenizer,
         )
-        report_path.parent.mkdir(parents=True, exist_ok=True)
-
-        config = DedupConfig(
-            anki_url=anki_url,
-            deck_name=deck,
-            front_field=field,
-            export_csv_path=str(report_path),
-            tag_duplicates=tag_duplicates,
-            token_cache_path=cache_path,
-        )
-        result = run_deduplication(config, tokenizer)
-        typer.echo(
-            f"kept={len(result.keep_ids)} duplicates={len(result.duplicate_ids)}"
-        )
-        return
-
-    fixture = (
-        Path(__file__).resolve().parents[2]
-        / "examples"
-        / "fixtures"
-        / "sample_notes.json"
-    )
-    notes = json.loads(fixture.read_text(encoding="utf-8"))
-
-    tokenizer = _resolve_tokenizer(language)
-    result = Deduplicator(tokenizer, field).analyze(notes)
+    else:
+        result = dedup_texts(["apple banana", "banana apple", "apple pear"], tokenizer)
     typer.echo(f"kept={len(result.keep_ids)} duplicates={len(result.duplicate_ids)}")
 
 
-def main(argv: Optional[list[str]] | None = None) -> None:
-    """Entrypoint for setuptools/script console.
+@app.command()
+def invert(
+    source_deck: str = typer.Option(...),
+    target_deck: str = typer.Option(...),
+    anki_url: str = ANKI_URL,
+    front_field: str = "Front",
+    back_field: str = "Back",
+    model_name: str = "Basic",
+    source_tag: str = "copied_source",
+    target_tag: str = "copied_inverted",
+    backup_root: str = "backup",
+) -> None:
+    """Back up and copy notes to a target deck with front/back swapped."""
+    result = Inverter(
+        InvertConfig(
+            anki_url=anki_url,
+            source_deck=source_deck,
+            target_deck=target_deck,
+            front_field=front_field,
+            back_field=back_field,
+            model_name=model_name,
+            source_tag=source_tag,
+            target_tag=target_tag,
+            backup_root=backup_root,
+        )
+    ).run()
+    typer.echo(
+        f"found={result['found']} created={result['created']} backup={result['backup']}"
+    )
 
-    This function is referenced by `pyproject.toml` under `project.scripts`.
-    """
-    if argv is not None:
-        sys.argv[1:] = argv
-    app()
+
+def _flag(
+    n: int,
+    deck: str,
+    field: str,
+    anki_url: str,
+    dry_run: bool,
+    mode: Literal["less_than", "over"],
+    language: str | None,
+) -> None:
+    result = run_word_flag(
+        deck,
+        n,
+        mode,
+        front_field=field,
+        language=language,
+        anki_url=anki_url,
+        dry_run=dry_run,
+    )
+    action = "matched" if dry_run else "tagged"
+    typer.echo(f"total={result.total} {action}={len(result.note_ids)} tag={result.tag}")
+
+
+@app.command("less-than-words")
+def less_than_words(
+    n: int = typer.Argument(..., min=0),
+    deck: str = typer.Option(...),
+    field: str = "Front",
+    anki_url: str = ANKI_URL,
+    dry_run: bool = False,
+    language: str | None = None,
+) -> None:
+    """Tag fronts with fewer than N words as less_than_N_words."""
+    _flag(n, deck, field, anki_url, dry_run, "less_than", language)
+
+
+@app.command("over-words")
+def over_words(
+    n: int = typer.Argument(..., min=0),
+    deck: str = typer.Option(...),
+    field: str = "Front",
+    anki_url: str = ANKI_URL,
+    dry_run: bool = False,
+    language: str | None = None,
+) -> None:
+    """Tag fronts with more than N words as over_N_words."""
+    _flag(n, deck, field, anki_url, dry_run, "over", language)
+
+
+def main(argv: list[str] | None = None) -> None:
+    try:
+        app(args=argv)
+    except ImportError as exc:
+        typer.echo(
+            "Error: install tokenizer dependencies with pip install 'anki-insights[nlp]'",
+            err=True,
+        )
+        raise SystemExit(1) from exc
+    except (AnkiClientError, OSError, ValueError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise SystemExit(1) from exc
 
 
 if __name__ == "__main__":

@@ -1,41 +1,45 @@
 [project]
 name = "anki-insights"
 version = "1.0.0"
-description = "Anki deduplication and note inversion utilities"
+description = "Deduplicate, invert and flag Anki notes by front-field word count"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = [
-    "requests>=2.33.1",
+dependencies = ["requests>=2.33.1", "typer>=0.12"]
+
+[project.optional-dependencies]
+nlp = [
     "spacy>=3.8.13",
     "jieba>=0.42.1",
     "opencc-python-reimplemented>=0.1.6",
     "sudachipy>=0.6.10",
-    "sudachidict-core",    
+    "sudachidict-core",
+    "underthesea>=9.5.0,<10",
 ]
+testing = ["pytest>=8", "pytest-cov>=5", "mypy>=1.9", "types-requests", "ruff>=0.9", "build"]
+
+[project.scripts]
+anki-insights = "anki_insights.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[project.optional-dependencies]
-testing = [
-    "pytest>=8.0",
-    "pytest-cov>=5.0",
-    "mypy>=1.9",
-    "ruff>=0.1",
-    "pre-commit>=3.0",
-    "black>=24.0",
-    "mkdocs>=1.6",
-    "mkdocs-material>=9.0",
-]
+namespaces = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-ra"
 
-[project.scripts]
-anki-insights = "anki_insights.cli:main"
+[tool.ruff]
+target-version = "py311"
 
-[build-system]
-requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.build_meta"
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.mypy]
+files = ["src/anki_insights"]
+ignore_missing_imports = true
+check_untyped_defs = true

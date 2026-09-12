@@ -18,16 +18,16 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e '.[testing]'
-          python -m spacy download en_core_web_sm || true
-          python -m spacy download fr_core_news_sm || true
-          python -m spacy download es_core_news_sm || true
+          python -m pip install -e '.[nlp,testing]'
       - name: Run ruff
         run: |
           ruff check .
+          ruff format --check .
       - name: Run mypy
         run: |
           mypy src/anki_insights
       - name: Run tests
         run: |
-          pytest -q
+          pytest --cov=anki_insights -q
+      - name: Build distribution
+        run: python -m build

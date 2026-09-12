@@ -1,32 +1,31 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Optional, Protocol, cast
-
-import jieba
-import spacy
-from spacy.language import Language
-from spacy.tokens import Token
-from underthesea import word_tokenize
-
-try:
-    from opencc import OpenCC
-except ImportError:  # pragma: no cover
-    OpenCC = None
-
-try:
-    from sudachipy import Dictionary, SplitMode
-except ImportError:  # pragma: no cover
-    Dictionary = None
-    SplitMode = None
+from collections.abc import Callable, Iterable
+from typing import Any, Protocol, cast
 
 
 class Tokenizer(Protocol):
     def tokenize(self, text: str) -> set[str]: ...
 
 
-def build_tokenizer(language: str) -> Tokenizer:
-    """Create a tokenizer for a supported language without silent fallback."""
+class LanguageTokenizer(Tokenizer, Protocol):
+    def count_words(self, text: str) -> int: ...
+
+
+def _count_units(units: Iterable[str]) -> int:
+    return sum(any(char.isalnum() for char in unit) for unit in units)
+
+
+def build_word_counter(language: str | None = None) -> Callable[[str], int]:
+    """Load one segmenter per analysis; retain repetitions and numeric words."""
+    if language is None:
+        return lambda text: _count_units(text.split())
+    return build_tokenizer(language).count_words
+
+
+def build_tokenizer(language: str) -> LanguageTokenizer:
+    """Create a tokenizer, loading dependencies only for the requested language."""
     normalized: str = language.lower().strip()
 
     if normalized in {"zh", "cn", "chinese", "mandarin"}:
@@ -61,18 +60,20 @@ _MODEL_LANGUAGE_MAP: dict[str, str] = {
 
 class SpacyTokenizer:
     def __init__(self, model_name: str) -> None:
+        import spacy
+
         try:
-            self._nlp: Language = spacy.load(model_name)
+            self._nlp = spacy.load(model_name)
 
         except OSError:
-            language_code: Optional[str] = _MODEL_LANGUAGE_MAP.get(model_name)
+            language_code: str | None = _MODEL_LANGUAGE_MAP.get(model_name)
 
             if language_code is None:
                 raise
 
             self._nlp = spacy.blank(language_code)
 
-    def _normalize(self, token: Token) -> str:
+    def _normalize(self, token: Any) -> str:
         if token.is_space or token.is_punct or token.like_num:
             return ""
 
@@ -96,33 +97,15 @@ class SpacyTokenizer:
 
         return tokens
 
+    def count_words(self, text: str) -> int:
+        return _count_units(token.text for token in self._nlp.make_doc(text or ""))
 
-class IndonesianTokenizer:
+
+class IndonesianTokenizer(SpacyTokenizer):
     def __init__(self) -> None:
-        self._nlp: Language = spacy.blank("id")
+        import spacy
 
-    def _normalize(self, token: Token) -> str:
-        if token.is_space or token.is_punct or token.like_num:
-            return ""
-
-        normalized: str = token.text.lower().strip()
-
-        return re.sub(
-            r"^[^\w]+|[^\w]+$",
-            "",
-            normalized,
-        )
-
-    def tokenize(self, text: str) -> set[str]:
-        tokens: set[str] = set()
-
-        for token in self._nlp(text or ""):
-            normalized: str = self._normalize(token)
-
-            if normalized:
-                tokens.add(normalized)
-
-        return tokens
+        self._nlp = spacy.blank("id")
 
 
 class MandarinTokenizer:
@@ -134,11 +117,19 @@ class MandarinTokenizer:
         opencc_config: str = "t2s",
         char_fallback: bool = True,
     ) -> None:
+        import jieba
+
+        self._segment = jieba.lcut
         self._char_fallback: bool = char_fallback
 
-        self._converter: Optional[Any] = (
-            OpenCC(opencc_config) if use_opencc and OpenCC else None
-        )
+        self._converter: Any = None
+        if use_opencc:
+            try:
+                from opencc import OpenCC
+            except ImportError:
+                pass
+            else:
+                self._converter = OpenCC(opencc_config)
 
     def _normalize_script(self, text: str) -> str:
         if self._converter is not None:
@@ -156,7 +147,7 @@ class MandarinTokenizer:
 
         words: list[str] = [
             str(word)
-            for word in jieba.lcut(
+            for word in self._segment(
                 normalized,
                 cut_all=False,
             )
@@ -177,14 +168,21 @@ class MandarinTokenizer:
 
         return tokens
 
+    def count_words(self, text: str) -> int:
+        return _count_units(
+            self._segment(self._normalize_script(text or ""), cut_all=False)
+        )
+
 
 class JapaneseTokenizer:
     def __init__(self) -> None:
-        if Dictionary is None or SplitMode is None:
+        try:
+            from sudachipy import Dictionary, SplitMode
+        except ImportError as exc:
             raise ImportError(
                 "SudachiPy is required for Japanese tokenization. "
                 "Install it with: pip install sudachipy sudachidict-core"
-            )
+            ) from exc
 
         self._tokenizer = Dictionary().create()
         self._split_mode = SplitMode.C
@@ -218,7 +216,7 @@ class JapaneseTokenizer:
 
         return normalized.lower()
 
-    def tokenize(self, text: str) -> Set[str]:
+    def tokenize(self, text: str) -> set[str]:
         return {
             normalized
             for morpheme in self._tokenizer.tokenize(
@@ -228,8 +226,19 @@ class JapaneseTokenizer:
             if (normalized := self._normalize(morpheme))
         }
 
+    def count_words(self, text: str) -> int:
+        return _count_units(
+            morpheme.surface()
+            for morpheme in self._tokenizer.tokenize(text or "", self._split_mode)
+        )
+
 
 class VietnameseTokenizer:
+    def __init__(self) -> None:
+        from underthesea import word_tokenize
+
+        self._segment = word_tokenize
+
     def _normalize(self, token: str) -> str:
         normalized: str = token.lower().strip()
 
@@ -248,7 +257,7 @@ class VietnameseTokenizer:
     def tokenize(self, text: str) -> set[str]:
         segmented: str = cast(
             str,
-            word_tokenize(
+            self._segment(
                 text or "",
                 format="text",
             ),
@@ -263,3 +272,7 @@ class VietnameseTokenizer:
                 tokens.add(normalized)
 
         return tokens
+
+    def count_words(self, text: str) -> int:
+        segmented = cast(str, self._segment(text or "", format="text"))
+        return _count_units(segmented.split())

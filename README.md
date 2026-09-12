@@ -1,59 +1,157 @@
 # anki-insights
 
-Utilities for deduplicating and transforming Anki note collections with a simple, production-friendly API.
+Deduplicate, invert, and flag Anki notes from a small Python API or CLI.
+Live commands require Anki running with AnkiConnect (default: `http://localhost:8765`).
 
-## Features
-
-- Deduplicate notes using language-aware tokenizers for English, French, Spanish, Indonesian, Mandarin and Japanese
-- Run deduplication from the CLI or directly from Python
-- Export CSV reports and optional duplicate-tagging for Anki workflows
-- Invert notes between decks with backup snapshots
-
-## Installation
+## Install
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .[testing]
+python -m pip install -e .
 ```
 
-Optional spaCy models:
+The base install supports whitespace word-count flags and inversion. For language-aware
+word counts and deduplication:
 
 ```bash
+python -m pip install -e '.[nlp]'
 python -m spacy download en_core_web_sm
-python -m spacy download fr_core_news_sm
-python -m spacy download es_core_news_sm
+# Optional: fr_core_news_sm or es_core_news_sm
 ```
 
-## Quick start
+Supported languages: English (`en`), French (`fr`), Spanish (`es`), Indonesian (`id`),
+Mandarin (`zh`), Japanese (`ja`), and Vietnamese (`vi`). English, French, and Spanish
+use a blank spaCy tokenizer when their model is unavailable; install the model for
+lemmatization. NLP libraries load only when their tokenizer is constructed.
 
-### CLI deduplication
+## Flag phrases by length
 
 ```bash
-anki-insights dedup --language en
-anki-insights dedup --deck "en" --language en
+anki-insights less-than-words 3 --deck "French" --language fr --dry-run
+anki-insights less-than-words 3 --deck "French" --language fr
+anki-insights over-words 12 --deck "French" --language fr
+anki-insights over-words 12 --deck "Mandarin" --language zh
 ```
 
-### Python API
+These add `less_than_3_words` and `over_12_words` respectively. Only the `Front` field
+is counted; use `--field "Expression"` if your front field has a different name.
+Comparisons are strict: a three-word front is not flagged by `less-than-words 3`.
+Thresholds must be non-negative integers.
+
+Use `--language` to count words with the appropriate segmenter: Jieba for Mandarin,
+Sudachi for Japanese, Underthesea for Vietnamese, and spaCy for English, French,
+Spanish, and Indonesian. For example, `你好世界你好` counts as three words with
+`--language zh`. Repetitions count individually; dedup's unique-token sets are
+never used for word counts. A segmenter is loaded once per analysis.
+
+Without `--language`, counting uses whitespace; unspaced text then counts as one
+word. Word units must contain a letter or number. Language tokenizers determine
+boundaries, including contractions and compounds; whitespace mode counts each
+contraction or hyphenated word once. HTML formatting, scripts, styles, images,
+sound markers, and standalone punctuation do not count. Line breaks and block
+elements separate words. An empty or missing front counts as zero.
+
+Tags are additive, matching dedup's tagging behavior. Rerunning is harmless, but
+editing a front does not remove an earlier tag automatically. Use Anki's browser
+query `tag:less_than_3_words` or `tag:over_12_words` to review and prune notes.
+The commands tag notes; they do not delete them. `--dry-run` reports matches without
+adding tags. All live commands accept `--anki-url`.
+
+## Deduplicate
+
+```bash
+anki-insights dedup --deck "French" --language fr
+anki-insights dedup --deck "French" --language fr --no-tag-duplicates
+anki-insights dedup --language en  # Small offline demo
+```
+
+Dedup processes notes in the order returned by AnkiConnect. It keeps a note when
+its normalized front contributes at least one unseen token. Notes adding no new
+vocabulary, including empty fronts, receive `token_duplicate`. This is vocabulary
+coverage: after keeping “apple” and “banana”, “apple banana” is a duplicate.
+The back is ignored. CSV reports go to `reports/` (`--output-dir` to override).
+
+`--cache-path tokens.json` retains seen vocabulary for incremental runs. Reusing a
+cache against the same deck can mark previously kept notes as duplicates because
+their vocabulary is already seen. Omit it for a fresh analysis.
+
+## Invert
+
+```bash
+anki-insights invert --source-deck "French" --target-deck "French reversed"
+```
+
+Invert excludes source notes tagged `copied_source`, skips blank fronts/backs,
+and creates copies with the fields swapped, preserving HTML. It tags successfully
+copied sources `copied_source` and their new notes `copied_inverted`; failed
+creations leave their sources untagged. Originals are unchanged apart from tags.
+A timestamped `backup/` directory contains `snapshot.json` and `run_summary.json`.
+Snapshots are saved before creating notes. Use `--front-field`, `--back-field`,
+`--model-name`, `--source-tag`, `--target-tag`, or `--backup-root` as needed.
+
+## Python API
 
 ```python
-from anki_insights.deduplicate import dedup_texts
-from anki_insights.tokenizers import SpacyTokenizer
+from anki_insights import less_than_words, over_words, run_word_flag
+
+notes = [{"noteId": 1, "fields": {"Front": {"value": "Bonjour le monde"}}}]
+assert less_than_words(notes, 4) == [1]
+assert over_words(notes, 3) == []
+
+mandarin = [{"noteId": 2, "fields": {"Front": {"value": "你好世界你好"}}}]
+assert over_words(mandarin, 2, language="zh") == [2]
+
+# Live tagging, or dry_run=True to preview:
+result = run_word_flag("French", 12, "over", language="fr", dry_run=True)
+print(result.tag, result.note_ids, result.total)
+```
+
+```python
+from anki_insights import dedup_texts, SpacyTokenizer
 
 result = dedup_texts(
     ["Bonjour le monde", "Bonjour monde"],
     tokenizer=SpacyTokenizer("fr_core_news_sm"),
 )
-print(result.keep_ids, result.duplicate_ids)
+print(result.keep_ids, result.duplicate_ids)  # One-based IDs for plain text
 ```
 
-## Documentation
+`Deduplicator.analyze`, `less_than_words`, and `over_words` accept note iterables
+and run offline. `run_deduplication`, `Inverter`, and `run_word_flag` accept an
+optional `client=` for testing or custom connections. `AnkiClient(batch_size=500)`
+bounds note-fetch, creation, and tagging requests while preserving order.
 
-See the docs folder for MkDocs-based documentation.
+## Layout and development
 
-## Testing
+One flat package keeps each responsibility in one module:
+
+```text
+src/anki_insights/
+  __init__.py     Public API
+  anki.py         AnkiConnect transport, note types, batching
+  text.py         Field extraction, HTML, word counting
+  tokenizers.py   Language tokenizers
+  deduplicate.py  Vocabulary analysis, CSV, cache and tagging
+  invert.py      Reversed copies and backups
+  prune.py       Word-count filters and tagging
+  cli.py         Command adapters
+```
+
+The former internal `core.*` and `io.html_utils` paths have been consolidated.
+Import from `anki_insights` or the corresponding flat module. Public imports from
+`anki_insights.deduplicate`, `anki_insights.invert`, and `anki_insights.tokenizers`
+remain available. Dependencies and tool settings live in `pyproject.toml`;
+`requirements.txt` installs the NLP and development extras from that file.
 
 ```bash
-python -m pytest tests
+python -m pip install -e '.[nlp,testing]'
+ruff check .
+ruff format --check .
+mypy src/anki_insights
+pytest --cov=anki_insights
+python -m build
 ```
 
+Tests use fake clients and do not require a running Anki instance. Tests for
+optional language libraries skip when those libraries are not installed.

@@ -77,10 +77,25 @@ class AnkiClient:
         return data["result"]
 
     def find_notes(self, query: str) -> list[int]:
-        return self._invoke("findNotes", query=query)
+        result = self._invoke("findNotes", query=query)
+        if not isinstance(result, list) or any(
+            type(note_id) is not int for note_id in result
+        ):
+            raise AnkiClientError("findNotes returned invalid note IDs")
+        return result
 
     def get_notes(self, note_ids: list[int]) -> list[AnkiNote]:
-        return self._note_batches("notesInfo", note_ids)
+        notes = self._note_batches("notesInfo", note_ids)
+        for note, note_id in zip(notes, note_ids, strict=True):
+            if (
+                not isinstance(note, dict)
+                or type(note.get("noteId")) is not int
+                or note["noteId"] != note_id
+            ):
+                raise AnkiClientError(
+                    "notesInfo returned missing or mismatched note IDs"
+                )
+        return notes
 
     def iter_notes(self, note_ids: Iterable[int]) -> Iterator[AnkiNote]:
         """Fetch notes lazily, holding one response batch at a time."""
@@ -88,7 +103,10 @@ class AnkiClient:
             yield from self.get_notes(batch)
 
     def add_notes(self, notes: list[dict[str, Any]]) -> list[int | None]:
-        return self._note_batches("addNotes", notes)
+        result = self._note_batches("addNotes", notes)
+        if any(note_id is not None and type(note_id) is not int for note_id in result):
+            raise AnkiClientError("addNotes returned invalid note IDs")
+        return result
 
     def _note_batches(self, action: str, notes: list[Any]) -> list[Any]:
         result: list[Any] = []

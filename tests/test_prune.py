@@ -118,7 +118,6 @@ def test_mandarin_filters_use_segmentation_and_only_front(client):
 
 
 def test_segmenter_is_loaded_once_per_analysis(monkeypatch):
-
     build = Mock(return_value=lambda text: len(text.split()))
     monkeypatch.setattr("anki_insights.prune.build_word_counter", build)
     assert over_words(
@@ -134,7 +133,6 @@ def test_invalid_language_fails_before_contacting_anki(client):
 
 
 def test_flag_runner_streams_multiple_batches(client, monkeypatch):
-
     client.batch_size = 2
     client.notes = [note(i, "one two three") for i in range(5)]
     get_notes = Mock(wraps=client.get_notes)

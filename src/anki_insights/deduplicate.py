@@ -3,14 +3,16 @@ from __future__ import annotations
 import csv
 import json
 import logging
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TypedDict
+from tempfile import NamedTemporaryFile
+from typing import IO, TypedDict
 
-from .anki import AnkiClient, AnkiField, AnkiNote, deck_query
+from .anki import AnkiClient, AnkiField, AnkiNote, batches, deck_query
 from .text import field_value, normalize_whitespace, strip_html
-from .tokenizers import Tokenizer
+from .tokenizers import BatchTokenizer, Tokenizer
 
 __all__ = [
     "AnkiField",
@@ -63,6 +65,24 @@ class Deduplicator:
     def _extract_text(self, note: AnkiNote) -> str:
         return normalize_whitespace(strip_html(field_value(note, self._front_field)))
 
+    def _tokenized_notes(
+        self, notes: Iterable[AnkiNote]
+    ) -> Iterator[tuple[int, str, set[str]]]:
+        if isinstance(self._tokenizer, BatchTokenizer):
+            for batch in batches(notes, 256):
+                texts = [self._extract_text(note) for note in batch]
+                tokens = self._tokenizer.tokenize_many(texts)
+                for note, text, words in zip(batch, texts, tokens, strict=True):
+                    yield note["noteId"], text, words if text else set()
+        else:
+            for note in notes:
+                text = self._extract_text(note)
+                yield (
+                    note["noteId"],
+                    text,
+                    self._tokenizer.tokenize(text) if text else set(),
+                )
+
     def analyze(
         self, notes: Iterable[AnkiNote], initial_seen: set[str] | None = None
     ) -> AnalysisResult:
@@ -71,11 +91,9 @@ class Deduplicator:
         duplicate_ids: list[int] = []
         rows: list[ReportRow] = []
 
-        for order, note in enumerate(notes, start=1):
-            note_id = note["noteId"]
-            text = self._extract_text(note)
-
-            tokens = self._tokenizer.tokenize(text) if text else set()
+        for order, (note_id, text, tokens) in enumerate(
+            self._tokenized_notes(notes), start=1
+        ):
             new_tokens = tokens - seen
 
             if new_tokens:
@@ -100,11 +118,31 @@ class Deduplicator:
         return AnalysisResult(keep_ids, duplicate_ids, rows, seen)
 
 
-def export_csv(rows: list[ReportRow], path: str) -> None:
+@contextmanager
+def _atomic_text(path: str | Path) -> Iterator[IO[str]]:
+    """Replace a local output only after its complete contents have been written."""
     output_path = Path(path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = NamedTemporaryFile(
+        mode="w",
+        encoding="utf-8",
+        newline="",
+        dir=output_path.parent,
+        prefix=f".{output_path.name}.",
+        suffix=".tmp",
+        delete=False,
+    )
+    temporary_path = Path(temporary.name)
+    try:
+        with temporary as handle:
+            yield handle.file
+        temporary_path.replace(output_path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
 
-    with open(output_path, "w", newline="", encoding="utf-8") as csv_file:
+
+def export_csv(rows: Iterable[ReportRow], path: str) -> None:
+    with _atomic_text(path) as csv_file:
         writer = csv.DictWriter(
             csv_file,
             fieldnames=["order", "note_id", "status", "text", "tokens", "new_tokens"],
@@ -148,10 +186,8 @@ def run_deduplication(
     if config.tag_duplicates:
         client.add_tags(result.duplicate_ids, config.duplicate_tag)
     if cache:
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(
-            json.dumps(sorted(result.seen_tokens), ensure_ascii=False), encoding="utf-8"
-        )
+        with _atomic_text(cache) as handle:
+            json.dump(sorted(result.seen_tokens), handle, ensure_ascii=False)
     logger.info(
         "Deck: %s Keep: %d Duplicate: %d CSV: %s",
         config.deck_name,

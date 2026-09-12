@@ -85,3 +85,18 @@ def test_word_counter_uses_language_rules_without_loading_a_model(monkeypatch):
     monkeypatch.setattr(spacy, "load", load)
     assert build_word_counter(" English ")("one one, 123") == 3
     load.assert_not_called()
+
+
+def test_spacy_batch_tokenization_matches_individual_calls(monkeypatch):
+    from unittest.mock import Mock
+
+    from anki_insights.tokenizers import SpacyTokenizer
+
+    pytest.importorskip("spacy")
+    tokenizer = SpacyTokenizer("en_core_web_sm")
+    texts = ["", "   ", "The children were running.", "don't RUN!", "One one, 123."]
+    expected = [tokenizer.tokenize(text) for text in texts]
+    pipe = Mock(wraps=tokenizer._nlp.pipe)
+    monkeypatch.setattr(tokenizer._nlp, "pipe", pipe)
+    assert list(tokenizer.tokenize_many(iter(texts))) == expected
+    pipe.assert_called_once()

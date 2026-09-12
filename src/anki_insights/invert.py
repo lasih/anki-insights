@@ -25,6 +25,15 @@ class InvertConfig:
     back_field: str = "Back"
     backup_root: str = "backup"
 
+    def __post_init__(self) -> None:
+        if not self.front_field.strip() or not self.back_field.strip():
+            raise ValueError("Front and back field names must not be empty")
+        if self.front_field == self.back_field:
+            raise ValueError("Front and back fields must be different")
+        for tag in (self.source_tag, self.target_tag):
+            if not tag or any(char.isspace() for char in tag):
+                raise ValueError("Each inversion tag must be one non-empty tag")
+
 
 class Inverter:
     def __init__(

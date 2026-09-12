@@ -72,6 +72,8 @@ its normalized front contributes at least one unseen token. Notes adding no new
 vocabulary, including empty fronts, receive `token_duplicate`. This is vocabulary
 coverage: after keeping “apple” and “banana”, “apple banana” is a duplicate.
 The back is ignored. CSV reports go to `reports/` (`--output-dir` to override).
+Reports and token caches replace their previous files only after the new contents
+have been written successfully, so a failed write preserves the previous file.
 
 `--cache-path tokens.json` retains seen vocabulary for incremental runs. Reusing a
 cache against the same deck can mark previously kept notes as duplicates because
@@ -94,6 +96,8 @@ target IDs before tagging, so completed copies remain identifiable if a later
 request fails. A failed run may have completed earlier batches; the final summary
 is written only after the run succeeds. Use `--front-field`, `--back-field`,
 `--model-name`, `--source-tag`, `--target-tag`, or `--backup-root` as needed.
+Front and back field names must be non-empty and different. Each tagging option
+accepts one non-empty tag without whitespace.
 
 ## Python API
 
@@ -127,7 +131,12 @@ and run offline. `run_deduplication`, `Inverter`, and `run_word_flag` accept an
 optional `client=` for testing or custom connections. `AnkiClient(batch_size=500)`
 bounds note-fetch, creation, and tagging requests while preserving order.
 `AnkiClient.iter_notes(ids)` fetches notes lazily. Dedup and word-count runners
-consume this iterator, so fetched note bodies occupy at most one batch at a time.
+consume this iterator with bounded fetch and tokenization batches. Dedup uses
+spaCy's pipeline in batches of at most 256 fronts, preserving note order and the
+same vocabulary decisions. Custom tokenizers can implement the optional
+`BatchTokenizer.tokenize_many(texts)` interface; ordinary `tokenize(text)`
+implementations continue to work. Batch implementations must return exactly one
+token set per input text, in order.
 Returned IDs and dedup report rows still grow with the collection. Inversion keeps
 the source snapshot in memory, then builds and creates copies one batch at a time.
 

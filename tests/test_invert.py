@@ -10,7 +10,6 @@ from tests.helpers import note
 
 
 def test_inverter_builds_notes_and_summary(client, tmp_path):
-
     client.notes = [note(1, "uno", "one"), note(2, "dos", "two")]
     config = InvertConfig("unused", "source", "target", backup_root=str(tmp_path))
     summary = Inverter(config, client=client).run()
@@ -20,7 +19,6 @@ def test_inverter_builds_notes_and_summary(client, tmp_path):
 
 
 def test_invert_preserves_html_skips_empty_and_tags_only_successes(client, tmp_path):
-
     client.notes = [
         note(1, " <b>uno</b> ", " one "),
         note(2, "dos", "two"),
@@ -42,7 +40,6 @@ def test_invert_preserves_html_skips_empty_and_tags_only_successes(client, tmp_p
 
 
 def test_empty_inversion_writes_distinct_backups_without_mutations(client, tmp_path):
-
     inverter = Inverter(
         InvertConfig("unused", "source", "target", backup_root=str(tmp_path)),
         client=client,
@@ -57,7 +54,6 @@ def test_empty_inversion_writes_distinct_backups_without_mutations(client, tmp_p
 def test_inversion_tags_each_batch_before_creating_the_next(
     client, tmp_path, monkeypatch
 ):
-
     client.batch_size = 1
     client.notes = [note(1, "one", "uno"), note(2, "two", "dos")]
     add_notes = client.add_notes
@@ -83,7 +79,6 @@ def test_inversion_tags_each_batch_before_creating_the_next(
 
 
 def test_creation_journal_survives_tagging_failure(client, tmp_path, monkeypatch):
-
     client.notes = [note(1, "one", "uno")]
     monkeypatch.setattr(
         client, "add_tags", Mock(side_effect=AnkiClientError("tags failed"))
@@ -97,7 +92,6 @@ def test_creation_journal_survives_tagging_failure(client, tmp_path, monkeypatch
 
 
 def test_backup_failure_prevents_collection_changes(client, tmp_path):
-
     blocked = tmp_path / "not_a_directory"
     blocked.write_text("occupied")
     client.notes = [note(1, "one", "uno")]
@@ -106,3 +100,29 @@ def test_backup_failure_prevents_collection_changes(client, tmp_path):
             InvertConfig("unused", "a", "b", backup_root=str(blocked)), client=client
         ).run()
     assert client.decks == client.created == client.tags == []
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"front_field": "Back"},
+        {"front_field": ""},
+        {"back_field": "   "},
+    ],
+)
+def test_inversion_rejects_ambiguous_or_empty_fields(fields):
+    with pytest.raises(ValueError, match="field"):
+        InvertConfig("unused", "source", "target", **fields)
+
+
+@pytest.mark.parametrize(
+    "tags",
+    [
+        {"source_tag": ""},
+        {"source_tag": "two tags"},
+        {"target_tag": "tag\nother"},
+    ],
+)
+def test_inversion_requires_single_tags(tags):
+    with pytest.raises(ValueError, match="tag"):
+        InvertConfig("unused", "source", "target", **tags)

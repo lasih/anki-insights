@@ -56,9 +56,10 @@ def test_invalid_json(monkeypatch):
 
 def test_batching_preserves_order_and_failed_creation_slots(monkeypatch):
     client = AnkiClient(batch_size=2)
-    invoke = Mock(side_effect=[[1, 2], [3, 4], [5]])
+    records = [{"noteId": i, "fields": {}} for i in range(1, 6)]
+    invoke = Mock(side_effect=[records[:2], records[2:4], records[4:]])
     monkeypatch.setattr(client, "_invoke", invoke)
-    assert client.get_notes([1, 2, 3, 4, 5]) == [1, 2, 3, 4, 5]
+    assert client.get_notes([1, 2, 3, 4, 5]) == records
     assert [call.kwargs["notes"] for call in invoke.call_args_list] == [
         [1, 2],
         [3, 4],
@@ -110,3 +111,29 @@ def test_incomplete_batch_responses_raise(monkeypatch, response):
     monkeypatch.setattr(client, "_invoke", Mock(return_value=response))
     with pytest.raises(AnkiClientError, match="number of results"):
         client.add_notes([{}, {}])
+
+
+@pytest.mark.parametrize("response", [None, {}, ["1"], [True], [None]])
+def test_find_notes_rejects_invalid_ids(monkeypatch, response):
+    client = AnkiClient()
+    monkeypatch.setattr(client, "_invoke", Mock(return_value=response))
+    with pytest.raises(AnkiClientError, match="invalid note IDs"):
+        client.find_notes("test")
+
+
+@pytest.mark.parametrize(
+    "response", [[None], [{}], [{"noteId": 2}], [{"noteId": True}]]
+)
+def test_get_notes_rejects_missing_or_mismatched_ids(monkeypatch, response):
+    client = AnkiClient()
+    monkeypatch.setattr(client, "_invoke", Mock(return_value=response))
+    with pytest.raises(AnkiClientError, match="missing or mismatched"):
+        client.get_notes([1])
+
+
+@pytest.mark.parametrize("response", [["101"], [True], [{}]])
+def test_add_notes_rejects_invalid_ids(monkeypatch, response):
+    client = AnkiClient()
+    monkeypatch.setattr(client, "_invoke", Mock(return_value=response))
+    with pytest.raises(AnkiClientError, match="invalid note IDs"):
+        client.add_notes([{}])

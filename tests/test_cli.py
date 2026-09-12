@@ -52,7 +52,6 @@ def test_dedup_offline_demo():
 
 
 def test_dedup_live_adapter(monkeypatch, client, tmp_path):
-
     client.notes = [note(1, "apple"), note(2, "apple")]
     monkeypatch.setattr(
         "anki_insights.cli.build_tokenizer", lambda lang: DummyTokenizer()
@@ -88,7 +87,6 @@ def test_invert_command(monkeypatch, client, tmp_path):
 
 
 def test_main_reports_connection_errors(monkeypatch, capsys):
-
     def fail(*args, **kwargs):
         raise AnkiClientError("AnkiConnect request failed")
 

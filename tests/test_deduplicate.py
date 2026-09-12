@@ -1,7 +1,9 @@
 import csv
 import json
 
-from anki_insights import DedupConfig, run_deduplication
+import pytest
+
+from anki_insights import DedupConfig, export_csv, run_deduplication
 from anki_insights.deduplicate import Deduplicator, dedup_texts
 from tests.helpers import DummyTokenizer, note
 
@@ -69,7 +71,6 @@ def test_vocabulary_coverage_order_html_and_initial_seen():
 
 
 def test_runner_exports_tags_and_cache(client, tmp_path):
-
     client.notes = [note(1, "apple"), note(2, "apple"), note(3, "pear")]
     report, cache = tmp_path / "report.csv", tmp_path / "cache.json"
     config = DedupConfig(
@@ -91,7 +92,6 @@ def test_runner_exports_tags_and_cache(client, tmp_path):
 
 
 def test_runner_can_disable_tagging(client, tmp_path):
-
     client.notes = [note(1)]
     config = DedupConfig(
         "unused", "test", "Front", str(tmp_path / "report.csv"), tag_duplicates=False
@@ -103,10 +103,115 @@ def test_runner_can_disable_tagging(client, tmp_path):
 
 
 def test_vocabulary_state_survives_fetch_boundaries(client, tmp_path):
-
     client.batch_size = 1
     client.notes = [note(1, "apple"), note(2, "banana"), note(3, "apple banana")]
     config = DedupConfig("unused", "test", "Front", str(tmp_path / "report.csv"))
     result = run_deduplication(config, DummyTokenizer(), client=client)
     assert result.keep_ids == [1, 2]
     assert result.duplicate_ids == [3]
+
+
+def test_failed_report_write_preserves_previous_report(tmp_path):
+    report = tmp_path / "report.csv"
+    report.write_text("previous report")
+    row = dedup_texts(["apple"], DummyTokenizer()).rows[0]
+
+    def interrupted_rows():
+        yield row
+        raise OSError("interrupted report")
+
+    with pytest.raises(OSError, match="interrupted report"):
+        export_csv(interrupted_rows(), str(report))
+    assert report.read_text() == "previous report"
+    assert list(tmp_path.iterdir()) == [report]
+
+
+def test_failed_cache_write_preserves_previous_tokens(client, tmp_path, monkeypatch):
+    cache = tmp_path / "tokens.json"
+    cache.write_text('["known"]')
+    client.notes = [note(1, "apple")]
+    config = DedupConfig(
+        "unused",
+        "test",
+        "Front",
+        str(tmp_path / "report.csv"),
+        tag_duplicates=False,
+        token_cache_path=str(cache),
+    )
+
+    def interrupted_json(data, handle, **kwargs):
+        handle.write('["partial')
+        raise OSError("interrupted cache")
+
+    monkeypatch.setattr("anki_insights.deduplicate.json.dump", interrupted_json)
+    with pytest.raises(OSError, match="interrupted cache"):
+        run_deduplication(config, DummyTokenizer(), client=client)
+    assert json.loads(cache.read_text()) == ["known"]
+    assert not list(tmp_path.glob("*.tmp"))
+    assert client.tags == []
+
+
+def test_successful_writes_leave_no_temporary_files(client, tmp_path):
+    client.notes = [note(1, "apple")]
+    config = DedupConfig(
+        "unused",
+        "test",
+        "Front",
+        str(tmp_path / "report.csv"),
+        token_cache_path=str(tmp_path / "tokens.json"),
+    )
+    run_deduplication(config, DummyTokenizer(), client=client)
+    assert sorted(path.name for path in tmp_path.iterdir()) == [
+        "report.csv",
+        "tokens.json",
+    ]
+
+
+def test_batch_tokenizer_preserves_order_empty_fronts_and_vocabulary():
+    class Batched(DummyTokenizer):
+        def __init__(self):
+            self.sizes = []
+
+        def tokenize(self, text):
+            raise AssertionError("Batch-capable tokenizers should use tokenize_many")
+
+        def tokenize_many(self, texts):
+            texts = list(texts)
+            self.sizes.append(len(texts))
+            return iter(
+                set(text.lower().split()) if text else {"ignored_empty"}
+                for text in texts
+            )
+
+    notes = [note(i, "apple known") for i in range(300)]
+    notes[1] = note(1, "<b></b>")
+    notes[255] = note(255, "banana")
+    notes[256] = note(256, "apple banana")
+    notes[257] = note(257, "<b>pear</b>", "ignore this back")
+    initial = {"known"}
+    tokenizer = Batched()
+    actual = Deduplicator(tokenizer).analyze(iter(notes), initial)
+    expected = Deduplicator(DummyTokenizer()).analyze(notes, initial)
+    assert actual == expected
+    assert tokenizer.sizes == [256, 44]
+    assert actual.keep_ids == [0, 255, 257]
+    assert "ignored_empty" not in actual.seen_tokens
+    assert initial == {"known"}
+
+
+@pytest.mark.parametrize("extra", [False, True])
+def test_batch_tokenizer_failure_preserves_report_and_collection(
+    client, tmp_path, extra
+):
+    class Incomplete(DummyTokenizer):
+        def tokenize_many(self, texts):
+            return [set()] * (len(list(texts)) + 1 if extra else 0)
+
+    client.notes = [note(1, "apple")]
+    report = tmp_path / "report.csv"
+    report.write_text("previous report")
+    config = DedupConfig("unused", "test", "Front", str(report))
+    with pytest.raises(ValueError, match="zip"):
+        run_deduplication(config, Incomplete(), client=client)
+    assert report.read_text() == "previous report"
+    assert client.tags == []

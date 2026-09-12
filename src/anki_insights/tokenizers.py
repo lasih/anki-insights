@@ -1,12 +1,19 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable
-from typing import Any, Protocol, cast
+from collections.abc import Callable, Iterable, Iterator
+from typing import Any, Protocol, cast, runtime_checkable
 
 
 class Tokenizer(Protocol):
     def tokenize(self, text: str) -> set[str]: ...
+
+
+@runtime_checkable
+class BatchTokenizer(Tokenizer, Protocol):
+    """Optional ordered batch interface for tokenizers that benefit from it."""
+
+    def tokenize_many(self, texts: Iterable[str]) -> Iterable[set[str]]: ...
 
 
 class LanguageTokenizer(Tokenizer, Protocol):
@@ -98,12 +105,15 @@ class SpacyTokenizer:
             r"^[^\w]+|[^\w]+$", "", (token.lemma_ or token.text).lower().strip()
         )
 
+    def _tokens(self, doc: Iterable[Any]) -> set[str]:
+        return {normalized for token in doc if (normalized := self._normalize(token))}
+
     def tokenize(self, text: str) -> set[str]:
-        return {
-            normalized
-            for token in self._nlp(text or "")
-            if (normalized := self._normalize(token))
-        }
+        return self._tokens(self._nlp(text or ""))
+
+    def tokenize_many(self, texts: Iterable[str]) -> Iterator[set[str]]:
+        """Run spaCy's pipeline in batches, preserving input order."""
+        return (self._tokens(doc) for doc in self._nlp.pipe(texts))
 
     def count_words(self, text: str) -> int:
         return _count_units(token.text for token in self._nlp.make_doc(text or ""))

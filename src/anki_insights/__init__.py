@@ -13,6 +13,7 @@ from .invert import InvertConfig, Inverter
 from .prune import WordFlagResult, less_than_words, over_words, run_word_flag
 from .text import count_words, normalize_whitespace, strip_html
 from .tokenizers import (
+    BatchTokenizer,
     IndonesianTokenizer,
     JapaneseTokenizer,
     MandarinTokenizer,
@@ -26,6 +27,7 @@ __all__ = [
     "AnalysisResult",
     "AnkiClient",
     "AnkiClientError",
+    "BatchTokenizer",
     "DedupConfig",
     "Deduplicator",
     "IndonesianTokenizer",

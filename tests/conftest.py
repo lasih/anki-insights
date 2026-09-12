@@ -1,45 +1,6 @@
 import pytest
 
-from anki_insights.anki import AnkiClient
-
-
-def note(note_id, front="", back=""):
-    return {
-        "noteId": note_id,
-        "fields": {"Front": {"value": front}, "Back": {"value": back}},
-    }
-
-
-class MemoryAnki(AnkiClient):
-    def __init__(self):
-        self.notes = []
-        self.queries = []
-        self.tags = []
-        self.created = []
-        self.decks = []
-        self.create_results = None
-
-    def find_notes(self, query):
-        self.queries.append(query)
-        return [note["noteId"] for note in self.notes]
-
-    def get_notes(self, note_ids):
-        return [note for note in self.notes if note["noteId"] in note_ids]
-
-    def add_tags(self, note_ids, tag):
-        if note_ids:
-            self.tags.append((note_ids, tag))
-
-    def create_deck(self, name):
-        self.decks.append(name)
-
-    def add_notes(self, notes):
-        self.created.extend(notes)
-        return (
-            self.create_results
-            if self.create_results is not None
-            else list(range(101, 101 + len(notes)))
-        )
+from .helpers import MemoryAnki
 
 
 @pytest.fixture

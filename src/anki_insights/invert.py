@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .anki import AnkiClient, AnkiNote, deck_query
+from .anki import AnkiClient, AnkiNote, batches, deck_query
 from .text import field_value
 
 logger = logging.getLogger(__name__)
@@ -88,20 +88,32 @@ class Inverter:
             "%Y-%m-%d_%H-%M-%S_%f"
         )
         backup_dir.mkdir(parents=True, exist_ok=False)
-        (backup_dir / "snapshot.json").write_text(
-            json.dumps(source_notes, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        with (backup_dir / "snapshot.json").open("w", encoding="utf-8") as snapshot:
+            json.dump(source_notes, snapshot, ensure_ascii=False, indent=2)
 
-        payload, valid_ids = self._build_notes(source_notes)
-        created_ids: list[int | None] = []
-        if payload:
-            self.client.create_deck(self.config.target_deck)
-            created_ids = self.client.add_notes(payload)
-            self._tag_notes(valid_ids, created_ids)
+        created = 0
+        deck_created = False
+        with (backup_dir / "created.jsonl").open("w", encoding="utf-8") as journal:
+            for batch in batches(source_notes, self.client.batch_size):
+                payload, valid_ids = self._build_notes(batch)
+                if not payload:
+                    continue
+                if not deck_created:
+                    self.client.create_deck(self.config.target_deck)
+                    deck_created = True
+                created_ids = self.client.add_notes(payload)
+                for source, target in zip(valid_ids, created_ids, strict=True):
+                    if target is not None:
+                        journal.write(
+                            json.dumps({"source": source, "target": target}) + "\n"
+                        )
+                        created += 1
+                journal.flush()
+                self._tag_notes(valid_ids, created_ids)
 
         summary: dict[str, int | str] = {
             "found": len(source_notes),
-            "created": sum(1 for item in created_ids if item is not None),
+            "created": created,
             "backup": str(backup_dir),
         }
         (backup_dir / "run_summary.json").write_text(

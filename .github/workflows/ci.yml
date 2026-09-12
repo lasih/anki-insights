@@ -9,16 +9,20 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        extras: [testing, 'nlp,testing']
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e '.[nlp,testing]'
+          python -m pip install -e '.[${{ matrix.extras }}]'
       - name: Run ruff
         run: |
           ruff check .
@@ -30,4 +34,5 @@ jobs:
         run: |
           pytest --cov=anki_insights -q
       - name: Build distribution
+        if: matrix.extras == 'testing'
         run: python -m build

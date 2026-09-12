@@ -142,7 +142,7 @@ def run_deduplication(
         except (OSError, ValueError) as exc:
             logger.warning("Ignoring unreadable token cache %s: %s", cache, exc)
 
-    notes = client.get_notes(client.find_notes(deck_query(config.deck_name)))
+    notes = client.iter_notes(client.find_notes(deck_query(config.deck_name)))
     result = Deduplicator(tokenizer, config.front_field).analyze(notes, initial_seen)
     export_csv(result.rows, config.export_csv_path)
     if config.tag_duplicates:

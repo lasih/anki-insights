@@ -1,7 +1,8 @@
 """Front-field word-count filters and additive Anki tags."""
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from operator import gt, lt
 from typing import Literal
 
 from .anki import AnkiClient, AnkiNote, deck_query
@@ -19,14 +20,13 @@ def _select(
     n: int,
     field: str,
     over: bool,
-    language: str | None,
+    count_words: Callable[[str], int],
 ) -> list[int]:
-    _validate_threshold(n)
-    count_words = build_word_counter(language)
+    compare = gt if over else lt
     selected = []
     for note in notes:
         count = count_words(visible_text(field_value(note, field)))
-        if (count > n) if over else (count < n):
+        if compare(count, n):
             selected.append(note["noteId"])
     return selected
 
@@ -39,7 +39,8 @@ def less_than_words(
     language: str | None = None,
 ) -> list[int]:
     """Return note IDs whose front contains strictly fewer than n words."""
-    return _select(notes, n, front_field, over=False, language=language)
+    _validate_threshold(n)
+    return _select(notes, n, front_field, False, build_word_counter(language))
 
 
 def over_words(
@@ -50,7 +51,8 @@ def over_words(
     language: str | None = None,
 ) -> list[int]:
     """Return note IDs whose front contains strictly more than n words."""
-    return _select(notes, n, front_field, over=True, language=language)
+    _validate_threshold(n)
+    return _select(notes, n, front_field, True, build_word_counter(language))
 
 
 @dataclass(frozen=True)
@@ -74,14 +76,16 @@ def run_word_flag(
     """Tag matching notes, or preview matches without changing the collection."""
     if mode not in {"less_than", "over"}:
         raise ValueError("mode must be 'less_than' or 'over'")
-    select = less_than_words if mode == "less_than" else over_words
     _validate_threshold(n)
+    count_words = build_word_counter(language)
     client = client if client is not None else AnkiClient(anki_url)
-    notes = client.get_notes(client.find_notes(deck_query(deck)))
+    note_ids = client.find_notes(deck_query(deck))
     result = WordFlagResult(
         f"{mode}_{n}_words",
-        select(notes, n, front_field, language=language),
-        len(notes),
+        _select(
+            client.iter_notes(note_ids), n, front_field, mode == "over", count_words
+        ),
+        len(note_ids),
     )
     if not dry_run and result.note_ids:
         client.add_tags(result.note_ids, result.tag)

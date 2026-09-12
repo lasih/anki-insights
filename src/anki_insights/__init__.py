@@ -1,7 +1,4 @@
-"""Public package exports for anki_insights (src layout).
-
-This module re-exports the high-level API for convenience.
-"""
+"""Public API for Anki note analysis and transformations."""
 
 from .anki import AnkiClient, AnkiClientError
 from .deduplicate import (
@@ -26,28 +23,28 @@ from .tokenizers import (
 )
 
 __all__ = [
-    "count_words",
-    "dedup_texts",
-    "less_than_words",
-    "over_words",
-    "run_word_flag",
-    "WordFlagResult",
-    "VietnameseTokenizer",
-    "build_tokenizer",
+    "AnalysisResult",
     "AnkiClient",
     "AnkiClientError",
     "DedupConfig",
     "Deduplicator",
-    "AnalysisResult",
-    "export_csv",
-    "run_deduplication",
-    "normalize_whitespace",
-    "strip_html",
+    "IndonesianTokenizer",
     "InvertConfig",
     "Inverter",
-    "IndonesianTokenizer",
-    "MandarinTokenizer",
     "JapaneseTokenizer",
+    "MandarinTokenizer",
     "SpacyTokenizer",
     "Tokenizer",
+    "VietnameseTokenizer",
+    "WordFlagResult",
+    "build_tokenizer",
+    "count_words",
+    "dedup_texts",
+    "export_csv",
+    "less_than_words",
+    "normalize_whitespace",
+    "over_words",
+    "run_deduplication",
+    "run_word_flag",
+    "strip_html",
 ]

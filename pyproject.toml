@@ -15,7 +15,14 @@ nlp = [
     "sudachidict-core",
     "underthesea>=9.5.0,<10",
 ]
-testing = ["pytest>=8", "pytest-cov>=5", "mypy>=1.9", "types-requests", "ruff>=0.9", "build"]
+testing = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "mypy>=1.9",
+    "types-requests",
+    "ruff>=0.9",
+    "build",
+]
 
 [project.scripts]
 anki-insights = "anki_insights.cli:main"

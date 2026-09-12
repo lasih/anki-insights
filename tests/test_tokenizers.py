@@ -73,3 +73,15 @@ def test_vietnamese_tokenizer():
 
     tokens = VietnameseTokenizer().tokenize("học sinh học sinh")
     assert tokens == {"học_sinh"}
+
+
+def test_word_counter_uses_language_rules_without_loading_a_model(monkeypatch):
+    from unittest.mock import Mock
+
+    from anki_insights.tokenizers import build_word_counter
+
+    spacy = pytest.importorskip("spacy")
+    load = Mock(side_effect=AssertionError("word counts should not load a model"))
+    monkeypatch.setattr(spacy, "load", load)
+    assert build_word_counter(" English ")("one one, 123") == 3
+    load.assert_not_called()

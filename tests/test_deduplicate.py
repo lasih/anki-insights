@@ -1,9 +1,9 @@
+import csv
+import json
+
+from anki_insights import DedupConfig, run_deduplication
 from anki_insights.deduplicate import Deduplicator, dedup_texts
-
-
-class DummyTokenizer:
-    def tokenize(self, text: str):
-        return set(text.lower().split())
+from tests.helpers import DummyTokenizer, note
 
 
 def test_deduplicator_empty_note():
@@ -69,11 +69,6 @@ def test_vocabulary_coverage_order_html_and_initial_seen():
 
 
 def test_runner_exports_tags_and_cache(client, tmp_path):
-    import csv
-    import json
-
-    from anki_insights import DedupConfig, run_deduplication
-    from tests.conftest import note
 
     client.notes = [note(1, "apple"), note(2, "apple"), note(3, "pear")]
     report, cache = tmp_path / "report.csv", tmp_path / "cache.json"
@@ -96,8 +91,6 @@ def test_runner_exports_tags_and_cache(client, tmp_path):
 
 
 def test_runner_can_disable_tagging(client, tmp_path):
-    from anki_insights import DedupConfig, run_deduplication
-    from tests.conftest import note
 
     client.notes = [note(1)]
     config = DedupConfig(
@@ -107,3 +100,13 @@ def test_runner_can_disable_tagging(client, tmp_path):
         1
     ]
     assert client.tags == []
+
+
+def test_vocabulary_state_survives_fetch_boundaries(client, tmp_path):
+
+    client.batch_size = 1
+    client.notes = [note(1, "apple"), note(2, "banana"), note(3, "apple banana")]
+    config = DedupConfig("unused", "test", "Front", str(tmp_path / "report.csv"))
+    result = run_deduplication(config, DummyTokenizer(), client=client)
+    assert result.keep_ids == [1, 2]
+    assert result.duplicate_ids == [3]

@@ -1,8 +1,21 @@
 from __future__ import annotations
 
-from typing import Any, TypedDict
+from collections.abc import Iterable, Iterator
+from itertools import islice
+from typing import Any, TypedDict, TypeVar
 
 import requests
+
+T = TypeVar("T")
+
+
+def batches(items: Iterable[T], size: int) -> Iterator[list[T]]:
+    """Consume an iterable in bounded, ordered batches."""
+    if isinstance(size, bool) or not isinstance(size, int) or size < 1:
+        raise ValueError("batch size must be a positive integer")
+    iterator = iter(items)
+    while batch := list(islice(iterator, size)):
+        yield batch
 
 
 class AnkiField(TypedDict):
@@ -31,8 +44,12 @@ class AnkiClient:
         timeout: int = 60,
         batch_size: int = 500,
     ) -> None:
-        if batch_size < 1:
-            raise ValueError("batch_size must be positive")
+        if (
+            isinstance(batch_size, bool)
+            or not isinstance(batch_size, int)
+            or batch_size < 1
+        ):
+            raise ValueError("batch_size must be a positive integer")
         self.url = url
         self.timeout = timeout
         self.batch_size = batch_size
@@ -65,22 +82,28 @@ class AnkiClient:
     def get_notes(self, note_ids: list[int]) -> list[AnkiNote]:
         return self._note_batches("notesInfo", note_ids)
 
+    def iter_notes(self, note_ids: Iterable[int]) -> Iterator[AnkiNote]:
+        """Fetch notes lazily, holding one response batch at a time."""
+        for batch in batches(note_ids, self.batch_size):
+            yield from self.get_notes(batch)
+
     def add_notes(self, notes: list[dict[str, Any]]) -> list[int | None]:
         return self._note_batches("addNotes", notes)
 
     def _note_batches(self, action: str, notes: list[Any]) -> list[Any]:
         result: list[Any] = []
-        for start in range(0, len(notes), self.batch_size):
-            result.extend(
-                self._invoke(action, notes=notes[start : start + self.batch_size])
-            )
+        for batch in batches(notes, self.batch_size):
+            response = self._invoke(action, notes=batch)
+            if not isinstance(response, list) or len(response) != len(batch):
+                raise AnkiClientError(
+                    f"{action} returned an unexpected number of results"
+                )
+            result.extend(response)
         return result
 
     def add_tags(self, note_ids: list[int], tag: str) -> None:
-        for start in range(0, len(note_ids), self.batch_size):
-            self._invoke(
-                "addTags", notes=note_ids[start : start + self.batch_size], tags=tag
-            )
+        for batch in batches(note_ids, self.batch_size):
+            self._invoke("addTags", notes=batch, tags=tag)
 
     def create_deck(self, deck_name: str) -> None:
         self._invoke("createDeck", deck=deck_name)

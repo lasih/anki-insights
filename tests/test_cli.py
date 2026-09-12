@@ -4,8 +4,9 @@ import sys
 import pytest
 from typer.testing import CliRunner
 
+from anki_insights.anki import AnkiClientError
 from anki_insights.cli import app, main
-from tests.conftest import note
+from tests.helpers import DummyTokenizer, note
 
 runner = CliRunner()
 
@@ -51,7 +52,6 @@ def test_dedup_offline_demo():
 
 
 def test_dedup_live_adapter(monkeypatch, client, tmp_path):
-    from tests.test_deduplicate import DummyTokenizer
 
     client.notes = [note(1, "apple"), note(2, "apple")]
     monkeypatch.setattr(
@@ -88,7 +88,6 @@ def test_invert_command(monkeypatch, client, tmp_path):
 
 
 def test_main_reports_connection_errors(monkeypatch, capsys):
-    from anki_insights.anki import AnkiClientError
 
     def fail(*args, **kwargs):
         raise AnkiClientError("AnkiConnect request failed")

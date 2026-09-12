@@ -82,3 +82,31 @@ def test_batching_preserves_order_and_failed_creation_slots(monkeypatch):
 def test_invalid_batch_size():
     with pytest.raises(ValueError):
         AnkiClient(batch_size=0)
+
+
+@pytest.mark.parametrize("size", [0, -1, True, 1.5])
+def test_batch_size_must_be_a_positive_integer(size):
+    with pytest.raises(ValueError, match="positive integer"):
+        AnkiClient(batch_size=size)
+
+
+def test_note_iteration_fetches_only_as_consumed(monkeypatch):
+    client = AnkiClient(batch_size=2)
+    get_notes = Mock(side_effect=lambda ids: ids)
+    monkeypatch.setattr(client, "get_notes", get_notes)
+    notes = client.iter_notes(iter([1, 2, 3, 4, 5]))
+    get_notes.assert_not_called()
+    assert next(notes) == 1
+    get_notes.assert_called_once_with([1, 2])
+    assert next(notes) == 2
+    assert get_notes.call_count == 1
+    assert list(notes) == [3, 4, 5]
+    assert [call.args[0] for call in get_notes.call_args_list] == [[1, 2], [3, 4], [5]]
+
+
+@pytest.mark.parametrize("response", [None, {}, [], [101]])
+def test_incomplete_batch_responses_raise(monkeypatch, response):
+    client = AnkiClient()
+    monkeypatch.setattr(client, "_invoke", Mock(return_value=response))
+    with pytest.raises(AnkiClientError, match="number of results"):
+        client.add_notes([{}, {}])

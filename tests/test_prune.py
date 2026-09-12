@@ -1,7 +1,9 @@
+from unittest.mock import Mock
+
 import pytest
 
 from anki_insights import count_words, less_than_words, over_words, run_word_flag
-from tests.conftest import note
+from tests.helpers import note
 
 
 @pytest.mark.parametrize(
@@ -116,7 +118,6 @@ def test_mandarin_filters_use_segmentation_and_only_front(client):
 
 
 def test_segmenter_is_loaded_once_per_analysis(monkeypatch):
-    from unittest.mock import Mock
 
     build = Mock(return_value=lambda text: len(text.split()))
     monkeypatch.setattr("anki_insights.prune.build_word_counter", build)
@@ -124,3 +125,21 @@ def test_segmenter_is_loaded_once_per_analysis(monkeypatch):
         [note(1, "one two"), note(2, "three four")], 1, language="en"
     ) == [1, 2]
     build.assert_called_once_with("en")
+
+
+def test_invalid_language_fails_before_contacting_anki(client):
+    with pytest.raises(ValueError, match="Unsupported language"):
+        run_word_flag("test", 2, "over", language="unsupported", client=client)
+    assert client.queries == client.tags == []
+
+
+def test_flag_runner_streams_multiple_batches(client, monkeypatch):
+
+    client.batch_size = 2
+    client.notes = [note(i, "one two three") for i in range(5)]
+    get_notes = Mock(wraps=client.get_notes)
+    monkeypatch.setattr(client, "get_notes", get_notes)
+    result = run_word_flag("test", 2, "over", client=client)
+    assert result.note_ids == list(range(5))
+    assert result.total == 5
+    assert [call.args[0] for call in get_notes.call_args_list] == [[0, 1], [2, 3], [4]]

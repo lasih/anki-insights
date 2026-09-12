@@ -31,7 +31,7 @@ python -m spacy download es_core_news_sm
 
 ```bash
 anki-insights dedup --language en
-anki-insights dedup --deck "My Deck" --language fr --output-dir reports
+anki-insights dedup --deck "en" --language en
 ```
 
 ### Python API

@@ -10,6 +10,24 @@ def test_quoted_deck_query():
     assert deck_query('a "quote" \\ path') == 'deck:"a \\"quote\\" \\\\ path"'
 
 
+def test_remove_tags_batches_only_requested_notes(monkeypatch):
+    client = AnkiClient(batch_size=2)
+    invoke = Mock()
+    monkeypatch.setattr(client, "_invoke", invoke)
+    client.remove_tags([1, 2, 3], "lemma_duplicate lemma_review")
+    assert [call.args for call in invoke.call_args_list] == [
+        ("removeTags",),
+        ("removeTags",),
+    ]
+    assert [call.kwargs for call in invoke.call_args_list] == [
+        {"notes": [1, 2], "tags": "lemma_duplicate lemma_review"},
+        {"notes": [3], "tags": "lemma_duplicate lemma_review"},
+    ]
+    invoke.reset_mock()
+    client.remove_tags([], "lemma_review")
+    invoke.assert_not_called()
+
+
 def test_client_request_contract(monkeypatch):
     response = Mock()
     response.json.return_value = {"result": [10], "error": None}

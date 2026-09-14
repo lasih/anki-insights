@@ -5,8 +5,10 @@ from dataclasses import dataclass
 from operator import gt, lt
 from typing import Literal
 
-from .anki import AnkiClient, AnkiNote, deck_query
-from .text import field_value, visible_text
+from .anki import AnkiClient, deck_query
+from .notes import AnkiNote, field_value
+from .paths import ANKI_URL
+from .text import visible_text
 from .tokenizers import build_word_counter
 
 
@@ -69,7 +71,7 @@ def run_word_flag(
     *,
     front_field: str = "Front",
     language: str | None = None,
-    anki_url: str = "http://localhost:8765",
+    anki_url: str = ANKI_URL,
     dry_run: bool = False,
     client: AnkiClient | None = None,
 ) -> WordFlagResult:

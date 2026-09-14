@@ -7,8 +7,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .anki import AnkiClient, AnkiNote, batches, deck_query
-from .text import field_value
+from .anki import AnkiClient, deck_query
+from .iterables import batches
+from .notes import AnkiNote, field_value
+from .paths import BACKUPS_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +25,7 @@ class InvertConfig:
     model_name: str = "Basic"
     front_field: str = "Front"
     back_field: str = "Back"
-    backup_root: str = "backup"
+    backup_root: str = str(BACKUPS_DIR)
 
     def __post_init__(self) -> None:
         if not self.front_field.strip() or not self.back_field.strip():

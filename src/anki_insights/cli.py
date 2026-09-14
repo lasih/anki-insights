@@ -1,5 +1,6 @@
 """Small CLI adapters for the public Python operations."""
 
+import hashlib
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as package_version
 from pathlib import Path
@@ -8,19 +9,34 @@ from typing import Literal
 import typer
 
 from .anki import AnkiClientError
-from .deduplicate import DedupConfig, dedup_texts, run_deduplication
+from .deduplicate import (
+    DedupConfig,
+    dedup_texts,
+    run_deduplication,
+    run_lemma_deduplication,
+)
 from .invert import InvertConfig, Inverter
+from .normalization import LexicalNormalizer
+from .paths import ANKI_URL, BACKUPS_DIR, output_directory
 from .prune import run_word_flag
-from .tokenizers import build_tokenizer
+from .tokenizers import build_tokenizer, build_vocabulary_tokenizer, language_code
 from .vocabulary import (
     export_deck_vocabulary,
+    export_lemma_coverage,
     export_missing_words,
     import_frequency_vocabulary,
     vocabulary_path,
 )
 
 app = typer.Typer(name="anki-insights", add_completion=False, no_args_is_help=True)
-ANKI_URL = "http://localhost:8765"
+
+
+def _deck_slug(deck: str) -> str:
+    lowered = deck.lower()
+    slug = "".join(c if c.isalnum() or c in "-_" else "_" for c in lowered)
+    if slug != lowered:
+        slug = f"{slug.strip('_') or 'deck'}_{hashlib.sha256(deck.encode()).hexdigest()[:10]}"
+    return slug
 
 
 @app.command()
@@ -39,12 +55,45 @@ def dedup(
     deck: str = "",
     anki_url: str = ANKI_URL,
     tag_duplicates: bool = True,
-    output_dir: str = "reports",
+    output_dir: str | None = typer.Option(
+        None, help="Report folder; default: data/<language>/reports."
+    ),
     cache_path: str | None = None,
+    normalization: Literal["surface", "lemma"] | None = typer.Option(
+        None,
+        help="Use shared normalization; lemma mode protects new forms for review. Default keeps legacy behavior.",
+    ),
 ) -> None:
     """Tag notes adding no new vocabulary, or run an offline demo without --deck."""
+    if normalization == "lemma":
+        if not deck:
+            raise typer.BadParameter("Lemma dedup requires --deck")
+        if cache_path:
+            raise typer.BadParameter(
+                "Lemma dedup requires a fresh analysis; omit --cache-path"
+            )
+        slug = _deck_slug(deck)
+        report = (
+            output_directory(language, "reports", output_dir)
+            / f"dedup_{language_code(language)}_{slug}_lemma_report.csv"
+        )
+        lemma_result = run_lemma_deduplication(
+            DedupConfig(
+                anki_url, deck, field, str(report), tag_duplicates=tag_duplicates
+            ),
+            LexicalNormalizer(language),
+        )
+        typer.echo(
+            f"kept={len(lemma_result.keep_ids)} review={len(lemma_result.review_ids)} "
+            f"duplicates={len(lemma_result.duplicate_ids)} report={report}"
+        )
+        return
     try:
-        tokenizer = build_tokenizer(language)
+        tokenizer = (
+            build_vocabulary_tokenizer(language)
+            if normalization == "surface"
+            else build_tokenizer(language)
+        )
     except ImportError as exc:
         raise typer.BadParameter(
             "Missing tokenizer dependency; install with pip install 'anki-insights[nlp]'"
@@ -52,13 +101,16 @@ def dedup(
     except (OSError, ValueError) as exc:
         raise typer.BadParameter(f"Unable to configure tokenizer: {exc}") from exc
     if deck:
-        slug = "".join(c if c.isalnum() or c in "-_" else "_" for c in deck.lower())
+        slug = _deck_slug(deck)
         result = run_deduplication(
             DedupConfig(
                 anki_url=anki_url,
                 deck_name=deck,
                 front_field=field,
-                export_csv_path=str(Path(output_dir) / f"dedup_{slug}_report.csv"),
+                export_csv_path=str(
+                    output_directory(language, "reports", output_dir)
+                    / f"dedup_{slug}_report.csv"
+                ),
                 tag_duplicates=tag_duplicates,
                 token_cache_path=cache_path,
             ),
@@ -79,7 +131,7 @@ def invert(
     model_name: str = "Basic",
     source_tag: str = "copied_source",
     target_tag: str = "copied_inverted",
-    backup_root: str = "backup",
+    backup_root: str = str(BACKUPS_DIR),
 ) -> None:
     """Back up and copy notes to a target deck with front/back swapped."""
     result = Inverter(
@@ -105,12 +157,20 @@ def deck_vocabulary(
     deck: list[str] = typer.Option(..., help="Repeat for all decks in this language."),
     language: str = typer.Option(...),
     field: str = "Front",
-    output_dir: Path = Path("vocabulary"),
+    output_dir: Path | None = typer.Option(
+        None, help="Inventory folder; default: data/<language>/vocabulary."
+    ),
     anki_url: str = ANKI_URL,
+    normalization: Literal["surface", "lemma"] = "surface",
 ) -> None:
     """Save distinct target-language words from Anki without changing notes."""
     result = export_deck_vocabulary(
-        deck, language, field=field, output_dir=output_dir, anki_url=anki_url
+        deck,
+        language,
+        field=field,
+        output_dir=output_dir,
+        anki_url=anki_url,
+        normalization=normalization,
     )
     typer.echo(
         f"notes={result.total_notes} empty={result.empty_notes} "
@@ -123,7 +183,9 @@ def deck_vocabulary(
 def frequency_vocabulary(
     source: Path = typer.Argument(..., exists=True, dir_okay=False, readable=True),
     language: str = typer.Option(...),
-    output_dir: Path = Path("vocabulary"),
+    output_dir: Path | None = typer.Option(
+        None, help="Inventory folder; default: data/<language>/vocabulary."
+    ),
     word_column: int | None = typer.Option(
         None, min=1, help="1-based word column; default tokenizes each whole line."
     ),
@@ -134,6 +196,7 @@ def frequency_vocabulary(
     limit: int | None = typer.Option(
         None, min=1, help="Keep only the first N distinct normalized words."
     ),
+    normalization: Literal["surface", "lemma"] = "surface",
 ) -> None:
     """Normalize your UTF-8 frequency file into the same format as deck words."""
     separator = (
@@ -149,6 +212,7 @@ def frequency_vocabulary(
         delimiter=separator,
         skip_lines=skip_lines,
         limit=limit,
+        normalization=normalization,
     )
     typer.echo(
         f"words={len(words)} output={vocabulary_path(output_dir, language, 'frequent')}"
@@ -158,12 +222,30 @@ def frequency_vocabulary(
 @app.command("missing-words")
 def missing_words(
     language: str = typer.Option(...),
-    output_dir: Path = Path("vocabulary"),
+    output_dir: Path | None = typer.Option(
+        None, help="Inventory folder; default: data/<language>/vocabulary."
+    ),
     limit: int | None = typer.Option(
         None, min=1, help="Compare only the first N distinct frequent words."
     ),
+    normalization: Literal["surface", "lemma"] = "surface",
 ) -> None:
     """Compare saved lists offline and save missing words in frequency order."""
+    if normalization == "lemma":
+        lexical = export_lemma_coverage(language, output_dir=output_dir, limit=limit)
+        coverage = (
+            f"{lexical.coverage_percent:.1f}%"
+            if lexical.coverage_percent is not None
+            else "n/a"
+        )
+        exact = sum(row.status == "exact" for row in lexical.matches)
+        typer.echo(
+            f"frequent_words={len(lexical.matches)} exact={exact} "
+            f"lemma={lexical.covered_words - exact} related={len(lexical.related_words)} "
+            f"missing={len(lexical.missing_words) - len(lexical.related_words)} coverage={coverage} "
+            f"output={vocabulary_path(output_dir, language, 'missing')}"
+        )
+        return
     result = export_missing_words(language, output_dir=output_dir, limit=limit)
     coverage = (
         f"{result.coverage_percent:.1f}%"

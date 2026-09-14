@@ -44,6 +44,12 @@ def test_mandarin_tokenizer():
     assert "世界" in tokens
 
 
+def test_mandarin_uses_an_independent_dictionary(monkeypatch):
+    jieba = pytest.importorskip("jieba")
+    monkeypatch.setattr(jieba, "lcut", lambda *args, **kwargs: ["错误"])
+    assert MandarinTokenizer().tokenize("学习中文") == {"学习", "中文"}
+
+
 def test_japanese_tokenizer():
     pytest.importorskip("sudachipy")
     pytest.importorskip("sudachidict_core")

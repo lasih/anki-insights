@@ -4,16 +4,9 @@ import html
 import re
 from html.parser import HTMLParser
 
-from .anki import AnkiNote
+from .notes import field_value as field_value
+from .notes import required_field_value as required_field_value
 from .tokenizers import build_word_counter
-
-
-def field_value(note: AnkiNote, name: str = "Front") -> str:
-    fields = note.get("fields")
-    if not isinstance(fields, dict):
-        return ""
-    field = fields.get(name)
-    return str(field.get("value", "")) if isinstance(field, dict) else ""
 
 
 class HTMLStripper(HTMLParser):

@@ -1,30 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
-from itertools import islice
-from typing import Any, TypedDict, TypeVar
+from typing import Any
 
 import requests
 
-T = TypeVar("T")
-
-
-def batches(items: Iterable[T], size: int) -> Iterator[list[T]]:
-    """Consume an iterable in bounded, ordered batches."""
-    if isinstance(size, bool) or not isinstance(size, int) or size < 1:
-        raise ValueError("batch size must be a positive integer")
-    iterator = iter(items)
-    while batch := list(islice(iterator, size)):
-        yield batch
-
-
-class AnkiField(TypedDict):
-    value: str
-
-
-class AnkiNote(TypedDict):
-    noteId: int
-    fields: dict[str, AnkiField]
+from .iterables import batches as batches
+from .notes import AnkiField as AnkiField
+from .notes import AnkiNote as AnkiNote
+from .paths import ANKI_URL
 
 
 def deck_query(deck: str) -> str:
@@ -40,7 +24,7 @@ class AnkiClientError(RuntimeError):
 class AnkiClient:
     def __init__(
         self,
-        url: str = "http://localhost:8765",
+        url: str = ANKI_URL,
         timeout: int = 60,
         batch_size: int = 500,
     ) -> None:
@@ -122,6 +106,10 @@ class AnkiClient:
     def add_tags(self, note_ids: list[int], tag: str) -> None:
         for batch in batches(note_ids, self.batch_size):
             self._invoke("addTags", notes=batch, tags=tag)
+
+    def remove_tags(self, note_ids: list[int], tags: str) -> None:
+        for batch in batches(note_ids, self.batch_size):
+            self._invoke("removeTags", notes=batch, tags=tags)
 
     def create_deck(self, deck_name: str) -> None:
         self._invoke("createDeck", deck=deck_name)

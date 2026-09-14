@@ -1,0 +1,185 @@
+import pytest
+
+from anki_insights.normalization import IndonesianNormalizer, LexicalNormalizer
+
+
+@pytest.fixture
+def indonesian():
+    return IndonesianNormalizer(
+        {
+            "belajar": "ajar",
+            "mengajar": "ajar",
+            "pelajaran": "ajar",
+            "makanan": "makan",
+            "memakan": "makan",
+            "sepatunya": "sepatu",
+            "menjual": "jual",
+            "dijual": "jual",
+            "mengambil": "ambil",
+            "mengirimkan": "kirim",
+            "mengirimi": "kirim",
+            "bukunya": "buku",
+            "tamu": "tamu",
+            "kamu": "kamu",
+            "menang": "menang",
+            "akhirnya": "akhir",
+            "mengapa": "apa",
+            "menurut": "turut",
+            "menarik": "tarik",
+            "nasnya": "nas",
+            "pasnya": "pas",
+            "mencintai": "cinta",
+            "menyukai": "suka",
+            "mengajari": "ajar",
+            "sininya": "sini",
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    ("form", "lemma", "root"),
+    [
+        ("belajar", "belajar", "ajar"),
+        ("pelajaran", "pelajaran", "ajar"),
+        ("mengajar", "ajar", "ajar"),
+        ("makanan", "makanan", "makan"),
+        ("memakan", "makan", "makan"),
+        ("sepatuku", "sepatu", "sepatu"),
+        ("sepatumu", "sepatu", "sepatu"),
+        ("menjual", "jual", "jual"),
+        ("dijual", "jual", "jual"),
+        ("diambil", "ambil", "ambil"),
+        ("diambilnya", "ambil", "ambil"),
+        ("mengirimkan", "kirimkan", "kirim"),
+        ("mengirimiku", "kirimi", "kirim"),
+        ("menang", "menang", "menang"),
+        ("tamu", "tamu", "tamu"),
+        ("kamu", "kamu", "kamu"),
+        ("buku", "buku", "buku"),
+        ("akhirnya", "akhirnya", "akhir"),
+        ("unknownnya", "unknownnya", "unknownnya"),
+        ("mengapa", "mengapa", "apa"),
+        ("menurutku", "menurut", "turut"),
+        ("menarik", "menarik", "tarik"),
+        ("paskah", "paskah", "paskah"),
+        ("naskah", "naskah", "naskah"),
+        ("adalah", "adalah", "adalah"),
+        ("apakah", "apa", "apa"),
+        ("tahukah", "tahu", "tahu"),
+        ("pas-kah", "pas", "pas"),
+        ("dicintai", "cintai", "cinta"),
+        ("dicintainya", "cintai", "cinta"),
+        ("disukai", "sukai", "suka"),
+        ("diajari", "ajari", "ajar"),
+        ("disini", "disini", "disini"),
+        ("dimana", "dimana", "dimana"),
+    ],
+)
+def test_indonesian_preserves_derivations_and_normalizes_validated_forms(
+    indonesian, form, lemma, root
+):
+    word = indonesian.analyze(form)
+    assert (word.form, word.lemma, word.root) == (form, lemma, root)
+
+
+def test_indonesian_keeps_voice_and_clitic_evidence(indonesian):
+    assert indonesian.analyze("menjual").grammar == "Voice=Act"
+    assert indonesian.analyze("dijual").grammar == "Voice=Pass"
+    assert indonesian.analyze("sepatuku").grammar == "Clitic=ku"
+
+
+def test_real_indonesian_lookup_uses_string_keys():
+    pytest.importorskip("spacy")
+    pytest.importorskip("spacy_lookups_data")
+    normalizer = LexicalNormalizer("id")
+    words = {
+        word.form: word
+        for word in normalizer.analyze("Saya menjual dua makanan dan sepatuku.")
+    }
+    assert words["menjual"].lemma == "jual"
+    assert words["makanan"].lemma == "makanan"
+    assert words["makanan"].root == "makan"
+    assert words["sepatuku"].lemma == "sepatu"
+    assert words["dua"].lemma == "dua"
+    assert "lookup_sha256" in normalizer.profile
+
+
+def test_english_uses_contextual_lemmas_and_keeps_number_words():
+    pytest.importorskip("spacy")
+    pytest.importorskip("en_core_web_sm")
+    normalizer = LexicalNormalizer("en")
+    words = {
+        word.form: word
+        for word in normalizer.analyze("The two dogs were running. I went home.")
+    }
+    assert words["dogs"].lemma == "dog"
+    assert words["were"].lemma == "be"
+    assert words["running"].lemma == "run"
+    assert words["went"].lemma == "go"
+    assert words["two"].lemma == "two"
+    assert "Tense=Past" in words["went"].grammar
+
+
+def test_model_missing_does_not_silently_fall_back(monkeypatch):
+    spacy = pytest.importorskip("spacy")
+
+    def fail(*args, **kwargs):
+        raise OSError("missing")
+
+    monkeypatch.setattr(spacy, "load", fail)
+    with pytest.raises(ValueError, match="requires en_core_web_sm"):
+        LexicalNormalizer("en")
+
+
+def test_typography_is_normalized_before_contextual_analysis():
+    pytest.importorskip("spacy")
+    pytest.importorskip("en_core_web_sm")
+    normalizer = LexicalNormalizer("en")
+    assert normalizer.analyze("I don’t like cafe\u0301.") == normalizer.analyze(
+        "I don't like café."
+    )
+    words = {w.form: w for w in normalizer.analyze("I don’t know.")}
+    assert words["n't"].lemma == "not"
+
+
+@pytest.mark.parametrize("text", ["I'd gone home.", "He's eaten."])
+def test_ambiguous_contractions_do_not_assert_the_wrong_expansion(text):
+    pytest.importorskip("spacy")
+    pytest.importorskip("en_core_web_sm")
+    words = LexicalNormalizer("en").analyze(text)
+    contractions = [word for word in words if word.form in {"'s", "'d"}]
+    assert len(contractions) == 1
+    assert contractions[0].lemma == contractions[0].form
+    assert "Ambiguous=Yes" in contractions[0].grammar
+
+
+def test_mandarin_keeps_written_zero_and_extended_han_characters():
+    pytest.importorskip("jieba")
+    words = LexicalNormalizer("zh").analyze("〇 零 𠮷 𠀀 123 😀")
+    assert {word.form for word in words} == {"〇", "零", "𠮷", "𠀀"}
+
+
+@pytest.mark.parametrize(
+    ("language", "dependencies", "text", "expected"),
+    [
+        ("zh", ("jieba", "opencc"), "我喜歡學習中文。", {"我", "喜欢", "学习", "中文"}),
+        (
+            "ja",
+            ("sudachipy", "sudachidict_core"),
+            "猫が食べた。",
+            {"猫", "が", "食べる", "た"},
+        ),
+        ("vi", ("underthesea",), "Tôi là sinh viên.", {"tôi", "là", "sinh_viên"}),
+    ],
+)
+def test_native_segmenters_work_in_shared_normalization(
+    language, dependencies, text, expected
+):
+    for dependency in dependencies:
+        pytest.importorskip(dependency)
+    normalizer = LexicalNormalizer(language)
+    words = normalizer.analyze(text)
+    assert {word.form for word in words} == expected
+    assert all(word.form == word.lemma == word.root for word in words)
+    if language == "ja":
+        assert "sudachidict-core" in normalizer.profile

@@ -5,11 +5,21 @@ from .deduplicate import (
     AnalysisResult,
     DedupConfig,
     Deduplicator,
+    LemmaDedupResult,
+    dedup_lemmas,
     dedup_texts,
     export_csv,
     run_deduplication,
+    run_lemma_deduplication,
+)
+from .inventory import (
+    Inventory,
+    LexicalCoverage,
+    collect_inventory,
+    compare_inventories,
 )
 from .invert import InvertConfig, Inverter
+from .normalization import Lexeme, LexicalNormalizer
 from .prune import WordFlagResult, less_than_words, over_words, run_word_flag
 from .text import count_words, normalize_whitespace, strip_html
 from .tokenizers import (
@@ -28,6 +38,7 @@ from .vocabulary import (
     VocabularyCoverage,
     deck_vocabulary,
     export_deck_vocabulary,
+    export_lemma_coverage,
     export_missing_words,
     find_missing_words,
     frequency_vocabulary,
@@ -44,10 +55,15 @@ __all__ = [
     "DedupConfig",
     "Deduplicator",
     "DeckVocabulary",
+    "Inventory",
     "IndonesianTokenizer",
     "InvertConfig",
     "Inverter",
     "JapaneseTokenizer",
+    "LemmaDedupResult",
+    "Lexeme",
+    "LexicalCoverage",
+    "LexicalNormalizer",
     "MandarinTokenizer",
     "SpacyTokenizer",
     "Tokenizer",
@@ -57,10 +73,14 @@ __all__ = [
     "build_tokenizer",
     "build_vocabulary_tokenizer",
     "count_words",
+    "collect_inventory",
+    "compare_inventories",
+    "dedup_lemmas",
     "dedup_texts",
     "deck_vocabulary",
     "export_csv",
     "export_deck_vocabulary",
+    "export_lemma_coverage",
     "export_missing_words",
     "find_missing_words",
     "frequency_vocabulary",
@@ -70,6 +90,7 @@ __all__ = [
     "normalize_whitespace",
     "over_words",
     "run_deduplication",
+    "run_lemma_deduplication",
     "run_word_flag",
     "save_words",
     "strip_html",

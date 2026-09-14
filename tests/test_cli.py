@@ -11,6 +11,14 @@ from tests.helpers import DummyTokenizer, note
 runner = CliRunner()
 
 
+def test_report_slugs_distinguish_flag_decks():
+    from anki_insights.cli import _deck_slug
+
+    assert _deck_slug("🇮🇩") != _deck_slug("🇦🇺")
+    assert _deck_slug("test") == "test"
+    assert _deck_slug("a/b") != _deck_slug("a b")
+
+
 @pytest.mark.parametrize(
     ("command", "tag", "ids"),
     [

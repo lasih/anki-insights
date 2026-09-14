@@ -9,6 +9,7 @@ dependencies = ["requests>=2.33.1", "typer>=0.12"]
 [project.optional-dependencies]
 nlp = [
     "spacy>=3.8.13",
+    "spacy-lookups-data>=1.0.5,<2",
     "jieba>=0.42.1",
     "opencc-python-reimplemented>=0.1.6",
     "sudachipy>=0.6.10",

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any, Protocol, cast, runtime_checkable
 
@@ -18,6 +19,11 @@ class BatchTokenizer(Tokenizer, Protocol):
 
 class LanguageTokenizer(Tokenizer, Protocol):
     def count_words(self, text: str) -> int: ...
+
+
+def has_word_character(text: str) -> bool:
+    """Include the written Chinese zero, whose Unicode category is numeric."""
+    return any(char.isalpha() or char == "〇" for char in text)
 
 
 def _count_units(units: Iterable[str]) -> int:
@@ -168,7 +174,8 @@ class MandarinTokenizer:
     ) -> None:
         import jieba
 
-        self._segment = jieba.lcut
+        # Isolate dictionary changes made through jieba's process-global API.
+        self._segment = jieba.Tokenizer().lcut
         # Retain the legacy argument; the old fallback never changed the result.
 
         self._converter: Any = None
@@ -187,7 +194,13 @@ class MandarinTokenizer:
         return text
 
     def _contains_chinese(self, text: str) -> bool:
-        return bool(self._chinese_re.search(text))
+        return bool(self._chinese_re.search(text)) or any(
+            char == "〇"
+            or unicodedata.name(char, "").startswith(
+                ("CJK UNIFIED IDEOGRAPH-", "CJK COMPATIBILITY IDEOGRAPH-")
+            )
+            for char in text
+        )
 
     def tokenize(self, text: str) -> set[str]:
         return {

@@ -1,4 +1,5 @@
 from anki_insights.anki import AnkiClient
+from anki_insights.normalization import Lexeme, learning_text
 
 
 def note(note_id, front="", back=""):
@@ -14,6 +15,7 @@ class MemoryAnki(AnkiClient):
         self.notes = []
         self.queries = []
         self.tags = []
+        self.removed_tags = []
         self.created = []
         self.decks = []
         self.create_results = None
@@ -28,6 +30,10 @@ class MemoryAnki(AnkiClient):
     def add_tags(self, note_ids, tag):
         if note_ids:
             self.tags.append((note_ids, tag))
+
+    def remove_tags(self, note_ids, tags):
+        if note_ids:
+            self.removed_tags.append((note_ids, tags))
 
     def create_deck(self, name):
         self.decks.append(name)
@@ -45,3 +51,23 @@ class MemoryAnki(AnkiClient):
 class DummyTokenizer:
     def tokenize(self, text: str):
         return set(text.lower().split())
+
+
+class ExampleNormalizer:
+    profile = {"strategy": "test", "language": "id"}
+    mapping = {
+        "menjual": Lexeme("menjual", "jual", "jual", "Voice=Act"),
+        "dijual": Lexeme("dijual", "jual", "jual", "Voice=Pass"),
+        "makanan": Lexeme("makanan", "makanan", "makan"),
+        "belajar": Lexeme("belajar", "belajar", "ajar"),
+        "pelajaran": Lexeme("pelajaran", "pelajaran", "ajar"),
+    }
+
+    def analyze_many(self, texts):
+        for text in texts:
+            yield sorted(
+                {
+                    self.mapping.get(form, Lexeme(form, form, form))
+                    for form in learning_text(text).lower().split()
+                }
+            )

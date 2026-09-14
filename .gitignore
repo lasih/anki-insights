@@ -27,7 +27,11 @@ coverage.xml
 htmlcov/
 *.log
 
-# Generated Anki data (existing tracked reports remain available)
+# Local learning data; only the directory guide belongs in version control
+/data/*
+!/data/README.md
+
+# Legacy output paths (for explicit overrides in older scripts)
 /reports/
 /backup/
 /vocabulary/

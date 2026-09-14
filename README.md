@@ -28,10 +28,8 @@ lemmatization. NLP libraries load only when their tokenizer is constructed.
 ## Flag phrases by length
 
 ```bash
-anki-insights less-than-words 3 --deck "French" --language fr --dry-run
-anki-insights less-than-words 3 --deck "French" --language fr
-anki-insights over-words 12 --deck "French" --language fr
-anki-insights over-words 12 --deck "Mandarin" --language zh
+anki-insights less-than-words 5 --deck "🇮🇩" --language id
+anki-insights over-words 12 --deck "🇦🇺" --language en
 ```
 
 These add `less_than_3_words` and `over_12_words` respectively. Only the `Front` field
@@ -62,8 +60,8 @@ adding tags. All live commands accept `--anki-url`.
 ## Deduplicate
 
 ```bash
-anki-insights dedup --deck "French" --language fr
-anki-insights dedup --deck "French" --language fr --no-tag-duplicates
+anki-insights dedup --deck "🇦🇺" --language en
+anki-insights dedup --deck "🇮🇩" --language id --no-tag-duplicates
 anki-insights dedup --language en  # Small offline demo
 ```
 
@@ -72,8 +70,6 @@ its normalized front contributes at least one unseen token. Notes adding no new
 vocabulary, including empty fronts, receive `token_duplicate`. This is vocabulary
 coverage: after keeping “apple” and “banana”, “apple banana” is a duplicate.
 The back is ignored. CSV reports go to `reports/` (`--output-dir` to override).
-Reports and token caches replace their previous files only after the new contents
-have been written successfully, so a failed write preserves the previous file.
 
 `--cache-path tokens.json` retains seen vocabulary for incremental runs. Reusing a
 cache against the same deck can mark previously kept notes as duplicates because
@@ -82,7 +78,7 @@ their vocabulary is already seen. Omit it for a fresh analysis.
 ## Invert
 
 ```bash
-anki-insights invert --source-deck "French" --target-deck "French reversed"
+anki-insights invert --source-deck "🇮🇩" --target-deck "🇦🇺"
 ```
 
 Invert excludes source notes tagged `copied_source`, skips blank fronts/backs,
@@ -96,8 +92,6 @@ target IDs before tagging, so completed copies remain identifiable if a later
 request fails. A failed run may have completed earlier batches; the final summary
 is written only after the run succeeds. Use `--front-field`, `--back-field`,
 `--model-name`, `--source-tag`, `--target-tag`, or `--backup-root` as needed.
-Front and back field names must be non-empty and different. Each tagging option
-accepts one non-empty tag without whitespace.
 
 ## Python API
 
@@ -131,12 +125,7 @@ and run offline. `run_deduplication`, `Inverter`, and `run_word_flag` accept an
 optional `client=` for testing or custom connections. `AnkiClient(batch_size=500)`
 bounds note-fetch, creation, and tagging requests while preserving order.
 `AnkiClient.iter_notes(ids)` fetches notes lazily. Dedup and word-count runners
-consume this iterator with bounded fetch and tokenization batches. Dedup uses
-spaCy's pipeline in batches of at most 256 fronts, preserving note order and the
-same vocabulary decisions. Custom tokenizers can implement the optional
-`BatchTokenizer.tokenize_many(texts)` interface; ordinary `tokenize(text)`
-implementations continue to work. Batch implementations must return exactly one
-token set per input text, in order.
+consume this iterator, so fetched note bodies occupy at most one batch at a time.
 Returned IDs and dedup report rows still grow with the collection. Inversion keeps
 the source snapshot in memory, then builds and creates copies one batch at a time.
 

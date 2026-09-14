@@ -1,482 +1,433 @@
-# Command and Python API reference
+# Build your Indonesian deck around frequent words
 
-Deduplicate, invert, flag, and audit vocabulary in Anki notes from a Python API or CLI.
-Live commands require Anki running with AnkiConnect (default: `http://localhost:8765`).
+Start with the frequent words your deck already covers, remove unnecessary
+sentences, then add sentences for the missing words.
 
-## Install
+**The rule: fewer sentences, with exactly the same frequent words still covered.**
+The `frequency-dedup` command checks this before changing any tags.
+
+Follow the steps below in order. The examples use the deck **🇮🇩**, language **id**,
+and sentence field **Front**. Replace the deck name if yours is different. If your
+Indonesian sentence is in another field, add `--field "Expression"` (or its actual
+name) to every command that reads the deck.
+
+[Setup](#setup-once) · [Clean the deck](#1-prepare-your-frequency-list) ·
+[Fill the gaps](#6-add-sentences-for-the-missing-words) ·
+[Later maintenance](#7-maintain-the-deck-as-you-learn) ·
+[Other tools](#other-tools) · [Troubleshooting](#if-something-goes-wrong)
+
+## Setup once
+
+Run these commands from the project folder:
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
-```
-
-The base install supports whitespace word-count flags and inversion. For language-aware
-word counts, deduplication, and vocabulary analysis:
-
-```bash
 python -m pip install -e '.[nlp]'
-python -m spacy download en_core_web_sm
-# Optional: fr_core_news_sm or es_core_news_sm
 ```
 
-Supported languages: English (`en`), French (`fr`), Spanish (`es`), Indonesian (`id`),
-Mandarin (`zh`), Japanese (`ja`), and Vietnamese (`vi`). English, French, and Spanish
-use a blank spaCy tokenizer when their model is unavailable; install the model for
-lemmatization. NLP libraries load only when their tokenizer is constructed.
-Explicit `--normalization lemma` requires the English/French/Spanish model instead
-of falling back silently. Indonesian uses spaCy tokenization and `spacy-lookups-data`,
-included in the NLP extra, with conservative normalization rules.
+Indonesian needs no separate model download.
 
-## Flag phrases by length
+Open Anki with **AnkiConnect** installed before running commands that read or tag
+notes. The default connection is `http://localhost:8765`.
+
+Whenever you open a new terminal, return to the project folder and run:
 
 ```bash
-anki-insights less-than-words 5 --deck "🇮🇩" --language id
-anki-insights over-words 12 --deck "🇦🇺" --language en
+source .venv/bin/activate
 ```
 
-These add `less_than_5_words` and `over_12_words` respectively. Only the `Front` field
-is counted; use `--field "Expression"` if your front field has a different name.
-Comparisons are strict: a three-word front is not flagged by `less-than-words 3`.
-Thresholds must be non-negative integers.
+All paths below are relative to the project folder. Commands create output folders
+as needed. The cleanup commands tag notes; they never delete or suspend them.
 
-Use `--language` to count words with the appropriate segmenter: Jieba for Mandarin,
-Sudachi for Japanese, Underthesea for Vietnamese, and spaCy for English, French,
-Spanish, and Indonesian. For example, `你好世界你好` counts as three words with
-`--language zh`. Repetitions count individually; dedup's unique-token sets are
-never used for word counts. A segmenter is loaded once per analysis. Word counts
-use spaCy's built-in language rules and do not load a trained model.
+## 1. Prepare your frequency list
 
-Without `--language`, counting uses whitespace; unspaced text then counts as one
-word. Word units must contain a letter or number. Language tokenizers determine
-boundaries, including contractions and compounds; whitespace mode counts each
-contraction or hyphenated word once. HTML formatting, scripts, styles, images,
-sound markers, and standalone punctuation do not count. Line breaks and block
-elements separate words. An empty or missing front counts as zero.
+Put your original list here, with **one Indonesian word per line**, most frequent
+first:
 
-Length tags are additive. Rerunning is harmless, but
-editing a front does not remove an earlier tag automatically. Use Anki's browser
-query `tag:less_than_5_words` or `tag:over_12_words` to review and prune notes.
-The commands tag notes; they do not delete them. `--dry-run` reports matches without
-adding tags. All live commands accept `--anki-url`.
-
-## Deduplicate
-
-```bash
-anki-insights dedup --deck "🇦🇺" --language en
-anki-insights dedup --deck "🇮🇩" --language id --no-tag-duplicates
-anki-insights dedup --language en  # Small offline demo
+```text
+data/indonesian/sources/frequent_words.txt
 ```
 
-Dedup processes notes in the order returned by AnkiConnect. It keeps a note when
-its normalized front contributes at least one unseen token. Notes adding no new
-vocabulary, including empty fronts, receive `token_duplicate`. This is vocabulary
-coverage: after keeping “apple” and “banana”, “apple banana” is a duplicate.
-The back is ignored. CSV reports go to `data/<language>/reports/` (`--output-dir` to override).
-
-`--cache-path tokens.json` retains seen vocabulary for incremental runs. Reusing a
-cache against the same deck can mark previously kept notes as duplicates because
-their vocabulary is already seen. Omit it for a fresh analysis.
-
-### Compact decks with lemma and form review
-
-Use the same explicit normalization strategy as the coverage workflow:
+Import it:
 
 ```bash
-# Preview a report without changing Anki tags.
-anki-insights dedup --deck "🇮🇩" --language id --normalization lemma --no-tag-duplicates
-
-# Refresh the two review tags in Anki after generating the report.
-anki-insights dedup --deck "🇮🇩" --language id --normalization lemma
+anki-insights frequency-vocabulary data/indonesian/sources/frequent_words.txt --language id --normalization lemma --limit 3000
 ```
 
-Lemma dedup processes notes in AnkiConnect order and writes a separate CSV and
-normalization profile under `data/<language>/reports/`. Each report shows the note ID, sentence,
-original forms, form-to-lemma mappings, and new lemmas/forms/grammatical features.
-It classifies notes as follows:
+This creates `data/indonesian/vocabulary/id_frequent_words.txt` and its matching
+`.analysis.json` file. Keep both files. The source stays unchanged.
 
-| Status | Meaning | Anki tag |
-| --- | --- | --- |
-| `KEEP` | Adds at least one new lemma | None |
-| `REVIEW_FORM` | Lemmas already covered, but adds a form or grammatical feature | `lemma_review` |
-| `DUPLICATE` / `EMPTY` | Adds no new lemma, form, or detected grammatical feature | `lemma_duplicate` |
+`--limit 3000` keeps up to 3,000 distinct normalized entries. A shorter list stays
+shorter; for example, your existing list has 2,981 entries. The importer preserves
+list order—it does not sort by frequency counts.
 
-Start compaction with `tag:lemma_duplicate`, then inspect `tag:lemma_review` to
-decide which additional forms you need. For example, “I went home” is retained
-for form review after “I go home”; the irregular form is not classified as
-redundant. Indonesian `belajar` and `pelajaran` retain distinct lemmas despite
-their related roots. Related roots never make a note redundant.
+**Only repeat this step when you change the frequency source or rebuild the
+analysis.** If your file also contains ranks, counts, or translations, see
+[other frequency-file formats](#other-frequency-file-formats) before importing.
 
-`KEEP` and `REVIEW_FORM` notes both contribute to subsequent coverage: review notes
-are retained until you decide otherwise. The command does not delete notes.
-Vocabulary-based candidates can still teach different meanings or word order;
-this is not a semantic-equivalence test or a guaranteed minimum-size deck.
-Each tagging run refreshes only `lemma_duplicate` and `lemma_review` on the analyzed
-notes, so edited notes do not retain an outdated classification. If tagging fails,
-the completed report remains available; rerun to refresh tags. The preview option
-does not change either tag. Lemma mode requires `--deck` and does not accept token
-caches, whose vocabulary-only state cannot preserve form/grammar evidence.
-
-Without `--normalization`, dedup retains its original behavior for existing scripts.
-`--normalization surface` uses the shared surface tokenizer. Report names distinguish
-flag/emoji deck names to prevent reports for different decks overwriting one another.
-
-## Find missing frequent words
-
-Use a frequency list you choose to find vocabulary absent from your decks. The
-three commands share UTF-8 text files with one distinct normalized word per line.
-Only `deck-vocabulary` needs Anki running with AnkiConnect. These commands read
-notes without adding tags or changing cards.
+## 2. Measure your starting coverage
 
 ```bash
-# 1. Read the Indonesian deck's target-language field (Front by default).
 anki-insights deck-vocabulary --deck "🇮🇩" --language id --normalization lemma
-
-# 2. Tokenize your downloaded frequency file (supply your own path).
-anki-insights frequency-vocabulary /path/to/indonesian-frequency.txt --language id --normalization lemma
-
-# 3. Compare the saved lists and write the review list.
 anki-insights missing-words --language id --normalization lemma
 ```
 
-The explicit lemma workflow is recommended for learning-oriented coverage. Keep
-`--normalization lemma` on all three commands. Omitting it retains the original
-surface-only workflow; `--normalization surface` also selects that behavior.
+The first command reads the sentences in Anki. The second compares the saved deck
+vocabulary with your saved frequency list. Neither changes Anki.
 
-The commands write these files under `data/<language>/vocabulary/` (ignored by Git):
+The printed `coverage` tells you how much of the **word list** is represented in
+your deck. It does not measure mastery or the percentage of Indonesian speech
+you understand.
 
-The language directory uses a readable name: `indonesian`, `english`, or `mandarin`,
-for example. Aliases such as `id` and `indonesian` resolve to the same directory.
+Keep `--normalization lemma` on both commands. This lets supported forms such as
+`menjual` and `dijual` match `jual`, using the same rules as frequency cleanup.
+A related root alone does not count as a match.
 
-| File | Contents | Order |
-| --- | --- | --- |
-| `id_deck_words.txt` | All distinct tokens in the selected deck fields | Alphabetical |
-| `id_frequent_words.txt` | Distinct tokens from your frequency file | First source line containing each token |
-| `id_missing_words.txt` | Frequent forms without an exact or lemma match (includes related roots to review) | Same order as the frequent list |
-
-Lemma mode also writes `id_coverage.csv`, `id_related_words.txt`,
-`id_missing_lemmas.txt`, and an
-`.analysis.json` file beside each deck/frequency word list. The text lists retain
-normalized surface forms for inspection. The analysis files retain each form's
-lemma, root, and grammatical features, including multiple analyses when a form
-appears in different contexts. They record the normalization strategy, model/data
-versions, and checksums. Comparison rejects missing/stale analyses, different
-languages, or mismatched profiles; regenerate both inputs with matching settings.
-Surface exports invalidate their previous lemma analyses.
-Refreshing either inventory also removes its language's derived coverage and
-missing-word reports. Rerun `missing-words` after each refresh. Switching to a
-surface comparison removes the previous lemma reports, so they cannot be mistaken
-for results of the new comparison. Failed parsing leaves previous outputs intact;
-a write failure may leave reports absent or incomplete, in which case rerun.
-
-The coverage CSV explains each frequency entry using four statuses:
-
-| Status | Meaning | Counts as covered? |
-| --- | --- | --- |
-| `exact` | Same normalized form occurs in the deck | Yes |
-| `lemma` | A deck form has the same lemma | Yes |
-| `related` | Only a shared root was found | No; review the related forms |
-| `missing` | No matching form, lemma, or root was found | No |
-
-Each row includes the matching deck forms. The related list is a subset of the
-missing list, not additional missing words. Coverage uses distinct frequency
-**forms** as the denominator, so exact and lemma counts are directly comparable;
-several frequency forms sharing a lemma can each be covered.
-
-Use `id_missing_lemmas.txt` as the compact list for planning new sentences: each
-uncovered lemma appears once, in order of its first missing frequency form.
-The original missing forms and coverage CSV remain available for choosing useful
-examples. Different derived lemmas remain separate even when their roots match.
-
-`missing-words` prints deck/frequency vocabulary sizes, covered/missing counts,
-and the percentage of distinct frequent tokens found in the deck. An empty
-frequency list reports `coverage=n/a`. Review the missing words, write sentences
-containing them, add those notes in Anki, then rerun steps 1 and 3. Rerun step 2
-when you change your frequency source or its parsing options. Each command
-replaces its own output after successful processing; inventories are snapshots,
-so words removed from the deck disappear on the next export.
-
-Use `--language en` for English and `--language zh` for Mandarin; their filenames
-start with `en_` and `zh_`. All currently supported languages work, and aliases
-such as `indonesian` and `mandarin` use the same canonical filenames. Use
-`--output-dir PATH` on all three commands to keep another set of inventories.
-
-The deck export includes every note returned by the deck search, including new,
-suspended, and buried cards, and subdecks. It reads only `Front`; use
-`--field Expression` or `--field Back` when that holds your target-language text.
-Missing fields produce an error to prevent misleading coverage results; empty
-fields count toward `empty` in the summary. Repeat `--deck` to combine multiple
-decks in one language inventory (overlapping notes count once):
+## 3. Preview the cleanup
 
 ```bash
-anki-insights deck-vocabulary --language en --normalization lemma --deck "English" --deck "English extra"
+anki-insights frequency-dedup --deck "🇮🇩" --language id --dry-run
 ```
 
-Include every desired deck on each export: separate exports for the same language
-and output directory replace one another.
+**This writes a report without changing Anki tags.** It selects sentences that
+cover frequent words, then removes sentences made unnecessary by other keepers.
+New words outside the frequency list cannot justify keeping a sentence.
 
-### Frequency file formats
+Look for these parts of the output:
 
-By default the importer tokenizes each complete line, so use a file containing
-only target-language words or text. Blank lines and lines beginning with `#` between
-records are ignored, as is a UTF-8 BOM. Use `--word-column` to exclude translations, counts,
-or other metadata; columns are **1-based** and split on whitespace by default.
-There is no automatic language detection or dictionary-based spelling check.
+| Output | Meaning |
+| --- | --- |
+| `kept` | Sentences to keep |
+| `matched` | Sentences proposed for removal |
+| `covered_before` / `covered_after` | Covered frequency entries before and after the proposed cleanup |
+| `frequent_words` | Total entries in your imported frequency list |
+| `coverage_verified=true` | The same entries remain covered—not just the same count |
+
+The command compares the original and retained vocabulary against the **full
+frequency list**. If any covered entry disappears, it stops before writing the
+report or changing tags and names the lost entries.
+
+For example, the verified saved snapshot went from **1,966 to 695 sentences**,
+while retaining **1,256 of 2,981 entries (42.1%)**. Your current results may differ.
+
+### Read the report
+
+Open this CSV in a spreadsheet:
+
+```text
+data/indonesian/reports/frequency_selection.csv
+```
+
+| Column | What to look for |
+| --- | --- |
+| `text` | The sentence |
+| `status` | `KEEP`, `FREQUENCY_DUPLICATE`, or `NO_FREQUENCY_FOUND` |
+| `matched_frequent_words` | All frequency entries matched by this sentence |
+| `new_frequent_words` | Coverage this keeper adds beyond earlier final keepers |
+| `essential_frequent_words` | Entries no other final keeper covers |
+
+Both non-`KEEP` statuses are removal candidates. Each final keeper has at least
+one essential entry; removing it would lose coverage. This does not guarantee the
+smallest possible deck or that the chosen sentences are the best examples.
+
+**A covered word need not appear in the essential column.** For example,
+`televisi` appears in two keepers, so neither is its only example. Use
+`matched_frequent_words` to find every sentence covering it.
+
+### What happens to Indonesian particles?
+
+Words such as `di`, `yang`, `ini`, and `kok` do not drive the initial selection.
+But their only remaining examples are kept if needed to preserve full coverage.
+Ignored never means “allowed to disappear” in this command.
+
+Usually, leave the defaults alone. Add `--ignore-word WORD` to deprioritize another
+entry, or `--no-default-ignores` to give all entries equal initial priority.
+Neither option disables the full-coverage check.
+
+## 4. Tag and review the removal candidates
+
+Once you have reviewed the preview, run:
 
 ```bash
-# Lines such as: 1 saya 987654
-anki-insights frequency-vocabulary frequency.txt --language id --normalization lemma --word-column 2
-
-# Tab-separated rank, word, count, translation, with one header line
-anki-insights frequency-vocabulary frequency.tsv --language id --normalization lemma \
-  --word-column 2 --delimiter tab --skip-lines 1
-
-# CSV word,count rows (quoted and multiline cells supported)
-anki-insights frequency-vocabulary frequency.csv --language en --normalization lemma \
-  --word-column 1 --delimiter comma
-
-# Audit only the first 3,000 distinct tokens from the saved frequency list
-anki-insights missing-words --language id --normalization lemma --limit 3000
+anki-insights frequency-dedup --deck "🇮🇩" --language id
 ```
 
-The input must already be ordered from most to least frequent: counts are not
-used to sort it. Tokens first encountered on the same line are sorted
-alphabetically, so use one word entry per line to preserve precise priority.
-`frequency-vocabulary --limit N` optionally limits the saved list itself.
-Limits count distinct normalized tokens, which can differ from source entries
-when one entry splits into several words. Use UTF-8 files; convert other encodings
-before import. Malformed quoted rows and rows missing the selected column fail
-with the starting line number and preserve the previous inventory. Limits stop
-processing after the requested distinct words; remaining rows are not parsed.
+This recalculates the selection, checks coverage again, and tags the removal
+candidates as **`frequency_duplicate`**. It also clears that tag from current
+keepers, so rerunning refreshes the selection.
 
-### What counts as coverage
+In Anki's browser, search:
 
-Both sources use the same cleanup, Unicode/case/apostrophe normalization, and
-language tokenizer. HTML, script/style content, sound/image markers, cloze labels
-and hints (including nested clozes), punctuation-only tokens, and digit-only numbers
-are excluded. Media elements separate adjacent words. Common
-function words and written number words such as `one`, `two`, `dua`, and `tiga`
-are retained. Words are matched as whole tokens, so `art` is not covered by `cart`.
-
-In **surface mode**, English, Indonesian, French, and Spanish use spaCy's blank
-language rules, independent of installed trained models. `dog` and `dogs` remain
-separate. In **lemma mode**, English/French/Spanish use their trained spaCy
-lemmatizers on full sentences, preserving context until normalization. Both
-dedup and coverage use the same `LexicalNormalizer`. No stopword or number-word
-filter is applied. Dedup token caches must not be used as vocabulary inventories.
-Unicode composition and apostrophe variants are normalized before the model sees
-the text, so `don't` and `don’t` receive the same analysis. Ambiguous English
-contractions `'d` and `'s` retain their contracted keys with `Ambiguous=Yes` in the
-analysis: they do not establish coverage of `would`, `have`, or `be` by themselves.
-
-Indonesian lemma mode normalizes lookup-supported active/passive forms and
-dictionary-validated clitics: `menjual`/`dijual` → `jual`, and `sepatuku`/`sepatumu`
-→ `sepatu`. It preserves derivational suffixes and forms such as `belajar`,
-`pelajaran`, and `makanan` as distinct lemmas; the broad spaCy lookup supplies
-their related roots for review. Selected lexicalized `-nya` forms are preserved.
-Lexicalized or ambiguous forms such as `mengapa`, `menurut`, and `menarik` also
-remain distinct; their roots are review hints. Question-particle stripping needs
-whole-word lookup evidence, an explicit hyphen, or a recognized grammatical host,
-so `Paskah` is not reduced to `pas`. Unknown or unrecognized forms remain unchanged.
-Active/passive pairs retain derivational suffixes: `mencintai` and `dicintai`
-share the key `cintai` and the review root `cinta`. Passive recognition requires a
-dictionary-supported voice pair; a known remainder alone is insufficient.
-These conservative rules are heuristics, not a complete morphological or meaning analysis. Inspect surprising
-matches in the CSV; a shared root alone does not establish vocabulary coverage.
-
-Mandarin uses Jieba and, when OpenCC is installed, converts traditional characters
-to simplified characters before segmentation. Japanese retains the existing
-Sudachi dictionary forms; Vietnamese retains Underthesea's compound tokens.
-Regenerate both inventories after changing tokenizer libraries, dictionaries,
-or OpenCC availability.
-Each Mandarin tokenizer uses its own Jieba dictionary, so process-global custom
-words in another script do not change the analysis. Written `〇` and extended Han
-characters are retained alongside ordinary Chinese characters.
-
-This measures presence in the selected text, not mastery, every meaning of a
-word, or complete language coverage. Segmenters can split a standalone frequency
-entry differently from the same characters in a sentence, especially in Mandarin.
-Review unexpected gaps and choose a frequency source suited to your goals.
-In particular, English homographs can receive the wrong lemma even in a sentence
-(for example `axes` can refer to tools or coordinate axes), and Jieba can join
-short words differently in different sentences. Lemma matches are automated
-evidence, not a guarantee of matching meaning. The percentage weights each
-distinct frequency entry equally; it is not the percentage of running speech you
-understand. Use `--limit 100` or `--limit 500` to prioritize the highest-ranked gaps
-in a separate `--output-dir` if you want to retain the full report too.
-
-The same operations are available offline through the Python API:
-
-```python
-from anki_insights import (
-    build_vocabulary_tokenizer,
-    deck_vocabulary,
-    frequency_vocabulary,
-    find_missing_words,
-    save_words,
-)
-
-tokenizer = build_vocabulary_tokenizer("id")
-notes = [{"noteId": 1, "fields": {"Front": {"value": "Saya makan nasi."}}}]
-deck = deck_vocabulary(notes, tokenizer)
-frequent = frequency_vocabulary(["saya", "makan", "minum"], tokenizer)
-result = find_missing_words(deck.words, frequent)
-assert result.missing_words == ["minum"]
-save_words(result.missing_words, "data/indonesian/vocabulary/id_missing_words.txt")
+```text
+deck:"🇮🇩" tag:frequency_duplicate
 ```
 
-`export_deck_vocabulary(..., client=...)` runs the live export;
-`import_frequency_vocabulary(...)` and `export_missing_words(...)` are the file
-workflow adapters. Each accepts `output_dir=`. Deck note bodies and spaCy inputs
-are processed in bounded batches; only the note IDs and distinct vocabulary grow
-with collection size.
+Review those notes. To start with a smaller deck while keeping the originals,
+move their cards to a separate deck such as **Indonesian archive**. Keep the
+archive **outside 🇮🇩 and its subdecks**. You can delete the archived notes later
+if you choose.
 
-For the lemma workflow, pass `normalization="lemma"` to the deck/frequency
-exporters, then call `export_lemma_coverage(...)`. This final comparison is offline
-and does not load NLP libraries. The pure APIs `collect_inventory(...)`,
-`compare_inventories(...)`, and `dedup_lemmas(...)` accept a shared
-`LexicalNormalizer("id")` or another supported language.
+Tags belong to notes. If a note creates multiple cards, make sure all its cards
+leave the working deck when you archive it. Anki's card count can differ from the
+command's note count.
 
-## Invert
+**Do not combine old tags into this cleanup search.** `token_duplicate`,
+`lemma_duplicate`, and `no_frequency_found` come from different analyses.
+Use the freshly generated `frequency_duplicate` selection for this workflow.
+
+## 5. Check coverage after your changes in Anki
+
+Refresh the saved vocabulary and missing-word report:
+
+```bash
+anki-insights deck-vocabulary --deck "🇮🇩" --language id --normalization lemma
+anki-insights missing-words --language id --normalization lemma
+```
+
+The total covered entries (`exact` + `lemma`) should match `covered_before` from
+the cleanup run. The percentage should match step 2 if the frequency list and
+selected deck were unchanged apart from cleanup.
+
+The automatic check proves the proposed selection preserves the same words.
+This refresh checks the deck you actually left in Anki. If coverage dropped,
+restore the archived notes and check which notes you moved before continuing.
+
+**Suspending cards does not remove them from these analyses.** Deck exports include
+new, suspended, and buried cards, plus subdecks. Archive outside the selected deck
+to measure only your smaller working deck.
+
+## 6. Add sentences for the missing words
+
+Start with:
+
+```text
+data/indonesian/vocabulary/id_missing_lemmas.txt
+```
+
+This groups missing forms by lemma, giving you a compact list of targets in
+frequency order. Work through a manageable batch at a time. Choose a clear,
+natural sentence for each target, then add it to your working deck in Anki.
+The project finds the gaps; it does not generate these sentences automatically.
+
+Use these files when a target needs a closer look:
+
+| File in `data/indonesian/vocabulary/` | Purpose |
+| --- | --- |
+| `id_missing_words.txt` | All missing frequency entries, including related forms to review |
+| `id_coverage.csv` | Every frequency entry and the evidence for its match |
+| `id_frequent_words.txt` | Your complete imported target list |
+| `id_deck_words.txt` | Words found in the last deck export |
+
+In `id_coverage.csv`, **`exact` and `lemma` count as covered**.
+`related` and `missing` still need attention. Related words are already included
+in the missing-word file; do not count them twice.
+
+After adding each batch, run:
+
+```bash
+anki-insights deck-vocabulary --deck "🇮🇩" --language id --normalization lemma
+anki-insights missing-words --language id --normalization lemma
+```
+
+The missing list should shrink. Keep refreshing both commands: `missing-words`
+reads saved files, not the live deck. Do not reimport the frequency list unless
+you changed it.
+
+If you want to compact the expanded deck again, repeat steps 3–5. Otherwise, keep
+studying and adding useful examples. Coverage means a matching form appears in
+the deck; it does not mean you know every meaning or can recall the word.
+
+## 7. Maintain the deck as you learn
+
+Use **frequency-dedup** when you want the compact frequency-list foundation.
+Use **regular dedup** later to review repetition across all vocabulary, including
+words outside the frequency list.
+
+Preview regular lemma dedup:
+
+```bash
+anki-insights dedup --deck "🇮🇩" --language id --normalization lemma --no-tag-duplicates
+```
+
+Open the CSV in `data/indonesian/reports/`. To apply its review tags:
+
+```bash
+anki-insights dedup --deck "🇮🇩" --language id --normalization lemma
+```
+
+| Anki tag | Meaning |
+| --- | --- |
+| `lemma_duplicate` | Adds no new lemma, form, or detected grammatical feature |
+| `lemma_review` | Adds a form or grammatical feature worth reviewing |
+
+These tags are refreshed on each tagging run. Review candidates for useful
+meanings and contexts before removing them. Regular dedup does not run the
+frequency-selection regression check. Repeat step 5 after changing the deck.
+
+Regular dedup may keep far more sentences: an uncommon new word can justify
+keeping one. Frequency cleanup only retains sentences needed for your target list.
+Both compare vocabulary, not whether whole sentences have identical meanings.
+
+## Other tools
+
+### Flag sentences with no frequent-word match
+
+```bash
+anki-insights no-frequency-found --deck "🇮🇩" --language id --dry-run
+```
+
+Remove `--dry-run` to add `no_frequency_found` tags. This checks sentences
+independently, so repeated frequent words can keep many sentences unflagged.
+It uses default dedup tokenization, not the lemma coverage workflow above.
+Ignored words cannot count as matches, and this command has no full-coverage
+regression check. **It is not needed for the cleanup steps above.**
+
+### Flag short or long sentences
+
+```bash
+anki-insights less-than-words 5 --deck "🇮🇩" --language id --dry-run
+anki-insights over-words 12 --deck "🇮🇩" --language id --dry-run
+```
+
+Remove `--dry-run` to add `less_than_5_words` or `over_12_words`. Thresholds are
+strict: exactly five words do not match `less-than-words 5`. Repeated words count
+individually. These and `no_frequency_found` tags are additive; editing a sentence
+does not automatically clear an old tag.
+
+### Copy a deck with front and back swapped
 
 ```bash
 anki-insights invert --source-deck "🇮🇩" --target-deck "🇦🇺"
 ```
 
-Invert excludes source notes tagged `copied_source`, skips blank fronts/backs,
-and creates copies with the fields swapped, preserving HTML. It tags successfully
-copied sources `copied_source` and their new notes `copied_inverted`; failed
-creations leave their sources untagged. Originals are unchanged apart from tags.
-A timestamped `data/shared/backups/` directory contains `snapshot.json`, `created.jsonl`, and
-`run_summary.json`. Snapshots are saved before creating notes. Each completed
-batch is tagged before the next batch is created. The journal records source and
-target IDs before tagging, so completed copies remain identifiable if a later
-request fails. A failed run may have completed earlier batches; the final summary
-is written only after the run succeeds. Use `--front-field`, `--back-field`,
-`--model-name`, `--source-tag`, `--target-tag`, or `--backup-root` as needed.
+This **creates notes** in the target deck using the `Basic` note type by default.
+It tags copied sources `copied_source` and copies `copied_inverted`. It skips
+already copied sources and blank fronts/backs. Backups and a progress journal go
+to `data/shared/backups/`. There is no dry-run option for this command.
+Use `--front-field`, `--back-field`, or `--model-name` if your notes differ.
 
-## Python API
+## Other frequency-file formats
 
-```python
-from anki_insights import less_than_words, over_words, run_word_flag
+Choose the command matching your source. Use only the word column, so counts and
+translations do not become vocabulary targets. Columns are numbered starting at 1.
 
-notes = [{"noteId": 1, "fields": {"Front": {"value": "Bonjour le monde"}}}]
-assert less_than_words(notes, 4) == [1]
-assert over_words(notes, 3) == []
+For lines like `1 saya 987654`:
 
-mandarin = [{"noteId": 2, "fields": {"Front": {"value": "你好世界你好"}}}]
-assert over_words(mandarin, 2, language="zh") == [2]
-
-# Live tagging, or dry_run=True to preview:
-result = run_word_flag("French", 12, "over", language="fr", dry_run=True)
-print(result.tag, result.note_ids, result.total)
+```bash
+anki-insights frequency-vocabulary frequency.txt --language id --normalization lemma --word-column 2 --limit 3000
 ```
 
-```python
-from anki_insights import dedup_texts, SpacyTokenizer
+For tab-separated rank, word, count, with a header:
 
-result = dedup_texts(
-    ["Bonjour le monde", "Bonjour monde"],
-    tokenizer=SpacyTokenizer("fr_core_news_sm"),
+```bash
+anki-insights frequency-vocabulary frequency.tsv --language id --normalization lemma --word-column 2 --delimiter tab --skip-lines 1 --limit 3000
+```
+
+For comma-separated word, count, without a header:
+
+```bash
+anki-insights frequency-vocabulary frequency.csv --language id --normalization lemma --word-column 1 --delimiter comma --limit 3000
+```
+
+Use UTF-8 text. Blank lines and comment lines starting with `#` are ignored.
+The source must already be in frequency order. Import from the original source,
+not the generated `id_frequent_words.txt` in the vocabulary folder.
+
+## Other languages, decks, and folders
+
+| Language | `--language` | Folder under `data/` |
+| --- | --- | --- |
+| Indonesian | `id` | `indonesian` |
+| English | `en` | `english` |
+| Mandarin | `zh` | `mandarin` |
+| French | `fr` | `french` |
+| Spanish | `es` | `spanish` |
+| Japanese | `ja` | `japanese` |
+| Vietnamese | `vi` | `vietnamese` |
+
+English, French, and Spanish lemma workflows need their respective model:
+
+```bash
+python -m spacy download en_core_web_sm
+python -m spacy download fr_core_news_sm
+python -m spacy download es_core_news_sm
+```
+
+Install only the models for languages you use. Other languages use the dependencies
+installed during setup. Matching is automated; inspect surprising matches in the
+coverage CSV, particularly ambiguous meanings or word segmentation.
+
+To measure several decks together, repeat `--deck` on the export:
+
+```bash
+anki-insights deck-vocabulary --deck "Indonesian" --deck "Indonesian extra" --language id --normalization lemma
+```
+
+Include all desired decks in that one command. Separate exports to the same
+folder overwrite each other. `frequency-dedup` accepts one deck, including its
+subdecks; compare it with an export of that same deck for consistent results.
+
+Useful path options:
+
+| Option | What it changes |
+| --- | --- |
+| `--output-dir PATH` on vocabulary commands | Folder containing the saved word lists; use the same folder for import, export, and comparison |
+| `--output-dir PATH` on `frequency-dedup` | Folder to read the frequency inventory from |
+| `--report-path PATH.csv` on `frequency-dedup` | Where to write the selection report |
+| `--output-dir PATH` on regular `dedup` | Where to write its reports |
+| `--anki-url URL` | AnkiConnect address for commands that connect to Anki |
+
+Reports are replaced on reruns. Copy a report elsewhere if you want to keep it.
+Give frequency selection a different `--report-path` for each deck when comparing
+several decks. Refreshing a vocabulary inventory clears its old derived coverage
+and missing-word reports; rerun `missing-words` to recreate them.
+
+## If something goes wrong
+
+| Problem | What to do |
+| --- | --- |
+| `anki-insights` is not found | Activate `.venv` from the project folder. Run the setup install if needed. |
+| Cannot connect to Anki | Open Anki and check that AnkiConnect is installed and enabled. |
+| Missing sentence field | Use `--field` with the field containing Indonesian, consistently across commands. |
+| Missing frequency file or lemma analysis | Repeat step 1, then steps 2–3. Keep the generated `.analysis.json` files. |
+| Stale analysis or different normalization profiles | Regenerate the frequency and deck inventories with `--normalization lemma`, then compare again. Do this after NLP dependency updates too. |
+| A coverage-regression error | No new report or tags were written. Keep your notes; inspect the named lost entries. |
+| Tags only partly applied after a connection failure | Reconnect and rerun the tagging command to refresh the selection. |
+| Coverage did not change after editing Anki | Run both commands in step 5; `missing-words` alone reads the old export. |
+| Archived words still count | Keep the archive outside the selected deck and its subdecks. Suspension alone does not exclude notes. |
+
+For all options, append `--help` to a command:
+
+```bash
+anki-insights --help
+anki-insights frequency-dedup --help
+```
+
+## Python, if you prefer it
+
+The same operations are available without the CLI:
+
+```python
+from anki_insights import (
+    export_deck_vocabulary,
+    export_lemma_coverage,
+    run_frequency_selection,
 )
-print(result.keep_ids, result.duplicate_ids)  # One-based IDs for plain text
+
+preview = run_frequency_selection("🇮🇩", "id", dry_run=True)
+print(preview.keep_ids, preview.redundant_ids)
+assert preview.covered_words_before == preview.covered_words
+
+export_deck_vocabulary("🇮🇩", "id", normalization="lemma")
+coverage = export_lemma_coverage("id")
+print(coverage.coverage_percent, coverage.missing_words)
 ```
 
-`Deduplicator.analyze`, `less_than_words`, and `over_words` accept note iterables
-and run offline. `run_deduplication`, `Inverter`, and `run_word_flag` accept an
-optional `client=` for testing or custom connections. `AnkiClient(batch_size=500)`
-bounds note-fetch, creation, and tagging requests while preserving order.
-`AnkiClient.iter_notes(ids)` fetches notes lazily. Dedup and word-count runners
-consume this iterator, so fetched note bodies occupy at most one batch at a time.
-Returned IDs and dedup report rows still grow with the collection. Inversion keeps
-the source snapshot in memory, then builds and creates copies one batch at a time.
-
-## Flag sentences without frequent vocabulary
-
-```bash
-anki-insights no-frequency-found --deck "🇮🇩" --language id --dry-run
-anki-insights no-frequency-found --deck "🇮🇩" --language id
-```
-
-Reads `data/indonesian/vocabulary/id_frequent_words.txt` (or the respective
-language's inventory). Use `--output-dir` for another inventory folder and
-`--field` for the sentence field. Each sentence is checked independently against
-all frequency entries: zero eligible token matches adds `no_frequency_found`.
-One matching word is sufficient to retain a sentence, even if another sentence
-already contains that word. Tokenization and HTML cleanup match default `dedup`,
-including its language-specific segmentation and normalization; frequency entries
-are processed with the same tokenizer. This is the default dedup behavior, not
-its optional `--normalization surface` or `lemma` modes.
-
-For Indonesian, the default ignored words are:
-`ke ya ini itu yang dan di untuk dari dengan pada dalam oleh atau serta tetapi
-tapi karena sebagai bahwa pun lah kah dong sih deh kok nih tuh`.
-This small list excludes connectors and particles while retaining pronouns,
-negation, auxiliaries and content words as learning targets. Extend it with
-repeated `--ignore-word WORD` options, or disable it with `--no-default-ignores`.
-Other languages have no default ignores. Ignored words cannot count as matches;
-if every frequency entry is ignored, every sentence is selected.
-
-Empty sentences are selected. Missing sentence fields and empty/unusable frequency
-files raise errors before any tags are added. Tags are additive, like the word
-count filters: reruns do not remove earlier tags. `--dry-run` reports the match
-count without tagging. Neither mode deletes or suspends notes.
-
-```python
-from anki_insights import build_tokenizer, no_frequency_found, run_frequency_flag
-
-ids = no_frequency_found(notes, ["di", "makan"], build_tokenizer("id"), language="id")
-result = run_frequency_flag("🇮🇩", "id", dry_run=True)
-print(result.note_ids, result.total)
-```
-
-## Keep a subset preserving frequent-word coverage
-
-`no-frequency-found` only detects sentences with zero matches. To also flag
-sentences whose frequent vocabulary is already represented by retained sentences:
-
-```bash
-anki-insights frequency-dedup --deck "🇮🇩" --language id --dry-run
-anki-insights frequency-dedup --deck "🇮🇩" --language id
-```
-
-This uses the same exact/lemma matching as `missing-words --normalization lemma`,
-including the saved frequency inventory's normalization evidence. A missing or
-incompatible `.analysis.json` requires regenerating the frequency inventory with
-`frequency-vocabulary ... --normalization lemma`.
-
-In note order, first select sentences introducing at least one uncovered
-non-ignored frequency entry. Restore representatives for any remaining covered
-entries, including ignored particles. Then remove selected sentences whose
-entries are all covered by other keepers. Every final keeper is necessary:
-removing it would lose at least one covered frequency entry. Flag the rest as
-`frequency_duplicate`, including sentences with zero matches. Words outside the
-frequency list do not justify keeping a sentence. This is not a globally minimum
-sentence set. Related roots alone never count as matches.
-
-Indonesian ignores control initial selection priority, not the regression check.
-An ignored word's only example is retained when required to preserve full-file
-coverage. Use `--no-default-ignores` to give all entries equal initial priority,
-or repeat `--ignore-word WORD` to deprioritize additional entries. Coverage is
-measured over the selected deck and field; it may differ from inventories exported
-from multiple decks or older snapshots.
-
-Both runs write `data/<language>/reports/frequency_selection.csv`, showing each
-sentence's status, matching entries, newly covered entries, and essential entries
-that no other retained sentence covers. Override it with
-`--report-path`. `--output-dir` selects the frequency inventory folder. The CLI
-prints full-file covered entry counts before and after selection, and
-`coverage_verified=true` on success. Before any report or tag changes, the
-operation rebuilds inventories from the original and retained sentence evidence
-and checks them using the same `compare_inventories` operation as the vocabulary
-workflow. The sets of covered entries must be identical, not merely their counts.
-Any lost entry (including ignored words) aborts the operation and is named in the
-error. Both comparisons use the same frequency inventory and normalization profile.
-Dry runs do not change Anki. Live runs refresh `frequency_duplicate` on the selected
-deck's notes so retained notes lose stale selection tags. Other tags, including
-`no_frequency_found`, are untouched. No notes are deleted or suspended.
-
-Python APIs: `select_frequency_sentences(notes, frequent_inventory, normalizer)`
-for offline analysis and `run_frequency_selection(deck, language, dry_run=True)`
-for the report and Anki adapter. Both return kept/redundant IDs, covered entries
-and per-note decisions.
+For offline sentence selection, use
+`select_frequency_sentences(notes, frequent_inventory, normalizer)`.
+Other public helpers include `dedup_texts`, `dedup_lemmas`, `less_than_words`,
+`over_words`, `import_frequency_vocabulary`, and `export_missing_words` (surface
+comparison). Live adapters accept `client=` for a custom Anki connection.
+See [the public API](../src/anki_insights/__init__.py),
+[architecture](architecture.md), and [data folders](../data/README.md) for details.

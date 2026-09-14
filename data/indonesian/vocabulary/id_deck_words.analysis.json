@@ -1,0 +1,10519 @@
+{
+  "schema": 1,
+  "profile": {
+    "strategy": "conservative-lemma-v3",
+    "language": "id",
+    "spacy": "3.8.16",
+    "lookups": "1.0.5",
+    "lookup_sha256": "a48ba9ba090cfed5a0cc7543ca8af41de7e14c170ebf50defc0b634920bc0a34"
+  },
+  "words_sha256": "53b72e769ba251d39ceffa43026a1b4164c0ef48da75ed75130095cd9a8e6c0a",
+  "lexemes": [
+    {
+      "form": "acak",
+      "lemma": "acak",
+      "root": "acak",
+      "grammar": ""
+    },
+    {
+      "form": "acara",
+      "lemma": "acara",
+      "root": "acara",
+      "grammar": ""
+    },
+    {
+      "form": "ada",
+      "lemma": "ada",
+      "root": "ada",
+      "grammar": ""
+    },
+    {
+      "form": "adalah",
+      "lemma": "adalah",
+      "root": "adalah",
+      "grammar": ""
+    },
+    {
+      "form": "adanya",
+      "lemma": "ada",
+      "root": "ada",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "adik",
+      "lemma": "adik",
+      "root": "adik",
+      "grammar": ""
+    },
+    {
+      "form": "agak",
+      "lemma": "agak",
+      "root": "agak",
+      "grammar": ""
+    },
+    {
+      "form": "agar",
+      "lemma": "agar",
+      "root": "agar",
+      "grammar": ""
+    },
+    {
+      "form": "ahli",
+      "lemma": "ahli",
+      "root": "ahli",
+      "grammar": ""
+    },
+    {
+      "form": "aids",
+      "lemma": "aids",
+      "root": "aids",
+      "grammar": ""
+    },
+    {
+      "form": "air",
+      "lemma": "air",
+      "root": "air",
+      "grammar": ""
+    },
+    {
+      "form": "akal",
+      "lemma": "akal",
+      "root": "akal",
+      "grammar": ""
+    },
+    {
+      "form": "akan",
+      "lemma": "akan",
+      "root": "akan",
+      "grammar": ""
+    },
+    {
+      "form": "akhir",
+      "lemma": "akhir",
+      "root": "akhir",
+      "grammar": ""
+    },
+    {
+      "form": "akhir-akhir",
+      "lemma": "akhir-akhir",
+      "root": "akhir-akhir",
+      "grammar": ""
+    },
+    {
+      "form": "akibat",
+      "lemma": "akibat",
+      "root": "akibat",
+      "grammar": ""
+    },
+    {
+      "form": "akses",
+      "lemma": "akses",
+      "root": "akses",
+      "grammar": ""
+    },
+    {
+      "form": "aktor",
+      "lemma": "aktor",
+      "root": "aktor",
+      "grammar": ""
+    },
+    {
+      "form": "aku",
+      "lemma": "aku",
+      "root": "aku",
+      "grammar": ""
+    },
+    {
+      "form": "akun",
+      "lemma": "akun",
+      "root": "akun",
+      "grammar": ""
+    },
+    {
+      "form": "akurat",
+      "lemma": "akurat",
+      "root": "akurat",
+      "grammar": ""
+    },
+    {
+      "form": "alam",
+      "lemma": "alam",
+      "root": "alam",
+      "grammar": ""
+    },
+    {
+      "form": "alamat",
+      "lemma": "alamat",
+      "root": "alamat",
+      "grammar": ""
+    },
+    {
+      "form": "alami",
+      "lemma": "alami",
+      "root": "alami",
+      "grammar": ""
+    },
+    {
+      "form": "alasan",
+      "lemma": "alasan",
+      "root": "alas",
+      "grammar": ""
+    },
+    {
+      "form": "alat",
+      "lemma": "alat",
+      "root": "alat",
+      "grammar": ""
+    },
+    {
+      "form": "alatnya",
+      "lemma": "alat",
+      "root": "alat",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "album",
+      "lemma": "album",
+      "root": "album",
+      "grammar": ""
+    },
+    {
+      "form": "alergi",
+      "lemma": "alergi",
+      "root": "alergi",
+      "grammar": ""
+    },
+    {
+      "form": "aljabar",
+      "lemma": "aljabar",
+      "root": "aljabar",
+      "grammar": ""
+    },
+    {
+      "form": "alkitab",
+      "lemma": "alkitab",
+      "root": "alkitab",
+      "grammar": ""
+    },
+    {
+      "form": "alkohol",
+      "lemma": "alkohol",
+      "root": "alkohol",
+      "grammar": ""
+    },
+    {
+      "form": "aluminium",
+      "lemma": "aluminium",
+      "root": "aluminium",
+      "grammar": ""
+    },
+    {
+      "form": "alunan",
+      "lemma": "alunan",
+      "root": "alun",
+      "grammar": ""
+    },
+    {
+      "form": "aman",
+      "lemma": "aman",
+      "root": "aman",
+      "grammar": ""
+    },
+    {
+      "form": "ambulans",
+      "lemma": "ambulans",
+      "root": "ambulans",
+      "grammar": ""
+    },
+    {
+      "form": "amerika",
+      "lemma": "amerika",
+      "root": "amerika",
+      "grammar": ""
+    },
+    {
+      "form": "amplopnya",
+      "lemma": "amplop",
+      "root": "amplop",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "an",
+      "lemma": "an",
+      "root": "an",
+      "grammar": ""
+    },
+    {
+      "form": "anak",
+      "lemma": "anak",
+      "root": "anak",
+      "grammar": ""
+    },
+    {
+      "form": "anak-anak",
+      "lemma": "anak-anak",
+      "root": "anak",
+      "grammar": ""
+    },
+    {
+      "form": "anakmu",
+      "lemma": "anak",
+      "root": "anak",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "anda",
+      "lemma": "anda",
+      "root": "anda",
+      "grammar": ""
+    },
+    {
+      "form": "andai",
+      "lemma": "andai",
+      "root": "andai",
+      "grammar": ""
+    },
+    {
+      "form": "aneh",
+      "lemma": "aneh",
+      "root": "aneh",
+      "grammar": ""
+    },
+    {
+      "form": "anggota",
+      "lemma": "anggota",
+      "root": "anggota",
+      "grammar": ""
+    },
+    {
+      "form": "anggur",
+      "lemma": "anggur",
+      "root": "anggur",
+      "grammar": ""
+    },
+    {
+      "form": "angin",
+      "lemma": "angin",
+      "root": "angin",
+      "grammar": ""
+    },
+    {
+      "form": "anginnya",
+      "lemma": "angin",
+      "root": "angin",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "angkanya",
+      "lemma": "angka",
+      "root": "angka",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "anjing",
+      "lemma": "anjing",
+      "root": "anjing",
+      "grammar": ""
+    },
+    {
+      "form": "antara",
+      "lemma": "antara",
+      "root": "antara",
+      "grammar": ""
+    },
+    {
+      "form": "apa",
+      "lemma": "apa",
+      "root": "apa",
+      "grammar": ""
+    },
+    {
+      "form": "apa-apa",
+      "lemma": "apa-apa",
+      "root": "apa",
+      "grammar": ""
+    },
+    {
+      "form": "apaan",
+      "lemma": "apaan",
+      "root": "apa",
+      "grammar": ""
+    },
+    {
+      "form": "apakah",
+      "lemma": "apa",
+      "root": "apa",
+      "grammar": "Clitic=kah"
+    },
+    {
+      "form": "apalagi",
+      "lemma": "apalagi",
+      "root": "apalagi",
+      "grammar": ""
+    },
+    {
+      "form": "apanya",
+      "lemma": "apa",
+      "root": "apa",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "apartemen",
+      "lemma": "apartemen",
+      "root": "apartemen",
+      "grammar": ""
+    },
+    {
+      "form": "apel",
+      "lemma": "apel",
+      "root": "apel",
+      "grammar": ""
+    },
+    {
+      "form": "api",
+      "lemma": "api",
+      "root": "api",
+      "grammar": ""
+    },
+    {
+      "form": "aplikasi",
+      "lemma": "aplikasi",
+      "root": "aplikasi",
+      "grammar": ""
+    },
+    {
+      "form": "apotek",
+      "lemma": "apotek",
+      "root": "apotek",
+      "grammar": ""
+    },
+    {
+      "form": "aprikot",
+      "lemma": "aprikot",
+      "root": "aprikot",
+      "grammar": ""
+    },
+    {
+      "form": "arah",
+      "lemma": "arah",
+      "root": "arah",
+      "grammar": ""
+    },
+    {
+      "form": "area",
+      "lemma": "area",
+      "root": "area",
+      "grammar": ""
+    },
+    {
+      "form": "artikel",
+      "lemma": "artikel",
+      "root": "artikel",
+      "grammar": ""
+    },
+    {
+      "form": "artinya",
+      "lemma": "arti",
+      "root": "arti",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "arus",
+      "lemma": "arus",
+      "root": "arus",
+      "grammar": ""
+    },
+    {
+      "form": "asalnya",
+      "lemma": "asal",
+      "root": "asal",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "asam",
+      "lemma": "asam",
+      "root": "asam",
+      "grammar": ""
+    },
+    {
+      "form": "asap",
+      "lemma": "asap",
+      "root": "asap",
+      "grammar": ""
+    },
+    {
+      "form": "asing",
+      "lemma": "asing",
+      "root": "asing",
+      "grammar": ""
+    },
+    {
+      "form": "astrofisika",
+      "lemma": "astrofisika",
+      "root": "astrofisika",
+      "grammar": ""
+    },
+    {
+      "form": "astronomi",
+      "lemma": "astronomi",
+      "root": "astronomi",
+      "grammar": ""
+    },
+    {
+      "form": "asuransi",
+      "lemma": "asuransi",
+      "root": "asuransi",
+      "grammar": ""
+    },
+    {
+      "form": "asyik",
+      "lemma": "asyik",
+      "root": "asyik",
+      "grammar": ""
+    },
+    {
+      "form": "atas",
+      "lemma": "atas",
+      "root": "atas",
+      "grammar": ""
+    },
+    {
+      "form": "atau",
+      "lemma": "atau",
+      "root": "atau",
+      "grammar": ""
+    },
+    {
+      "form": "atlantik",
+      "lemma": "atlantik",
+      "root": "atlantik",
+      "grammar": ""
+    },
+    {
+      "form": "aula",
+      "lemma": "aula",
+      "root": "aula",
+      "grammar": ""
+    },
+    {
+      "form": "awal",
+      "lemma": "awal",
+      "root": "awal",
+      "grammar": ""
+    },
+    {
+      "form": "awan",
+      "lemma": "awan",
+      "root": "awan",
+      "grammar": ""
+    },
+    {
+      "form": "awas",
+      "lemma": "awas",
+      "root": "awas",
+      "grammar": ""
+    },
+    {
+      "form": "ayahku",
+      "lemma": "ayah",
+      "root": "ayah",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "ayam",
+      "lemma": "ayam",
+      "root": "ayam",
+      "grammar": ""
+    },
+    {
+      "form": "ayo",
+      "lemma": "ayo",
+      "root": "ayo",
+      "grammar": ""
+    },
+    {
+      "form": "bab",
+      "lemma": "bab",
+      "root": "bab",
+      "grammar": ""
+    },
+    {
+      "form": "babi",
+      "lemma": "babi",
+      "root": "babi",
+      "grammar": ""
+    },
+    {
+      "form": "baca",
+      "lemma": "baca",
+      "root": "baca",
+      "grammar": ""
+    },
+    {
+      "form": "badai",
+      "lemma": "badai",
+      "root": "badai",
+      "grammar": ""
+    },
+    {
+      "form": "badan",
+      "lemma": "badan",
+      "root": "badan",
+      "grammar": ""
+    },
+    {
+      "form": "bagaimana",
+      "lemma": "bagaimana",
+      "root": "bagaimana",
+      "grammar": ""
+    },
+    {
+      "form": "bagian",
+      "lemma": "bagian",
+      "root": "bagi",
+      "grammar": ""
+    },
+    {
+      "form": "bagiku",
+      "lemma": "bagi",
+      "root": "bagi",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "bagus",
+      "lemma": "bagus",
+      "root": "bagus",
+      "grammar": ""
+    },
+    {
+      "form": "bahagia",
+      "lemma": "bahagia",
+      "root": "bahagia",
+      "grammar": ""
+    },
+    {
+      "form": "bahasa",
+      "lemma": "bahasa",
+      "root": "bahasa",
+      "grammar": ""
+    },
+    {
+      "form": "bahkan",
+      "lemma": "bahkan",
+      "root": "bahkan",
+      "grammar": ""
+    },
+    {
+      "form": "bahwa",
+      "lemma": "bahwa",
+      "root": "bahwa",
+      "grammar": ""
+    },
+    {
+      "form": "baik",
+      "lemma": "baik",
+      "root": "baik",
+      "grammar": ""
+    },
+    {
+      "form": "baja",
+      "lemma": "baja",
+      "root": "baja",
+      "grammar": ""
+    },
+    {
+      "form": "baju",
+      "lemma": "baju",
+      "root": "baju",
+      "grammar": ""
+    },
+    {
+      "form": "bakat",
+      "lemma": "bakat",
+      "root": "bakat",
+      "grammar": ""
+    },
+    {
+      "form": "balai",
+      "lemma": "balai",
+      "root": "balai",
+      "grammar": ""
+    },
+    {
+      "form": "balik",
+      "lemma": "balik",
+      "root": "balik",
+      "grammar": ""
+    },
+    {
+      "form": "ban",
+      "lemma": "ban",
+      "root": "ban",
+      "grammar": ""
+    },
+    {
+      "form": "band",
+      "lemma": "band",
+      "root": "band",
+      "grammar": ""
+    },
+    {
+      "form": "banget",
+      "lemma": "banget",
+      "root": "banget",
+      "grammar": ""
+    },
+    {
+      "form": "bangga",
+      "lemma": "bangga",
+      "root": "bangga",
+      "grammar": ""
+    },
+    {
+      "form": "bangku",
+      "lemma": "bangku",
+      "root": "bangku",
+      "grammar": ""
+    },
+    {
+      "form": "bangun",
+      "lemma": "bangun",
+      "root": "bangun",
+      "grammar": ""
+    },
+    {
+      "form": "bangunannya",
+      "lemma": "bangunan",
+      "root": "bangun",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "banknya",
+      "lemma": "bank",
+      "root": "bank",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "bantal",
+      "lemma": "bantal",
+      "root": "bantal",
+      "grammar": ""
+    },
+    {
+      "form": "bantu",
+      "lemma": "bantu",
+      "root": "bantu",
+      "grammar": ""
+    },
+    {
+      "form": "banyak",
+      "lemma": "banyak",
+      "root": "banyak",
+      "grammar": ""
+    },
+    {
+      "form": "barang",
+      "lemma": "barang",
+      "root": "barang",
+      "grammar": ""
+    },
+    {
+      "form": "barangmu",
+      "lemma": "barangmu",
+      "root": "barangmu",
+      "grammar": ""
+    },
+    {
+      "form": "barat",
+      "lemma": "barat",
+      "root": "barat",
+      "grammar": ""
+    },
+    {
+      "form": "baru",
+      "lemma": "baru",
+      "root": "baru",
+      "grammar": ""
+    },
+    {
+      "form": "barunya",
+      "lemma": "baru",
+      "root": "baru",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "batal",
+      "lemma": "batal",
+      "root": "batal",
+      "grammar": ""
+    },
+    {
+      "form": "batangnya",
+      "lemma": "batang",
+      "root": "batang",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "batu",
+      "lemma": "batu",
+      "root": "batu",
+      "grammar": ""
+    },
+    {
+      "form": "bau",
+      "lemma": "bau",
+      "root": "bau",
+      "grammar": ""
+    },
+    {
+      "form": "bauksit",
+      "lemma": "bauksit",
+      "root": "bauk",
+      "grammar": ""
+    },
+    {
+      "form": "bawa",
+      "lemma": "bawa",
+      "root": "bawa",
+      "grammar": ""
+    },
+    {
+      "form": "bawah",
+      "lemma": "bawah",
+      "root": "bawah",
+      "grammar": ""
+    },
+    {
+      "form": "bawakan",
+      "lemma": "bawakan",
+      "root": "bawakan",
+      "grammar": ""
+    },
+    {
+      "form": "bawalah",
+      "lemma": "bawa",
+      "root": "bawa",
+      "grammar": "Clitic=lah"
+    },
+    {
+      "form": "bawang",
+      "lemma": "bawang",
+      "root": "bawang",
+      "grammar": ""
+    },
+    {
+      "form": "bayar",
+      "lemma": "bayar",
+      "root": "bayar",
+      "grammar": ""
+    },
+    {
+      "form": "bayi",
+      "lemma": "bayi",
+      "root": "bayi",
+      "grammar": ""
+    },
+    {
+      "form": "bayinya",
+      "lemma": "bayi",
+      "root": "bayi",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "bebas",
+      "lemma": "bebas",
+      "root": "bebas",
+      "grammar": ""
+    },
+    {
+      "form": "beberapa",
+      "lemma": "beberapa",
+      "root": "beberapa",
+      "grammar": ""
+    },
+    {
+      "form": "begini",
+      "lemma": "begini",
+      "root": "begini",
+      "grammar": ""
+    },
+    {
+      "form": "begitu",
+      "lemma": "begitu",
+      "root": "begitu",
+      "grammar": ""
+    },
+    {
+      "form": "bekas",
+      "lemma": "bekas",
+      "root": "bekas",
+      "grammar": ""
+    },
+    {
+      "form": "bekerja",
+      "lemma": "bekerja",
+      "root": "kerja",
+      "grammar": ""
+    },
+    {
+      "form": "belajar",
+      "lemma": "belajar",
+      "root": "ajar",
+      "grammar": ""
+    },
+    {
+      "form": "belajarlah",
+      "lemma": "belajar",
+      "root": "ajar",
+      "grammar": "Clitic=lah"
+    },
+    {
+      "form": "belakang",
+      "lemma": "belakang",
+      "root": "belakang",
+      "grammar": ""
+    },
+    {
+      "form": "belakangan",
+      "lemma": "belakangan",
+      "root": "belakang",
+      "grammar": ""
+    },
+    {
+      "form": "belalai",
+      "lemma": "belalai",
+      "root": "belalai",
+      "grammar": ""
+    },
+    {
+      "form": "belanja",
+      "lemma": "belanja",
+      "root": "belanja",
+      "grammar": ""
+    },
+    {
+      "form": "belas",
+      "lemma": "belas",
+      "root": "belas",
+      "grammar": ""
+    },
+    {
+      "form": "belerang",
+      "lemma": "belerang",
+      "root": "belerang",
+      "grammar": ""
+    },
+    {
+      "form": "beli",
+      "lemma": "beli",
+      "root": "beli",
+      "grammar": ""
+    },
+    {
+      "form": "beliau",
+      "lemma": "beliau",
+      "root": "beliau",
+      "grammar": ""
+    },
+    {
+      "form": "belok",
+      "lemma": "belok",
+      "root": "belok",
+      "grammar": ""
+    },
+    {
+      "form": "belum",
+      "lemma": "belum",
+      "root": "belum",
+      "grammar": ""
+    },
+    {
+      "form": "benar",
+      "lemma": "benar",
+      "root": "benar",
+      "grammar": ""
+    },
+    {
+      "form": "benar-benar",
+      "lemma": "benar-benar",
+      "root": "benar",
+      "grammar": ""
+    },
+    {
+      "form": "bencana",
+      "lemma": "bencana",
+      "root": "bencana",
+      "grammar": ""
+    },
+    {
+      "form": "benci",
+      "lemma": "benci",
+      "root": "benci",
+      "grammar": ""
+    },
+    {
+      "form": "bendera",
+      "lemma": "bendera",
+      "root": "bendera",
+      "grammar": ""
+    },
+    {
+      "form": "benih",
+      "lemma": "benih",
+      "root": "benih",
+      "grammar": ""
+    },
+    {
+      "form": "bensin",
+      "lemma": "bensin",
+      "root": "bensin",
+      "grammar": ""
+    },
+    {
+      "form": "benua",
+      "lemma": "benua",
+      "root": "benua",
+      "grammar": ""
+    },
+    {
+      "form": "berada",
+      "lemma": "berada",
+      "root": "ada",
+      "grammar": ""
+    },
+    {
+      "form": "berangkat",
+      "lemma": "berangkat",
+      "root": "berangkat",
+      "grammar": ""
+    },
+    {
+      "form": "berani",
+      "lemma": "berani",
+      "root": "berani",
+      "grammar": ""
+    },
+    {
+      "form": "berapa",
+      "lemma": "berapa",
+      "root": "berapa",
+      "grammar": ""
+    },
+    {
+      "form": "beras",
+      "lemma": "beras",
+      "root": "beras",
+      "grammar": ""
+    },
+    {
+      "form": "berasal",
+      "lemma": "berasal",
+      "root": "asal",
+      "grammar": ""
+    },
+    {
+      "form": "berat",
+      "lemma": "berat",
+      "root": "berat",
+      "grammar": ""
+    },
+    {
+      "form": "berbahaya",
+      "lemma": "berbahaya",
+      "root": "bahaya",
+      "grammar": ""
+    },
+    {
+      "form": "berbatasan",
+      "lemma": "berbatasan",
+      "root": "batas",
+      "grammar": ""
+    },
+    {
+      "form": "berbau",
+      "lemma": "berbau",
+      "root": "bau",
+      "grammar": ""
+    },
+    {
+      "form": "berbincang-bincang",
+      "lemma": "berbincang-bincang",
+      "root": "bincang",
+      "grammar": ""
+    },
+    {
+      "form": "berbohong",
+      "lemma": "berbohong",
+      "root": "bohong",
+      "grammar": ""
+    },
+    {
+      "form": "berbuat",
+      "lemma": "berbuat",
+      "root": "buat",
+      "grammar": ""
+    },
+    {
+      "form": "bercerai",
+      "lemma": "bercerai",
+      "root": "cerai",
+      "grammar": ""
+    },
+    {
+      "form": "berdiri",
+      "lemma": "berdiri",
+      "root": "diri",
+      "grammar": ""
+    },
+    {
+      "form": "berdua",
+      "lemma": "berdua",
+      "root": "dua",
+      "grammar": ""
+    },
+    {
+      "form": "berembus",
+      "lemma": "berembus",
+      "root": "embus",
+      "grammar": ""
+    },
+    {
+      "form": "berenang",
+      "lemma": "berenang",
+      "root": "renang",
+      "grammar": ""
+    },
+    {
+      "form": "beres",
+      "lemma": "beres",
+      "root": "beres",
+      "grammar": ""
+    },
+    {
+      "form": "berguguran",
+      "lemma": "berguguran",
+      "root": "gugur",
+      "grammar": ""
+    },
+    {
+      "form": "berguna",
+      "lemma": "berguna",
+      "root": "guna",
+      "grammar": ""
+    },
+    {
+      "form": "berharap",
+      "lemma": "berharap",
+      "root": "harap",
+      "grammar": ""
+    },
+    {
+      "form": "berhasil",
+      "lemma": "berhasil",
+      "root": "hasil",
+      "grammar": ""
+    },
+    {
+      "form": "berhati-hatilah",
+      "lemma": "berhati-hati",
+      "root": "hati",
+      "grammar": "Clitic=lah"
+    },
+    {
+      "form": "beri",
+      "lemma": "beri",
+      "root": "beri",
+      "grammar": ""
+    },
+    {
+      "form": "beriklim",
+      "lemma": "beriklim",
+      "root": "iklim",
+      "grammar": ""
+    },
+    {
+      "form": "berikutnya",
+      "lemma": "berikutnya",
+      "root": "ikut",
+      "grammar": ""
+    },
+    {
+      "form": "berisik",
+      "lemma": "berisik",
+      "root": "berisik",
+      "grammar": ""
+    },
+    {
+      "form": "berita",
+      "lemma": "berita",
+      "root": "berita",
+      "grammar": ""
+    },
+    {
+      "form": "berjaga-jaga",
+      "lemma": "berjaga-jaga",
+      "root": "jaga",
+      "grammar": ""
+    },
+    {
+      "form": "berjalan",
+      "lemma": "berjalan",
+      "root": "jalan",
+      "grammar": ""
+    },
+    {
+      "form": "berkasnya",
+      "lemma": "berkas",
+      "root": "berkas",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "berkat",
+      "lemma": "berkat",
+      "root": "berkat",
+      "grammar": ""
+    },
+    {
+      "form": "berkenan",
+      "lemma": "berkenan",
+      "root": "kenan",
+      "grammar": ""
+    },
+    {
+      "form": "berkerumun",
+      "lemma": "berkerumun",
+      "root": "kerumun",
+      "grammar": ""
+    },
+    {
+      "form": "berkulit",
+      "lemma": "berkulit",
+      "root": "kulit",
+      "grammar": ""
+    },
+    {
+      "form": "berlari",
+      "lemma": "berlari",
+      "root": "lari",
+      "grammar": ""
+    },
+    {
+      "form": "berlumuran",
+      "lemma": "berlumuran",
+      "root": "lumur",
+      "grammar": ""
+    },
+    {
+      "form": "bermain",
+      "lemma": "bermain",
+      "root": "main",
+      "grammar": ""
+    },
+    {
+      "form": "bernama",
+      "lemma": "bernama",
+      "root": "nama",
+      "grammar": ""
+    },
+    {
+      "form": "berpikir",
+      "lemma": "berpikir",
+      "root": "pikir",
+      "grammar": ""
+    },
+    {
+      "form": "bersalah",
+      "lemma": "bersalah",
+      "root": "salah",
+      "grammar": ""
+    },
+    {
+      "form": "bersamaku",
+      "lemma": "bersama",
+      "root": "sama",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "bersandar",
+      "lemma": "bersandar",
+      "root": "sandar",
+      "grammar": ""
+    },
+    {
+      "form": "bersatu",
+      "lemma": "bersatu",
+      "root": "satu",
+      "grammar": ""
+    },
+    {
+      "form": "bersekolah",
+      "lemma": "bersekolah",
+      "root": "sekolah",
+      "grammar": ""
+    },
+    {
+      "form": "bersembunyi",
+      "lemma": "bersembunyi",
+      "root": "sembunyi",
+      "grammar": ""
+    },
+    {
+      "form": "bersepeda",
+      "lemma": "bersepeda",
+      "root": "sepeda",
+      "grammar": ""
+    },
+    {
+      "form": "bersih",
+      "lemma": "bersih",
+      "root": "bersih",
+      "grammar": ""
+    },
+    {
+      "form": "bertahan",
+      "lemma": "bertahan",
+      "root": "tahan",
+      "grammar": ""
+    },
+    {
+      "form": "bertambah",
+      "lemma": "bertambah",
+      "root": "tambah",
+      "grammar": ""
+    },
+    {
+      "form": "bertemu",
+      "lemma": "bertemu",
+      "root": "temu",
+      "grammar": ""
+    },
+    {
+      "form": "bertiup",
+      "lemma": "bertiup",
+      "root": "tiup",
+      "grammar": ""
+    },
+    {
+      "form": "beruang",
+      "lemma": "beruang",
+      "root": "uang",
+      "grammar": ""
+    },
+    {
+      "form": "berupa",
+      "lemma": "berupa",
+      "root": "rupa",
+      "grammar": ""
+    },
+    {
+      "form": "berusaha",
+      "lemma": "berusaha",
+      "root": "usaha",
+      "grammar": ""
+    },
+    {
+      "form": "berwarna",
+      "lemma": "berwarna",
+      "root": "warna",
+      "grammar": ""
+    },
+    {
+      "form": "besar",
+      "lemma": "besar",
+      "root": "besar",
+      "grammar": ""
+    },
+    {
+      "form": "besi",
+      "lemma": "besi",
+      "root": "besi",
+      "grammar": ""
+    },
+    {
+      "form": "besok",
+      "lemma": "besok",
+      "root": "besok",
+      "grammar": ""
+    },
+    {
+      "form": "betapa",
+      "lemma": "betapa",
+      "root": "betapa",
+      "grammar": ""
+    },
+    {
+      "form": "betina",
+      "lemma": "betina",
+      "root": "betina",
+      "grammar": ""
+    },
+    {
+      "form": "biar",
+      "lemma": "biar",
+      "root": "biar",
+      "grammar": ""
+    },
+    {
+      "form": "biarkan",
+      "lemma": "biarkan",
+      "root": "biarkan",
+      "grammar": ""
+    },
+    {
+      "form": "biasa",
+      "lemma": "biasa",
+      "root": "biasa",
+      "grammar": ""
+    },
+    {
+      "form": "biasanya",
+      "lemma": "biasanya",
+      "root": "biasa",
+      "grammar": ""
+    },
+    {
+      "form": "biaya",
+      "lemma": "biaya",
+      "root": "biaya",
+      "grammar": ""
+    },
+    {
+      "form": "bibi",
+      "lemma": "bibi",
+      "root": "bibi",
+      "grammar": ""
+    },
+    {
+      "form": "bicara",
+      "lemma": "bicara",
+      "root": "bicara",
+      "grammar": ""
+    },
+    {
+      "form": "bidang",
+      "lemma": "bidang",
+      "root": "bidang",
+      "grammar": ""
+    },
+    {
+      "form": "bila",
+      "lemma": "bila",
+      "root": "bila",
+      "grammar": ""
+    },
+    {
+      "form": "bilang",
+      "lemma": "bilang",
+      "root": "bilang",
+      "grammar": ""
+    },
+    {
+      "form": "bima",
+      "lemma": "bima",
+      "root": "bima",
+      "grammar": ""
+    },
+    {
+      "form": "binatang",
+      "lemma": "binatang",
+      "root": "binatang",
+      "grammar": ""
+    },
+    {
+      "form": "bingung",
+      "lemma": "bingung",
+      "root": "bingung",
+      "grammar": ""
+    },
+    {
+      "form": "bintang",
+      "lemma": "bintang",
+      "root": "bintang",
+      "grammar": ""
+    },
+    {
+      "form": "bioskop",
+      "lemma": "bioskop",
+      "root": "bioskop",
+      "grammar": ""
+    },
+    {
+      "form": "bir",
+      "lemma": "bir",
+      "root": "bir",
+      "grammar": ""
+    },
+    {
+      "form": "biru",
+      "lemma": "biru",
+      "root": "biru",
+      "grammar": ""
+    },
+    {
+      "form": "bisa",
+      "lemma": "bisa",
+      "root": "bisa",
+      "grammar": ""
+    },
+    {
+      "form": "bisakah",
+      "lemma": "bisa",
+      "root": "bisa",
+      "grammar": "Clitic=kah"
+    },
+    {
+      "form": "bisnis",
+      "lemma": "bisnis",
+      "root": "bisnis",
+      "grammar": ""
+    },
+    {
+      "form": "bisu",
+      "lemma": "bisu",
+      "root": "bisu",
+      "grammar": ""
+    },
+    {
+      "form": "blog",
+      "lemma": "blog",
+      "root": "blog",
+      "grammar": ""
+    },
+    {
+      "form": "blok",
+      "lemma": "blok",
+      "root": "blok",
+      "grammar": ""
+    },
+    {
+      "form": "bocor",
+      "lemma": "bocor",
+      "root": "bocor",
+      "grammar": ""
+    },
+    {
+      "form": "bodoh",
+      "lemma": "bodoh",
+      "root": "bodoh",
+      "grammar": ""
+    },
+    {
+      "form": "bola",
+      "lemma": "bola",
+      "root": "bola",
+      "grammar": ""
+    },
+    {
+      "form": "boleh",
+      "lemma": "boleh",
+      "root": "boleh",
+      "grammar": ""
+    },
+    {
+      "form": "bolehkah",
+      "lemma": "boleh",
+      "root": "boleh",
+      "grammar": "Clitic=kah"
+    },
+    {
+      "form": "bom",
+      "lemma": "bom",
+      "root": "bom",
+      "grammar": ""
+    },
+    {
+      "form": "bombai",
+      "lemma": "bombai",
+      "root": "bombai",
+      "grammar": ""
+    },
+    {
+      "form": "boneka",
+      "lemma": "boneka",
+      "root": "boneka",
+      "grammar": ""
+    },
+    {
+      "form": "bonus",
+      "lemma": "bonus",
+      "root": "bonus",
+      "grammar": ""
+    },
+    {
+      "form": "bos",
+      "lemma": "bos",
+      "root": "bos",
+      "grammar": ""
+    },
+    {
+      "form": "bosan",
+      "lemma": "bosan",
+      "root": "bosan",
+      "grammar": ""
+    },
+    {
+      "form": "boston",
+      "lemma": "boston",
+      "root": "boston",
+      "grammar": ""
+    },
+    {
+      "form": "botol",
+      "lemma": "botol",
+      "root": "botol",
+      "grammar": ""
+    },
+    {
+      "form": "brad",
+      "lemma": "brad",
+      "root": "brad",
+      "grammar": ""
+    },
+    {
+      "form": "buah",
+      "lemma": "buah",
+      "root": "buah",
+      "grammar": ""
+    },
+    {
+      "form": "budaya",
+      "lemma": "budaya",
+      "root": "budaya",
+      "grammar": ""
+    },
+    {
+      "form": "buka",
+      "lemma": "buka",
+      "root": "buka",
+      "grammar": ""
+    },
+    {
+      "form": "bukan",
+      "lemma": "bukan",
+      "root": "bukan",
+      "grammar": ""
+    },
+    {
+      "form": "bukannya",
+      "lemma": "bukan",
+      "root": "bukan",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "bukit",
+      "lemma": "bukit",
+      "root": "bukit",
+      "grammar": ""
+    },
+    {
+      "form": "buku",
+      "lemma": "buku",
+      "root": "buku",
+      "grammar": ""
+    },
+    {
+      "form": "bukumu",
+      "lemma": "buku",
+      "root": "buku",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "bulan",
+      "lemma": "bulan",
+      "root": "bulan",
+      "grammar": ""
+    },
+    {
+      "form": "bulat",
+      "lemma": "bulat",
+      "root": "bulat",
+      "grammar": ""
+    },
+    {
+      "form": "bulu",
+      "lemma": "bulu",
+      "root": "bulu",
+      "grammar": ""
+    },
+    {
+      "form": "bumi",
+      "lemma": "bumi",
+      "root": "bumi",
+      "grammar": ""
+    },
+    {
+      "form": "bunga",
+      "lemma": "bunga",
+      "root": "bunga",
+      "grammar": ""
+    },
+    {
+      "form": "bunyi",
+      "lemma": "bunyi",
+      "root": "bunyi",
+      "grammar": ""
+    },
+    {
+      "form": "buruk",
+      "lemma": "buruk",
+      "root": "buruk",
+      "grammar": ""
+    },
+    {
+      "form": "burung",
+      "lemma": "burung",
+      "root": "burung",
+      "grammar": ""
+    },
+    {
+      "form": "bus",
+      "lemma": "bus",
+      "root": "bus",
+      "grammar": ""
+    },
+    {
+      "form": "busnya",
+      "lemma": "busnya",
+      "root": "busnya",
+      "grammar": ""
+    },
+    {
+      "form": "buta",
+      "lemma": "buta",
+      "root": "buta",
+      "grammar": ""
+    },
+    {
+      "form": "butir",
+      "lemma": "butir",
+      "root": "butir",
+      "grammar": ""
+    },
+    {
+      "form": "butuh",
+      "lemma": "butuh",
+      "root": "butuh",
+      "grammar": ""
+    },
+    {
+      "form": "cabang",
+      "lemma": "cabang",
+      "root": "cabang",
+      "grammar": ""
+    },
+    {
+      "form": "cabut",
+      "lemma": "cabut",
+      "root": "cabut",
+      "grammar": ""
+    },
+    {
+      "form": "cahaya",
+      "lemma": "cahaya",
+      "root": "cahaya",
+      "grammar": ""
+    },
+    {
+      "form": "calon",
+      "lemma": "calon",
+      "root": "calon",
+      "grammar": ""
+    },
+    {
+      "form": "cambridge",
+      "lemma": "cambridge",
+      "root": "cambridge",
+      "grammar": ""
+    },
+    {
+      "form": "cangkir",
+      "lemma": "cangkir",
+      "root": "cangkir",
+      "grammar": ""
+    },
+    {
+      "form": "cangkirnya",
+      "lemma": "cangkirnya",
+      "root": "cangkirnya",
+      "grammar": ""
+    },
+    {
+      "form": "cantik",
+      "lemma": "cantik",
+      "root": "cantik",
+      "grammar": ""
+    },
+    {
+      "form": "cara",
+      "lemma": "cara",
+      "root": "cara",
+      "grammar": ""
+    },
+    {
+      "form": "catur",
+      "lemma": "catur",
+      "root": "catur",
+      "grammar": ""
+    },
+    {
+      "form": "cedera",
+      "lemma": "cedera",
+      "root": "cedera",
+      "grammar": ""
+    },
+    {
+      "form": "cek",
+      "lemma": "cek",
+      "root": "cek",
+      "grammar": ""
+    },
+    {
+      "form": "celananya",
+      "lemma": "celana",
+      "root": "celana",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "cepat",
+      "lemma": "cepat",
+      "root": "cepat",
+      "grammar": ""
+    },
+    {
+      "form": "cerah",
+      "lemma": "cerah",
+      "root": "cerah",
+      "grammar": ""
+    },
+    {
+      "form": "cerdas",
+      "lemma": "cerdas",
+      "root": "cerdas",
+      "grammar": ""
+    },
+    {
+      "form": "cerdik",
+      "lemma": "cerdik",
+      "root": "cerdik",
+      "grammar": ""
+    },
+    {
+      "form": "ceri",
+      "lemma": "ceri",
+      "root": "ceri",
+      "grammar": ""
+    },
+    {
+      "form": "ceria",
+      "lemma": "ceria",
+      "root": "ceria",
+      "grammar": ""
+    },
+    {
+      "form": "cerita",
+      "lemma": "cerita",
+      "root": "cerita",
+      "grammar": ""
+    },
+    {
+      "form": "cermat",
+      "lemma": "cermat",
+      "root": "cermat",
+      "grammar": ""
+    },
+    {
+      "form": "cina",
+      "lemma": "cina",
+      "root": "cina",
+      "grammar": ""
+    },
+    {
+      "form": "cincin",
+      "lemma": "cincin",
+      "root": "cincin",
+      "grammar": ""
+    },
+    {
+      "form": "cinta",
+      "lemma": "cinta",
+      "root": "cinta",
+      "grammar": ""
+    },
+    {
+      "form": "cintaku",
+      "lemma": "cinta",
+      "root": "cinta",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "cipta",
+      "lemma": "cipta",
+      "root": "cipta",
+      "grammar": ""
+    },
+    {
+      "form": "coba",
+      "lemma": "coba",
+      "root": "coba",
+      "grammar": ""
+    },
+    {
+      "form": "cocok",
+      "lemma": "cocok",
+      "root": "cocok",
+      "grammar": ""
+    },
+    {
+      "form": "cokelat",
+      "lemma": "cokelat",
+      "root": "cokelat",
+      "grammar": ""
+    },
+    {
+      "form": "contoh",
+      "lemma": "contoh",
+      "root": "contoh",
+      "grammar": ""
+    },
+    {
+      "form": "cowok",
+      "lemma": "cowok",
+      "root": "cowok",
+      "grammar": ""
+    },
+    {
+      "form": "cuaca",
+      "lemma": "cuaca",
+      "root": "cuaca",
+      "grammar": ""
+    },
+    {
+      "form": "cucu",
+      "lemma": "cucu",
+      "root": "cucu",
+      "grammar": ""
+    },
+    {
+      "form": "cukup",
+      "lemma": "cukup",
+      "root": "cukup",
+      "grammar": ""
+    },
+    {
+      "form": "cuma",
+      "lemma": "cuma",
+      "root": "cuma",
+      "grammar": ""
+    },
+    {
+      "form": "curiga",
+      "lemma": "curiga",
+      "root": "curiga",
+      "grammar": ""
+    },
+    {
+      "form": "cuti",
+      "lemma": "cuti",
+      "root": "cuti",
+      "grammar": ""
+    },
+    {
+      "form": "da",
+      "lemma": "da",
+      "root": "da",
+      "grammar": ""
+    },
+    {
+      "form": "daerah",
+      "lemma": "daerah",
+      "root": "daerah",
+      "grammar": ""
+    },
+    {
+      "form": "daftar",
+      "lemma": "daftar",
+      "root": "daftar",
+      "grammar": ""
+    },
+    {
+      "form": "daging",
+      "lemma": "daging",
+      "root": "daging",
+      "grammar": ""
+    },
+    {
+      "form": "dahulu",
+      "lemma": "dahulu",
+      "root": "dahulu",
+      "grammar": ""
+    },
+    {
+      "form": "dalam",
+      "lemma": "dalam",
+      "root": "dalam",
+      "grammar": ""
+    },
+    {
+      "form": "damai",
+      "lemma": "damai",
+      "root": "damai",
+      "grammar": ""
+    },
+    {
+      "form": "dan",
+      "lemma": "dan",
+      "root": "dan",
+      "grammar": ""
+    },
+    {
+      "form": "danau",
+      "lemma": "danau",
+      "root": "danau",
+      "grammar": ""
+    },
+    {
+      "form": "dapat",
+      "lemma": "dapat",
+      "root": "dapat",
+      "grammar": ""
+    },
+    {
+      "form": "dapatkah",
+      "lemma": "dapat",
+      "root": "dapat",
+      "grammar": "Clitic=kah"
+    },
+    {
+      "form": "dapur",
+      "lemma": "dapur",
+      "root": "dapur",
+      "grammar": ""
+    },
+    {
+      "form": "darah",
+      "lemma": "darah",
+      "root": "darah",
+      "grammar": ""
+    },
+    {
+      "form": "dari",
+      "lemma": "dari",
+      "root": "dari",
+      "grammar": ""
+    },
+    {
+      "form": "daripada",
+      "lemma": "daripada",
+      "root": "daripada",
+      "grammar": ""
+    },
+    {
+      "form": "dasi",
+      "lemma": "dasi",
+      "root": "dasi",
+      "grammar": ""
+    },
+    {
+      "form": "datang",
+      "lemma": "datang",
+      "root": "datang",
+      "grammar": ""
+    },
+    {
+      "form": "datanya",
+      "lemma": "data",
+      "root": "data",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "datar",
+      "lemma": "datar",
+      "root": "datar",
+      "grammar": ""
+    },
+    {
+      "form": "daunnya",
+      "lemma": "daun",
+      "root": "daun",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "daya",
+      "lemma": "daya",
+      "root": "daya",
+      "grammar": ""
+    },
+    {
+      "form": "debu",
+      "lemma": "debu",
+      "root": "debu",
+      "grammar": ""
+    },
+    {
+      "form": "dekat",
+      "lemma": "dekat",
+      "root": "dekat",
+      "grammar": ""
+    },
+    {
+      "form": "delapan",
+      "lemma": "delapan",
+      "root": "delapan",
+      "grammar": ""
+    },
+    {
+      "form": "demi",
+      "lemma": "demi",
+      "root": "demi",
+      "grammar": ""
+    },
+    {
+      "form": "demokrasi",
+      "lemma": "demokrasi",
+      "root": "demokrasi",
+      "grammar": ""
+    },
+    {
+      "form": "dengan",
+      "lemma": "dengan",
+      "root": "dengan",
+      "grammar": ""
+    },
+    {
+      "form": "denganmu",
+      "lemma": "denganmu",
+      "root": "denganmu",
+      "grammar": ""
+    },
+    {
+      "form": "depan",
+      "lemma": "depan",
+      "root": "depan",
+      "grammar": ""
+    },
+    {
+      "form": "departemen",
+      "lemma": "departemen",
+      "root": "departemen",
+      "grammar": ""
+    },
+    {
+      "form": "derajat",
+      "lemma": "derajat",
+      "root": "derajat",
+      "grammar": ""
+    },
+    {
+      "form": "deras",
+      "lemma": "deras",
+      "root": "deras",
+      "grammar": ""
+    },
+    {
+      "form": "desa",
+      "lemma": "desa",
+      "root": "desa",
+      "grammar": ""
+    },
+    {
+      "form": "detik",
+      "lemma": "detik",
+      "root": "detik",
+      "grammar": ""
+    },
+    {
+      "form": "di",
+      "lemma": "di",
+      "root": "di",
+      "grammar": ""
+    },
+    {
+      "form": "dia",
+      "lemma": "dia",
+      "root": "dia",
+      "grammar": ""
+    },
+    {
+      "form": "diadakan",
+      "lemma": "adakan",
+      "root": "ada",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diajak",
+      "lemma": "ajak",
+      "root": "ajak",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diam",
+      "lemma": "diam",
+      "root": "diam",
+      "grammar": ""
+    },
+    {
+      "form": "diambil",
+      "lemma": "ambil",
+      "root": "ambil",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diangkat",
+      "lemma": "angkat",
+      "root": "angkat",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diatur",
+      "lemma": "atur",
+      "root": "atur",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dibangun",
+      "lemma": "bangun",
+      "root": "bangun",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dibuang",
+      "lemma": "buang",
+      "root": "buang",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dibutuhkan",
+      "lemma": "butuhkan",
+      "root": "butuh",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diculik",
+      "lemma": "culik",
+      "root": "culik",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dicuri",
+      "lemma": "curi",
+      "root": "curi",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diduga",
+      "lemma": "duga",
+      "root": "duga",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diganggu",
+      "lemma": "ganggu",
+      "root": "ganggu",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "digigit",
+      "lemma": "gigit",
+      "root": "gigit",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "digunakan",
+      "lemma": "gunakan",
+      "root": "guna",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dijadwalkan",
+      "lemma": "jadwalkan",
+      "root": "jadwal",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dijangkau",
+      "lemma": "jangkau",
+      "root": "jangkau",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dikabarkan",
+      "lemma": "dikabarkan",
+      "root": "dikabarkan",
+      "grammar": ""
+    },
+    {
+      "form": "dikali",
+      "lemma": "dikali",
+      "root": "dikali",
+      "grammar": ""
+    },
+    {
+      "form": "dikatakan",
+      "lemma": "katakan",
+      "root": "kata",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dilarang",
+      "lemma": "larang",
+      "root": "larang",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dilukis",
+      "lemma": "lukis",
+      "root": "lukis",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dimulai",
+      "lemma": "mulai",
+      "root": "mula",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dinding",
+      "lemma": "dinding",
+      "root": "dinding",
+      "grammar": ""
+    },
+    {
+      "form": "dingin",
+      "lemma": "dingin",
+      "root": "dingin",
+      "grammar": ""
+    },
+    {
+      "form": "dipaksa",
+      "lemma": "paksa",
+      "root": "paksa",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dipanggil",
+      "lemma": "panggil",
+      "root": "panggil",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dipecat",
+      "lemma": "pecat",
+      "root": "pecat",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dipelajari",
+      "lemma": "dipelajari",
+      "root": "dipelajari",
+      "grammar": ""
+    },
+    {
+      "form": "diperbolehkan",
+      "lemma": "diperbolehkan",
+      "root": "diperbolehkan",
+      "grammar": ""
+    },
+    {
+      "form": "dipertahankan",
+      "lemma": "dipertahankan",
+      "root": "dipertahankan",
+      "grammar": ""
+    },
+    {
+      "form": "diraih",
+      "lemma": "raih",
+      "root": "raih",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dirancang",
+      "lemma": "rancang",
+      "root": "rancang",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diri",
+      "lemma": "diri",
+      "root": "diri",
+      "grammar": ""
+    },
+    {
+      "form": "diriku",
+      "lemma": "diri",
+      "root": "diri",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "dirimu",
+      "lemma": "diri",
+      "root": "diri",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "disalahkan",
+      "lemma": "salahkan",
+      "root": "salah",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "disebabkan",
+      "lemma": "sebabkan",
+      "root": "sebab",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "disebut",
+      "lemma": "sebut",
+      "root": "sebut",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diselesaikan",
+      "lemma": "selesaikan",
+      "root": "selesai",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diserang",
+      "lemma": "serang",
+      "root": "serang",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "ditabrak",
+      "lemma": "tabrak",
+      "root": "tabrak",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "ditegakkan",
+      "lemma": "tegakkan",
+      "root": "tegak",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "ditempuh",
+      "lemma": "tempuh",
+      "root": "tempuh",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "ditusuk",
+      "lemma": "tusuk",
+      "root": "tusuk",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "ditutup",
+      "lemma": "tutup",
+      "root": "tutup",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "diundang",
+      "lemma": "undang",
+      "root": "undang",
+      "grammar": "Voice=Pass"
+    },
+    {
+      "form": "dokter",
+      "lemma": "dokter",
+      "root": "dokter",
+      "grammar": ""
+    },
+    {
+      "form": "dokumen",
+      "lemma": "dokumen",
+      "root": "dokumen",
+      "grammar": ""
+    },
+    {
+      "form": "domba",
+      "lemma": "domba",
+      "root": "domba",
+      "grammar": ""
+    },
+    {
+      "form": "dompet",
+      "lemma": "dompet",
+      "root": "dompet",
+      "grammar": ""
+    },
+    {
+      "form": "dompetku",
+      "lemma": "dompetku",
+      "root": "dompetku",
+      "grammar": ""
+    },
+    {
+      "form": "drama",
+      "lemma": "drama",
+      "root": "drama",
+      "grammar": ""
+    },
+    {
+      "form": "dua",
+      "lemma": "dua",
+      "root": "dua",
+      "grammar": ""
+    },
+    {
+      "form": "duduk",
+      "lemma": "duduk",
+      "root": "duduk",
+      "grammar": ""
+    },
+    {
+      "form": "dulu",
+      "lemma": "dulu",
+      "root": "dulu",
+      "grammar": ""
+    },
+    {
+      "form": "dulunya",
+      "lemma": "dulunya",
+      "root": "dulunya",
+      "grammar": ""
+    },
+    {
+      "form": "dunia",
+      "lemma": "dunia",
+      "root": "dunia",
+      "grammar": ""
+    },
+    {
+      "form": "duri",
+      "lemma": "duri",
+      "root": "duri",
+      "grammar": ""
+    },
+    {
+      "form": "e",
+      "lemma": "e",
+      "root": "e",
+      "grammar": ""
+    },
+    {
+      "form": "edisi",
+      "lemma": "edisi",
+      "root": "edisi",
+      "grammar": ""
+    },
+    {
+      "form": "ejaan",
+      "lemma": "ejaan",
+      "root": "eja",
+      "grammar": ""
+    },
+    {
+      "form": "ekologis",
+      "lemma": "ekologis",
+      "root": "ekologis",
+      "grammar": ""
+    },
+    {
+      "form": "ekonomi",
+      "lemma": "ekonomi",
+      "root": "ekonomi",
+      "grammar": ""
+    },
+    {
+      "form": "ekor",
+      "lemma": "ekor",
+      "root": "ekor",
+      "grammar": ""
+    },
+    {
+      "form": "emas",
+      "lemma": "emas",
+      "root": "emas",
+      "grammar": ""
+    },
+    {
+      "form": "ember",
+      "lemma": "ember",
+      "root": "ember",
+      "grammar": ""
+    },
+    {
+      "form": "empat",
+      "lemma": "empat",
+      "root": "empat",
+      "grammar": ""
+    },
+    {
+      "form": "enak",
+      "lemma": "enak",
+      "root": "enak",
+      "grammar": ""
+    },
+    {
+      "form": "enam",
+      "lemma": "enam",
+      "root": "enam",
+      "grammar": ""
+    },
+    {
+      "form": "eropa",
+      "lemma": "eropa",
+      "root": "eropa",
+      "grammar": ""
+    },
+    {
+      "form": "es",
+      "lemma": "es",
+      "root": "es",
+      "grammar": ""
+    },
+    {
+      "form": "eskalator",
+      "lemma": "eskalator",
+      "root": "eskalator",
+      "grammar": ""
+    },
+    {
+      "form": "evolusi",
+      "lemma": "evolusi",
+      "root": "evolusi",
+      "grammar": ""
+    },
+    {
+      "form": "f",
+      "lemma": "f",
+      "root": "f",
+      "grammar": ""
+    },
+    {
+      "form": "fahrenheit",
+      "lemma": "fahrenheit",
+      "root": "fahrenheit",
+      "grammar": ""
+    },
+    {
+      "form": "fajar",
+      "lemma": "fajar",
+      "root": "fajar",
+      "grammar": ""
+    },
+    {
+      "form": "favorit",
+      "lemma": "favorit",
+      "root": "favorit",
+      "grammar": ""
+    },
+    {
+      "form": "favoritku",
+      "lemma": "favoritku",
+      "root": "favoritku",
+      "grammar": ""
+    },
+    {
+      "form": "favoritmu",
+      "lemma": "favoritmu",
+      "root": "favoritmu",
+      "grammar": ""
+    },
+    {
+      "form": "festival",
+      "lemma": "festival",
+      "root": "festival",
+      "grammar": ""
+    },
+    {
+      "form": "feta",
+      "lemma": "feta",
+      "root": "feta",
+      "grammar": ""
+    },
+    {
+      "form": "film",
+      "lemma": "film",
+      "root": "film",
+      "grammar": ""
+    },
+    {
+      "form": "finansial",
+      "lemma": "finansial",
+      "root": "finansial",
+      "grammar": ""
+    },
+    {
+      "form": "flu",
+      "lemma": "flu",
+      "root": "flu",
+      "grammar": ""
+    },
+    {
+      "form": "fokus",
+      "lemma": "fokus",
+      "root": "fokus",
+      "grammar": ""
+    },
+    {
+      "form": "folder",
+      "lemma": "folder",
+      "root": "folder",
+      "grammar": ""
+    },
+    {
+      "form": "foto",
+      "lemma": "foto",
+      "root": "foto",
+      "grammar": ""
+    },
+    {
+      "form": "fuji",
+      "lemma": "fuji",
+      "root": "fuji",
+      "grammar": ""
+    },
+    {
+      "form": "gadis",
+      "lemma": "gadis",
+      "root": "gadis",
+      "grammar": ""
+    },
+    {
+      "form": "gajah",
+      "lemma": "gajah",
+      "root": "gajah",
+      "grammar": ""
+    },
+    {
+      "form": "galaksi",
+      "lemma": "galaksi",
+      "root": "galaksi",
+      "grammar": ""
+    },
+    {
+      "form": "galeri",
+      "lemma": "galeri",
+      "root": "galeri",
+      "grammar": ""
+    },
+    {
+      "form": "ganda",
+      "lemma": "ganda",
+      "root": "ganda",
+      "grammar": ""
+    },
+    {
+      "form": "gandum",
+      "lemma": "gandum",
+      "root": "gandum",
+      "grammar": ""
+    },
+    {
+      "form": "ganti",
+      "lemma": "ganti",
+      "root": "ganti",
+      "grammar": ""
+    },
+    {
+      "form": "garam",
+      "lemma": "garam",
+      "root": "garam",
+      "grammar": ""
+    },
+    {
+      "form": "garasi",
+      "lemma": "garasi",
+      "root": "garasi",
+      "grammar": ""
+    },
+    {
+      "form": "garis",
+      "lemma": "garis",
+      "root": "garis",
+      "grammar": ""
+    },
+    {
+      "form": "garpu",
+      "lemma": "garpu",
+      "root": "garpu",
+      "grammar": ""
+    },
+    {
+      "form": "gas",
+      "lemma": "gas",
+      "root": "gas",
+      "grammar": ""
+    },
+    {
+      "form": "gate",
+      "lemma": "gate",
+      "root": "gate",
+      "grammar": ""
+    },
+    {
+      "form": "gaun",
+      "lemma": "gaun",
+      "root": "gaun",
+      "grammar": ""
+    },
+    {
+      "form": "gaya",
+      "lemma": "gaya",
+      "root": "gaya",
+      "grammar": ""
+    },
+    {
+      "form": "gedebuk",
+      "lemma": "gedebuk",
+      "root": "gedebuk",
+      "grammar": ""
+    },
+    {
+      "form": "gedung",
+      "lemma": "gedung",
+      "root": "gedung",
+      "grammar": ""
+    },
+    {
+      "form": "gegar",
+      "lemma": "gegar",
+      "root": "gegar",
+      "grammar": ""
+    },
+    {
+      "form": "gelang",
+      "lemma": "gelang",
+      "root": "gelang",
+      "grammar": ""
+    },
+    {
+      "form": "gelap",
+      "lemma": "gelap",
+      "root": "gelap",
+      "grammar": ""
+    },
+    {
+      "form": "gelas",
+      "lemma": "gelas",
+      "root": "gelas",
+      "grammar": ""
+    },
+    {
+      "form": "gemar",
+      "lemma": "gemar",
+      "root": "gemar",
+      "grammar": ""
+    },
+    {
+      "form": "gempa",
+      "lemma": "gempa",
+      "root": "gempa",
+      "grammar": ""
+    },
+    {
+      "form": "geografi",
+      "lemma": "geografi",
+      "root": "geografi",
+      "grammar": ""
+    },
+    {
+      "form": "gerak",
+      "lemma": "gerak",
+      "root": "gerak",
+      "grammar": ""
+    },
+    {
+      "form": "gerbang",
+      "lemma": "gerbang",
+      "root": "gerbang",
+      "grammar": ""
+    },
+    {
+      "form": "gereja",
+      "lemma": "gereja",
+      "root": "gereja",
+      "grammar": ""
+    },
+    {
+      "form": "gigi",
+      "lemma": "gigi",
+      "root": "gigi",
+      "grammar": ""
+    },
+    {
+      "form": "gila",
+      "lemma": "gila",
+      "root": "gila",
+      "grammar": ""
+    },
+    {
+      "form": "gimana",
+      "lemma": "gimana",
+      "root": "gimana",
+      "grammar": ""
+    },
+    {
+      "form": "gitar",
+      "lemma": "gitar",
+      "root": "gitar",
+      "grammar": ""
+    },
+    {
+      "form": "glee",
+      "lemma": "glee",
+      "root": "glee",
+      "grammar": ""
+    },
+    {
+      "form": "global",
+      "lemma": "global",
+      "root": "global",
+      "grammar": ""
+    },
+    {
+      "form": "golden",
+      "lemma": "golden",
+      "root": "golden",
+      "grammar": ""
+    },
+    {
+      "form": "golf",
+      "lemma": "golf",
+      "root": "golf",
+      "grammar": ""
+    },
+    {
+      "form": "goreng",
+      "lemma": "goreng",
+      "root": "goreng",
+      "grammar": ""
+    },
+    {
+      "form": "gram",
+      "lemma": "gram",
+      "root": "gram",
+      "grammar": ""
+    },
+    {
+      "form": "gratis",
+      "lemma": "gratis",
+      "root": "gratis",
+      "grammar": ""
+    },
+    {
+      "form": "grup",
+      "lemma": "grup",
+      "root": "grup",
+      "grammar": ""
+    },
+    {
+      "form": "gubuk",
+      "lemma": "gubuk",
+      "root": "gubuk",
+      "grammar": ""
+    },
+    {
+      "form": "gue",
+      "lemma": "gue",
+      "root": "gue",
+      "grammar": ""
+    },
+    {
+      "form": "gula",
+      "lemma": "gula",
+      "root": "gula",
+      "grammar": ""
+    },
+    {
+      "form": "gunanya",
+      "lemma": "guna",
+      "root": "guna",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "gunting",
+      "lemma": "gunting",
+      "root": "gunting",
+      "grammar": ""
+    },
+    {
+      "form": "gunung",
+      "lemma": "gunung",
+      "root": "gunung",
+      "grammar": ""
+    },
+    {
+      "form": "gurita",
+      "lemma": "gurita",
+      "root": "gurita",
+      "grammar": ""
+    },
+    {
+      "form": "guru",
+      "lemma": "guru",
+      "root": "guru",
+      "grammar": ""
+    },
+    {
+      "form": "habis",
+      "lemma": "habis",
+      "root": "habis",
+      "grammar": ""
+    },
+    {
+      "form": "hadiah",
+      "lemma": "hadiah",
+      "root": "hadiah",
+      "grammar": ""
+    },
+    {
+      "form": "hadir",
+      "lemma": "hadir",
+      "root": "hadir",
+      "grammar": ""
+    },
+    {
+      "form": "hak",
+      "lemma": "hak",
+      "root": "hak",
+      "grammar": ""
+    },
+    {
+      "form": "hal",
+      "lemma": "hal",
+      "root": "hal",
+      "grammar": ""
+    },
+    {
+      "form": "halaman",
+      "lemma": "halaman",
+      "root": "halaman",
+      "grammar": ""
+    },
+    {
+      "form": "halte",
+      "lemma": "halte",
+      "root": "halte",
+      "grammar": ""
+    },
+    {
+      "form": "hampir",
+      "lemma": "hampir",
+      "root": "hampir",
+      "grammar": ""
+    },
+    {
+      "form": "hancur",
+      "lemma": "hancur",
+      "root": "hancur",
+      "grammar": ""
+    },
+    {
+      "form": "handuk",
+      "lemma": "handuk",
+      "root": "handuk",
+      "grammar": ""
+    },
+    {
+      "form": "hangat",
+      "lemma": "hangat",
+      "root": "hangat",
+      "grammar": ""
+    },
+    {
+      "form": "hantu",
+      "lemma": "hantu",
+      "root": "hantu",
+      "grammar": ""
+    },
+    {
+      "form": "hanya",
+      "lemma": "hanya",
+      "root": "hanya",
+      "grammar": ""
+    },
+    {
+      "form": "harap",
+      "lemma": "harap",
+      "root": "harap",
+      "grammar": ""
+    },
+    {
+      "form": "harga",
+      "lemma": "harga",
+      "root": "harga",
+      "grammar": ""
+    },
+    {
+      "form": "hari",
+      "lemma": "hari",
+      "root": "hari",
+      "grammar": ""
+    },
+    {
+      "form": "harta",
+      "lemma": "harta",
+      "root": "harta",
+      "grammar": ""
+    },
+    {
+      "form": "harus",
+      "lemma": "harus",
+      "root": "harus",
+      "grammar": ""
+    },
+    {
+      "form": "hasilnya",
+      "lemma": "hasil",
+      "root": "hasil",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "hati-hati",
+      "lemma": "hati-hati",
+      "root": "hati",
+      "grammar": ""
+    },
+    {
+      "form": "hatimu",
+      "lemma": "hati",
+      "root": "hati",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "hawaii",
+      "lemma": "hawaii",
+      "root": "hawaii",
+      "grammar": ""
+    },
+    {
+      "form": "hebat",
+      "lemma": "hebat",
+      "root": "hebat",
+      "grammar": ""
+    },
+    {
+      "form": "hei",
+      "lemma": "hei",
+      "root": "hei",
+      "grammar": ""
+    },
+    {
+      "form": "helm",
+      "lemma": "helm",
+      "root": "helm",
+      "grammar": ""
+    },
+    {
+      "form": "hewan",
+      "lemma": "hewan",
+      "root": "hewan",
+      "grammar": ""
+    },
+    {
+      "form": "hidup",
+      "lemma": "hidup",
+      "root": "hidup",
+      "grammar": ""
+    },
+    {
+      "form": "hijau",
+      "lemma": "hijau",
+      "root": "hijau",
+      "grammar": ""
+    },
+    {
+      "form": "hiking",
+      "lemma": "hiking",
+      "root": "hiking",
+      "grammar": ""
+    },
+    {
+      "form": "hilang",
+      "lemma": "hilang",
+      "root": "hilang",
+      "grammar": ""
+    },
+    {
+      "form": "hindari",
+      "lemma": "hindari",
+      "root": "hindari",
+      "grammar": ""
+    },
+    {
+      "form": "hingga",
+      "lemma": "hingga",
+      "root": "hingga",
+      "grammar": ""
+    },
+    {
+      "form": "hitam",
+      "lemma": "hitam",
+      "root": "hitam",
+      "grammar": ""
+    },
+    {
+      "form": "hitung",
+      "lemma": "hitung",
+      "root": "hitung",
+      "grammar": ""
+    },
+    {
+      "form": "hiu",
+      "lemma": "hiu",
+      "root": "hiu",
+      "grammar": ""
+    },
+    {
+      "form": "hobi",
+      "lemma": "hobi",
+      "root": "hobi",
+      "grammar": ""
+    },
+    {
+      "form": "hormat",
+      "lemma": "hormat",
+      "root": "hormat",
+      "grammar": ""
+    },
+    {
+      "form": "hotel",
+      "lemma": "hotel",
+      "root": "hotel",
+      "grammar": ""
+    },
+    {
+      "form": "hubungi",
+      "lemma": "hubungi",
+      "root": "hubungi",
+      "grammar": ""
+    },
+    {
+      "form": "hujan",
+      "lemma": "hujan",
+      "root": "hujan",
+      "grammar": ""
+    },
+    {
+      "form": "humor",
+      "lemma": "humor",
+      "root": "humor",
+      "grammar": ""
+    },
+    {
+      "form": "huruf",
+      "lemma": "huruf",
+      "root": "huruf",
+      "grammar": ""
+    },
+    {
+      "form": "ia",
+      "lemma": "ia",
+      "root": "ia",
+      "grammar": ""
+    },
+    {
+      "form": "ibu",
+      "lemma": "ibu",
+      "root": "ibu",
+      "grammar": ""
+    },
+    {
+      "form": "ibuku",
+      "lemma": "ibu",
+      "root": "ibu",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "ibunya",
+      "lemma": "ibu",
+      "root": "ibu",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "ide",
+      "lemma": "ide",
+      "root": "ide",
+      "grammar": ""
+    },
+    {
+      "form": "ikan",
+      "lemma": "ikan",
+      "root": "ikan",
+      "grammar": ""
+    },
+    {
+      "form": "ikebana",
+      "lemma": "ikebana",
+      "root": "ikebana",
+      "grammar": ""
+    },
+    {
+      "form": "ikut",
+      "lemma": "ikut",
+      "root": "ikut",
+      "grammar": ""
+    },
+    {
+      "form": "ilmu",
+      "lemma": "ilmu",
+      "root": "ilmu",
+      "grammar": ""
+    },
+    {
+      "form": "ilmuwan",
+      "lemma": "ilmuwan",
+      "root": "ilmuwan",
+      "grammar": ""
+    },
+    {
+      "form": "inci",
+      "lemma": "inci",
+      "root": "inci",
+      "grammar": ""
+    },
+    {
+      "form": "indah",
+      "lemma": "indah",
+      "root": "indah",
+      "grammar": ""
+    },
+    {
+      "form": "india",
+      "lemma": "india",
+      "root": "india",
+      "grammar": ""
+    },
+    {
+      "form": "informasi",
+      "lemma": "informasi",
+      "root": "informasi",
+      "grammar": ""
+    },
+    {
+      "form": "ingat",
+      "lemma": "ingat",
+      "root": "ingat",
+      "grammar": ""
+    },
+    {
+      "form": "inggris",
+      "lemma": "inggris",
+      "root": "inggris",
+      "grammar": ""
+    },
+    {
+      "form": "inggrisnya",
+      "lemma": "inggris",
+      "root": "inggris",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "ingin",
+      "lemma": "ingin",
+      "root": "ingin",
+      "grammar": ""
+    },
+    {
+      "form": "ini",
+      "lemma": "ini",
+      "root": "ini",
+      "grammar": ""
+    },
+    {
+      "form": "inilah",
+      "lemma": "inilah",
+      "root": "inilah",
+      "grammar": ""
+    },
+    {
+      "form": "insinyur",
+      "lemma": "insinyur",
+      "root": "insinyur",
+      "grammar": ""
+    },
+    {
+      "form": "internet",
+      "lemma": "internet",
+      "root": "internet",
+      "grammar": ""
+    },
+    {
+      "form": "iri",
+      "lemma": "iri",
+      "root": "iri",
+      "grammar": ""
+    },
+    {
+      "form": "isi",
+      "lemma": "isi",
+      "root": "isi",
+      "grammar": ""
+    },
+    {
+      "form": "istana",
+      "lemma": "istana",
+      "root": "istana",
+      "grammar": ""
+    },
+    {
+      "form": "istirahat",
+      "lemma": "istirahat",
+      "root": "istirahat",
+      "grammar": ""
+    },
+    {
+      "form": "istrinya",
+      "lemma": "istri",
+      "root": "istri",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "itu",
+      "lemma": "itu",
+      "root": "itu",
+      "grammar": ""
+    },
+    {
+      "form": "itulah",
+      "lemma": "itu",
+      "root": "itu",
+      "grammar": "Clitic=lah"
+    },
+    {
+      "form": "iya",
+      "lemma": "iya",
+      "root": "iya",
+      "grammar": ""
+    },
+    {
+      "form": "izin",
+      "lemma": "izin",
+      "root": "izin",
+      "grammar": ""
+    },
+    {
+      "form": "jadi",
+      "lemma": "jadi",
+      "root": "jadi",
+      "grammar": ""
+    },
+    {
+      "form": "jadwal",
+      "lemma": "jadwal",
+      "root": "jadwal",
+      "grammar": ""
+    },
+    {
+      "form": "jago",
+      "lemma": "jago",
+      "root": "jago",
+      "grammar": ""
+    },
+    {
+      "form": "jalan",
+      "lemma": "jalan",
+      "root": "jalan",
+      "grammar": ""
+    },
+    {
+      "form": "jalur",
+      "lemma": "jalur",
+      "root": "jalur",
+      "grammar": ""
+    },
+    {
+      "form": "jam",
+      "lemma": "jam",
+      "root": "jam",
+      "grammar": ""
+    },
+    {
+      "form": "jamur",
+      "lemma": "jamur",
+      "root": "jamur",
+      "grammar": ""
+    },
+    {
+      "form": "jangan",
+      "lemma": "jangan",
+      "root": "jangan",
+      "grammar": ""
+    },
+    {
+      "form": "janji",
+      "lemma": "janji",
+      "root": "janji",
+      "grammar": ""
+    },
+    {
+      "form": "jantan",
+      "lemma": "jantan",
+      "root": "jantan",
+      "grammar": ""
+    },
+    {
+      "form": "jantung",
+      "lemma": "jantung",
+      "root": "jantung",
+      "grammar": ""
+    },
+    {
+      "form": "januari",
+      "lemma": "januari",
+      "root": "januari",
+      "grammar": ""
+    },
+    {
+      "form": "jarang",
+      "lemma": "jarang",
+      "root": "jarang",
+      "grammar": ""
+    },
+    {
+      "form": "jari",
+      "lemma": "jari",
+      "root": "jari",
+      "grammar": ""
+    },
+    {
+      "form": "jarum",
+      "lemma": "jarum",
+      "root": "jarum",
+      "grammar": ""
+    },
+    {
+      "form": "jas",
+      "lemma": "jas",
+      "root": "jas",
+      "grammar": ""
+    },
+    {
+      "form": "jatuh",
+      "lemma": "jatuh",
+      "root": "jatuh",
+      "grammar": ""
+    },
+    {
+      "form": "jauh",
+      "lemma": "jauh",
+      "root": "jauh",
+      "grammar": ""
+    },
+    {
+      "form": "jejak",
+      "lemma": "jejak",
+      "root": "jejak",
+      "grammar": ""
+    },
+    {
+      "form": "jelas",
+      "lemma": "jelas",
+      "root": "jelas",
+      "grammar": ""
+    },
+    {
+      "form": "jelek",
+      "lemma": "jelek",
+      "root": "jelek",
+      "grammar": ""
+    },
+    {
+      "form": "jembatan",
+      "lemma": "jembatan",
+      "root": "jembatan",
+      "grammar": ""
+    },
+    {
+      "form": "jendela",
+      "lemma": "jendela",
+      "root": "jendela",
+      "grammar": ""
+    },
+    {
+      "form": "jendelanya",
+      "lemma": "jendelanya",
+      "root": "jendelanya",
+      "grammar": ""
+    },
+    {
+      "form": "jenis",
+      "lemma": "jenis",
+      "root": "jenis",
+      "grammar": ""
+    },
+    {
+      "form": "jepang",
+      "lemma": "jepang",
+      "root": "jepang",
+      "grammar": ""
+    },
+    {
+      "form": "jerman",
+      "lemma": "jerman",
+      "root": "jerman",
+      "grammar": ""
+    },
+    {
+      "form": "jeruk",
+      "lemma": "jeruk",
+      "root": "jeruk",
+      "grammar": ""
+    },
+    {
+      "form": "jika",
+      "lemma": "jika",
+      "root": "jika",
+      "grammar": ""
+    },
+    {
+      "form": "jingga",
+      "lemma": "jingga",
+      "root": "jingga",
+      "grammar": ""
+    },
+    {
+      "form": "jiwa",
+      "lemma": "jiwa",
+      "root": "jiwa",
+      "grammar": ""
+    },
+    {
+      "form": "judul",
+      "lemma": "judul",
+      "root": "judul",
+      "grammar": ""
+    },
+    {
+      "form": "juga",
+      "lemma": "juga",
+      "root": "juga",
+      "grammar": ""
+    },
+    {
+      "form": "jujur",
+      "lemma": "jujur",
+      "root": "jujur",
+      "grammar": ""
+    },
+    {
+      "form": "juli",
+      "lemma": "juli",
+      "root": "juli",
+      "grammar": ""
+    },
+    {
+      "form": "jumat",
+      "lemma": "jumat",
+      "root": "jumat",
+      "grammar": ""
+    },
+    {
+      "form": "jumlah",
+      "lemma": "jumlah",
+      "root": "jumlah",
+      "grammar": ""
+    },
+    {
+      "form": "jumpa",
+      "lemma": "jumpa",
+      "root": "jumpa",
+      "grammar": ""
+    },
+    {
+      "form": "juni",
+      "lemma": "juni",
+      "root": "juni",
+      "grammar": ""
+    },
+    {
+      "form": "juru",
+      "lemma": "juru",
+      "root": "juru",
+      "grammar": ""
+    },
+    {
+      "form": "jus",
+      "lemma": "jus",
+      "root": "jus",
+      "grammar": ""
+    },
+    {
+      "form": "juta",
+      "lemma": "juta",
+      "root": "juta",
+      "grammar": ""
+    },
+    {
+      "form": "kabar",
+      "lemma": "kabar",
+      "root": "kabar",
+      "grammar": ""
+    },
+    {
+      "form": "kabel",
+      "lemma": "kabel",
+      "root": "kabel",
+      "grammar": ""
+    },
+    {
+      "form": "kabur",
+      "lemma": "kabur",
+      "root": "kabur",
+      "grammar": ""
+    },
+    {
+      "form": "kaca",
+      "lemma": "kaca",
+      "root": "kaca",
+      "grammar": ""
+    },
+    {
+      "form": "kacamataku",
+      "lemma": "kacamata",
+      "root": "kacamata",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "kadang",
+      "lemma": "kadang",
+      "root": "kadang",
+      "grammar": ""
+    },
+    {
+      "form": "kain",
+      "lemma": "kain",
+      "root": "kain",
+      "grammar": ""
+    },
+    {
+      "form": "kakak",
+      "lemma": "kakak",
+      "root": "kakak",
+      "grammar": ""
+    },
+    {
+      "form": "kakekku",
+      "lemma": "kakek",
+      "root": "kakek",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "kaki",
+      "lemma": "kaki",
+      "root": "kaki",
+      "grammar": ""
+    },
+    {
+      "form": "kakinya",
+      "lemma": "kaki",
+      "root": "kaki",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "kalah",
+      "lemma": "kalah",
+      "root": "kalah",
+      "grammar": ""
+    },
+    {
+      "form": "kalau",
+      "lemma": "kalau",
+      "root": "kalau",
+      "grammar": ""
+    },
+    {
+      "form": "kalender",
+      "lemma": "kalender",
+      "root": "kalender",
+      "grammar": ""
+    },
+    {
+      "form": "kali",
+      "lemma": "kali",
+      "root": "kali",
+      "grammar": ""
+    },
+    {
+      "form": "kalian",
+      "lemma": "kalian",
+      "root": "kalian",
+      "grammar": ""
+    },
+    {
+      "form": "kalimat",
+      "lemma": "kalimat",
+      "root": "kalimat",
+      "grammar": ""
+    },
+    {
+      "form": "kalung",
+      "lemma": "kalung",
+      "root": "kalung",
+      "grammar": ""
+    },
+    {
+      "form": "kamar",
+      "lemma": "kamar",
+      "root": "kamar",
+      "grammar": ""
+    },
+    {
+      "form": "kamera",
+      "lemma": "kamera",
+      "root": "kamera",
+      "grammar": ""
+    },
+    {
+      "form": "kami",
+      "lemma": "kami",
+      "root": "kami",
+      "grammar": ""
+    },
+    {
+      "form": "kamp",
+      "lemma": "kamp",
+      "root": "kamp",
+      "grammar": ""
+    },
+    {
+      "form": "kamu",
+      "lemma": "kamu",
+      "root": "kamu",
+      "grammar": ""
+    },
+    {
+      "form": "kamusmu",
+      "lemma": "kamus",
+      "root": "kamus",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "kan",
+      "lemma": "kan",
+      "root": "kan",
+      "grammar": ""
+    },
+    {
+      "form": "kanada",
+      "lemma": "kanada",
+      "root": "kanada",
+      "grammar": ""
+    },
+    {
+      "form": "kanan",
+      "lemma": "kanan",
+      "root": "kanan",
+      "grammar": ""
+    },
+    {
+      "form": "kananku",
+      "lemma": "kanan",
+      "root": "kanan",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "kanker",
+      "lemma": "kanker",
+      "root": "kanker",
+      "grammar": ""
+    },
+    {
+      "form": "kantongmu",
+      "lemma": "kantong",
+      "root": "kantong",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "kantor",
+      "lemma": "kantor",
+      "root": "kantor",
+      "grammar": ""
+    },
+    {
+      "form": "kapal",
+      "lemma": "kapal",
+      "root": "kapal",
+      "grammar": ""
+    },
+    {
+      "form": "kapan",
+      "lemma": "kapan",
+      "root": "kapan",
+      "grammar": ""
+    },
+    {
+      "form": "karakter",
+      "lemma": "karakter",
+      "root": "karakter",
+      "grammar": ""
+    },
+    {
+      "form": "karbon",
+      "lemma": "karbon",
+      "root": "karbon",
+      "grammar": ""
+    },
+    {
+      "form": "karena",
+      "lemma": "karena",
+      "root": "karena",
+      "grammar": ""
+    },
+    {
+      "form": "karet",
+      "lemma": "karet",
+      "root": "karet",
+      "grammar": ""
+    },
+    {
+      "form": "karpet",
+      "lemma": "karpet",
+      "root": "karpet",
+      "grammar": ""
+    },
+    {
+      "form": "kartu",
+      "lemma": "kartu",
+      "root": "kartu",
+      "grammar": ""
+    },
+    {
+      "form": "kartunya",
+      "lemma": "kartu",
+      "root": "kartu",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "karun",
+      "lemma": "karun",
+      "root": "karun",
+      "grammar": ""
+    },
+    {
+      "form": "karya",
+      "lemma": "karya",
+      "root": "karya",
+      "grammar": ""
+    },
+    {
+      "form": "kas",
+      "lemma": "kas",
+      "root": "kas",
+      "grammar": ""
+    },
+    {
+      "form": "kasih",
+      "lemma": "kasih",
+      "root": "kasih",
+      "grammar": ""
+    },
+    {
+      "form": "kasus",
+      "lemma": "kasus",
+      "root": "kasus",
+      "grammar": ""
+    },
+    {
+      "form": "kata",
+      "lemma": "kata",
+      "root": "kata",
+      "grammar": ""
+    },
+    {
+      "form": "kau",
+      "lemma": "kau",
+      "root": "kau",
+      "grammar": ""
+    },
+    {
+      "form": "kaus",
+      "lemma": "kaus",
+      "root": "kaus",
+      "grammar": ""
+    },
+    {
+      "form": "kaya",
+      "lemma": "kaya",
+      "root": "kaya",
+      "grammar": ""
+    },
+    {
+      "form": "kayaknya",
+      "lemma": "kayaknya",
+      "root": "kayaknya",
+      "grammar": ""
+    },
+    {
+      "form": "kayu",
+      "lemma": "kayu",
+      "root": "kayu",
+      "grammar": ""
+    },
+    {
+      "form": "ke",
+      "lemma": "ke",
+      "root": "ke",
+      "grammar": ""
+    },
+    {
+      "form": "keadaannya",
+      "lemma": "keadaan",
+      "root": "ada",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "kebahagiaan",
+      "lemma": "kebahagiaan",
+      "root": "bahagia",
+      "grammar": ""
+    },
+    {
+      "form": "kebakaran",
+      "lemma": "kebakaran",
+      "root": "bakar",
+      "grammar": ""
+    },
+    {
+      "form": "kebanyakan",
+      "lemma": "kebanyakan",
+      "root": "banyak",
+      "grammar": ""
+    },
+    {
+      "form": "keberhasilannya",
+      "lemma": "keberhasilan",
+      "root": "hasil",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "keberuntungan",
+      "lemma": "keberuntungan",
+      "root": "untung",
+      "grammar": ""
+    },
+    {
+      "form": "kebun",
+      "lemma": "kebun",
+      "root": "kebun",
+      "grammar": ""
+    },
+    {
+      "form": "kecil",
+      "lemma": "kecil",
+      "root": "kecil",
+      "grammar": ""
+    },
+    {
+      "form": "kecilkan",
+      "lemma": "kecilkan",
+      "root": "kecilkan",
+      "grammar": ""
+    },
+    {
+      "form": "kecoak",
+      "lemma": "kecoak",
+      "root": "kecoak",
+      "grammar": ""
+    },
+    {
+      "form": "kecuali",
+      "lemma": "kecuali",
+      "root": "kecuali",
+      "grammar": ""
+    },
+    {
+      "form": "kedaluwarsa",
+      "lemma": "kedaluwarsa",
+      "root": "kedaluwarsa",
+      "grammar": ""
+    },
+    {
+      "form": "kedelapan",
+      "lemma": "kedelapan",
+      "root": "kedelapan",
+      "grammar": ""
+    },
+    {
+      "form": "kedinginan",
+      "lemma": "kedinginan",
+      "root": "dingin",
+      "grammar": ""
+    },
+    {
+      "form": "kedua",
+      "lemma": "kedua",
+      "root": "dua",
+      "grammar": ""
+    },
+    {
+      "form": "kehadiran",
+      "lemma": "kehadiran",
+      "root": "hadir",
+      "grammar": ""
+    },
+    {
+      "form": "kehidupan",
+      "lemma": "kehidupan",
+      "root": "hidup",
+      "grammar": ""
+    },
+    {
+      "form": "keju",
+      "lemma": "keju",
+      "root": "keju",
+      "grammar": ""
+    },
+    {
+      "form": "kelapa",
+      "lemma": "kelapa",
+      "root": "kelapa",
+      "grammar": ""
+    },
+    {
+      "form": "kelas",
+      "lemma": "kelas",
+      "root": "kelas",
+      "grammar": ""
+    },
+    {
+      "form": "kelasku",
+      "lemma": "kelas",
+      "root": "kelas",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "kelihatan",
+      "lemma": "kelihatan",
+      "root": "lihat",
+      "grammar": ""
+    },
+    {
+      "form": "kelinci",
+      "lemma": "kelinci",
+      "root": "kelinci",
+      "grammar": ""
+    },
+    {
+      "form": "kelompok",
+      "lemma": "kelompok",
+      "root": "kelompok",
+      "grammar": ""
+    },
+    {
+      "form": "keluar",
+      "lemma": "keluar",
+      "root": "keluar",
+      "grammar": ""
+    },
+    {
+      "form": "keluarga",
+      "lemma": "keluarga",
+      "root": "keluarga",
+      "grammar": ""
+    },
+    {
+      "form": "kemampuan",
+      "lemma": "kemampuan",
+      "root": "mampu",
+      "grammar": ""
+    },
+    {
+      "form": "kemari",
+      "lemma": "kemari",
+      "root": "kemari",
+      "grammar": ""
+    },
+    {
+      "form": "kemarin",
+      "lemma": "kemarin",
+      "root": "kemarin",
+      "grammar": ""
+    },
+    {
+      "form": "kembali",
+      "lemma": "kembali",
+      "root": "kembali",
+      "grammar": ""
+    },
+    {
+      "form": "kembar",
+      "lemma": "kembar",
+      "root": "kembar",
+      "grammar": ""
+    },
+    {
+      "form": "kemeja",
+      "lemma": "kemeja",
+      "root": "kemeja",
+      "grammar": ""
+    },
+    {
+      "form": "kemejaku",
+      "lemma": "kemeja",
+      "root": "kemeja",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "kemejamu",
+      "lemma": "kemeja",
+      "root": "kemeja",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "kemudian",
+      "lemma": "kemudian",
+      "root": "kemudian",
+      "grammar": ""
+    },
+    {
+      "form": "kenapa",
+      "lemma": "kenapa",
+      "root": "kenapa",
+      "grammar": ""
+    },
+    {
+      "form": "kental",
+      "lemma": "kental",
+      "root": "kental",
+      "grammar": ""
+    },
+    {
+      "form": "kenya",
+      "lemma": "kenya",
+      "root": "kenya",
+      "grammar": ""
+    },
+    {
+      "form": "kenyang",
+      "lemma": "kenyang",
+      "root": "kenyang",
+      "grammar": ""
+    },
+    {
+      "form": "kepada",
+      "lemma": "kepada",
+      "root": "kepada",
+      "grammar": ""
+    },
+    {
+      "form": "kepala",
+      "lemma": "kepala",
+      "root": "kepala",
+      "grammar": ""
+    },
+    {
+      "form": "kerajaan",
+      "lemma": "kerajaan",
+      "root": "raja",
+      "grammar": ""
+    },
+    {
+      "form": "keras",
+      "lemma": "keras",
+      "root": "keras",
+      "grammar": ""
+    },
+    {
+      "form": "kereta",
+      "lemma": "kereta",
+      "root": "kereta",
+      "grammar": ""
+    },
+    {
+      "form": "kering",
+      "lemma": "kering",
+      "root": "kering",
+      "grammar": ""
+    },
+    {
+      "form": "keringkan",
+      "lemma": "keringkan",
+      "root": "keringkan",
+      "grammar": ""
+    },
+    {
+      "form": "kerja",
+      "lemma": "kerja",
+      "root": "kerja",
+      "grammar": ""
+    },
+    {
+      "form": "kertas",
+      "lemma": "kertas",
+      "root": "kertas",
+      "grammar": ""
+    },
+    {
+      "form": "kerugian",
+      "lemma": "kerugian",
+      "root": "rugi",
+      "grammar": ""
+    },
+    {
+      "form": "kerusakan",
+      "lemma": "kerusakan",
+      "root": "rusak",
+      "grammar": ""
+    },
+    {
+      "form": "kesedihannya",
+      "lemma": "kesedihan",
+      "root": "sedih",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "kesepakatan",
+      "lemma": "kesepakatan",
+      "root": "sepakat",
+      "grammar": ""
+    },
+    {
+      "form": "ketat",
+      "lemma": "ketat",
+      "root": "ketat",
+      "grammar": ""
+    },
+    {
+      "form": "keterlambatan",
+      "lemma": "keterlambatan",
+      "root": "lambat",
+      "grammar": ""
+    },
+    {
+      "form": "ketika",
+      "lemma": "ketika",
+      "root": "ketika",
+      "grammar": ""
+    },
+    {
+      "form": "ketimbang",
+      "lemma": "ketimbang",
+      "root": "timbang",
+      "grammar": ""
+    },
+    {
+      "form": "ketinggalan",
+      "lemma": "ketinggalan",
+      "root": "tinggal",
+      "grammar": ""
+    },
+    {
+      "form": "khawatir",
+      "lemma": "khawatir",
+      "root": "khawatir",
+      "grammar": ""
+    },
+    {
+      "form": "kilo",
+      "lemma": "kilo",
+      "root": "kilo",
+      "grammar": ""
+    },
+    {
+      "form": "kimia",
+      "lemma": "kimia",
+      "root": "kimia",
+      "grammar": ""
+    },
+    {
+      "form": "kira",
+      "lemma": "kira",
+      "root": "kira",
+      "grammar": ""
+    },
+    {
+      "form": "kiri",
+      "lemma": "kiri",
+      "root": "kiri",
+      "grammar": ""
+    },
+    {
+      "form": "kita",
+      "lemma": "kita",
+      "root": "kita",
+      "grammar": ""
+    },
+    {
+      "form": "klasik",
+      "lemma": "klasik",
+      "root": "klasik",
+      "grammar": ""
+    },
+    {
+      "form": "klik",
+      "lemma": "klik",
+      "root": "klik",
+      "grammar": ""
+    },
+    {
+      "form": "kocok",
+      "lemma": "kocok",
+      "root": "kocok",
+      "grammar": ""
+    },
+    {
+      "form": "kode",
+      "lemma": "kode",
+      "root": "kode",
+      "grammar": ""
+    },
+    {
+      "form": "koin",
+      "lemma": "koin",
+      "root": "koin",
+      "grammar": ""
+    },
+    {
+      "form": "kok",
+      "lemma": "kok",
+      "root": "kok",
+      "grammar": ""
+    },
+    {
+      "form": "kolam",
+      "lemma": "kolam",
+      "root": "kolam",
+      "grammar": ""
+    },
+    {
+      "form": "koma",
+      "lemma": "koma",
+      "root": "koma",
+      "grammar": ""
+    },
+    {
+      "form": "komentar",
+      "lemma": "komentar",
+      "root": "komentar",
+      "grammar": ""
+    },
+    {
+      "form": "komik",
+      "lemma": "komik",
+      "root": "komik",
+      "grammar": ""
+    },
+    {
+      "form": "komite",
+      "lemma": "komite",
+      "root": "komite",
+      "grammar": ""
+    },
+    {
+      "form": "kompas",
+      "lemma": "kompas",
+      "root": "kompas",
+      "grammar": ""
+    },
+    {
+      "form": "komputer",
+      "lemma": "komputer",
+      "root": "komputer",
+      "grammar": ""
+    },
+    {
+      "form": "kondisi",
+      "lemma": "kondisi",
+      "root": "kondisi",
+      "grammar": ""
+    },
+    {
+      "form": "koneksi",
+      "lemma": "koneksi",
+      "root": "koneksi",
+      "grammar": ""
+    },
+    {
+      "form": "konferensinya",
+      "lemma": "konferensi",
+      "root": "konferensi",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "konfliknya",
+      "lemma": "konfliknya",
+      "root": "konfliknya",
+      "grammar": ""
+    },
+    {
+      "form": "konsentrasi",
+      "lemma": "konsentrasi",
+      "root": "konsentrasi",
+      "grammar": ""
+    },
+    {
+      "form": "konser",
+      "lemma": "konser",
+      "root": "konser",
+      "grammar": ""
+    },
+    {
+      "form": "kontak",
+      "lemma": "kontak",
+      "root": "kontak",
+      "grammar": ""
+    },
+    {
+      "form": "kontes",
+      "lemma": "kontes",
+      "root": "kontes",
+      "grammar": ""
+    },
+    {
+      "form": "konyol",
+      "lemma": "konyol",
+      "root": "konyol",
+      "grammar": ""
+    },
+    {
+      "form": "koper",
+      "lemma": "koper",
+      "root": "koper",
+      "grammar": ""
+    },
+    {
+      "form": "kopi",
+      "lemma": "kopi",
+      "root": "kopi",
+      "grammar": ""
+    },
+    {
+      "form": "koran",
+      "lemma": "koran",
+      "root": "koran",
+      "grammar": ""
+    },
+    {
+      "form": "korek",
+      "lemma": "korek",
+      "root": "korek",
+      "grammar": ""
+    },
+    {
+      "form": "koreksi",
+      "lemma": "koreksi",
+      "root": "koreksi",
+      "grammar": ""
+    },
+    {
+      "form": "korupsi",
+      "lemma": "korupsi",
+      "root": "korupsi",
+      "grammar": ""
+    },
+    {
+      "form": "kosong",
+      "lemma": "kosong",
+      "root": "kosong",
+      "grammar": ""
+    },
+    {
+      "form": "kota",
+      "lemma": "kota",
+      "root": "kota",
+      "grammar": ""
+    },
+    {
+      "form": "kotak",
+      "lemma": "kotak",
+      "root": "kotak",
+      "grammar": ""
+    },
+    {
+      "form": "kotor",
+      "lemma": "kotor",
+      "root": "kotor",
+      "grammar": ""
+    },
+    {
+      "form": "kredit",
+      "lemma": "kredit",
+      "root": "kredit",
+      "grammar": ""
+    },
+    {
+      "form": "krim",
+      "lemma": "krim",
+      "root": "krim",
+      "grammar": ""
+    },
+    {
+      "form": "kritikan",
+      "lemma": "kritikan",
+      "root": "kritikan",
+      "grammar": ""
+    },
+    {
+      "form": "kroasia",
+      "lemma": "kroasia",
+      "root": "kroasia",
+      "grammar": ""
+    },
+    {
+      "form": "kuat",
+      "lemma": "kuat",
+      "root": "kuat",
+      "grammar": ""
+    },
+    {
+      "form": "kucing",
+      "lemma": "kucing",
+      "root": "kucing",
+      "grammar": ""
+    },
+    {
+      "form": "kucingku",
+      "lemma": "kucing",
+      "root": "kucing",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "kuda",
+      "lemma": "kuda",
+      "root": "kuda",
+      "grammar": ""
+    },
+    {
+      "form": "kue",
+      "lemma": "kue",
+      "root": "kue",
+      "grammar": ""
+    },
+    {
+      "form": "kuku",
+      "lemma": "kuku",
+      "root": "kuku",
+      "grammar": ""
+    },
+    {
+      "form": "kuliah",
+      "lemma": "kuliah",
+      "root": "kuliah",
+      "grammar": ""
+    },
+    {
+      "form": "kulitnya",
+      "lemma": "kulit",
+      "root": "kulit",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "kulkas",
+      "lemma": "kulkas",
+      "root": "kulkas",
+      "grammar": ""
+    },
+    {
+      "form": "kumbang",
+      "lemma": "kumbang",
+      "root": "kumbang",
+      "grammar": ""
+    },
+    {
+      "form": "kumpul-kumpul",
+      "lemma": "kumpul-kumpul",
+      "root": "kumpul-kumpul",
+      "grammar": ""
+    },
+    {
+      "form": "kunci",
+      "lemma": "kunci",
+      "root": "kunci",
+      "grammar": ""
+    },
+    {
+      "form": "kuning",
+      "lemma": "kuning",
+      "root": "kuning",
+      "grammar": ""
+    },
+    {
+      "form": "kuno",
+      "lemma": "kuno",
+      "root": "kuno",
+      "grammar": ""
+    },
+    {
+      "form": "kupon",
+      "lemma": "kupon",
+      "root": "kupon",
+      "grammar": ""
+    },
+    {
+      "form": "kupu-kupu",
+      "lemma": "kupu-kupu",
+      "root": "kupu-kupu",
+      "grammar": ""
+    },
+    {
+      "form": "kurang",
+      "lemma": "kurang",
+      "root": "kurang",
+      "grammar": ""
+    },
+    {
+      "form": "kursi",
+      "lemma": "kursi",
+      "root": "kursi",
+      "grammar": ""
+    },
+    {
+      "form": "kursimu",
+      "lemma": "kursimu",
+      "root": "kursimu",
+      "grammar": ""
+    },
+    {
+      "form": "kutub",
+      "lemma": "kutub",
+      "root": "kutub",
+      "grammar": ""
+    },
+    {
+      "form": "laba-laba",
+      "lemma": "laba-laba",
+      "root": "laba-laba",
+      "grammar": ""
+    },
+    {
+      "form": "laci",
+      "lemma": "laci",
+      "root": "laci",
+      "grammar": ""
+    },
+    {
+      "form": "lagi",
+      "lemma": "lagi",
+      "root": "lagi",
+      "grammar": ""
+    },
+    {
+      "form": "lagu",
+      "lemma": "lagu",
+      "root": "lagu",
+      "grammar": ""
+    },
+    {
+      "form": "lahir",
+      "lemma": "lahir",
+      "root": "lahir",
+      "grammar": ""
+    },
+    {
+      "form": "lain",
+      "lemma": "lain",
+      "root": "lain",
+      "grammar": ""
+    },
+    {
+      "form": "laki",
+      "lemma": "laki",
+      "root": "laki",
+      "grammar": ""
+    },
+    {
+      "form": "laki-laki",
+      "lemma": "laki-laki",
+      "root": "laki",
+      "grammar": ""
+    },
+    {
+      "form": "lakiku",
+      "lemma": "laki",
+      "root": "laki",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "lakukan",
+      "lemma": "lakukan",
+      "root": "lakukan",
+      "grammar": ""
+    },
+    {
+      "form": "lalat",
+      "lemma": "lalat",
+      "root": "lalat",
+      "grammar": ""
+    },
+    {
+      "form": "lalu",
+      "lemma": "lalu",
+      "root": "lalu",
+      "grammar": ""
+    },
+    {
+      "form": "lama",
+      "lemma": "lama",
+      "root": "lama",
+      "grammar": ""
+    },
+    {
+      "form": "lambat",
+      "lemma": "lambat",
+      "root": "lambat",
+      "grammar": ""
+    },
+    {
+      "form": "lampu",
+      "lemma": "lampu",
+      "root": "lampu",
+      "grammar": ""
+    },
+    {
+      "form": "lampunya",
+      "lemma": "lampu",
+      "root": "lampu",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "lancar",
+      "lemma": "lancar",
+      "root": "lancar",
+      "grammar": ""
+    },
+    {
+      "form": "landas",
+      "lemma": "landas",
+      "root": "landas",
+      "grammar": ""
+    },
+    {
+      "form": "langit",
+      "lemma": "langit",
+      "root": "langit",
+      "grammar": ""
+    },
+    {
+      "form": "langka",
+      "lemma": "langka",
+      "root": "langka",
+      "grammar": ""
+    },
+    {
+      "form": "lanjut",
+      "lemma": "lanjut",
+      "root": "lanjut",
+      "grammar": ""
+    },
+    {
+      "form": "lantai",
+      "lemma": "lantai",
+      "root": "lantai",
+      "grammar": ""
+    },
+    {
+      "form": "lapar",
+      "lemma": "lapar",
+      "root": "lapar",
+      "grammar": ""
+    },
+    {
+      "form": "lapis",
+      "lemma": "lapis",
+      "root": "lapis",
+      "grammar": ""
+    },
+    {
+      "form": "larut",
+      "lemma": "larut",
+      "root": "larut",
+      "grammar": ""
+    },
+    {
+      "form": "laut",
+      "lemma": "laut",
+      "root": "laut",
+      "grammar": ""
+    },
+    {
+      "form": "layak",
+      "lemma": "layak",
+      "root": "layak",
+      "grammar": ""
+    },
+    {
+      "form": "lebah",
+      "lemma": "lebah",
+      "root": "lebah",
+      "grammar": ""
+    },
+    {
+      "form": "lebar",
+      "lemma": "lebar",
+      "root": "lebar",
+      "grammar": ""
+    },
+    {
+      "form": "lebih",
+      "lemma": "lebih",
+      "root": "lebih",
+      "grammar": ""
+    },
+    {
+      "form": "ledakan",
+      "lemma": "ledakan",
+      "root": "ledak",
+      "grammar": ""
+    },
+    {
+      "form": "leher",
+      "lemma": "leher",
+      "root": "leher",
+      "grammar": ""
+    },
+    {
+      "form": "lemari",
+      "lemma": "lemari",
+      "root": "lemari",
+      "grammar": ""
+    },
+    {
+      "form": "lembah",
+      "lemma": "lembah",
+      "root": "lembah",
+      "grammar": ""
+    },
+    {
+      "form": "lembur",
+      "lemma": "lembur",
+      "root": "lembur",
+      "grammar": ""
+    },
+    {
+      "form": "lengan",
+      "lemma": "lengan",
+      "root": "lengan",
+      "grammar": ""
+    },
+    {
+      "form": "lensa",
+      "lemma": "lensa",
+      "root": "lensa",
+      "grammar": ""
+    },
+    {
+      "form": "leonardo",
+      "lemma": "leonardo",
+      "root": "leonardo",
+      "grammar": ""
+    },
+    {
+      "form": "lepas",
+      "lemma": "lepas",
+      "root": "lepas",
+      "grammar": ""
+    },
+    {
+      "form": "letak",
+      "lemma": "letak",
+      "root": "letak",
+      "grammar": ""
+    },
+    {
+      "form": "lewat",
+      "lemma": "lewat",
+      "root": "lewat",
+      "grammar": ""
+    },
+    {
+      "form": "lewati",
+      "lemma": "lewati",
+      "root": "lewati",
+      "grammar": ""
+    },
+    {
+      "form": "lezat",
+      "lemma": "lezat",
+      "root": "lezat",
+      "grammar": ""
+    },
+    {
+      "form": "lift",
+      "lemma": "lift",
+      "root": "lift",
+      "grammar": ""
+    },
+    {
+      "form": "lihat",
+      "lemma": "lihat",
+      "root": "lihat",
+      "grammar": ""
+    },
+    {
+      "form": "lima",
+      "lemma": "lima",
+      "root": "lima",
+      "grammar": ""
+    },
+    {
+      "form": "lintasnya",
+      "lemma": "lintas",
+      "root": "lintas",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "lipstik",
+      "lemma": "lipstik",
+      "root": "lipstik",
+      "grammar": ""
+    },
+    {
+      "form": "lisa",
+      "lemma": "lisa",
+      "root": "lisa",
+      "grammar": ""
+    },
+    {
+      "form": "listrik",
+      "lemma": "listrik",
+      "root": "listrik",
+      "grammar": ""
+    },
+    {
+      "form": "liter",
+      "lemma": "liter",
+      "root": "liter",
+      "grammar": ""
+    },
+    {
+      "form": "lokernya",
+      "lemma": "lokernya",
+      "root": "lokernya",
+      "grammar": ""
+    },
+    {
+      "form": "lu",
+      "lemma": "lu",
+      "root": "lu",
+      "grammar": ""
+    },
+    {
+      "form": "luang",
+      "lemma": "luang",
+      "root": "luang",
+      "grammar": ""
+    },
+    {
+      "form": "luar",
+      "lemma": "luar",
+      "root": "luar",
+      "grammar": ""
+    },
+    {
+      "form": "luas",
+      "lemma": "luas",
+      "root": "luas",
+      "grammar": ""
+    },
+    {
+      "form": "lubang",
+      "lemma": "lubang",
+      "root": "lubang",
+      "grammar": ""
+    },
+    {
+      "form": "lucu",
+      "lemma": "lucu",
+      "root": "lucu",
+      "grammar": ""
+    },
+    {
+      "form": "lukanya",
+      "lemma": "luka",
+      "root": "luka",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "lulus",
+      "lemma": "lulus",
+      "root": "lulus",
+      "grammar": ""
+    },
+    {
+      "form": "lupa",
+      "lemma": "lupa",
+      "root": "lupa",
+      "grammar": ""
+    },
+    {
+      "form": "lurus",
+      "lemma": "lurus",
+      "root": "lurus",
+      "grammar": ""
+    },
+    {
+      "form": "lusin",
+      "lemma": "lusin",
+      "root": "lusin",
+      "grammar": ""
+    },
+    {
+      "form": "maaf",
+      "lemma": "maaf",
+      "root": "maaf",
+      "grammar": ""
+    },
+    {
+      "form": "mabuk",
+      "lemma": "mabuk",
+      "root": "mabuk",
+      "grammar": ""
+    },
+    {
+      "form": "macet",
+      "lemma": "macet",
+      "root": "macet",
+      "grammar": ""
+    },
+    {
+      "form": "madu",
+      "lemma": "madu",
+      "root": "madu",
+      "grammar": ""
+    },
+    {
+      "form": "mahal",
+      "lemma": "mahal",
+      "root": "mahal",
+      "grammar": ""
+    },
+    {
+      "form": "mail",
+      "lemma": "mail",
+      "root": "mail",
+      "grammar": ""
+    },
+    {
+      "form": "main",
+      "lemma": "main",
+      "root": "main",
+      "grammar": ""
+    },
+    {
+      "form": "mainan",
+      "lemma": "mainan",
+      "root": "main",
+      "grammar": ""
+    },
+    {
+      "form": "majalah",
+      "lemma": "majalah",
+      "root": "majalah",
+      "grammar": ""
+    },
+    {
+      "form": "maju",
+      "lemma": "maju",
+      "root": "maju",
+      "grammar": ""
+    },
+    {
+      "form": "maka",
+      "lemma": "maka",
+      "root": "maka",
+      "grammar": ""
+    },
+    {
+      "form": "makalah",
+      "lemma": "makalah",
+      "root": "makalah",
+      "grammar": ""
+    },
+    {
+      "form": "makan",
+      "lemma": "makan",
+      "root": "makan",
+      "grammar": ""
+    },
+    {
+      "form": "makanan",
+      "lemma": "makanan",
+      "root": "makan",
+      "grammar": ""
+    },
+    {
+      "form": "makna",
+      "lemma": "makna",
+      "root": "makna",
+      "grammar": ""
+    },
+    {
+      "form": "maksudmu",
+      "lemma": "maksud",
+      "root": "maksud",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "malah",
+      "lemma": "malah",
+      "root": "malah",
+      "grammar": ""
+    },
+    {
+      "form": "malaikat",
+      "lemma": "malaikat",
+      "root": "malaikat",
+      "grammar": ""
+    },
+    {
+      "form": "malam",
+      "lemma": "malam",
+      "root": "malam",
+      "grammar": ""
+    },
+    {
+      "form": "malas",
+      "lemma": "malas",
+      "root": "malas",
+      "grammar": ""
+    },
+    {
+      "form": "maling",
+      "lemma": "maling",
+      "root": "maling",
+      "grammar": ""
+    },
+    {
+      "form": "malu",
+      "lemma": "malu",
+      "root": "malu",
+      "grammar": ""
+    },
+    {
+      "form": "mampir",
+      "lemma": "mampir",
+      "root": "mampir",
+      "grammar": ""
+    },
+    {
+      "form": "mampu",
+      "lemma": "mampu",
+      "root": "mampu",
+      "grammar": ""
+    },
+    {
+      "form": "mana",
+      "lemma": "mana",
+      "root": "mana",
+      "grammar": ""
+    },
+    {
+      "form": "manakah",
+      "lemma": "mana",
+      "root": "mana",
+      "grammar": "Clitic=kah"
+    },
+    {
+      "form": "mandi",
+      "lemma": "mandi",
+      "root": "mandi",
+      "grammar": ""
+    },
+    {
+      "form": "mandiri",
+      "lemma": "mandiri",
+      "root": "mandiri",
+      "grammar": ""
+    },
+    {
+      "form": "mangkuknya",
+      "lemma": "mangkuk",
+      "root": "mangkuk",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "manhattan",
+      "lemma": "manhattan",
+      "root": "manhattan",
+      "grammar": ""
+    },
+    {
+      "form": "manis",
+      "lemma": "manis",
+      "root": "manis",
+      "grammar": ""
+    },
+    {
+      "form": "manusia",
+      "lemma": "manusia",
+      "root": "manusia",
+      "grammar": ""
+    },
+    {
+      "form": "manusiawi",
+      "lemma": "manusiawi",
+      "root": "manusiawi",
+      "grammar": ""
+    },
+    {
+      "form": "marah",
+      "lemma": "marah",
+      "root": "marah",
+      "grammar": ""
+    },
+    {
+      "form": "marah-marah",
+      "lemma": "marah-marah",
+      "root": "marah",
+      "grammar": ""
+    },
+    {
+      "form": "mari",
+      "lemma": "mari",
+      "root": "mari",
+      "grammar": ""
+    },
+    {
+      "form": "masa",
+      "lemma": "masa",
+      "root": "masa",
+      "grammar": ""
+    },
+    {
+      "form": "masak",
+      "lemma": "masak",
+      "root": "masak",
+      "grammar": ""
+    },
+    {
+      "form": "masalah",
+      "lemma": "masalah",
+      "root": "masalah",
+      "grammar": ""
+    },
+    {
+      "form": "masalah-masalah",
+      "lemma": "masalah-masalah",
+      "root": "masalah-masalah",
+      "grammar": ""
+    },
+    {
+      "form": "masih",
+      "lemma": "masih",
+      "root": "masih",
+      "grammar": ""
+    },
+    {
+      "form": "masing-masing",
+      "lemma": "masing-masing",
+      "root": "masing-masing",
+      "grammar": ""
+    },
+    {
+      "form": "masuk",
+      "lemma": "masuk",
+      "root": "masuk",
+      "grammar": ""
+    },
+    {
+      "form": "masyarakat",
+      "lemma": "masyarakat",
+      "root": "masyarakat",
+      "grammar": ""
+    },
+    {
+      "form": "mata",
+      "lemma": "mata",
+      "root": "mata",
+      "grammar": ""
+    },
+    {
+      "form": "matahari",
+      "lemma": "matahari",
+      "root": "matahari",
+      "grammar": ""
+    },
+    {
+      "form": "matamu",
+      "lemma": "mata",
+      "root": "mata",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "matang",
+      "lemma": "matang",
+      "root": "matang",
+      "grammar": ""
+    },
+    {
+      "form": "matematika",
+      "lemma": "matematika",
+      "root": "matematika",
+      "grammar": ""
+    },
+    {
+      "form": "mati",
+      "lemma": "mati",
+      "root": "mati",
+      "grammar": ""
+    },
+    {
+      "form": "matiin",
+      "lemma": "matiin",
+      "root": "matiin",
+      "grammar": ""
+    },
+    {
+      "form": "mau",
+      "lemma": "mau",
+      "root": "mau",
+      "grammar": ""
+    },
+    {
+      "form": "maukah",
+      "lemma": "mau",
+      "root": "mau",
+      "grammar": "Clitic=kah"
+    },
+    {
+      "form": "mawar",
+      "lemma": "mawar",
+      "root": "mawar",
+      "grammar": ""
+    },
+    {
+      "form": "mebel",
+      "lemma": "mebel",
+      "root": "mebel",
+      "grammar": ""
+    },
+    {
+      "form": "meja",
+      "lemma": "meja",
+      "root": "meja",
+      "grammar": ""
+    },
+    {
+      "form": "meksiko",
+      "lemma": "meksiko",
+      "root": "meksiko",
+      "grammar": ""
+    },
+    {
+      "form": "melacak",
+      "lemma": "lacak",
+      "root": "lacak",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melakukan",
+      "lemma": "lakukan",
+      "root": "laku",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melakukannya",
+      "lemma": "lakukan",
+      "root": "laku",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "melalui",
+      "lemma": "melalui",
+      "root": "lalu",
+      "grammar": ""
+    },
+    {
+      "form": "melatih",
+      "lemma": "latih",
+      "root": "latih",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melawan",
+      "lemma": "lawan",
+      "root": "lawan",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "meledak",
+      "lemma": "ledak",
+      "root": "ledak",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melempar",
+      "lemma": "lempar",
+      "root": "lempar",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melihat",
+      "lemma": "lihat",
+      "root": "lihat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melihatnya",
+      "lemma": "lihat",
+      "root": "lihat",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "melindas",
+      "lemma": "melindas",
+      "root": "lindi",
+      "grammar": ""
+    },
+    {
+      "form": "melintasi",
+      "lemma": "lintasi",
+      "root": "lintas",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melompat",
+      "lemma": "lompat",
+      "root": "lompat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melupakan",
+      "lemma": "lupakan",
+      "root": "lupa",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "melupakanku",
+      "lemma": "lupakan",
+      "root": "lupa",
+      "grammar": "Clitic=ku|Voice=Act"
+    },
+    {
+      "form": "memaafkan",
+      "lemma": "maafkan",
+      "root": "maaf",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memahami",
+      "lemma": "pahami",
+      "root": "paham",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memakai",
+      "lemma": "pakai",
+      "root": "pakai",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memakan",
+      "lemma": "makan",
+      "root": "makan",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memang",
+      "lemma": "memang",
+      "root": "memang",
+      "grammar": ""
+    },
+    {
+      "form": "memasang",
+      "lemma": "pasang",
+      "root": "pasang",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mematikan",
+      "lemma": "mematikan",
+      "root": "patik",
+      "grammar": ""
+    },
+    {
+      "form": "mematuhi",
+      "lemma": "patuhi",
+      "root": "patuh",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membaca",
+      "lemma": "baca",
+      "root": "baca",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membahas",
+      "lemma": "bahas",
+      "root": "bahas",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membaik",
+      "lemma": "baik",
+      "root": "baik",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membakar",
+      "lemma": "bakar",
+      "root": "bakar",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membalas",
+      "lemma": "balas",
+      "root": "balas",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membalutnya",
+      "lemma": "balut",
+      "root": "balut",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "membantu",
+      "lemma": "bantu",
+      "root": "bantu",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membawa",
+      "lemma": "bawa",
+      "root": "bawa",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membayar",
+      "lemma": "bayar",
+      "root": "bayar",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membeku",
+      "lemma": "beku",
+      "root": "beku",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membela",
+      "lemma": "bela",
+      "root": "bela",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membeli",
+      "lemma": "beli",
+      "root": "beli",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memberi",
+      "lemma": "beri",
+      "root": "beri",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memberiku",
+      "lemma": "beri",
+      "root": "beri",
+      "grammar": "Clitic=ku|Voice=Act"
+    },
+    {
+      "form": "membersihkan",
+      "lemma": "bersihkan",
+      "root": "bersih",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membiarkanmu",
+      "lemma": "biarkan",
+      "root": "biar",
+      "grammar": "Clitic=mu|Voice=Act"
+    },
+    {
+      "form": "membiru",
+      "lemma": "biru",
+      "root": "biru",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membosankan",
+      "lemma": "bosankan",
+      "root": "bosan",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membuat",
+      "lemma": "buat",
+      "root": "buat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membuatkan",
+      "lemma": "buatkan",
+      "root": "buat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membuatku",
+      "lemma": "buat",
+      "root": "buat",
+      "grammar": "Clitic=ku|Voice=Act"
+    },
+    {
+      "form": "membuatmu",
+      "lemma": "buat",
+      "root": "buat",
+      "grammar": "Clitic=mu|Voice=Act"
+    },
+    {
+      "form": "membuatnya",
+      "lemma": "buat",
+      "root": "buat",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "membujuk",
+      "lemma": "bujuk",
+      "root": "bujuk",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membuka",
+      "lemma": "buka",
+      "root": "buka",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membunuh",
+      "lemma": "bunuh",
+      "root": "bunuh",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "membutuhkan",
+      "lemma": "butuhkan",
+      "root": "butuh",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memecahkan",
+      "lemma": "pecahkan",
+      "root": "pecah",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memelihara",
+      "lemma": "pelihara",
+      "root": "pelihara",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memeluk",
+      "lemma": "peluk",
+      "root": "peluk",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memeriksa",
+      "lemma": "periksa",
+      "root": "periksa",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memerlukan",
+      "lemma": "perlukan",
+      "root": "perlu",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memesan",
+      "lemma": "pesan",
+      "root": "pesan",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memetik",
+      "lemma": "petik",
+      "root": "petik",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memikirkannya",
+      "lemma": "pikirkan",
+      "root": "pikir",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "memilih",
+      "lemma": "pilih",
+      "root": "pilih",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memiliki",
+      "lemma": "miliki",
+      "root": "milik",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "meminjam",
+      "lemma": "pinjam",
+      "root": "pinjam",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "meminta",
+      "lemma": "minta",
+      "root": "minta",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memisahkan",
+      "lemma": "pisahkan",
+      "root": "pisah",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memotret",
+      "lemma": "potret",
+      "root": "potret",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mempekerjakan",
+      "lemma": "mempekerjakan",
+      "root": "kerja",
+      "grammar": ""
+    },
+    {
+      "form": "memperbarui",
+      "lemma": "memperbarui",
+      "root": "baru",
+      "grammar": ""
+    },
+    {
+      "form": "mempunyai",
+      "lemma": "punyai",
+      "root": "punya",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "memuji",
+      "lemma": "puji",
+      "root": "puji",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menabung",
+      "lemma": "tabung",
+      "root": "tabung",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menahannya",
+      "lemma": "tahan",
+      "root": "tahan",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "menampung",
+      "lemma": "tampung",
+      "root": "tampung",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menanak",
+      "lemma": "tanak",
+      "root": "tanak",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menanam",
+      "lemma": "tanam",
+      "root": "tanam",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menandatangani",
+      "lemma": "menandatangani",
+      "root": "tanda tangan",
+      "grammar": ""
+    },
+    {
+      "form": "menang",
+      "lemma": "menang",
+      "root": "menang",
+      "grammar": ""
+    },
+    {
+      "form": "menangis",
+      "lemma": "tangis",
+      "root": "tangis",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menangkap",
+      "lemma": "tangkap",
+      "root": "tangkap",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menara",
+      "lemma": "menara",
+      "root": "menara",
+      "grammar": ""
+    },
+    {
+      "form": "menari",
+      "lemma": "tari",
+      "root": "tari",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menarik",
+      "lemma": "menarik",
+      "root": "tarik",
+      "grammar": ""
+    },
+    {
+      "form": "menaruh",
+      "lemma": "taruh",
+      "root": "taruh",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menatapku",
+      "lemma": "tatap",
+      "root": "tatap",
+      "grammar": "Clitic=ku|Voice=Act"
+    },
+    {
+      "form": "mencair",
+      "lemma": "cair",
+      "root": "cair",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mencapai",
+      "lemma": "capai",
+      "root": "capai",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mencari",
+      "lemma": "cari",
+      "root": "cari",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mencatat",
+      "lemma": "catat",
+      "root": "catat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mencium",
+      "lemma": "cium",
+      "root": "cium",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mencuci",
+      "lemma": "cuci",
+      "root": "cuci",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mencukur",
+      "lemma": "cukur",
+      "root": "cukur",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mendaki",
+      "lemma": "daki",
+      "root": "daki",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mendapat",
+      "lemma": "dapat",
+      "root": "dapat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mendapatkan",
+      "lemma": "dapatkan",
+      "root": "dapat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mendarat",
+      "lemma": "darat",
+      "root": "darat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mendengar",
+      "lemma": "dengar",
+      "root": "dengar",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menderita",
+      "lemma": "derita",
+      "root": "derita",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mendesak",
+      "lemma": "desak",
+      "root": "desak",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mendidih",
+      "lemma": "didih",
+      "root": "didih",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menebak",
+      "lemma": "tebak",
+      "root": "tebak",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menekuk",
+      "lemma": "tekuk",
+      "root": "tekuk",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menelepon",
+      "lemma": "telepon",
+      "root": "telepon",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menembak",
+      "lemma": "tembak",
+      "root": "tembak",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menembus",
+      "lemma": "menembus",
+      "root": "menembus",
+      "grammar": ""
+    },
+    {
+      "form": "menemukan",
+      "lemma": "temukan",
+      "root": "temu",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menerima",
+      "lemma": "terima",
+      "root": "terima",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengajar",
+      "lemma": "ajar",
+      "root": "ajar",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengajarimu",
+      "lemma": "ajari",
+      "root": "ajar",
+      "grammar": "Clitic=mu|Voice=Act"
+    },
+    {
+      "form": "mengajukan",
+      "lemma": "ajukan",
+      "root": "aju",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengalami",
+      "lemma": "alami",
+      "root": "alam",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengalir",
+      "lemma": "alir",
+      "root": "alir",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengambil",
+      "lemma": "ambil",
+      "root": "ambil",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengandung",
+      "lemma": "kandung",
+      "root": "kandung",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menganggap",
+      "lemma": "anggap",
+      "root": "anggap",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengantre",
+      "lemma": "antre",
+      "root": "antre",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengapa",
+      "lemma": "mengapa",
+      "root": "apa",
+      "grammar": ""
+    },
+    {
+      "form": "mengapung",
+      "lemma": "apung",
+      "root": "apung",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengatakan",
+      "lemma": "katakan",
+      "root": "kata",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengatasi",
+      "lemma": "atasi",
+      "root": "atas",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengecat",
+      "lemma": "cat",
+      "root": "cat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengejarnya",
+      "lemma": "kejar",
+      "root": "kejar",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "mengejutkan",
+      "lemma": "kejutkan",
+      "root": "kejut",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengemas",
+      "lemma": "kemas",
+      "root": "kemas",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengemudi",
+      "lemma": "mengemudi",
+      "root": "mengemudi",
+      "grammar": ""
+    },
+    {
+      "form": "mengenal",
+      "lemma": "kenal",
+      "root": "kenal",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengerti",
+      "lemma": "erti",
+      "root": "erti",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menggali",
+      "lemma": "gali",
+      "root": "gali",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menggantikan",
+      "lemma": "gantikan",
+      "root": "ganti",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menggiling",
+      "lemma": "giling",
+      "root": "giling",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menggunakan",
+      "lemma": "gunakan",
+      "root": "guna",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menghadap",
+      "lemma": "hadap",
+      "root": "hadap",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menghafal",
+      "lemma": "hafal",
+      "root": "hafal",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menghambatmu",
+      "lemma": "hambat",
+      "root": "hambat",
+      "grammar": "Clitic=mu|Voice=Act"
+    },
+    {
+      "form": "menghemat",
+      "lemma": "hemat",
+      "root": "hemat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menghukum",
+      "lemma": "hukum",
+      "root": "hukum",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengiklankan",
+      "lemma": "iklankan",
+      "root": "iklan",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengikuti",
+      "lemma": "ikuti",
+      "root": "ikut",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengimpor",
+      "lemma": "impor",
+      "root": "impor",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menginap",
+      "lemma": "inap",
+      "root": "inap",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengingat",
+      "lemma": "ingat",
+      "root": "ingat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengoleksi",
+      "lemma": "koleksi",
+      "root": "koleksi",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengonsumsi",
+      "lemma": "konsumsi",
+      "root": "konsumsi",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengubah",
+      "lemma": "ubah",
+      "root": "ubah",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengukur",
+      "lemma": "ukur",
+      "root": "ukur",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengulurkan",
+      "lemma": "ulurkan",
+      "root": "ulur",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengunjungi",
+      "lemma": "kunjungi",
+      "root": "kunjung",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengurus",
+      "lemma": "urus",
+      "root": "urus",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mengusirku",
+      "lemma": "usir",
+      "root": "usir",
+      "grammar": "Clitic=ku|Voice=Act"
+    },
+    {
+      "form": "menikah",
+      "lemma": "nikah",
+      "root": "nikah",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menindas",
+      "lemma": "tindas",
+      "root": "tindas",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "meninggal",
+      "lemma": "tinggal",
+      "root": "tinggal",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "meninggalkan",
+      "lemma": "tinggalkan",
+      "root": "tinggal",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "meningkat",
+      "lemma": "tingkat",
+      "root": "tingkat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menipu",
+      "lemma": "tipu",
+      "root": "tipu",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menit",
+      "lemma": "menit",
+      "root": "menit",
+      "grammar": ""
+    },
+    {
+      "form": "menitipkan",
+      "lemma": "titipkan",
+      "root": "titip",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menjabatnya",
+      "lemma": "jabat",
+      "root": "jabat",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "menjadi",
+      "lemma": "jadi",
+      "root": "jadi",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menjaga",
+      "lemma": "jaga",
+      "root": "jaga",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menjalani",
+      "lemma": "jalani",
+      "root": "jalan",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menjawab",
+      "lemma": "jawab",
+      "root": "jawab",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menjual",
+      "lemma": "jual",
+      "root": "jual",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menolak",
+      "lemma": "tolak",
+      "root": "tolak",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menonton",
+      "lemma": "tonton",
+      "root": "tonton",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mentah",
+      "lemma": "mentah",
+      "root": "mentah",
+      "grammar": ""
+    },
+    {
+      "form": "mentega",
+      "lemma": "mentega",
+      "root": "mentega",
+      "grammar": ""
+    },
+    {
+      "form": "menulis",
+      "lemma": "tulis",
+      "root": "tulis",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menunggang",
+      "lemma": "tunggang",
+      "root": "tunggang",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menunggu",
+      "lemma": "tunggu",
+      "root": "tunggu",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menunjuk",
+      "lemma": "tunjuk",
+      "root": "tunjuk",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menunjukkan",
+      "lemma": "tunjukkan",
+      "root": "tunjuk",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menurutku",
+      "lemma": "menurut",
+      "root": "turut",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "menurutmu",
+      "lemma": "menurut",
+      "root": "turut",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "menurutnya",
+      "lemma": "menurut",
+      "root": "turut",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "menyalahkan",
+      "lemma": "salahkan",
+      "root": "salah",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyambut",
+      "lemma": "sambut",
+      "root": "sambut",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyanyi",
+      "lemma": "nyanyi",
+      "root": "nyanyi",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyarankan",
+      "lemma": "sarankan",
+      "root": "saran",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyebabkan",
+      "lemma": "sebabkan",
+      "root": "sebab",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyebar",
+      "lemma": "sebar",
+      "root": "sebar",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyeberang",
+      "lemma": "seberang",
+      "root": "seberang",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyembunyikan",
+      "lemma": "sembunyikan",
+      "root": "sembunyi",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyenangkan",
+      "lemma": "senangkan",
+      "root": "senang",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyengat",
+      "lemma": "sengat",
+      "root": "sengat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyentuh",
+      "lemma": "sentuh",
+      "root": "sentuh",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyerah",
+      "lemma": "serah",
+      "root": "serah",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyerap",
+      "lemma": "serap",
+      "root": "serap",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyesal",
+      "lemma": "sesal",
+      "root": "sesal",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyetir",
+      "lemma": "setir",
+      "root": "setir",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyimpan",
+      "lemma": "simpan",
+      "root": "simpan",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyinggungnya",
+      "lemma": "singgung",
+      "root": "singgung",
+      "grammar": "Clitic=nya|Voice=Act"
+    },
+    {
+      "form": "menyukai",
+      "lemma": "sukai",
+      "root": "suka",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "menyuruhmu",
+      "lemma": "suruh",
+      "root": "suruh",
+      "grammar": "Clitic=mu|Voice=Act"
+    },
+    {
+      "form": "menyusul",
+      "lemma": "susul",
+      "root": "susul",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "merah",
+      "lemma": "merah",
+      "root": "merah",
+      "grammar": ""
+    },
+    {
+      "form": "merangkai",
+      "lemma": "rangkai",
+      "root": "rangkai",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "merasa",
+      "lemma": "rasa",
+      "root": "rasa",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "merawat",
+      "lemma": "rawat",
+      "root": "rawat",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "merdeka",
+      "lemma": "merdeka",
+      "root": "merdeka",
+      "grammar": ""
+    },
+    {
+      "form": "merebus",
+      "lemma": "rebus",
+      "root": "rebus",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "merek",
+      "lemma": "merek",
+      "root": "merek",
+      "grammar": ""
+    },
+    {
+      "form": "mereka",
+      "lemma": "mereka",
+      "root": "mereka",
+      "grammar": ""
+    },
+    {
+      "form": "merekomendasikan",
+      "lemma": "rekomendasikan",
+      "root": "rekomendasi",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "merokok",
+      "lemma": "rokok",
+      "root": "rokok",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "merupakan",
+      "lemma": "rupakan",
+      "root": "rupa",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "merusak",
+      "lemma": "rusak",
+      "root": "rusak",
+      "grammar": "Voice=Act"
+    },
+    {
+      "form": "mesin",
+      "lemma": "mesin",
+      "root": "mesin",
+      "grammar": ""
+    },
+    {
+      "form": "meski",
+      "lemma": "meski",
+      "root": "meski",
+      "grammar": ""
+    },
+    {
+      "form": "meskipun",
+      "lemma": "meskipun",
+      "root": "meski",
+      "grammar": ""
+    },
+    {
+      "form": "meter",
+      "lemma": "meter",
+      "root": "meter",
+      "grammar": ""
+    },
+    {
+      "form": "mil",
+      "lemma": "mil",
+      "root": "mil",
+      "grammar": ""
+    },
+    {
+      "form": "milikku",
+      "lemma": "milik",
+      "root": "milik",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "mimpi",
+      "lemma": "mimpi",
+      "root": "mimpi",
+      "grammar": ""
+    },
+    {
+      "form": "minat",
+      "lemma": "minat",
+      "root": "minat",
+      "grammar": ""
+    },
+    {
+      "form": "mineral",
+      "lemma": "mineral",
+      "root": "mineral",
+      "grammar": ""
+    },
+    {
+      "form": "minggu",
+      "lemma": "minggu",
+      "root": "minggu",
+      "grammar": ""
+    },
+    {
+      "form": "mini",
+      "lemma": "mini",
+      "root": "mini",
+      "grammar": ""
+    },
+    {
+      "form": "minta",
+      "lemma": "minta",
+      "root": "minta",
+      "grammar": ""
+    },
+    {
+      "form": "minum",
+      "lemma": "minum",
+      "root": "minum",
+      "grammar": ""
+    },
+    {
+      "form": "minyak",
+      "lemma": "minyak",
+      "root": "minyak",
+      "grammar": ""
+    },
+    {
+      "form": "mirip",
+      "lemma": "mirip",
+      "root": "mirip",
+      "grammar": ""
+    },
+    {
+      "form": "misteri",
+      "lemma": "misteri",
+      "root": "misteri",
+      "grammar": ""
+    },
+    {
+      "form": "mobil",
+      "lemma": "mobil",
+      "root": "mobil",
+      "grammar": ""
+    },
+    {
+      "form": "modern",
+      "lemma": "modern",
+      "root": "modern",
+      "grammar": ""
+    },
+    {
+      "form": "mohon",
+      "lemma": "mohon",
+      "root": "mohon",
+      "grammar": ""
+    },
+    {
+      "form": "mona",
+      "lemma": "mona",
+      "root": "mona",
+      "grammar": ""
+    },
+    {
+      "form": "monyet",
+      "lemma": "monyet",
+      "root": "monyet",
+      "grammar": ""
+    },
+    {
+      "form": "muak",
+      "lemma": "muak",
+      "root": "muak",
+      "grammar": ""
+    },
+    {
+      "form": "muda",
+      "lemma": "muda",
+      "root": "muda",
+      "grammar": ""
+    },
+    {
+      "form": "mudah",
+      "lemma": "mudah",
+      "root": "mudah",
+      "grammar": ""
+    },
+    {
+      "form": "mukanya",
+      "lemma": "muka",
+      "root": "muka",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "mulia",
+      "lemma": "mulia",
+      "root": "mulia",
+      "grammar": ""
+    },
+    {
+      "form": "mulut",
+      "lemma": "mulut",
+      "root": "mulut",
+      "grammar": ""
+    },
+    {
+      "form": "muncul",
+      "lemma": "muncul",
+      "root": "muncul",
+      "grammar": ""
+    },
+    {
+      "form": "mungkin",
+      "lemma": "mungkin",
+      "root": "mungkin",
+      "grammar": ""
+    },
+    {
+      "form": "muntah",
+      "lemma": "muntah",
+      "root": "muntah",
+      "grammar": ""
+    },
+    {
+      "form": "murah",
+      "lemma": "murah",
+      "root": "murah",
+      "grammar": ""
+    },
+    {
+      "form": "murid",
+      "lemma": "murid",
+      "root": "murid",
+      "grammar": ""
+    },
+    {
+      "form": "museum",
+      "lemma": "museum",
+      "root": "museum",
+      "grammar": ""
+    },
+    {
+      "form": "musik",
+      "lemma": "musik",
+      "root": "musik",
+      "grammar": ""
+    },
+    {
+      "form": "musim",
+      "lemma": "musim",
+      "root": "musim",
+      "grammar": ""
+    },
+    {
+      "form": "mustahil",
+      "lemma": "mustahil",
+      "root": "mustahil",
+      "grammar": ""
+    },
+    {
+      "form": "mutiara",
+      "lemma": "mutiara",
+      "root": "mutiara",
+      "grammar": ""
+    },
+    {
+      "form": "nafsu",
+      "lemma": "nafsu",
+      "root": "nafsu",
+      "grammar": ""
+    },
+    {
+      "form": "naik",
+      "lemma": "naik",
+      "root": "naik",
+      "grammar": ""
+    },
+    {
+      "form": "namanya",
+      "lemma": "nama",
+      "root": "nama",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "nanas",
+      "lemma": "nanas",
+      "root": "nanas",
+      "grammar": ""
+    },
+    {
+      "form": "nanti",
+      "lemma": "nanti",
+      "root": "nanti",
+      "grammar": ""
+    },
+    {
+      "form": "nasi",
+      "lemma": "nasi",
+      "root": "nasi",
+      "grammar": ""
+    },
+    {
+      "form": "nasihat",
+      "lemma": "nasihat",
+      "root": "nasihat",
+      "grammar": ""
+    },
+    {
+      "form": "natal",
+      "lemma": "natal",
+      "root": "natal",
+      "grammar": ""
+    },
+    {
+      "form": "negara",
+      "lemma": "negara",
+      "root": "negara",
+      "grammar": ""
+    },
+    {
+      "form": "negeri",
+      "lemma": "negeri",
+      "root": "negeri",
+      "grammar": ""
+    },
+    {
+      "form": "nenekku",
+      "lemma": "nenek",
+      "root": "nenek",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "neptunus",
+      "lemma": "neptunus",
+      "root": "neptunus",
+      "grammar": ""
+    },
+    {
+      "form": "ngeliatin",
+      "lemma": "ngeliatin",
+      "root": "ngeliatin",
+      "grammar": ""
+    },
+    {
+      "form": "nggak",
+      "lemma": "nggak",
+      "root": "nggak",
+      "grammar": ""
+    },
+    {
+      "form": "ngobrol",
+      "lemma": "ngobrol",
+      "root": "ngobrol",
+      "grammar": ""
+    },
+    {
+      "form": "nih",
+      "lemma": "nih",
+      "root": "nih",
+      "grammar": ""
+    },
+    {
+      "form": "nilai",
+      "lemma": "nilai",
+      "root": "nilai",
+      "grammar": ""
+    },
+    {
+      "form": "nomor",
+      "lemma": "nomor",
+      "root": "nomor",
+      "grammar": ""
+    },
+    {
+      "form": "novel",
+      "lemma": "novel",
+      "root": "novel",
+      "grammar": ""
+    },
+    {
+      "form": "nyala",
+      "lemma": "nyala",
+      "root": "nyala",
+      "grammar": ""
+    },
+    {
+      "form": "nyaman",
+      "lemma": "nyaman",
+      "root": "nyaman",
+      "grammar": ""
+    },
+    {
+      "form": "nyamuk",
+      "lemma": "nyamuk",
+      "root": "nyamuk",
+      "grammar": ""
+    },
+    {
+      "form": "nyenyak",
+      "lemma": "nyenyak",
+      "root": "nyenyak",
+      "grammar": ""
+    },
+    {
+      "form": "obat",
+      "lemma": "obat",
+      "root": "obat",
+      "grammar": ""
+    },
+    {
+      "form": "obat-obatan",
+      "lemma": "obat-obatan",
+      "root": "obat",
+      "grammar": ""
+    },
+    {
+      "form": "oblong",
+      "lemma": "oblong",
+      "root": "oblong",
+      "grammar": ""
+    },
+    {
+      "form": "oke",
+      "lemma": "oke",
+      "root": "oke",
+      "grammar": ""
+    },
+    {
+      "form": "oktober",
+      "lemma": "oktober",
+      "root": "oktober",
+      "grammar": ""
+    },
+    {
+      "form": "olahraga",
+      "lemma": "olahraga",
+      "root": "olahraga",
+      "grammar": ""
+    },
+    {
+      "form": "oleh",
+      "lemma": "oleh",
+      "root": "oleh",
+      "grammar": ""
+    },
+    {
+      "form": "ontario",
+      "lemma": "ontario",
+      "root": "ontario",
+      "grammar": ""
+    },
+    {
+      "form": "opera",
+      "lemma": "opera",
+      "root": "opera",
+      "grammar": ""
+    },
+    {
+      "form": "optimistis",
+      "lemma": "optimistis",
+      "root": "optimistis",
+      "grammar": ""
+    },
+    {
+      "form": "orang",
+      "lemma": "orang",
+      "root": "orang",
+      "grammar": ""
+    },
+    {
+      "form": "orang-orang",
+      "lemma": "orang-orang",
+      "root": "orang-orang",
+      "grammar": ""
+    },
+    {
+      "form": "orangnya",
+      "lemma": "orang",
+      "root": "orang",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "organ",
+      "lemma": "organ",
+      "root": "organ",
+      "grammar": ""
+    },
+    {
+      "form": "otak",
+      "lemma": "otak",
+      "root": "otak",
+      "grammar": ""
+    },
+    {
+      "form": "pabrik",
+      "lemma": "pabrik",
+      "root": "pabrik",
+      "grammar": ""
+    },
+    {
+      "form": "pacar",
+      "lemma": "pacar",
+      "root": "pacar",
+      "grammar": ""
+    },
+    {
+      "form": "pacu",
+      "lemma": "pacu",
+      "root": "pacu",
+      "grammar": ""
+    },
+    {
+      "form": "pada",
+      "lemma": "pada",
+      "root": "pada",
+      "grammar": ""
+    },
+    {
+      "form": "padam",
+      "lemma": "padam",
+      "root": "padam",
+      "grammar": ""
+    },
+    {
+      "form": "padamu",
+      "lemma": "pada",
+      "root": "pada",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "padanya",
+      "lemma": "pada",
+      "root": "pada",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "padi",
+      "lemma": "padi",
+      "root": "padi",
+      "grammar": ""
+    },
+    {
+      "form": "pagi",
+      "lemma": "pagi",
+      "root": "pagi",
+      "grammar": ""
+    },
+    {
+      "form": "pai",
+      "lemma": "pai",
+      "root": "pai",
+      "grammar": ""
+    },
+    {
+      "form": "pajak",
+      "lemma": "pajak",
+      "root": "pajak",
+      "grammar": ""
+    },
+    {
+      "form": "pak",
+      "lemma": "pak",
+      "root": "pak",
+      "grammar": ""
+    },
+    {
+      "form": "pakai",
+      "lemma": "pakai",
+      "root": "pakai",
+      "grammar": ""
+    },
+    {
+      "form": "paling",
+      "lemma": "paling",
+      "root": "paling",
+      "grammar": ""
+    },
+    {
+      "form": "paman",
+      "lemma": "paman",
+      "root": "paman",
+      "grammar": ""
+    },
+    {
+      "form": "panah",
+      "lemma": "panah",
+      "root": "panah",
+      "grammar": ""
+    },
+    {
+      "form": "panas",
+      "lemma": "panas",
+      "root": "panas",
+      "grammar": ""
+    },
+    {
+      "form": "panasnya",
+      "lemma": "panas",
+      "root": "panas",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "pandai",
+      "lemma": "pandai",
+      "root": "pandai",
+      "grammar": ""
+    },
+    {
+      "form": "panggang",
+      "lemma": "panggang",
+      "root": "panggang",
+      "grammar": ""
+    },
+    {
+      "form": "pangkat",
+      "lemma": "pangkat",
+      "root": "pangkat",
+      "grammar": ""
+    },
+    {
+      "form": "panik",
+      "lemma": "panik",
+      "root": "panik",
+      "grammar": ""
+    },
+    {
+      "form": "panjang",
+      "lemma": "panjang",
+      "root": "panjang",
+      "grammar": ""
+    },
+    {
+      "form": "pantai",
+      "lemma": "pantai",
+      "root": "pantai",
+      "grammar": ""
+    },
+    {
+      "form": "para",
+      "lemma": "para",
+      "root": "para",
+      "grammar": ""
+    },
+    {
+      "form": "parah",
+      "lemma": "parah",
+      "root": "parah",
+      "grammar": ""
+    },
+    {
+      "form": "paris",
+      "lemma": "paris",
+      "root": "paris",
+      "grammar": ""
+    },
+    {
+      "form": "partai",
+      "lemma": "partai",
+      "root": "partai",
+      "grammar": ""
+    },
+    {
+      "form": "paru",
+      "lemma": "paru",
+      "root": "paru",
+      "grammar": ""
+    },
+    {
+      "form": "paru-paru",
+      "lemma": "paru-paru",
+      "root": "paru",
+      "grammar": ""
+    },
+    {
+      "form": "paruh",
+      "lemma": "paruh",
+      "root": "paruh",
+      "grammar": ""
+    },
+    {
+      "form": "parunya",
+      "lemma": "paru",
+      "root": "paru",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "parut",
+      "lemma": "parut",
+      "root": "parut",
+      "grammar": ""
+    },
+    {
+      "form": "pas",
+      "lemma": "pas",
+      "root": "pas",
+      "grammar": ""
+    },
+    {
+      "form": "pasangan",
+      "lemma": "pasangan",
+      "root": "pasang",
+      "grammar": ""
+    },
+    {
+      "form": "pasar",
+      "lemma": "pasar",
+      "root": "pasar",
+      "grammar": ""
+    },
+    {
+      "form": "pasien",
+      "lemma": "pasien",
+      "root": "pasien",
+      "grammar": ""
+    },
+    {
+      "form": "pasir",
+      "lemma": "pasir",
+      "root": "pasir",
+      "grammar": ""
+    },
+    {
+      "form": "paspor",
+      "lemma": "paspor",
+      "root": "paspor",
+      "grammar": ""
+    },
+    {
+      "form": "pasta",
+      "lemma": "pasta",
+      "root": "pasta",
+      "grammar": ""
+    },
+    {
+      "form": "pasti",
+      "lemma": "pasti",
+      "root": "pasti",
+      "grammar": ""
+    },
+    {
+      "form": "patah",
+      "lemma": "patah",
+      "root": "patah",
+      "grammar": ""
+    },
+    {
+      "form": "patut",
+      "lemma": "patut",
+      "root": "patut",
+      "grammar": ""
+    },
+    {
+      "form": "payung",
+      "lemma": "payung",
+      "root": "payung",
+      "grammar": ""
+    },
+    {
+      "form": "pecahkan",
+      "lemma": "pecahkan",
+      "root": "pecahkan",
+      "grammar": ""
+    },
+    {
+      "form": "pedang",
+      "lemma": "pedang",
+      "root": "pedang",
+      "grammar": ""
+    },
+    {
+      "form": "peduli",
+      "lemma": "peduli",
+      "root": "peduli",
+      "grammar": ""
+    },
+    {
+      "form": "pegang",
+      "lemma": "pegang",
+      "root": "pegang",
+      "grammar": ""
+    },
+    {
+      "form": "pegunungan",
+      "lemma": "pegunungan",
+      "root": "gunung",
+      "grammar": ""
+    },
+    {
+      "form": "pejabat",
+      "lemma": "pejabat",
+      "root": "jabat",
+      "grammar": ""
+    },
+    {
+      "form": "pekan",
+      "lemma": "pekan",
+      "root": "pekan",
+      "grammar": ""
+    },
+    {
+      "form": "pekerjaan",
+      "lemma": "pekerjaan",
+      "root": "kerja",
+      "grammar": ""
+    },
+    {
+      "form": "pekerjaanku",
+      "lemma": "pekerjaan",
+      "root": "kerja",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "pelajaran",
+      "lemma": "pelajaran",
+      "root": "ajar",
+      "grammar": ""
+    },
+    {
+      "form": "pemanis",
+      "lemma": "pemanis",
+      "root": "manis",
+      "grammar": ""
+    },
+    {
+      "form": "pemasaran",
+      "lemma": "pemasaran",
+      "root": "pasar",
+      "grammar": ""
+    },
+    {
+      "form": "pemburu",
+      "lemma": "pemburu",
+      "root": "buru",
+      "grammar": ""
+    },
+    {
+      "form": "pementasan",
+      "lemma": "pementasan",
+      "root": "pentas",
+      "grammar": ""
+    },
+    {
+      "form": "pemerintah",
+      "lemma": "pemerintah",
+      "root": "perintah",
+      "grammar": ""
+    },
+    {
+      "form": "pemimpin",
+      "lemma": "pemimpin",
+      "root": "pimpin",
+      "grammar": ""
+    },
+    {
+      "form": "pena",
+      "lemma": "pena",
+      "root": "pena",
+      "grammar": ""
+    },
+    {
+      "form": "penasaran",
+      "lemma": "penasaran",
+      "root": "penasaran",
+      "grammar": ""
+    },
+    {
+      "form": "pendaftar",
+      "lemma": "pendaftar",
+      "root": "daftar",
+      "grammar": ""
+    },
+    {
+      "form": "pendek",
+      "lemma": "pendek",
+      "root": "pendek",
+      "grammar": ""
+    },
+    {
+      "form": "pendengaran",
+      "lemma": "pendengaran",
+      "root": "dengar",
+      "grammar": ""
+    },
+    {
+      "form": "penderita",
+      "lemma": "penderita",
+      "root": "derita",
+      "grammar": ""
+    },
+    {
+      "form": "pengadilan",
+      "lemma": "pengadilan",
+      "root": "adil",
+      "grammar": ""
+    },
+    {
+      "form": "pengaman",
+      "lemma": "pengaman",
+      "root": "aman",
+      "grammar": ""
+    },
+    {
+      "form": "pengaruh",
+      "lemma": "pengaruh",
+      "root": "pengaruh",
+      "grammar": ""
+    },
+    {
+      "form": "pengemudi",
+      "lemma": "pengemudi",
+      "root": "kemudi",
+      "grammar": ""
+    },
+    {
+      "form": "pengetahuan",
+      "lemma": "pengetahuan",
+      "root": "tahu",
+      "grammar": ""
+    },
+    {
+      "form": "pengungsi",
+      "lemma": "pengungsi",
+      "root": "ungsi",
+      "grammar": ""
+    },
+    {
+      "form": "penjara",
+      "lemma": "penjara",
+      "root": "penjara",
+      "grammar": ""
+    },
+    {
+      "form": "pensil",
+      "lemma": "pensil",
+      "root": "pensil",
+      "grammar": ""
+    },
+    {
+      "form": "penting",
+      "lemma": "penting",
+      "root": "penting",
+      "grammar": ""
+    },
+    {
+      "form": "penuh",
+      "lemma": "penuh",
+      "root": "penuh",
+      "grammar": ""
+    },
+    {
+      "form": "pepohonan",
+      "lemma": "pepohonan",
+      "root": "pohon",
+      "grammar": ""
+    },
+    {
+      "form": "per",
+      "lemma": "per",
+      "root": "per",
+      "grammar": ""
+    },
+    {
+      "form": "perabot",
+      "lemma": "perabot",
+      "root": "perabot",
+      "grammar": ""
+    },
+    {
+      "form": "perahu",
+      "lemma": "perahu",
+      "root": "perahu",
+      "grammar": ""
+    },
+    {
+      "form": "perang",
+      "lemma": "perang",
+      "root": "perang",
+      "grammar": ""
+    },
+    {
+      "form": "perangkap",
+      "lemma": "perangkap",
+      "root": "rangkap",
+      "grammar": ""
+    },
+    {
+      "form": "perangkat",
+      "lemma": "perangkat",
+      "root": "angkat",
+      "grammar": ""
+    },
+    {
+      "form": "perangko",
+      "lemma": "perangko",
+      "root": "perangko",
+      "grammar": ""
+    },
+    {
+      "form": "peraturan",
+      "lemma": "peraturan",
+      "root": "atur",
+      "grammar": ""
+    },
+    {
+      "form": "percaya",
+      "lemma": "percaya",
+      "root": "percaya",
+      "grammar": ""
+    },
+    {
+      "form": "perdagangan",
+      "lemma": "perdagangan",
+      "root": "dagang",
+      "grammar": ""
+    },
+    {
+      "form": "perdamaian",
+      "lemma": "perdamaian",
+      "root": "damai",
+      "grammar": ""
+    },
+    {
+      "form": "perempuan",
+      "lemma": "perempuan",
+      "root": "perempuan",
+      "grammar": ""
+    },
+    {
+      "form": "perempuanku",
+      "lemma": "perempuan",
+      "root": "perempuan",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "perempuanmu",
+      "lemma": "perempuan",
+      "root": "perempuan",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "pergi",
+      "lemma": "pergi",
+      "root": "pergi",
+      "grammar": ""
+    },
+    {
+      "form": "pergilah",
+      "lemma": "pergi",
+      "root": "pergi",
+      "grammar": "Clitic=lah"
+    },
+    {
+      "form": "perjalanan",
+      "lemma": "perjalanan",
+      "root": "jalan",
+      "grammar": ""
+    },
+    {
+      "form": "perlu",
+      "lemma": "perlu",
+      "root": "perlu",
+      "grammar": ""
+    },
+    {
+      "form": "permen",
+      "lemma": "permen",
+      "root": "permen",
+      "grammar": ""
+    },
+    {
+      "form": "permisi",
+      "lemma": "permisi",
+      "root": "permisi",
+      "grammar": ""
+    },
+    {
+      "form": "pernah",
+      "lemma": "pernah",
+      "root": "pernah",
+      "grammar": ""
+    },
+    {
+      "form": "pernyataan",
+      "lemma": "pernyataan",
+      "root": "nyata",
+      "grammar": ""
+    },
+    {
+      "form": "perpustakaan",
+      "lemma": "perpustakaan",
+      "root": "pustaka",
+      "grammar": ""
+    },
+    {
+      "form": "persen",
+      "lemma": "persen",
+      "root": "persen",
+      "grammar": ""
+    },
+    {
+      "form": "persik",
+      "lemma": "persik",
+      "root": "persik",
+      "grammar": ""
+    },
+    {
+      "form": "persimpangan",
+      "lemma": "persimpangan",
+      "root": "simpang",
+      "grammar": ""
+    },
+    {
+      "form": "persis",
+      "lemma": "persis",
+      "root": "persis",
+      "grammar": ""
+    },
+    {
+      "form": "pertama",
+      "lemma": "pertama",
+      "root": "pertama",
+      "grammar": ""
+    },
+    {
+      "form": "pertama-tama",
+      "lemma": "pertama-tama",
+      "root": "pertama",
+      "grammar": ""
+    },
+    {
+      "form": "perusahaan",
+      "lemma": "perusahaan",
+      "root": "usaha",
+      "grammar": ""
+    },
+    {
+      "form": "pesawat",
+      "lemma": "pesawat",
+      "root": "pesawat",
+      "grammar": ""
+    },
+    {
+      "form": "pesawatnya",
+      "lemma": "pesawat",
+      "root": "pesawat",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "pesta",
+      "lemma": "pesta",
+      "root": "pesta",
+      "grammar": ""
+    },
+    {
+      "form": "peta",
+      "lemma": "peta",
+      "root": "peta",
+      "grammar": ""
+    },
+    {
+      "form": "petani",
+      "lemma": "petani",
+      "root": "tani",
+      "grammar": ""
+    },
+    {
+      "form": "piano",
+      "lemma": "piano",
+      "root": "piano",
+      "grammar": ""
+    },
+    {
+      "form": "pidana",
+      "lemma": "pidana",
+      "root": "pidana",
+      "grammar": ""
+    },
+    {
+      "form": "pidato",
+      "lemma": "pidato",
+      "root": "pidato",
+      "grammar": ""
+    },
+    {
+      "form": "pihak",
+      "lemma": "pihak",
+      "root": "pihak",
+      "grammar": ""
+    },
+    {
+      "form": "pikir",
+      "lemma": "pikir",
+      "root": "pikir",
+      "grammar": ""
+    },
+    {
+      "form": "pilek",
+      "lemma": "pilek",
+      "root": "pilek",
+      "grammar": ""
+    },
+    {
+      "form": "pingsan",
+      "lemma": "pingsan",
+      "root": "pingsan",
+      "grammar": ""
+    },
+    {
+      "form": "pinjaman",
+      "lemma": "pinjaman",
+      "root": "pinjam",
+      "grammar": ""
+    },
+    {
+      "form": "pintar",
+      "lemma": "pintar",
+      "root": "pintar",
+      "grammar": ""
+    },
+    {
+      "form": "pintu",
+      "lemma": "pintu",
+      "root": "pintu",
+      "grammar": ""
+    },
+    {
+      "form": "pintunya",
+      "lemma": "pintunya",
+      "root": "pintunya",
+      "grammar": ""
+    },
+    {
+      "form": "piring",
+      "lemma": "piring",
+      "root": "piring",
+      "grammar": ""
+    },
+    {
+      "form": "pisau",
+      "lemma": "pisau",
+      "root": "pisau",
+      "grammar": ""
+    },
+    {
+      "form": "pitt",
+      "lemma": "pitt",
+      "root": "pitt",
+      "grammar": ""
+    },
+    {
+      "form": "piza",
+      "lemma": "piza",
+      "root": "piza",
+      "grammar": ""
+    },
+    {
+      "form": "planet",
+      "lemma": "planet",
+      "root": "planet",
+      "grammar": ""
+    },
+    {
+      "form": "plastik",
+      "lemma": "plastik",
+      "root": "plastik",
+      "grammar": ""
+    },
+    {
+      "form": "pohon",
+      "lemma": "pohon",
+      "root": "pohon",
+      "grammar": ""
+    },
+    {
+      "form": "pojok",
+      "lemma": "pojok",
+      "root": "pojok",
+      "grammar": ""
+    },
+    {
+      "form": "polisi",
+      "lemma": "polisi",
+      "root": "polisi",
+      "grammar": ""
+    },
+    {
+      "form": "politik",
+      "lemma": "politik",
+      "root": "politik",
+      "grammar": ""
+    },
+    {
+      "form": "polusi",
+      "lemma": "polusi",
+      "root": "polusi",
+      "grammar": ""
+    },
+    {
+      "form": "pom",
+      "lemma": "pom",
+      "root": "pom",
+      "grammar": ""
+    },
+    {
+      "form": "populasi",
+      "lemma": "populasi",
+      "root": "populasi",
+      "grammar": ""
+    },
+    {
+      "form": "populer",
+      "lemma": "populer",
+      "root": "populer",
+      "grammar": ""
+    },
+    {
+      "form": "porsi",
+      "lemma": "porsi",
+      "root": "porsi",
+      "grammar": ""
+    },
+    {
+      "form": "pos",
+      "lemma": "pos",
+      "root": "pos",
+      "grammar": ""
+    },
+    {
+      "form": "positif",
+      "lemma": "positif",
+      "root": "positif",
+      "grammar": ""
+    },
+    {
+      "form": "potong",
+      "lemma": "potong",
+      "root": "potong",
+      "grammar": ""
+    },
+    {
+      "form": "pramuniaga",
+      "lemma": "pramuniaga",
+      "root": "pramuniaga",
+      "grammar": ""
+    },
+    {
+      "form": "prancis",
+      "lemma": "prancis",
+      "root": "prancis",
+      "grammar": ""
+    },
+    {
+      "form": "presiden",
+      "lemma": "presiden",
+      "root": "presiden",
+      "grammar": ""
+    },
+    {
+      "form": "pria",
+      "lemma": "pria",
+      "root": "pria",
+      "grammar": ""
+    },
+    {
+      "form": "produk",
+      "lemma": "produk",
+      "root": "produk",
+      "grammar": ""
+    },
+    {
+      "form": "profesor",
+      "lemma": "profesor",
+      "root": "profesor",
+      "grammar": ""
+    },
+    {
+      "form": "proposal",
+      "lemma": "proposal",
+      "root": "proposal",
+      "grammar": ""
+    },
+    {
+      "form": "protes",
+      "lemma": "protes",
+      "root": "protes",
+      "grammar": ""
+    },
+    {
+      "form": "proyek",
+      "lemma": "proyek",
+      "root": "proyek",
+      "grammar": ""
+    },
+    {
+      "form": "puas",
+      "lemma": "puas",
+      "root": "puas",
+      "grammar": ""
+    },
+    {
+      "form": "pucuk",
+      "lemma": "pucuk",
+      "root": "pucuk",
+      "grammar": ""
+    },
+    {
+      "form": "puisi",
+      "lemma": "puisi",
+      "root": "puisi",
+      "grammar": ""
+    },
+    {
+      "form": "pukul",
+      "lemma": "pukul",
+      "root": "pukul",
+      "grammar": ""
+    },
+    {
+      "form": "pulang",
+      "lemma": "pulang",
+      "root": "pulang",
+      "grammar": ""
+    },
+    {
+      "form": "pulau",
+      "lemma": "pulau",
+      "root": "pulau",
+      "grammar": ""
+    },
+    {
+      "form": "pulpen",
+      "lemma": "pulpen",
+      "root": "pulpen",
+      "grammar": ""
+    },
+    {
+      "form": "puluh",
+      "lemma": "puluh",
+      "root": "puluh",
+      "grammar": ""
+    },
+    {
+      "form": "pun",
+      "lemma": "pun",
+      "root": "pun",
+      "grammar": ""
+    },
+    {
+      "form": "punah",
+      "lemma": "punah",
+      "root": "punah",
+      "grammar": ""
+    },
+    {
+      "form": "puncak",
+      "lemma": "puncak",
+      "root": "puncak",
+      "grammar": ""
+    },
+    {
+      "form": "pungut",
+      "lemma": "pungut",
+      "root": "pungut",
+      "grammar": ""
+    },
+    {
+      "form": "punya",
+      "lemma": "punya",
+      "root": "punya",
+      "grammar": ""
+    },
+    {
+      "form": "pura-pura",
+      "lemma": "pura-pura",
+      "root": "pura-pura",
+      "grammar": ""
+    },
+    {
+      "form": "pusat",
+      "lemma": "pusat",
+      "root": "pusat",
+      "grammar": ""
+    },
+    {
+      "form": "putih",
+      "lemma": "putih",
+      "root": "putih",
+      "grammar": ""
+    },
+    {
+      "form": "putri",
+      "lemma": "putri",
+      "root": "putri",
+      "grammar": ""
+    },
+    {
+      "form": "radiator",
+      "lemma": "radiator",
+      "root": "radiator",
+      "grammar": ""
+    },
+    {
+      "form": "radionya",
+      "lemma": "radio",
+      "root": "radio",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "ragu",
+      "lemma": "ragu",
+      "root": "ragu",
+      "grammar": ""
+    },
+    {
+      "form": "rahasia",
+      "lemma": "rahasia",
+      "root": "rahasia",
+      "grammar": ""
+    },
+    {
+      "form": "rahasianya",
+      "lemma": "rahasia",
+      "root": "rahasia",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "raja",
+      "lemma": "raja",
+      "root": "raja",
+      "grammar": ""
+    },
+    {
+      "form": "rajin",
+      "lemma": "rajin",
+      "root": "rajin",
+      "grammar": ""
+    },
+    {
+      "form": "rak",
+      "lemma": "rak",
+      "root": "rak",
+      "grammar": ""
+    },
+    {
+      "form": "rakyatnya",
+      "lemma": "rakyat",
+      "root": "rakyat",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "ramah",
+      "lemma": "ramah",
+      "root": "ramah",
+      "grammar": ""
+    },
+    {
+      "form": "ramai",
+      "lemma": "ramai",
+      "root": "ramai",
+      "grammar": ""
+    },
+    {
+      "form": "rambut",
+      "lemma": "rambut",
+      "root": "rambut",
+      "grammar": ""
+    },
+    {
+      "form": "rambutmu",
+      "lemma": "rambut",
+      "root": "rambut",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "rapat",
+      "lemma": "rapat",
+      "root": "rapat",
+      "grammar": ""
+    },
+    {
+      "form": "rasa",
+      "lemma": "rasa",
+      "root": "rasa",
+      "grammar": ""
+    },
+    {
+      "form": "rasanya",
+      "lemma": "rasa",
+      "root": "rasa",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "reaksimu",
+      "lemma": "reaksi",
+      "root": "reaksi",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "renangnya",
+      "lemma": "renang",
+      "root": "renang",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "rencana",
+      "lemma": "rencana",
+      "root": "rencana",
+      "grammar": ""
+    },
+    {
+      "form": "rendah",
+      "lemma": "rendah",
+      "root": "rendah",
+      "grammar": ""
+    },
+    {
+      "form": "resesi",
+      "lemma": "resesi",
+      "root": "resesi",
+      "grammar": ""
+    },
+    {
+      "form": "restoran",
+      "lemma": "restoran",
+      "root": "restoran",
+      "grammar": ""
+    },
+    {
+      "form": "ribu",
+      "lemma": "ribu",
+      "root": "ribu",
+      "grammar": ""
+    },
+    {
+      "form": "ribut",
+      "lemma": "ribut",
+      "root": "ribut",
+      "grammar": ""
+    },
+    {
+      "form": "ringan",
+      "lemma": "ringan",
+      "root": "ringan",
+      "grammar": ""
+    },
+    {
+      "form": "risiko",
+      "lemma": "risiko",
+      "root": "risiko",
+      "grammar": ""
+    },
+    {
+      "form": "rok",
+      "lemma": "rok",
+      "root": "rok",
+      "grammar": ""
+    },
+    {
+      "form": "rokok",
+      "lemma": "rokok",
+      "root": "rokok",
+      "grammar": ""
+    },
+    {
+      "form": "roti",
+      "lemma": "roti",
+      "root": "roti",
+      "grammar": ""
+    },
+    {
+      "form": "ruang",
+      "lemma": "ruang",
+      "root": "ruang",
+      "grammar": ""
+    },
+    {
+      "form": "ruangan",
+      "lemma": "ruangan",
+      "root": "ruang",
+      "grammar": ""
+    },
+    {
+      "form": "rumah",
+      "lemma": "rumah",
+      "root": "rumah",
+      "grammar": ""
+    },
+    {
+      "form": "rumahku",
+      "lemma": "rumah",
+      "root": "rumah",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "rumit",
+      "lemma": "rumit",
+      "root": "rumit",
+      "grammar": ""
+    },
+    {
+      "form": "rumput",
+      "lemma": "rumput",
+      "root": "rumput",
+      "grammar": ""
+    },
+    {
+      "form": "rumus",
+      "lemma": "rumus",
+      "root": "rumus",
+      "grammar": ""
+    },
+    {
+      "form": "runtuh",
+      "lemma": "runtuh",
+      "root": "runtuh",
+      "grammar": ""
+    },
+    {
+      "form": "rusa",
+      "lemma": "rusa",
+      "root": "rusa",
+      "grammar": ""
+    },
+    {
+      "form": "rutin",
+      "lemma": "rutin",
+      "root": "rutin",
+      "grammar": ""
+    },
+    {
+      "form": "saat",
+      "lemma": "saat",
+      "root": "saat",
+      "grammar": ""
+    },
+    {
+      "form": "sabar",
+      "lemma": "sabar",
+      "root": "sabar",
+      "grammar": ""
+    },
+    {
+      "form": "sabtu",
+      "lemma": "sabtu",
+      "root": "sabtu",
+      "grammar": ""
+    },
+    {
+      "form": "sabuk",
+      "lemma": "sabuk",
+      "root": "sabuk",
+      "grammar": ""
+    },
+    {
+      "form": "sahabat",
+      "lemma": "sahabat",
+      "root": "sahabat",
+      "grammar": ""
+    },
+    {
+      "form": "saja",
+      "lemma": "saja",
+      "root": "saja",
+      "grammar": ""
+    },
+    {
+      "form": "saji",
+      "lemma": "saji",
+      "root": "saji",
+      "grammar": ""
+    },
+    {
+      "form": "sakit",
+      "lemma": "sakit",
+      "root": "sakit",
+      "grammar": ""
+    },
+    {
+      "form": "saksama",
+      "lemma": "saksama",
+      "root": "saksama",
+      "grammar": ""
+    },
+    {
+      "form": "saksi",
+      "lemma": "saksi",
+      "root": "saksi",
+      "grammar": ""
+    },
+    {
+      "form": "sakti",
+      "lemma": "sakti",
+      "root": "sakti",
+      "grammar": ""
+    },
+    {
+      "form": "salah",
+      "lemma": "salah",
+      "root": "salah",
+      "grammar": ""
+    },
+    {
+      "form": "salam",
+      "lemma": "salam",
+      "root": "salam",
+      "grammar": ""
+    },
+    {
+      "form": "saling",
+      "lemma": "saling",
+      "root": "saling",
+      "grammar": ""
+    },
+    {
+      "form": "salju",
+      "lemma": "salju",
+      "root": "salju",
+      "grammar": ""
+    },
+    {
+      "form": "sama",
+      "lemma": "sama",
+      "root": "sama",
+      "grammar": ""
+    },
+    {
+      "form": "sambil",
+      "lemma": "sambil",
+      "root": "sambil",
+      "grammar": ""
+    },
+    {
+      "form": "sambut",
+      "lemma": "sambut",
+      "root": "sambut",
+      "grammar": ""
+    },
+    {
+      "form": "sampah",
+      "lemma": "sampah",
+      "root": "sampah",
+      "grammar": ""
+    },
+    {
+      "form": "sampai",
+      "lemma": "sampai",
+      "root": "sampai",
+      "grammar": ""
+    },
+    {
+      "form": "sampo",
+      "lemma": "sampo",
+      "root": "sampo",
+      "grammar": ""
+    },
+    {
+      "form": "samudra",
+      "lemma": "samudra",
+      "root": "samudra",
+      "grammar": ""
+    },
+    {
+      "form": "sana",
+      "lemma": "sana",
+      "root": "sana",
+      "grammar": ""
+    },
+    {
+      "form": "sang",
+      "lemma": "sang",
+      "root": "sang",
+      "grammar": ""
+    },
+    {
+      "form": "sangat",
+      "lemma": "sangat",
+      "root": "sangat",
+      "grammar": ""
+    },
+    {
+      "form": "sangatlah",
+      "lemma": "sangat",
+      "root": "sangat",
+      "grammar": "Clitic=lah"
+    },
+    {
+      "form": "sanggup",
+      "lemma": "sanggup",
+      "root": "sanggup",
+      "grammar": ""
+    },
+    {
+      "form": "santun",
+      "lemma": "santun",
+      "root": "santun",
+      "grammar": ""
+    },
+    {
+      "form": "sapi",
+      "lemma": "sapi",
+      "root": "sapi",
+      "grammar": ""
+    },
+    {
+      "form": "saran",
+      "lemma": "saran",
+      "root": "saran",
+      "grammar": ""
+    },
+    {
+      "form": "sarangnya",
+      "lemma": "sarang",
+      "root": "sarang",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "sarung",
+      "lemma": "sarung",
+      "root": "sarung",
+      "grammar": ""
+    },
+    {
+      "form": "satelit",
+      "lemma": "satelit",
+      "root": "satelit",
+      "grammar": ""
+    },
+    {
+      "form": "satu",
+      "lemma": "satu",
+      "root": "satu",
+      "grammar": ""
+    },
+    {
+      "form": "satu-satunya",
+      "lemma": "satu-satu",
+      "root": "satu",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "saudara",
+      "lemma": "saudara",
+      "root": "saudara",
+      "grammar": ""
+    },
+    {
+      "form": "saya",
+      "lemma": "saya",
+      "root": "saya",
+      "grammar": ""
+    },
+    {
+      "form": "sayur",
+      "lemma": "sayur",
+      "root": "sayur",
+      "grammar": ""
+    },
+    {
+      "form": "sebab",
+      "lemma": "sebab",
+      "root": "sebab",
+      "grammar": ""
+    },
+    {
+      "form": "sebagai",
+      "lemma": "sebagai",
+      "root": "bagai",
+      "grammar": ""
+    },
+    {
+      "form": "sebagian",
+      "lemma": "sebagian",
+      "root": "bagi",
+      "grammar": ""
+    },
+    {
+      "form": "sebelahku",
+      "lemma": "sebelah",
+      "root": "belah",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "sebelum",
+      "lemma": "sebelum",
+      "root": "belum",
+      "grammar": ""
+    },
+    {
+      "form": "sebelumnya",
+      "lemma": "sebelumnya",
+      "root": "belum",
+      "grammar": ""
+    },
+    {
+      "form": "seberapa",
+      "lemma": "seberapa",
+      "root": "beberapa",
+      "grammar": ""
+    },
+    {
+      "form": "sebuah",
+      "lemma": "sebuah",
+      "root": "sebuah",
+      "grammar": ""
+    },
+    {
+      "form": "secara",
+      "lemma": "secara",
+      "root": "cara",
+      "grammar": ""
+    },
+    {
+      "form": "sedang",
+      "lemma": "sedang",
+      "root": "sedang",
+      "grammar": ""
+    },
+    {
+      "form": "sedap",
+      "lemma": "sedap",
+      "root": "sedap",
+      "grammar": ""
+    },
+    {
+      "form": "sederhana",
+      "lemma": "sederhana",
+      "root": "sederhana",
+      "grammar": ""
+    },
+    {
+      "form": "sedih",
+      "lemma": "sedih",
+      "root": "sedih",
+      "grammar": ""
+    },
+    {
+      "form": "sedikit",
+      "lemma": "sedikit",
+      "root": "sedikit",
+      "grammar": ""
+    },
+    {
+      "form": "seekor",
+      "lemma": "seekor",
+      "root": "seekor",
+      "grammar": ""
+    },
+    {
+      "form": "segar",
+      "lemma": "segar",
+      "root": "segar",
+      "grammar": ""
+    },
+    {
+      "form": "segera",
+      "lemma": "segera",
+      "root": "segera",
+      "grammar": ""
+    },
+    {
+      "form": "segi",
+      "lemma": "segi",
+      "root": "segi",
+      "grammar": ""
+    },
+    {
+      "form": "sehari",
+      "lemma": "sehari",
+      "root": "hari",
+      "grammar": ""
+    },
+    {
+      "form": "sehat",
+      "lemma": "sehat",
+      "root": "sehat",
+      "grammar": ""
+    },
+    {
+      "form": "sejak",
+      "lemma": "sejak",
+      "root": "sejak",
+      "grammar": ""
+    },
+    {
+      "form": "sejarah",
+      "lemma": "sejarah",
+      "root": "sejarah",
+      "grammar": ""
+    },
+    {
+      "form": "sekadar",
+      "lemma": "sekadar",
+      "root": "kadar",
+      "grammar": ""
+    },
+    {
+      "form": "sekali",
+      "lemma": "sekali",
+      "root": "kali",
+      "grammar": ""
+    },
+    {
+      "form": "sekarang",
+      "lemma": "sekarang",
+      "root": "sekarang",
+      "grammar": ""
+    },
+    {
+      "form": "sekitar",
+      "lemma": "sekitar",
+      "root": "kitar",
+      "grammar": ""
+    },
+    {
+      "form": "sekolah",
+      "lemma": "sekolah",
+      "root": "sekolah",
+      "grammar": ""
+    },
+    {
+      "form": "selai",
+      "lemma": "selai",
+      "root": "selai",
+      "grammar": ""
+    },
+    {
+      "form": "selalu",
+      "lemma": "selalu",
+      "root": "selalu",
+      "grammar": ""
+    },
+    {
+      "form": "selama",
+      "lemma": "selama",
+      "root": "lama",
+      "grammar": ""
+    },
+    {
+      "form": "selamat",
+      "lemma": "selamat",
+      "root": "selamat",
+      "grammar": ""
+    },
+    {
+      "form": "selatan",
+      "lemma": "selatan",
+      "root": "selatan",
+      "grammar": ""
+    },
+    {
+      "form": "selera",
+      "lemma": "selera",
+      "root": "selera",
+      "grammar": ""
+    },
+    {
+      "form": "selesai",
+      "lemma": "selesai",
+      "root": "selesai",
+      "grammar": ""
+    },
+    {
+      "form": "selimut",
+      "lemma": "selimut",
+      "root": "selimut",
+      "grammar": ""
+    },
+    {
+      "form": "seluruh",
+      "lemma": "seluruh",
+      "root": "seluruh",
+      "grammar": ""
+    },
+    {
+      "form": "semakin",
+      "lemma": "semakin",
+      "root": "makin",
+      "grammar": ""
+    },
+    {
+      "form": "semalam",
+      "lemma": "semalam",
+      "root": "malam",
+      "grammar": ""
+    },
+    {
+      "form": "semangat",
+      "lemma": "semangat",
+      "root": "semangat",
+      "grammar": ""
+    },
+    {
+      "form": "semangka",
+      "lemma": "semangka",
+      "root": "semangka",
+      "grammar": ""
+    },
+    {
+      "form": "sembilan",
+      "lemma": "sembilan",
+      "root": "sembilan",
+      "grammar": ""
+    },
+    {
+      "form": "sementara",
+      "lemma": "sementara",
+      "root": "sementara",
+      "grammar": ""
+    },
+    {
+      "form": "semestinya",
+      "lemma": "semestinya",
+      "root": "mesti",
+      "grammar": ""
+    },
+    {
+      "form": "seminggu",
+      "lemma": "seminggu",
+      "root": "seminggu",
+      "grammar": ""
+    },
+    {
+      "form": "semoga",
+      "lemma": "semoga",
+      "root": "moga",
+      "grammar": ""
+    },
+    {
+      "form": "sempit",
+      "lemma": "sempit",
+      "root": "sempit",
+      "grammar": ""
+    },
+    {
+      "form": "sempurna",
+      "lemma": "sempurna",
+      "root": "sempurna",
+      "grammar": ""
+    },
+    {
+      "form": "semua",
+      "lemma": "semua",
+      "root": "semua",
+      "grammar": ""
+    },
+    {
+      "form": "semuanya",
+      "lemma": "semua",
+      "root": "semua",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "senang",
+      "lemma": "senang",
+      "root": "senang",
+      "grammar": ""
+    },
+    {
+      "form": "senar",
+      "lemma": "senar",
+      "root": "senar",
+      "grammar": ""
+    },
+    {
+      "form": "sendiri",
+      "lemma": "sendiri",
+      "root": "sendiri",
+      "grammar": ""
+    },
+    {
+      "form": "sendirian",
+      "lemma": "sendirian",
+      "root": "sendiri",
+      "grammar": ""
+    },
+    {
+      "form": "sendirinya",
+      "lemma": "sendiri",
+      "root": "sendiri",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "sengaja",
+      "lemma": "sengaja",
+      "root": "sengaja",
+      "grammar": ""
+    },
+    {
+      "form": "seni",
+      "lemma": "seni",
+      "root": "seni",
+      "grammar": ""
+    },
+    {
+      "form": "senin",
+      "lemma": "senin",
+      "root": "senin",
+      "grammar": ""
+    },
+    {
+      "form": "sensitif",
+      "lemma": "sensitif",
+      "root": "sensitif",
+      "grammar": ""
+    },
+    {
+      "form": "senyum",
+      "lemma": "senyum",
+      "root": "senyum",
+      "grammar": ""
+    },
+    {
+      "form": "seorang",
+      "lemma": "seorang",
+      "root": "orang",
+      "grammar": ""
+    },
+    {
+      "form": "sepak",
+      "lemma": "sepak",
+      "root": "sepak",
+      "grammar": ""
+    },
+    {
+      "form": "sepanjang",
+      "lemma": "sepanjang",
+      "root": "panjang",
+      "grammar": ""
+    },
+    {
+      "form": "sepatuku",
+      "lemma": "sepatu",
+      "root": "sepatu",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "sepeda",
+      "lemma": "sepeda",
+      "root": "sepeda",
+      "grammar": ""
+    },
+    {
+      "form": "seperempat",
+      "lemma": "seperempat",
+      "root": "empat",
+      "grammar": ""
+    },
+    {
+      "form": "seperti",
+      "lemma": "seperti",
+      "root": "seperti",
+      "grammar": ""
+    },
+    {
+      "form": "sepertinya",
+      "lemma": "seperti",
+      "root": "seperti",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "sepuluh",
+      "lemma": "sepuluh",
+      "root": "puluh",
+      "grammar": ""
+    },
+    {
+      "form": "serangga",
+      "lemma": "serangga",
+      "root": "serangga",
+      "grammar": ""
+    },
+    {
+      "form": "serat",
+      "lemma": "serat",
+      "root": "serat",
+      "grammar": ""
+    },
+    {
+      "form": "serigala",
+      "lemma": "serigala",
+      "root": "serigala",
+      "grammar": ""
+    },
+    {
+      "form": "serikat",
+      "lemma": "serikat",
+      "root": "serikat",
+      "grammar": ""
+    },
+    {
+      "form": "sering",
+      "lemma": "sering",
+      "root": "sering",
+      "grammar": ""
+    },
+    {
+      "form": "serius",
+      "lemma": "serius",
+      "root": "serius",
+      "grammar": ""
+    },
+    {
+      "form": "sertifikat",
+      "lemma": "sertifikat",
+      "root": "sertifikat",
+      "grammar": ""
+    },
+    {
+      "form": "seseorang",
+      "lemma": "seseorang",
+      "root": "orang",
+      "grammar": ""
+    },
+    {
+      "form": "sesuatu",
+      "lemma": "sesuatu",
+      "root": "suatu",
+      "grammar": ""
+    },
+    {
+      "form": "setelah",
+      "lemma": "setelah",
+      "root": "telah",
+      "grammar": ""
+    },
+    {
+      "form": "setelan",
+      "lemma": "setelan",
+      "root": "setel",
+      "grammar": ""
+    },
+    {
+      "form": "setengah",
+      "lemma": "setengah",
+      "root": "tengah",
+      "grammar": ""
+    },
+    {
+      "form": "setiap",
+      "lemma": "setiap",
+      "root": "tiap",
+      "grammar": ""
+    },
+    {
+      "form": "sewanya",
+      "lemma": "sewa",
+      "root": "sewa",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "sia-sia",
+      "lemma": "sia-sia",
+      "root": "sia",
+      "grammar": ""
+    },
+    {
+      "form": "sial",
+      "lemma": "sial",
+      "root": "sial",
+      "grammar": ""
+    },
+    {
+      "form": "siang",
+      "lemma": "siang",
+      "root": "siang",
+      "grammar": ""
+    },
+    {
+      "form": "siap",
+      "lemma": "siap",
+      "root": "siap",
+      "grammar": ""
+    },
+    {
+      "form": "siapa",
+      "lemma": "siapa",
+      "root": "siapa",
+      "grammar": ""
+    },
+    {
+      "form": "sibuk",
+      "lemma": "sibuk",
+      "root": "sibuk",
+      "grammar": ""
+    },
+    {
+      "form": "sifat",
+      "lemma": "sifat",
+      "root": "sifat",
+      "grammar": ""
+    },
+    {
+      "form": "sih",
+      "lemma": "sih",
+      "root": "sih",
+      "grammar": ""
+    },
+    {
+      "form": "sikapmu",
+      "lemma": "sikap",
+      "root": "sikap",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "silakan",
+      "lemma": "silakan",
+      "root": "sila",
+      "grammar": ""
+    },
+    {
+      "form": "sinar",
+      "lemma": "sinar",
+      "root": "sinar",
+      "grammar": ""
+    },
+    {
+      "form": "singa",
+      "lemma": "singa",
+      "root": "singa",
+      "grammar": ""
+    },
+    {
+      "form": "sini",
+      "lemma": "sini",
+      "root": "sini",
+      "grammar": ""
+    },
+    {
+      "form": "sinterklas",
+      "lemma": "sinterklas",
+      "root": "sinterklas",
+      "grammar": ""
+    },
+    {
+      "form": "sintetis",
+      "lemma": "sintetis",
+      "root": "sintetis",
+      "grammar": ""
+    },
+    {
+      "form": "sisi",
+      "lemma": "sisi",
+      "root": "sisi",
+      "grammar": ""
+    },
+    {
+      "form": "sistem",
+      "lemma": "sistem",
+      "root": "sistem",
+      "grammar": ""
+    },
+    {
+      "form": "siswa",
+      "lemma": "siswa",
+      "root": "siswa",
+      "grammar": ""
+    },
+    {
+      "form": "situ",
+      "lemma": "situ",
+      "root": "situ",
+      "grammar": ""
+    },
+    {
+      "form": "situasi",
+      "lemma": "situasi",
+      "root": "situasi",
+      "grammar": ""
+    },
+    {
+      "form": "situs",
+      "lemma": "situs",
+      "root": "situs",
+      "grammar": ""
+    },
+    {
+      "form": "ski",
+      "lemma": "ski",
+      "root": "ski",
+      "grammar": ""
+    },
+    {
+      "form": "soal",
+      "lemma": "soal",
+      "root": "soal",
+      "grammar": ""
+    },
+    {
+      "form": "soalnya",
+      "lemma": "soalnya",
+      "root": "soalnya",
+      "grammar": ""
+    },
+    {
+      "form": "sofa",
+      "lemma": "sofa",
+      "root": "sofa",
+      "grammar": ""
+    },
+    {
+      "form": "sopan",
+      "lemma": "sopan",
+      "root": "sopan",
+      "grammar": ""
+    },
+    {
+      "form": "sopir",
+      "lemma": "sopir",
+      "root": "sopir",
+      "grammar": ""
+    },
+    {
+      "form": "sorakan",
+      "lemma": "sorakan",
+      "root": "sorakan",
+      "grammar": ""
+    },
+    {
+      "form": "sore",
+      "lemma": "sore",
+      "root": "sore",
+      "grammar": ""
+    },
+    {
+      "form": "sosial",
+      "lemma": "sosial",
+      "root": "sosial",
+      "grammar": ""
+    },
+    {
+      "form": "spesies",
+      "lemma": "spesies",
+      "root": "spesies",
+      "grammar": ""
+    },
+    {
+      "form": "sport",
+      "lemma": "sport",
+      "root": "sport",
+      "grammar": ""
+    },
+    {
+      "form": "stasiun",
+      "lemma": "stasiun",
+      "root": "stasiun",
+      "grammar": ""
+    },
+    {
+      "form": "stasiunnya",
+      "lemma": "stasiunnya",
+      "root": "stasiunnya",
+      "grammar": ""
+    },
+    {
+      "form": "stres",
+      "lemma": "stres",
+      "root": "stres",
+      "grammar": ""
+    },
+    {
+      "form": "stroberi",
+      "lemma": "stroberi",
+      "root": "stroberi",
+      "grammar": ""
+    },
+    {
+      "form": "struktur",
+      "lemma": "struktur",
+      "root": "struktur",
+      "grammar": ""
+    },
+    {
+      "form": "suaminya",
+      "lemma": "suami",
+      "root": "suami",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "suara",
+      "lemma": "suara",
+      "root": "suara",
+      "grammar": ""
+    },
+    {
+      "form": "suasana",
+      "lemma": "suasana",
+      "root": "suasana",
+      "grammar": ""
+    },
+    {
+      "form": "suatu",
+      "lemma": "suatu",
+      "root": "suatu",
+      "grammar": ""
+    },
+    {
+      "form": "suci",
+      "lemma": "suci",
+      "root": "suci",
+      "grammar": ""
+    },
+    {
+      "form": "sudah",
+      "lemma": "sudah",
+      "root": "sudah",
+      "grammar": ""
+    },
+    {
+      "form": "suhu",
+      "lemma": "suhu",
+      "root": "suhu",
+      "grammar": ""
+    },
+    {
+      "form": "suka",
+      "lemma": "suka",
+      "root": "suka",
+      "grammar": ""
+    },
+    {
+      "form": "sulit",
+      "lemma": "sulit",
+      "root": "sulit",
+      "grammar": ""
+    },
+    {
+      "form": "sumber",
+      "lemma": "sumber",
+      "root": "sumber",
+      "grammar": ""
+    },
+    {
+      "form": "sungai",
+      "lemma": "sungai",
+      "root": "sungai",
+      "grammar": ""
+    },
+    {
+      "form": "sup",
+      "lemma": "sup",
+      "root": "sup",
+      "grammar": ""
+    },
+    {
+      "form": "supermarket",
+      "lemma": "supermarket",
+      "root": "supermarket",
+      "grammar": ""
+    },
+    {
+      "form": "surat",
+      "lemma": "surat",
+      "root": "surat",
+      "grammar": ""
+    },
+    {
+      "form": "surga",
+      "lemma": "surga",
+      "root": "surga",
+      "grammar": ""
+    },
+    {
+      "form": "surya",
+      "lemma": "surya",
+      "root": "surya",
+      "grammar": ""
+    },
+    {
+      "form": "susah",
+      "lemma": "susah",
+      "root": "susah",
+      "grammar": ""
+    },
+    {
+      "form": "susu",
+      "lemma": "susu",
+      "root": "susu",
+      "grammar": ""
+    },
+    {
+      "form": "swasta",
+      "lemma": "swasta",
+      "root": "swasta",
+      "grammar": ""
+    },
+    {
+      "form": "swiss",
+      "lemma": "swiss",
+      "root": "swiss",
+      "grammar": ""
+    },
+    {
+      "form": "tadi",
+      "lemma": "tadi",
+      "root": "tadi",
+      "grammar": ""
+    },
+    {
+      "form": "tahu",
+      "lemma": "tahu",
+      "root": "beri",
+      "grammar": ""
+    },
+    {
+      "form": "tahun",
+      "lemma": "tahun",
+      "root": "tahun",
+      "grammar": ""
+    },
+    {
+      "form": "tahunku",
+      "lemma": "tahun",
+      "root": "tahun",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "tajam",
+      "lemma": "tajam",
+      "root": "tajam",
+      "grammar": ""
+    },
+    {
+      "form": "tak",
+      "lemma": "tak",
+      "root": "tak",
+      "grammar": ""
+    },
+    {
+      "form": "taksi",
+      "lemma": "taksi",
+      "root": "taksi",
+      "grammar": ""
+    },
+    {
+      "form": "takut",
+      "lemma": "takut",
+      "root": "takut",
+      "grammar": ""
+    },
+    {
+      "form": "tali",
+      "lemma": "tali",
+      "root": "tali",
+      "grammar": ""
+    },
+    {
+      "form": "taman",
+      "lemma": "taman",
+      "root": "taman",
+      "grammar": ""
+    },
+    {
+      "form": "tambah",
+      "lemma": "tambah",
+      "root": "tambah",
+      "grammar": ""
+    },
+    {
+      "form": "tambahkan",
+      "lemma": "tambahkan",
+      "root": "tambahkan",
+      "grammar": ""
+    },
+    {
+      "form": "tamu",
+      "lemma": "tamu",
+      "root": "tamu",
+      "grammar": ""
+    },
+    {
+      "form": "tanah",
+      "lemma": "tanah",
+      "root": "tanah",
+      "grammar": ""
+    },
+    {
+      "form": "tanda",
+      "lemma": "tanda",
+      "root": "tanda",
+      "grammar": ""
+    },
+    {
+      "form": "tangan",
+      "lemma": "tangan",
+      "root": "tangan",
+      "grammar": ""
+    },
+    {
+      "form": "tangannya",
+      "lemma": "tangan",
+      "root": "tangan",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "tanggal",
+      "lemma": "tanggal",
+      "root": "tanggal",
+      "grammar": ""
+    },
+    {
+      "form": "tanpa",
+      "lemma": "tanpa",
+      "root": "tanpa",
+      "grammar": ""
+    },
+    {
+      "form": "tanya",
+      "lemma": "tanya",
+      "root": "tanya",
+      "grammar": ""
+    },
+    {
+      "form": "tapi",
+      "lemma": "tapi",
+      "root": "tapi",
+      "grammar": ""
+    },
+    {
+      "form": "taplak",
+      "lemma": "taplak",
+      "root": "taplak",
+      "grammar": ""
+    },
+    {
+      "form": "tarif",
+      "lemma": "tarif",
+      "root": "tarif",
+      "grammar": ""
+    },
+    {
+      "form": "tas",
+      "lemma": "tas",
+      "root": "tas",
+      "grammar": ""
+    },
+    {
+      "form": "tata",
+      "lemma": "tata",
+      "root": "tata",
+      "grammar": ""
+    },
+    {
+      "form": "tato",
+      "lemma": "tato",
+      "root": "tato",
+      "grammar": ""
+    },
+    {
+      "form": "teater",
+      "lemma": "teater",
+      "root": "teater",
+      "grammar": ""
+    },
+    {
+      "form": "tebalnya",
+      "lemma": "tebal",
+      "root": "tebal",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "tebing",
+      "lemma": "tebing",
+      "root": "tebing",
+      "grammar": ""
+    },
+    {
+      "form": "teguh",
+      "lemma": "teguh",
+      "root": "teguh",
+      "grammar": ""
+    },
+    {
+      "form": "teh",
+      "lemma": "teh",
+      "root": "teh",
+      "grammar": ""
+    },
+    {
+      "form": "teks",
+      "lemma": "teks",
+      "root": "teks",
+      "grammar": ""
+    },
+    {
+      "form": "telah",
+      "lemma": "telah",
+      "root": "telah",
+      "grammar": ""
+    },
+    {
+      "form": "telat",
+      "lemma": "telat",
+      "root": "telat",
+      "grammar": ""
+    },
+    {
+      "form": "televisi",
+      "lemma": "televisi",
+      "root": "televisi",
+      "grammar": ""
+    },
+    {
+      "form": "telinga",
+      "lemma": "telinga",
+      "root": "telinga",
+      "grammar": ""
+    },
+    {
+      "form": "teluk",
+      "lemma": "teluk",
+      "root": "teluk",
+      "grammar": ""
+    },
+    {
+      "form": "telur",
+      "lemma": "telur",
+      "root": "telur",
+      "grammar": ""
+    },
+    {
+      "form": "teman",
+      "lemma": "teman",
+      "root": "teman",
+      "grammar": ""
+    },
+    {
+      "form": "tembok",
+      "lemma": "tembok",
+      "root": "tembok",
+      "grammar": ""
+    },
+    {
+      "form": "tempat",
+      "lemma": "tempat",
+      "root": "tempat",
+      "grammar": ""
+    },
+    {
+      "form": "tempelkan",
+      "lemma": "tempelkan",
+      "root": "tempelkan",
+      "grammar": ""
+    },
+    {
+      "form": "tempurung",
+      "lemma": "tempurung",
+      "root": "tempurung",
+      "grammar": ""
+    },
+    {
+      "form": "temukan",
+      "lemma": "temukan",
+      "root": "temukan",
+      "grammar": ""
+    },
+    {
+      "form": "tenaga",
+      "lemma": "tenaga",
+      "root": "tenaga",
+      "grammar": ""
+    },
+    {
+      "form": "tenang",
+      "lemma": "tenang",
+      "root": "tenang",
+      "grammar": ""
+    },
+    {
+      "form": "tengah",
+      "lemma": "tengah",
+      "root": "tengah",
+      "grammar": ""
+    },
+    {
+      "form": "tenggara",
+      "lemma": "tenggara",
+      "root": "tenggara",
+      "grammar": ""
+    },
+    {
+      "form": "tenggelam",
+      "lemma": "tenggelam",
+      "root": "tenggelam",
+      "grammar": ""
+    },
+    {
+      "form": "tentang",
+      "lemma": "tentang",
+      "root": "tentang",
+      "grammar": ""
+    },
+    {
+      "form": "tentara",
+      "lemma": "tentara",
+      "root": "tentara",
+      "grammar": ""
+    },
+    {
+      "form": "tentu",
+      "lemma": "tentu",
+      "root": "tentu",
+      "grammar": ""
+    },
+    {
+      "form": "tepat",
+      "lemma": "tepat",
+      "root": "tepat",
+      "grammar": ""
+    },
+    {
+      "form": "tepi",
+      "lemma": "tepi",
+      "root": "tepi",
+      "grammar": ""
+    },
+    {
+      "form": "tepuk",
+      "lemma": "tepuk",
+      "root": "tepuk",
+      "grammar": ""
+    },
+    {
+      "form": "tepung",
+      "lemma": "tepung",
+      "root": "tepung",
+      "grammar": ""
+    },
+    {
+      "form": "terakhir",
+      "lemma": "terakhir",
+      "root": "akhir",
+      "grammar": ""
+    },
+    {
+      "form": "terampil",
+      "lemma": "terampil",
+      "root": "terampil",
+      "grammar": ""
+    },
+    {
+      "form": "terancam",
+      "lemma": "terancam",
+      "root": "ancam",
+      "grammar": ""
+    },
+    {
+      "form": "terang",
+      "lemma": "terang",
+      "root": "terang",
+      "grammar": ""
+    },
+    {
+      "form": "terbakar",
+      "lemma": "terbakar",
+      "root": "bakar",
+      "grammar": ""
+    },
+    {
+      "form": "terbang",
+      "lemma": "terbang",
+      "root": "terbang",
+      "grammar": ""
+    },
+    {
+      "form": "terbiasa",
+      "lemma": "terbiasa",
+      "root": "biasa",
+      "grammar": ""
+    },
+    {
+      "form": "terbit",
+      "lemma": "terbit",
+      "root": "terbit",
+      "grammar": ""
+    },
+    {
+      "form": "terbuat",
+      "lemma": "terbuat",
+      "root": "buat",
+      "grammar": ""
+    },
+    {
+      "form": "terbuka",
+      "lemma": "terbuka",
+      "root": "buka",
+      "grammar": ""
+    },
+    {
+      "form": "terdekat",
+      "lemma": "terdekat",
+      "root": "dekat",
+      "grammar": ""
+    },
+    {
+      "form": "terdengar",
+      "lemma": "terdengar",
+      "root": "dengar",
+      "grammar": ""
+    },
+    {
+      "form": "tergantung",
+      "lemma": "tergantung",
+      "root": "gantung",
+      "grammar": ""
+    },
+    {
+      "form": "terima",
+      "lemma": "terima",
+      "root": "terima",
+      "grammar": ""
+    },
+    {
+      "form": "terjadi",
+      "lemma": "terjadi",
+      "root": "jadi",
+      "grammar": ""
+    },
+    {
+      "form": "terjatuh",
+      "lemma": "terjatuh",
+      "root": "jatuh",
+      "grammar": ""
+    },
+    {
+      "form": "terkelupas",
+      "lemma": "terkelupas",
+      "root": "kelupas",
+      "grammar": ""
+    },
+    {
+      "form": "terkena",
+      "lemma": "terkena",
+      "root": "kena",
+      "grammar": ""
+    },
+    {
+      "form": "terkenal",
+      "lemma": "terkenal",
+      "root": "kenal",
+      "grammar": ""
+    },
+    {
+      "form": "terlalu",
+      "lemma": "terlalu",
+      "root": "lalu",
+      "grammar": ""
+    },
+    {
+      "form": "terlambat",
+      "lemma": "terlambat",
+      "root": "lambat",
+      "grammar": ""
+    },
+    {
+      "form": "terlebih",
+      "lemma": "terlebih",
+      "root": "lebih",
+      "grammar": ""
+    },
+    {
+      "form": "terletak",
+      "lemma": "terletak",
+      "root": "letak",
+      "grammar": ""
+    },
+    {
+      "form": "terlihat",
+      "lemma": "terlihat",
+      "root": "lihat",
+      "grammar": ""
+    },
+    {
+      "form": "terluka",
+      "lemma": "terluka",
+      "root": "luka",
+      "grammar": ""
+    },
+    {
+      "form": "terpilih",
+      "lemma": "terpilih",
+      "root": "pilih",
+      "grammar": ""
+    },
+    {
+      "form": "tersangkut",
+      "lemma": "tersangkut",
+      "root": "sangkut",
+      "grammar": ""
+    },
+    {
+      "form": "tersayat",
+      "lemma": "tersayat",
+      "root": "sayat",
+      "grammar": ""
+    },
+    {
+      "form": "tersebut",
+      "lemma": "tersebut",
+      "root": "sebut",
+      "grammar": ""
+    },
+    {
+      "form": "tertarik",
+      "lemma": "tertarik",
+      "root": "tarik",
+      "grammar": ""
+    },
+    {
+      "form": "tertentu",
+      "lemma": "tertentu",
+      "root": "tentu",
+      "grammar": ""
+    },
+    {
+      "form": "tertinggal",
+      "lemma": "tertinggal",
+      "root": "tinggal",
+      "grammar": ""
+    },
+    {
+      "form": "tertulis",
+      "lemma": "tertulis",
+      "root": "tulis",
+      "grammar": ""
+    },
+    {
+      "form": "tertutup",
+      "lemma": "tertutup",
+      "root": "tutup",
+      "grammar": ""
+    },
+    {
+      "form": "terus",
+      "lemma": "terus",
+      "root": "terus",
+      "grammar": ""
+    },
+    {
+      "form": "tes",
+      "lemma": "tes",
+      "root": "tes",
+      "grammar": ""
+    },
+    {
+      "form": "tetangga",
+      "lemma": "tetangga",
+      "root": "tetangga",
+      "grammar": ""
+    },
+    {
+      "form": "tetanggaku",
+      "lemma": "tetangga",
+      "root": "tetangga",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "tetap",
+      "lemma": "tetap",
+      "root": "tetap",
+      "grammar": ""
+    },
+    {
+      "form": "tetapi",
+      "lemma": "tetapi",
+      "root": "tetapi",
+      "grammar": ""
+    },
+    {
+      "form": "tewas",
+      "lemma": "tewas",
+      "root": "tewas",
+      "grammar": ""
+    },
+    {
+      "form": "tiada",
+      "lemma": "tiada",
+      "root": "tiada",
+      "grammar": ""
+    },
+    {
+      "form": "tiap",
+      "lemma": "tiap",
+      "root": "tiap",
+      "grammar": ""
+    },
+    {
+      "form": "tiba",
+      "lemma": "tiba",
+      "root": "tiba",
+      "grammar": ""
+    },
+    {
+      "form": "tiba-tiba",
+      "lemma": "tiba-tiba",
+      "root": "tiba-tiba",
+      "grammar": ""
+    },
+    {
+      "form": "tidak",
+      "lemma": "tidak",
+      "root": "tidak",
+      "grammar": ""
+    },
+    {
+      "form": "tidur",
+      "lemma": "tidur",
+      "root": "tidur",
+      "grammar": ""
+    },
+    {
+      "form": "tiga",
+      "lemma": "tiga",
+      "root": "tiga",
+      "grammar": ""
+    },
+    {
+      "form": "tikar",
+      "lemma": "tikar",
+      "root": "tikar",
+      "grammar": ""
+    },
+    {
+      "form": "tiket",
+      "lemma": "tiket",
+      "root": "tiket",
+      "grammar": ""
+    },
+    {
+      "form": "tikus",
+      "lemma": "tikus",
+      "root": "tikus",
+      "grammar": ""
+    },
+    {
+      "form": "tim",
+      "lemma": "tim",
+      "root": "tim",
+      "grammar": ""
+    },
+    {
+      "form": "timur",
+      "lemma": "timur",
+      "root": "timur",
+      "grammar": ""
+    },
+    {
+      "form": "tindak",
+      "lemma": "tindak",
+      "root": "tindak",
+      "grammar": ""
+    },
+    {
+      "form": "tindakan",
+      "lemma": "tindakan",
+      "root": "tindak",
+      "grammar": ""
+    },
+    {
+      "form": "tinggal",
+      "lemma": "tinggal",
+      "root": "tinggal",
+      "grammar": ""
+    },
+    {
+      "form": "tinggi",
+      "lemma": "tinggi",
+      "root": "tinggi",
+      "grammar": ""
+    },
+    {
+      "form": "tinta",
+      "lemma": "tinta",
+      "root": "tinta",
+      "grammar": ""
+    },
+    {
+      "form": "tip",
+      "lemma": "tip",
+      "root": "tip",
+      "grammar": ""
+    },
+    {
+      "form": "titik",
+      "lemma": "titik",
+      "root": "titik",
+      "grammar": ""
+    },
+    {
+      "form": "tivinya",
+      "lemma": "tivinya",
+      "root": "tivinya",
+      "grammar": ""
+    },
+    {
+      "form": "toilet",
+      "lemma": "toilet",
+      "root": "toilet",
+      "grammar": ""
+    },
+    {
+      "form": "toko",
+      "lemma": "toko",
+      "root": "toko",
+      "grammar": ""
+    },
+    {
+      "form": "tokoh",
+      "lemma": "tokoh",
+      "root": "tokoh",
+      "grammar": ""
+    },
+    {
+      "form": "tokyo",
+      "lemma": "tokyo",
+      "root": "tokyo",
+      "grammar": ""
+    },
+    {
+      "form": "tolong",
+      "lemma": "tolong",
+      "root": "tolong",
+      "grammar": ""
+    },
+    {
+      "form": "topan",
+      "lemma": "topan",
+      "root": "topan",
+      "grammar": ""
+    },
+    {
+      "form": "topi",
+      "lemma": "topi",
+      "root": "topi",
+      "grammar": ""
+    },
+    {
+      "form": "topik",
+      "lemma": "topik",
+      "root": "topik",
+      "grammar": ""
+    },
+    {
+      "form": "tradisi",
+      "lemma": "tradisi",
+      "root": "tradisi",
+      "grammar": ""
+    },
+    {
+      "form": "tren",
+      "lemma": "tren",
+      "root": "tren",
+      "grammar": ""
+    },
+    {
+      "form": "truk",
+      "lemma": "truk",
+      "root": "truk",
+      "grammar": ""
+    },
+    {
+      "form": "tsunami",
+      "lemma": "tsunami",
+      "root": "tsunami",
+      "grammar": ""
+    },
+    {
+      "form": "tua",
+      "lemma": "tua",
+      "root": "tua",
+      "grammar": ""
+    },
+    {
+      "form": "tuaku",
+      "lemma": "tua",
+      "root": "tua",
+      "grammar": "Clitic=ku"
+    },
+    {
+      "form": "tuamu",
+      "lemma": "tua",
+      "root": "tua",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "tuanya",
+      "lemma": "tua",
+      "root": "tua",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "tugas",
+      "lemma": "tugas",
+      "root": "tugas",
+      "grammar": ""
+    },
+    {
+      "form": "tuhan",
+      "lemma": "tuhan",
+      "root": "tuhan",
+      "grammar": ""
+    },
+    {
+      "form": "tujuh",
+      "lemma": "tujuh",
+      "root": "tujuh",
+      "grammar": ""
+    },
+    {
+      "form": "tukang",
+      "lemma": "tukang",
+      "root": "tukang",
+      "grammar": ""
+    },
+    {
+      "form": "tuli",
+      "lemma": "tuli",
+      "root": "tuli",
+      "grammar": ""
+    },
+    {
+      "form": "tulisan",
+      "lemma": "tulisan",
+      "root": "tulis",
+      "grammar": ""
+    },
+    {
+      "form": "tumbang",
+      "lemma": "tumbang",
+      "root": "tumbang",
+      "grammar": ""
+    },
+    {
+      "form": "tumbuh",
+      "lemma": "tumbuh",
+      "root": "tumbuh",
+      "grammar": ""
+    },
+    {
+      "form": "tumbuhan",
+      "lemma": "tumbuhan",
+      "root": "tumbuh",
+      "grammar": ""
+    },
+    {
+      "form": "tunjukkan",
+      "lemma": "tunjukkan",
+      "root": "tunjukkan",
+      "grammar": ""
+    },
+    {
+      "form": "turis",
+      "lemma": "turis",
+      "root": "turis",
+      "grammar": ""
+    },
+    {
+      "form": "turun",
+      "lemma": "turun",
+      "root": "turun",
+      "grammar": ""
+    },
+    {
+      "form": "tutup",
+      "lemma": "tutup",
+      "root": "tutup",
+      "grammar": ""
+    },
+    {
+      "form": "tv",
+      "lemma": "tv",
+      "root": "tv",
+      "grammar": ""
+    },
+    {
+      "form": "uang",
+      "lemma": "uang",
+      "root": "uang",
+      "grammar": ""
+    },
+    {
+      "form": "uangnya",
+      "lemma": "uang",
+      "root": "uang",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "ucapan",
+      "lemma": "ucapan",
+      "root": "ucap",
+      "grammar": ""
+    },
+    {
+      "form": "udang",
+      "lemma": "udang",
+      "root": "udang",
+      "grammar": ""
+    },
+    {
+      "form": "udara",
+      "lemma": "udara",
+      "root": "udara",
+      "grammar": ""
+    },
+    {
+      "form": "ujian",
+      "lemma": "ujian",
+      "root": "uji",
+      "grammar": ""
+    },
+    {
+      "form": "ulang",
+      "lemma": "ulang",
+      "root": "ulang",
+      "grammar": ""
+    },
+    {
+      "form": "umum",
+      "lemma": "umum",
+      "root": "umum",
+      "grammar": ""
+    },
+    {
+      "form": "umurmu",
+      "lemma": "umur",
+      "root": "umur",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "undang-undang",
+      "lemma": "undang-undang",
+      "root": "undang",
+      "grammar": ""
+    },
+    {
+      "form": "ungu",
+      "lemma": "ungu",
+      "root": "ungu",
+      "grammar": ""
+    },
+    {
+      "form": "universitas",
+      "lemma": "universitas",
+      "root": "universitas",
+      "grammar": ""
+    },
+    {
+      "form": "untuk",
+      "lemma": "untuk",
+      "root": "untuk",
+      "grammar": ""
+    },
+    {
+      "form": "untukmu",
+      "lemma": "untuk",
+      "root": "untuk",
+      "grammar": "Clitic=mu"
+    },
+    {
+      "form": "untuknya",
+      "lemma": "untuk",
+      "root": "untuk",
+      "grammar": "Clitic=nya"
+    },
+    {
+      "form": "usah",
+      "lemma": "usah",
+      "root": "usah",
+      "grammar": ""
+    },
+    {
+      "form": "usaha",
+      "lemma": "usaha",
+      "root": "usaha",
+      "grammar": ""
+    },
+    {
+      "form": "usia",
+      "lemma": "usia",
+      "root": "usia",
+      "grammar": ""
+    },
+    {
+      "form": "utama",
+      "lemma": "utama",
+      "root": "utama",
+      "grammar": ""
+    },
+    {
+      "form": "utamakan",
+      "lemma": "utamakan",
+      "root": "utamakan",
+      "grammar": ""
+    },
+    {
+      "form": "utara",
+      "lemma": "utara",
+      "root": "utara",
+      "grammar": ""
+    },
+    {
+      "form": "video",
+      "lemma": "video",
+      "root": "video",
+      "grammar": ""
+    },
+    {
+      "form": "vinci",
+      "lemma": "vinci",
+      "root": "vinci",
+      "grammar": ""
+    },
+    {
+      "form": "virus",
+      "lemma": "virus",
+      "root": "visa",
+      "grammar": ""
+    },
+    {
+      "form": "voli",
+      "lemma": "voli",
+      "root": "voli",
+      "grammar": ""
+    },
+    {
+      "form": "volume",
+      "lemma": "volume",
+      "root": "volume",
+      "grammar": ""
+    },
+    {
+      "form": "wadah",
+      "lemma": "wadah",
+      "root": "wadah",
+      "grammar": ""
+    },
+    {
+      "form": "wajar",
+      "lemma": "wajar",
+      "root": "wajar",
+      "grammar": ""
+    },
+    {
+      "form": "waktu",
+      "lemma": "waktu",
+      "root": "waktu",
+      "grammar": ""
+    },
+    {
+      "form": "wali",
+      "lemma": "wali",
+      "root": "wali",
+      "grammar": ""
+    },
+    {
+      "form": "wanita",
+      "lemma": "wanita",
+      "root": "wanita",
+      "grammar": ""
+    },
+    {
+      "form": "warga",
+      "lemma": "warga",
+      "root": "warga",
+      "grammar": ""
+    },
+    {
+      "form": "warna",
+      "lemma": "warna",
+      "root": "warna",
+      "grammar": ""
+    },
+    {
+      "form": "waspada",
+      "lemma": "waspada",
+      "root": "waspada",
+      "grammar": ""
+    },
+    {
+      "form": "wawancara",
+      "lemma": "wawancara",
+      "root": "wawancara",
+      "grammar": ""
+    },
+    {
+      "form": "webku",
+      "lemma": "webku",
+      "root": "webku",
+      "grammar": ""
+    },
+    {
+      "form": "wilayah",
+      "lemma": "wilayah",
+      "root": "wilayah",
+      "grammar": ""
+    },
+    {
+      "form": "wisatawan",
+      "lemma": "wisatawan",
+      "root": "wisatawan",
+      "grammar": ""
+    },
+    {
+      "form": "wortel",
+      "lemma": "wortel",
+      "root": "wortel",
+      "grammar": ""
+    },
+    {
+      "form": "ya",
+      "lemma": "ya",
+      "root": "ya",
+      "grammar": ""
+    },
+    {
+      "form": "yakin",
+      "lemma": "yakin",
+      "root": "yakin",
+      "grammar": ""
+    },
+    {
+      "form": "yang",
+      "lemma": "yang",
+      "root": "yang",
+      "grammar": ""
+    },
+    {
+      "form": "yen",
+      "lemma": "yen",
+      "root": "yen",
+      "grammar": ""
+    },
+    {
+      "form": "yoghurt",
+      "lemma": "yoghurt",
+      "root": "yoghurt",
+      "grammar": ""
+    },
+    {
+      "form": "yunani",
+      "lemma": "yunani",
+      "root": "yunani",
+      "grammar": ""
+    },
+    {
+      "form": "zaman",
+      "lemma": "zaman",
+      "root": "zaman",
+      "grammar": ""
+    }
+  ]
+}

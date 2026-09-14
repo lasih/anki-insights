@@ -27,10 +27,6 @@ coverage.xml
 htmlcov/
 *.log
 
-# Local learning data; only the directory guide belongs in version control
-/data/*
-!/data/README.md
-
 # Legacy output paths (for explicit overrides in older scripts)
 /reports/
 /backup/

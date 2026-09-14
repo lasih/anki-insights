@@ -1,0 +1,7 @@
+{
+  "strategy": "conservative-lemma-v3",
+  "language": "id",
+  "spacy": "3.8.16",
+  "lookups": "1.0.5",
+  "lookup_sha256": "a48ba9ba090cfed5a0cc7543ca8af41de7e14c170ebf50defc0b634920bc0a34"
+}

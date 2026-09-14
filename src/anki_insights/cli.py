@@ -12,6 +12,12 @@ from .deduplicate import DedupConfig, dedup_texts, run_deduplication
 from .invert import InvertConfig, Inverter
 from .prune import run_word_flag
 from .tokenizers import build_tokenizer
+from .vocabulary import (
+    export_deck_vocabulary,
+    export_missing_words,
+    import_frequency_vocabulary,
+    vocabulary_path,
+)
 
 app = typer.Typer(name="anki-insights", add_completion=False, no_args_is_help=True)
 ANKI_URL = "http://localhost:8765"
@@ -91,6 +97,84 @@ def invert(
     ).run()
     typer.echo(
         f"found={result['found']} created={result['created']} backup={result['backup']}"
+    )
+
+
+@app.command("deck-vocabulary")
+def deck_vocabulary(
+    deck: list[str] = typer.Option(..., help="Repeat for all decks in this language."),
+    language: str = typer.Option(...),
+    field: str = "Front",
+    output_dir: Path = Path("vocabulary"),
+    anki_url: str = ANKI_URL,
+) -> None:
+    """Save distinct target-language words from Anki without changing notes."""
+    result = export_deck_vocabulary(
+        deck, language, field=field, output_dir=output_dir, anki_url=anki_url
+    )
+    typer.echo(
+        f"notes={result.total_notes} empty={result.empty_notes} "
+        f"words={len(result.words)} "
+        f"output={vocabulary_path(output_dir, language, 'deck')}"
+    )
+
+
+@app.command("frequency-vocabulary")
+def frequency_vocabulary(
+    source: Path = typer.Argument(..., exists=True, dir_okay=False, readable=True),
+    language: str = typer.Option(...),
+    output_dir: Path = Path("vocabulary"),
+    word_column: int | None = typer.Option(
+        None, min=1, help="1-based word column; default tokenizes each whole line."
+    ),
+    delimiter: str | None = typer.Option(
+        None, help="Column separator (e.g. tab or comma); default is whitespace."
+    ),
+    skip_lines: int = typer.Option(0, min=0, help="Skip header lines."),
+    limit: int | None = typer.Option(
+        None, min=1, help="Keep only the first N distinct normalized words."
+    ),
+) -> None:
+    """Normalize your UTF-8 frequency file into the same format as deck words."""
+    separator = (
+        {"tab": "\t", "comma": ",", "space": " "}.get(delimiter, delimiter)
+        if delimiter is not None
+        else None
+    )
+    words = import_frequency_vocabulary(
+        source,
+        language,
+        output_dir=output_dir,
+        word_column=word_column,
+        delimiter=separator,
+        skip_lines=skip_lines,
+        limit=limit,
+    )
+    typer.echo(
+        f"words={len(words)} output={vocabulary_path(output_dir, language, 'frequent')}"
+    )
+
+
+@app.command("missing-words")
+def missing_words(
+    language: str = typer.Option(...),
+    output_dir: Path = Path("vocabulary"),
+    limit: int | None = typer.Option(
+        None, min=1, help="Compare only the first N distinct frequent words."
+    ),
+) -> None:
+    """Compare saved lists offline and save missing words in frequency order."""
+    result = export_missing_words(language, output_dir=output_dir, limit=limit)
+    coverage = (
+        f"{result.coverage_percent:.1f}%"
+        if result.coverage_percent is not None
+        else "n/a"
+    )
+    typer.echo(
+        f"deck_words={result.deck_words} frequent_words={result.frequent_words} "
+        f"covered={result.covered_words} missing={len(result.missing_words)} "
+        f"coverage={coverage} "
+        f"output={vocabulary_path(output_dir, language, 'missing')}"
     )
 
 

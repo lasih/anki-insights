@@ -51,6 +51,24 @@ def _language(language: str) -> str:
         raise ValueError(f"Unsupported language: {language}") from None
 
 
+def language_code(language: str) -> str:
+    """Return the canonical code for a supported language or alias."""
+    return _language(language)
+
+
+def build_vocabulary_tokenizer(language: str) -> Tokenizer:
+    """Keep surface forms and number words in spaCy vocabulary inventories.
+
+    Using blank language rules makes matching independent of installed models
+    and of the different grammatical contexts in sentences and word lists.
+    Other languages use the project's existing segmenters and normalization.
+    """
+    code = _language(language)
+    if code in {*_SPACY_MODELS, "id"}:
+        return _VocabularySpacyTokenizer(code)
+    return build_tokenizer(code)
+
+
 def build_word_counter(language: str | None = None) -> Callable[[str], int]:
     """Load one segmenter per analysis; word counts do not need spaCy models."""
     if language is None:
@@ -124,6 +142,19 @@ class IndonesianTokenizer(SpacyTokenizer):
         import spacy
 
         self._nlp = spacy.blank("id")
+
+
+class _VocabularySpacyTokenizer(SpacyTokenizer):
+    def __init__(self, language: str) -> None:
+        import spacy
+
+        self._nlp = spacy.blank(language)
+
+    def _normalize(self, token: Any) -> str:
+        if token.is_space or token.is_punct or token.like_url or token.like_email:
+            return ""
+        # Do not use like_num: it also excludes useful words such as "one".
+        return token.text if any(c.isalpha() for c in token.text) else ""
 
 
 class MandarinTokenizer:

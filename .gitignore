@@ -30,3 +30,4 @@ htmlcov/
 # Generated Anki data (existing tracked reports remain available)
 /reports/
 /backup/
+/vocabulary/

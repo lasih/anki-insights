@@ -121,3 +121,91 @@ def test_mandarin_word_command(monkeypatch, client):
     )
     assert result.exit_code == 0, result.output
     assert client.tags == [([1], "over_2_words")]
+
+
+def test_vocabulary_workflow_commands(monkeypatch, client, tmp_path):
+    from anki_insights import load_words
+
+    client.notes = [note(1, "saya makan"), note(2, "makan nasi")]
+    monkeypatch.setattr("anki_insights.vocabulary.AnkiClient", lambda url: client)
+    monkeypatch.setattr(
+        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        lambda language: DummyTokenizer(),
+    )
+    common = ["--language", "indonesian", "--output-dir", str(tmp_path)]
+    deck = runner.invoke(
+        app, ["deck-vocabulary", "--deck", "🇮🇩", "--deck", "Extra", *common]
+    )
+    assert deck.exit_code == 0, deck.output
+    assert "notes=2 empty=0 words=3" in deck.output
+    assert load_words(tmp_path / "id_deck_words.txt") == ["makan", "nasi", "saya"]
+    source = tmp_path / "download.txt"
+    source.write_text("rank\tword\tcount\n1\tsaya\t300\n2\tminum\t200\n3\tdua\t100\n")
+    frequent = runner.invoke(
+        app,
+        [
+            "frequency-vocabulary",
+            str(source),
+            *common,
+            "--word-column",
+            "2",
+            "--delimiter",
+            "tab",
+            "--skip-lines",
+            "1",
+        ],
+    )
+    assert frequent.exit_code == 0, frequent.output
+    assert load_words(tmp_path / "id_frequent_words.txt") == ["saya", "minum", "dua"]
+    missing = runner.invoke(app, ["missing-words", *common])
+    assert missing.exit_code == 0, missing.output
+    assert "covered=1 missing=2 coverage=33.3%" in missing.output
+    assert load_words(tmp_path / "id_missing_words.txt") == ["minum", "dua"]
+    limited = runner.invoke(app, ["missing-words", *common, "--limit", "2"])
+    assert limited.exit_code == 0, limited.output
+    assert "covered=1 missing=1 coverage=50.0%" in limited.output
+    assert load_words(tmp_path / "id_missing_words.txt") == ["minum"]
+    assert client.tags == client.created == client.decks == []
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["deck-vocabulary", "--language", "id"],
+        ["deck-vocabulary", "--deck", "test"],
+        ["frequency-vocabulary", "missing-file.txt", "--language", "en"],
+        ["missing-words", "--language", "en", "--limit", "0"],
+    ],
+)
+def test_invalid_vocabulary_cli_arguments(args):
+    assert runner.invoke(app, args).exit_code == 2
+
+
+def test_missing_words_reports_missing_inventory(tmp_path, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["missing-words", "--language", "en", "--output-dir", str(tmp_path)])
+    assert exc.value.code == 1
+    assert "en_deck_words.txt" in capsys.readouterr().err
+
+
+def test_missing_words_needs_no_nlp_libraries(tmp_path):
+    (tmp_path / "en_deck_words.txt").write_text("apple\n")
+    (tmp_path / "en_frequent_words.txt").write_text("banana\napple\n")
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            """
+import sys
+from anki_insights.cli import main
+try:
+    main(['missing-words', '--language', 'en', '--output-dir', sys.argv[1]])
+except SystemExit as exc:
+    assert exc.code == 0
+assert not {'spacy', 'jieba', 'underthesea', 'sudachipy', 'opencc'} & sys.modules.keys()
+""",
+            str(tmp_path),
+        ],
+        check=True,
+    )
+    assert (tmp_path / "en_missing_words.txt").read_text() == "banana\n"

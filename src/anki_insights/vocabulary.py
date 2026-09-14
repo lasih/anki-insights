@@ -3,17 +3,17 @@
 from __future__ import annotations
 
 import csv
-import re
 import unicodedata
-from collections.abc import Iterable, Iterator
+from collections.abc import Generator, Iterable, Iterator
+from contextlib import closing
 from dataclasses import dataclass
-from itertools import islice
+from itertools import chain, islice
 from pathlib import Path
 from typing import Literal
 
 from .anki import AnkiClient, AnkiNote, batches, deck_query
-from .deduplicate import _atomic_text
-from .text import field_value, normalize_whitespace, visible_text
+from .storage import atomic_text
+from .text import cloze_text, field_value, normalize_whitespace, visible_text
 from .tokenizers import (
     BatchTokenizer,
     Tokenizer,
@@ -22,7 +22,6 @@ from .tokenizers import (
 )
 
 VocabularyKind = Literal["deck", "frequent", "missing"]
-_CLOZE = re.compile(r"{{c\d+::(.*?)(?:::[^{}]*)?}}", re.DOTALL)
 _APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'"})
 
 
@@ -37,12 +36,13 @@ def _normalize(text: str) -> str:
 
 
 def _text(text: str) -> str:
-    text = _CLOZE.sub(r"\1", text)
-    return _normalize(normalize_whitespace(visible_text(text)))
+    return _normalize(normalize_whitespace(cloze_text(visible_text(text))))
 
 
-def _tokens(texts: Iterable[str], tokenizer: Tokenizer) -> Iterator[set[str]]:
-    for batch in batches((_text(text) for text in texts), 256):
+def _tokens(
+    texts: Iterable[str], tokenizer: Tokenizer, *, batch_size: int = 256
+) -> Iterator[set[str]]:
+    for batch in batches((_text(text) for text in texts), batch_size):
         results = (
             tokenizer.tokenize_many(batch)
             if isinstance(tokenizer, BatchTokenizer)
@@ -95,7 +95,7 @@ def deck_vocabulary(
 
 def save_words(words: Iterable[str], path: str | Path) -> None:
     """Atomically save distinct, normalized tokens in their supplied order."""
-    with _atomic_text(path) as handle:
+    with atomic_text(path) as handle:
         seen: set[str] = set()
         for word in words:
             if not word or word != word.strip() or "\n" in word or "\r" in word:
@@ -105,10 +105,25 @@ def save_words(words: Iterable[str], path: str | Path) -> None:
                 seen.add(word)
 
 
-def load_words(path: str | Path) -> list[str]:
+def _validate_limit(limit: int | None) -> None:
+    if limit is not None and (type(limit) is not int or limit < 1):
+        raise ValueError("limit must be a positive integer")
+
+
+def _unique(words: Iterable[str]) -> Iterator[str]:
+    seen: set[str] = set()
+    for word in words:
+        if word not in seen:
+            seen.add(word)
+            yield word
+
+
+def load_words(path: str | Path, *, limit: int | None = None) -> list[str]:
     """Read an exported inventory without retokenizing already segmented words."""
+    _validate_limit(limit)
     with Path(path).open(encoding="utf-8-sig") as handle:
-        return list(dict.fromkeys(word for line in handle if (word := line.strip())))
+        words = _unique(word for line in handle if (word := line.strip()))
+        return list(islice(words, limit))
 
 
 def export_deck_vocabulary(
@@ -121,6 +136,8 @@ def export_deck_vocabulary(
     client: AnkiClient | None = None,
 ) -> DeckVocabulary:
     """Refresh a language inventory from one or more decks without changing Anki."""
+    if not field.strip():
+        raise ValueError("field must not be empty")
     names = [decks] if isinstance(decks, str) else list(decks)
     if not names or any(not name.strip() for name in names):
         raise ValueError("At least one non-empty deck name is required")
@@ -140,24 +157,31 @@ def export_deck_vocabulary(
 
 def _frequency_entries(
     source: Path, word_column: int | None, delimiter: str | None, skip_lines: int
-) -> Iterator[str]:
+) -> Generator[str, None, None]:
     with source.open(encoding="utf-8-sig", newline="") as handle:
-        lines = (
-            (number, line)
-            for number, line in enumerate(handle, 1)
-            if number > skip_lines
-            and line.strip()
-            and not line.lstrip().startswith("#")
-        )
+        lines = islice(enumerate(handle, 1), skip_lines, None)
         for number, line in lines:
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
             if word_column is None:
                 yield line
                 continue
-            cells = (
-                next(csv.reader([line], delimiter=delimiter))
-                if delimiter is not None
-                else line.split()
-            )
+            if delimiter is None:
+                cells = line.split()
+            else:
+                # Share the iterator so quoted records can consume continuation
+                # lines, including blank/comment-like content inside a cell.
+                reader = csv.reader(
+                    chain([line], (content for _, content in lines)),
+                    delimiter=delimiter,
+                    strict=True,
+                )
+                try:
+                    cells = next(reader)
+                except csv.Error as exc:
+                    raise ValueError(
+                        f"{source}:{number}: invalid delimited row: {exc}"
+                    ) from exc
             if len(cells) < word_column:
                 raise ValueError(
                     f"{source}:{number}: expected word column {word_column}, "
@@ -170,10 +194,11 @@ def frequency_vocabulary(
     entries: Iterable[str], tokenizer: Tokenizer, *, limit: int | None = None
 ) -> list[str]:
     """Deduplicate tokens by first entry; tokens within an entry sort alphabetically."""
-    if limit is not None and (type(limit) is not int or limit < 1):
-        raise ValueError("limit must be a positive integer")
+    _validate_limit(limit)
     words: dict[str, None] = {}
-    for tokens in _tokens(entries, tokenizer):
+    # A single entry may satisfy the limit. Avoid prefetching later entries,
+    # which may be expensive or malformed and are outside the requested range.
+    for tokens in _tokens(entries, tokenizer, batch_size=1 if limit else 256):
         for word in sorted(tokens):
             words.setdefault(word, None)
             if limit is not None and len(words) >= limit:
@@ -192,6 +217,7 @@ def import_frequency_vocabulary(
     limit: int | None = None,
 ) -> list[str]:
     """Normalize a UTF-8 word list; optionally select a 1-based word column."""
+    _validate_limit(limit)
     if word_column is not None and (type(word_column) is not int or word_column < 1):
         raise ValueError("word_column must be a positive integer")
     if type(skip_lines) is not int or skip_lines < 0:
@@ -203,10 +229,12 @@ def import_frequency_vocabulary(
     for kind in ("deck", "frequent", "missing"):
         if source.resolve() == vocabulary_path(output_dir, language, kind).resolve():
             raise ValueError("Frequency source must differ from vocabulary outputs")
-    entries = _frequency_entries(source, word_column, delimiter, skip_lines)
-    words = frequency_vocabulary(
-        entries, build_vocabulary_tokenizer(language), limit=limit
-    )
+    with closing(
+        _frequency_entries(source, word_column, delimiter, skip_lines)
+    ) as entries:
+        words = frequency_vocabulary(
+            entries, build_vocabulary_tokenizer(language), limit=limit
+        )
     save_words(words, vocabulary_path(output_dir, language, "frequent"))
     return words
 
@@ -232,10 +260,9 @@ def find_missing_words(
     limit: int | None = None,
 ) -> VocabularyCoverage:
     """Compare exact normalized tokens and retain frequency-list priority."""
-    if limit is not None and (type(limit) is not int or limit < 1):
-        raise ValueError("limit must be a positive integer")
+    _validate_limit(limit)
     deck = set(deck_words)
-    frequent = list(islice(dict.fromkeys(frequent_words), limit))
+    frequent = list(islice(_unique(frequent_words), limit))
     missing = [word for word in frequent if word not in deck]
     return VocabularyCoverage(
         len(deck), len(frequent), len(frequent) - len(missing), missing
@@ -246,9 +273,10 @@ def export_missing_words(
     language: str, *, output_dir: str | Path = "vocabulary", limit: int | None = None
 ) -> VocabularyCoverage:
     """Compare saved lists offline; no Anki connection or NLP library is needed."""
+    _validate_limit(limit)
     result = find_missing_words(
         load_words(vocabulary_path(output_dir, language, "deck")),
-        load_words(vocabulary_path(output_dir, language, "frequent")),
+        load_words(vocabulary_path(output_dir, language, "frequent"), limit=limit),
         limit=limit,
     )
     save_words(result.missing_words, vocabulary_path(output_dir, language, "missing"))

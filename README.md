@@ -131,8 +131,8 @@ and output directory replace one another.
 ### Frequency file formats
 
 By default the importer tokenizes each complete line, so use a file containing
-only target-language words or text. Blank lines and lines beginning with `#` are
-ignored, as is a UTF-8 BOM. Use `--word-column` to exclude translations, counts,
+only target-language words or text. Blank lines and lines beginning with `#` between
+records are ignored, as is a UTF-8 BOM. Use `--word-column` to exclude translations, counts,
 or other metadata; columns are **1-based** and split on whitespace by default.
 There is no automatic language detection or dictionary-based spelling check.
 
@@ -144,7 +144,7 @@ anki-insights frequency-vocabulary frequency.txt --language id --word-column 2
 anki-insights frequency-vocabulary frequency.tsv --language id \
   --word-column 2 --delimiter tab --skip-lines 1
 
-# CSV word,count rows (quoted columns supported)
+# CSV word,count rows (quoted and multiline cells supported)
 anki-insights frequency-vocabulary frequency.csv --language en \
   --word-column 1 --delimiter comma
 
@@ -158,13 +158,16 @@ alphabetically, so use one word entry per line to preserve precise priority.
 `frequency-vocabulary --limit N` optionally limits the saved list itself.
 Limits count distinct normalized tokens, which can differ from source entries
 when one entry splits into several words. Use UTF-8 files; convert other encodings
-before import. Rows missing the selected column fail with a line number.
+before import. Malformed quoted rows and rows missing the selected column fail
+with the starting line number and preserve the previous inventory. Limits stop
+processing after the requested distinct words; remaining rows are not parsed.
 
 ### What counts as coverage
 
 Both sources use the same cleanup, Unicode/case/apostrophe normalization, and
 language tokenizer. HTML, script/style content, sound/image markers, cloze labels
-and hints, punctuation-only tokens, and digit-only numbers are excluded. Common
+and hints (including nested clozes), punctuation-only tokens, and digit-only numbers
+are excluded. Media elements separate adjacent words. Common
 function words and written number words such as `one`, `two`, `dua`, and `tiga`
 are retained. Words are matched as whole tokens, so `art` is not covered by `cart`.
 
@@ -288,7 +291,8 @@ One flat package keeps each responsibility in one module:
 src/anki_insights/
   __init__.py     Public API
   anki.py         AnkiConnect transport, note types, batching
-  text.py         Field extraction, HTML, word counting
+  text.py         Field extraction, HTML, cloze text, word counting
+  storage.py      Atomic file replacement shared by reports and inventories
   tokenizers.py   Language tokenizers
   deduplicate.py  Vocabulary analysis, CSV, cache and tagging
   vocabulary.py   Deck inventories, frequency-file import and missing words

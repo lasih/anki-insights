@@ -63,6 +63,9 @@ class _VisibleText(HTMLParser):
         "h5",
         "h6",
         "pre",
+        "img",
+        "audio",
+        "video",
     }
 
     def __init__(self) -> None:
@@ -93,6 +96,38 @@ def visible_text(front: str) -> str:
     parser.feed(front or "")
     parser.close()
     return re.sub(r"\[sound:[^\]]*\]", " ", "".join(parser.parts))
+
+
+_CLOZE_MARKER = re.compile(r"{{c\d+::|::|}}")
+
+
+def cloze_text(text: str) -> str:
+    """Retain cloze bodies, including nested bodies, and omit labels and hints.
+
+    Call after extracting visible HTML text so attribute values containing
+    double colons cannot be mistaken for hint delimiters.
+    """
+    parts: list[str] = []
+    hints: list[bool] = []
+    hidden = position = 0
+    for match in _CLOZE_MARKER.finditer(text):
+        if not hidden:
+            parts.append(text[position : match.start()])
+        marker = match.group()
+        if marker.startswith("{{c"):
+            hints.append(False)
+        elif marker == "::" and hints:
+            if not hints[-1]:
+                hints[-1] = True
+                hidden += 1
+        elif marker == "}}" and hints:
+            hidden -= hints.pop()
+        elif not hidden:
+            parts.append(marker)
+        position = match.end()
+    if not hidden:
+        parts.append(text[position:])
+    return "".join(parts)
 
 
 def count_words(front: str, language: str | None = None) -> int:

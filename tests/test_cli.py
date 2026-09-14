@@ -209,3 +209,30 @@ assert not {'spacy', 'jieba', 'underthesea', 'sudachipy', 'opencc'} & sys.module
         check=True,
     )
     assert (tmp_path / "en_missing_words.txt").read_text() == "banana\n"
+
+
+def test_frequency_command_reports_invalid_csv(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(
+        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        lambda language: DummyTokenizer(),
+    )
+    source = tmp_path / "broken.csv"
+    source.write_text('"apple,300\n')
+    with pytest.raises(SystemExit) as exc:
+        main(
+            [
+                "frequency-vocabulary",
+                str(source),
+                "--language",
+                "en",
+                "--word-column",
+                "1",
+                "--delimiter",
+                "comma",
+                "--output-dir",
+                str(tmp_path),
+            ]
+        )
+    assert exc.value.code == 1
+    assert "broken.csv:1: invalid delimited row" in capsys.readouterr().err
+    assert not (tmp_path / "en_frequent_words.txt").exists()

@@ -4,13 +4,12 @@ import csv
 import json
 import logging
 from collections.abc import Iterable, Iterator
-from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from tempfile import NamedTemporaryFile
-from typing import IO, TypedDict
+from typing import TypedDict
 
 from .anki import AnkiClient, AnkiField, AnkiNote, batches, deck_query
+from .storage import atomic_text
 from .text import field_value, normalize_whitespace, strip_html
 from .tokenizers import BatchTokenizer, Tokenizer
 
@@ -118,31 +117,8 @@ class Deduplicator:
         return AnalysisResult(keep_ids, duplicate_ids, rows, seen)
 
 
-@contextmanager
-def _atomic_text(path: str | Path) -> Iterator[IO[str]]:
-    """Replace a local output only after its complete contents have been written."""
-    output_path = Path(path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = NamedTemporaryFile(
-        mode="w",
-        encoding="utf-8",
-        newline="",
-        dir=output_path.parent,
-        prefix=f".{output_path.name}.",
-        suffix=".tmp",
-        delete=False,
-    )
-    temporary_path = Path(temporary.name)
-    try:
-        with temporary as handle:
-            yield handle.file
-        temporary_path.replace(output_path)
-    finally:
-        temporary_path.unlink(missing_ok=True)
-
-
 def export_csv(rows: Iterable[ReportRow], path: str) -> None:
-    with _atomic_text(path) as csv_file:
+    with atomic_text(path) as csv_file:
         writer = csv.DictWriter(
             csv_file,
             fieldnames=["order", "note_id", "status", "text", "tokens", "new_tokens"],
@@ -186,7 +162,7 @@ def run_deduplication(
     if config.tag_duplicates:
         client.add_tags(result.duplicate_ids, config.duplicate_tag)
     if cache:
-        with _atomic_text(cache) as handle:
+        with atomic_text(cache) as handle:
             json.dump(sorted(result.seen_tokens), handle, ensure_ascii=False)
     logger.info(
         "Deck: %s Keep: %d Duplicate: %d CSV: %s",

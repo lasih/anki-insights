@@ -19,6 +19,7 @@ from tests.helpers import note
         ("<script>lots of hidden words</script><style>hidden css words</style>one", 1),
         ('<img src="many words.jpg">[sound:many words.mp3]', 0),
         ("one[sound:clip.mp3]two", 2),
+        ('one<img src="image.png">two', 2),
         ("... — !!!", 0),
         ("don't mother-in-law 123", 3),
         ("你好世界", 1),

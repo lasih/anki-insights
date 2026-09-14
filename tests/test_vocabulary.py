@@ -1,3 +1,5 @@
+from unittest.mock import Mock
+
 import pytest
 
 from anki_insights import (
@@ -276,3 +278,190 @@ def test_invalid_limits(limit):
         frequency_vocabulary([], DummyTokenizer(), limit=limit)
     with pytest.raises(ValueError, match="positive integer"):
         find_missing_words([], [], limit=limit)
+
+
+@pytest.mark.parametrize(
+    ("front", "expected"),
+    [
+        ("{{c1::outer {{c2::inner::secret}} word::hint}}", ["inner", "outer", "word"]),
+        ('{{c1::<span title="a::b">apple</span>::hint}}', ["apple"]),
+        ("{{c1::apple::hint {{c2::hidden::secret}}}}", ["apple"]),
+        ("{{c1::hel}}lo {{c2::world}}", ["hello", "world"]),
+        (
+            "before {{c1::outer {{c2::inner}}}} after",
+            ["after", "before", "inner", "outer"],
+        ),
+    ],
+)
+def test_cloze_vocabulary_preserves_bodies_and_excludes_nested_hints(front, expected):
+    assert deck_vocabulary([note(1, front)], DummyTokenizer()).words == expected
+
+
+def test_media_separates_visible_words():
+    result = deck_vocabulary(
+        [
+            note(
+                1, 'apple<img src="image.jpg">banana<audio src="sound.mp3"></audio>pear'
+            )
+        ],
+        DummyTokenizer(),
+    )
+    assert result.words == ["apple", "banana", "pear"]
+
+
+@pytest.mark.parametrize(
+    ("contents", "expected"),
+    [
+        ('apple,"first\nsecond",30\nbanana,translation,20\n', ["apple", "banana"]),
+        ('"apple\npear",30\nbanana,20\n', ["apple", "pear", "banana"]),
+        (
+            '# comment,"unfinished\n\napple,"first\n# second",30\nbanana,x,20\n',
+            ["apple", "banana"],
+        ),
+    ],
+)
+def test_multiline_csv_records_do_not_leak_other_columns(
+    tmp_path, monkeypatch, contents, expected
+):
+    monkeypatch.setattr(
+        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        lambda language: DummyTokenizer(),
+    )
+    source = tmp_path / "download.csv"
+    source.write_text(contents)
+    assert (
+        import_frequency_vocabulary(
+            source, "en", output_dir=tmp_path, word_column=1, delimiter=","
+        )
+        == expected
+    )
+
+
+@pytest.mark.parametrize("contents", ['"apple,30\nbanana,20\n', '"apple"invalid,30\n'])
+def test_malformed_csv_preserves_previous_inventory(tmp_path, monkeypatch, contents):
+    monkeypatch.setattr(
+        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        lambda language: DummyTokenizer(),
+    )
+    source = tmp_path / "download.csv"
+    source.write_text(contents)
+    path = tmp_path / "en_frequent_words.txt"
+    save_words(["previous"], path)
+    with pytest.raises(ValueError, match="download.csv:1: invalid delimited row"):
+        import_frequency_vocabulary(
+            source, "en", output_dir=tmp_path, word_column=1, delimiter=","
+        )
+    assert load_words(path) == ["previous"]
+
+
+def test_limits_do_not_consume_entries_beyond_requested_distinct_words():
+    def entries():
+        yield "apple"
+        yield "apple"
+        yield "pear"
+        raise AssertionError("Read beyond requested limit")
+
+    assert frequency_vocabulary(entries(), DummyTokenizer(), limit=2) == [
+        "apple",
+        "pear",
+    ]
+    assert find_missing_words(["apple"], entries(), limit=2).missing_words == ["pear"]
+
+
+def test_frequency_limit_stops_before_malformed_rows(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        lambda language: DummyTokenizer(),
+    )
+    source = tmp_path / "download.csv"
+    source.write_text('apple,30\n"unfinished\n')
+    assert import_frequency_vocabulary(
+        source, "en", output_dir=tmp_path, word_column=1, delimiter=",", limit=1
+    ) == ["apple"]
+
+
+def test_live_export_unions_distinct_decks_with_only_read_requests(
+    tmp_path, monkeypatch
+):
+    from anki_insights import AnkiClient
+
+    monkeypatch.setattr(
+        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        lambda language: DummyTokenizer(),
+    )
+    client = AnkiClient(batch_size=1)
+    invoke = Mock(
+        side_effect=[
+            [10, 20],
+            [20, 30],
+            [note(10, "apple")],
+            [note(20, "pear")],
+            [note(30, "banana")],
+        ]
+    )
+    monkeypatch.setattr(client, "_invoke", invoke)
+    result = export_deck_vocabulary(
+        ["English", "English extra"], "en", client=client, output_dir=tmp_path
+    )
+    assert result.total_notes == 3
+    assert result.words == ["apple", "banana", "pear"]
+    assert [call.args[0] for call in invoke.call_args_list] == [
+        "findNotes",
+        "findNotes",
+        "notesInfo",
+        "notesInfo",
+        "notesInfo",
+    ]
+    assert [call.kwargs["notes"] for call in invoke.call_args_list[2:]] == [
+        [10],
+        [20],
+        [30],
+    ]
+
+
+def test_failed_fetch_cannot_replace_previous_inventory(tmp_path, monkeypatch):
+    from anki_insights import AnkiClient, AnkiClientError
+
+    monkeypatch.setattr(
+        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        lambda language: DummyTokenizer(),
+    )
+    client = AnkiClient(batch_size=1)
+    monkeypatch.setattr(
+        client,
+        "_invoke",
+        Mock(
+            side_effect=[[1, 2], [note(1, "partial")], AnkiClientError("disconnected")]
+        ),
+    )
+    path = tmp_path / "en_deck_words.txt"
+    save_words(["previous"], path)
+    with pytest.raises(AnkiClientError, match="disconnected"):
+        export_deck_vocabulary("English", "en", client=client, output_dir=tmp_path)
+    assert load_words(path) == ["previous"]
+
+
+def test_file_limits_count_distinct_words_and_validate_before_io(tmp_path):
+    path = tmp_path / "words.txt"
+    path.write_text("\napple\napple\npear\nbanana\n")
+    assert load_words(path, limit=2) == ["apple", "pear"]
+    with pytest.raises(ValueError, match="positive integer"):
+        load_words(tmp_path / "nonexistent.txt", limit=0)
+    with pytest.raises(ValueError, match="positive integer"):
+        export_missing_words("en", output_dir=tmp_path, limit=0)
+
+
+def test_export_rejects_empty_field_before_loading_nlp_or_contacting_anki(
+    tmp_path, monkeypatch
+):
+    def forbidden(*args, **kwargs):
+        raise AssertionError(
+            "Invalid input must fail before loading NLP or contacting Anki"
+        )
+
+    monkeypatch.setattr(
+        "anki_insights.vocabulary.build_vocabulary_tokenizer", forbidden
+    )
+    monkeypatch.setattr("anki_insights.vocabulary.AnkiClient", forbidden)
+    with pytest.raises(ValueError, match="field must not be empty"):
+        export_deck_vocabulary("test", "en", output_dir=tmp_path, field=" ")

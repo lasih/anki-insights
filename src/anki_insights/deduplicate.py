@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv
 import json
 import logging
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TypedDict
@@ -11,10 +11,10 @@ from typing import TypedDict
 from .anki import AnkiClient, deck_query
 from .iterables import batches
 from .normalization import LexicalNormalizer, learning_text
-from .notes import AnkiField, AnkiNote, field_value, required_field_value
+from .notes import AnkiField, AnkiNote, required_field_value
 from .storage import atomic_text
-from .text import normalize_whitespace, strip_html
-from .tokenizers import BatchTokenizer, Tokenizer
+from .tokenization import tokenized_notes
+from .tokenizers import Tokenizer
 
 __all__ = [
     "AnkiField",
@@ -68,27 +68,6 @@ class Deduplicator:
         self._tokenizer = tokenizer
         self._front_field = front_field
 
-    def _extract_text(self, note: AnkiNote) -> str:
-        return normalize_whitespace(strip_html(field_value(note, self._front_field)))
-
-    def _tokenized_notes(
-        self, notes: Iterable[AnkiNote]
-    ) -> Iterator[tuple[int, str, set[str]]]:
-        if isinstance(self._tokenizer, BatchTokenizer):
-            for batch in batches(notes, 256):
-                texts = [self._extract_text(note) for note in batch]
-                tokens = self._tokenizer.tokenize_many(texts)
-                for note, text, words in zip(batch, texts, tokens, strict=True):
-                    yield note["noteId"], text, words if text else set()
-        else:
-            for note in notes:
-                text = self._extract_text(note)
-                yield (
-                    note["noteId"],
-                    text,
-                    self._tokenizer.tokenize(text) if text else set(),
-                )
-
     def analyze(
         self, notes: Iterable[AnkiNote], initial_seen: set[str] | None = None
     ) -> AnalysisResult:
@@ -98,7 +77,7 @@ class Deduplicator:
         rows: list[ReportRow] = []
 
         for order, (note_id, text, tokens) in enumerate(
-            self._tokenized_notes(notes), start=1
+            tokenized_notes(notes, self._tokenizer, self._front_field), start=1
         ):
             new_tokens = tokens - seen
 

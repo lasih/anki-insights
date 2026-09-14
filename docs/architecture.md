@@ -63,9 +63,14 @@ not delete or suspend notes. Related roots never establish redundancy.
 | Purpose | Default |
 | --- | --- |
 | AnkiConnect | `http://localhost:8765` |
-| Vocabulary outputs | `data/vocabulary/` |
-| Analysis reports | `data/reports/` |
-| Inversion backups | `data/backups/` |
+| Vocabulary outputs | `data/<language>/vocabulary/` |
+| Analysis reports | `data/<language>/reports/` |
+| Inversion backups | `data/shared/backups/` |
+
+Language folders use full names (`indonesian`, `english`, `mandarin`, `french`,
+`spanish`, `japanese`, `vietnamese`). The resolver normalizes language aliases;
+different languages receive separate default directories. Inversion backups remain
+shared because those operations can span languages. Directories are created on use.
 
 Paths are relative to the current working directory. Existing explicit
 `output_dir`, `--output-dir`, `backup_root`, and `--backup-root` settings continue
@@ -77,7 +82,7 @@ NLP and development dependencies with `pip install -e '.[nlp,testing]'`. The rem
 `requirements.txt` wrapper is no longer needed.
 
 Setuptools builds the package from `src/`. `MANIFEST.in` includes documentation and
-tests in source distributions and excludes local learning data. Wheels contain
+tests and the data directory guide in source distributions and excludes local learning data. Wheels contain
 the package and distribution metadata. Build products, bytecode, tool caches, and
 editable-install metadata are generated and ignored by Git; they may reappear
 after development commands.

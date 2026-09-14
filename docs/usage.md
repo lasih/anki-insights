@@ -72,7 +72,7 @@ Dedup processes notes in the order returned by AnkiConnect. It keeps a note when
 its normalized front contributes at least one unseen token. Notes adding no new
 vocabulary, including empty fronts, receive `token_duplicate`. This is vocabulary
 coverage: after keeping “apple” and “banana”, “apple banana” is a duplicate.
-The back is ignored. CSV reports go to `data/reports/` (`--output-dir` to override).
+The back is ignored. CSV reports go to `data/<language>/reports/` (`--output-dir` to override).
 
 `--cache-path tokens.json` retains seen vocabulary for incremental runs. Reusing a
 cache against the same deck can mark previously kept notes as duplicates because
@@ -91,7 +91,7 @@ anki-insights dedup --deck "🇮🇩" --language id --normalization lemma
 ```
 
 Lemma dedup processes notes in AnkiConnect order and writes a separate CSV and
-normalization profile under `data/reports/`. Each report shows the note ID, sentence,
+normalization profile under `data/<language>/reports/`. Each report shows the note ID, sentence,
 original forms, form-to-lemma mappings, and new lemmas/forms/grammatical features.
 It classifies notes as follows:
 
@@ -143,7 +143,10 @@ The explicit lemma workflow is recommended for learning-oriented coverage. Keep
 `--normalization lemma` on all three commands. Omitting it retains the original
 surface-only workflow; `--normalization surface` also selects that behavior.
 
-The commands write these files under `data/vocabulary/` (ignored by Git):
+The commands write these files under `data/<language>/vocabulary/` (ignored by Git):
+
+The language directory uses a readable name: `indonesian`, `english`, or `mandarin`,
+for example. Aliases such as `id` and `indonesian` resolve to the same directory.
 
 | File | Contents | Order |
 | --- | --- | --- |
@@ -319,7 +322,7 @@ deck = deck_vocabulary(notes, tokenizer)
 frequent = frequency_vocabulary(["saya", "makan", "minum"], tokenizer)
 result = find_missing_words(deck.words, frequent)
 assert result.missing_words == ["minum"]
-save_words(result.missing_words, "data/vocabulary/id_missing_words.txt")
+save_words(result.missing_words, "data/indonesian/vocabulary/id_missing_words.txt")
 ```
 
 `export_deck_vocabulary(..., client=...)` runs the live export;
@@ -344,7 +347,7 @@ Invert excludes source notes tagged `copied_source`, skips blank fronts/backs,
 and creates copies with the fields swapped, preserving HTML. It tags successfully
 copied sources `copied_source` and their new notes `copied_inverted`; failed
 creations leave their sources untagged. Originals are unchanged apart from tags.
-A timestamped `data/backups/` directory contains `snapshot.json`, `created.jsonl`, and
+A timestamped `data/shared/backups/` directory contains `snapshot.json`, `created.jsonl`, and
 `run_summary.json`. Snapshots are saved before creating notes. Each completed
 batch is tagged before the next batch is created. The journal records source and
 target IDs before tagging, so completed copies remain identifiable if a later
@@ -387,3 +390,93 @@ bounds note-fetch, creation, and tagging requests while preserving order.
 consume this iterator, so fetched note bodies occupy at most one batch at a time.
 Returned IDs and dedup report rows still grow with the collection. Inversion keeps
 the source snapshot in memory, then builds and creates copies one batch at a time.
+
+## Flag sentences without frequent vocabulary
+
+```bash
+anki-insights no-frequency-found --deck "🇮🇩" --language id --dry-run
+anki-insights no-frequency-found --deck "🇮🇩" --language id
+```
+
+Reads `data/indonesian/vocabulary/id_frequent_words.txt` (or the respective
+language's inventory). Use `--output-dir` for another inventory folder and
+`--field` for the sentence field. Each sentence is checked independently against
+all frequency entries: zero eligible token matches adds `no_frequency_found`.
+One matching word is sufficient to retain a sentence, even if another sentence
+already contains that word. Tokenization and HTML cleanup match default `dedup`,
+including its language-specific segmentation and normalization; frequency entries
+are processed with the same tokenizer. This is the default dedup behavior, not
+its optional `--normalization surface` or `lemma` modes.
+
+For Indonesian, the default ignored words are:
+`ke ya ini itu yang dan di untuk dari dengan pada dalam oleh atau serta tetapi
+tapi karena sebagai bahwa pun lah kah dong sih deh kok nih tuh`.
+This small list excludes connectors and particles while retaining pronouns,
+negation, auxiliaries and content words as learning targets. Extend it with
+repeated `--ignore-word WORD` options, or disable it with `--no-default-ignores`.
+Other languages have no default ignores. Ignored words cannot count as matches;
+if every frequency entry is ignored, every sentence is selected.
+
+Empty sentences are selected. Missing sentence fields and empty/unusable frequency
+files raise errors before any tags are added. Tags are additive, like the word
+count filters: reruns do not remove earlier tags. `--dry-run` reports the match
+count without tagging. Neither mode deletes or suspends notes.
+
+```python
+from anki_insights import build_tokenizer, no_frequency_found, run_frequency_flag
+
+ids = no_frequency_found(notes, ["di", "makan"], build_tokenizer("id"), language="id")
+result = run_frequency_flag("🇮🇩", "id", dry_run=True)
+print(result.note_ids, result.total)
+```
+
+## Keep a subset preserving frequent-word coverage
+
+`no-frequency-found` only detects sentences with zero matches. To also flag
+sentences whose frequent vocabulary is already represented by retained sentences:
+
+```bash
+anki-insights frequency-dedup --deck "🇮🇩" --language id --dry-run
+anki-insights frequency-dedup --deck "🇮🇩" --language id
+```
+
+This uses the same exact/lemma matching as `missing-words --normalization lemma`,
+including the saved frequency inventory's normalization evidence. A missing or
+incompatible `.analysis.json` requires regenerating the frequency inventory with
+`frequency-vocabulary ... --normalization lemma`.
+
+In note order, first select sentences introducing at least one uncovered
+non-ignored frequency entry. Restore representatives for any remaining covered
+entries, including ignored particles. Then remove selected sentences whose
+entries are all covered by other keepers. Every final keeper is necessary:
+removing it would lose at least one covered frequency entry. Flag the rest as
+`frequency_duplicate`, including sentences with zero matches. Words outside the
+frequency list do not justify keeping a sentence. This is not a globally minimum
+sentence set. Related roots alone never count as matches.
+
+Indonesian ignores control initial selection priority, not the regression check.
+An ignored word's only example is retained when required to preserve full-file
+coverage. Use `--no-default-ignores` to give all entries equal initial priority,
+or repeat `--ignore-word WORD` to deprioritize additional entries. Coverage is
+measured over the selected deck and field; it may differ from inventories exported
+from multiple decks or older snapshots.
+
+Both runs write `data/<language>/reports/frequency_selection.csv`, showing each
+sentence's status, matching entries, newly covered entries, and essential entries
+that no other retained sentence covers. Override it with
+`--report-path`. `--output-dir` selects the frequency inventory folder. The CLI
+prints full-file covered entry counts before and after selection, and
+`coverage_verified=true` on success. Before any report or tag changes, the
+operation rebuilds inventories from the original and retained sentence evidence
+and checks them using the same `compare_inventories` operation as the vocabulary
+workflow. The sets of covered entries must be identical, not merely their counts.
+Any lost entry (including ignored words) aborts the operation and is named in the
+error. Both comparisons use the same frequency inventory and normalization profile.
+Dry runs do not change Anki. Live runs refresh `frequency_duplicate` on the selected
+deck's notes so retained notes lose stale selection tags. Other tags, including
+`no_frequency_found`, are untouched. No notes are deleted or suspended.
+
+Python APIs: `select_frequency_sentences(notes, frequent_inventory, normalizer)`
+for offline analysis and `run_frequency_selection(deck, language, dry_run=True)`
+for the report and Anki adapter. Both return kept/redundant IDs, covered entries
+and per-note decisions.

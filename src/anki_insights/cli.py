@@ -15,6 +15,7 @@ from .deduplicate import (
     run_deduplication,
     run_lemma_deduplication,
 )
+from .frequency import run_frequency_flag, run_frequency_selection
 from .invert import InvertConfig, Inverter
 from .normalization import LexicalNormalizer
 from .paths import ANKI_URL, BACKUPS_DIR, output_directory
@@ -306,6 +307,78 @@ def over_words(
 ) -> None:
     """Tag fronts with more than N words as over_N_words."""
     _flag(n, deck, field, anki_url, dry_run, "over", language)
+
+
+@app.command("no-frequency-found")
+def no_frequency_found(
+    deck: str = typer.Option(...),
+    language: str = typer.Option(...),
+    field: str = "Front",
+    output_dir: Path | None = typer.Option(
+        None, help="Inventory folder; default: data/<language>/vocabulary."
+    ),
+    ignore_word: list[str] | None = typer.Option(
+        None, help="Additional word to ignore; repeat for multiple words."
+    ),
+    default_ignores: bool = typer.Option(
+        True, help="Ignore the built-in Indonesian connectors and particles."
+    ),
+    anki_url: str = ANKI_URL,
+    dry_run: bool = False,
+) -> None:
+    """Tag sentences with no eligible frequent words as no_frequency_found."""
+    result = run_frequency_flag(
+        deck,
+        language,
+        front_field=field,
+        output_dir=output_dir,
+        ignore_words=ignore_word or (),
+        use_default_ignores=default_ignores,
+        anki_url=anki_url,
+        dry_run=dry_run,
+    )
+    action = "matched" if dry_run else "tagged"
+    typer.echo(f"total={result.total} {action}={len(result.note_ids)} tag={result.tag}")
+
+
+@app.command("frequency-dedup")
+def frequency_dedup(
+    deck: str = typer.Option(...),
+    language: str = typer.Option(...),
+    field: str = "Front",
+    output_dir: Path | None = typer.Option(None, help="Frequency inventory folder."),
+    report_path: Path | None = typer.Option(
+        None, help="CSV path; default: data/<language>/reports/frequency_selection.csv."
+    ),
+    ignore_word: list[str] | None = typer.Option(
+        None, help="Additional frequency entry to ignore; repeatable."
+    ),
+    default_ignores: bool = True,
+    anki_url: str = ANKI_URL,
+    dry_run: bool = False,
+) -> None:
+    """Keep sentences adding frequent vocabulary using exact/lemma coverage rules."""
+    result = run_frequency_selection(
+        deck,
+        language,
+        front_field=field,
+        output_dir=output_dir,
+        report_path=report_path,
+        ignore_words=ignore_word or (),
+        use_default_ignores=default_ignores,
+        anki_url=anki_url,
+        dry_run=dry_run,
+    )
+    action = "matched" if dry_run else "tagged"
+    report = (
+        report_path or output_directory(language, "reports") / "frequency_selection.csv"
+    )
+    typer.echo(
+        f"total={len(result.rows)} kept={len(result.keep_ids)} "
+        f"{action}={len(result.redundant_ids)} tag=frequency_duplicate "
+        f"covered_before={len(result.covered_words_before)} covered_after={len(result.covered_words)} "
+        f"frequent_words={result.total_frequent_words} coverage_verified=true report={report}"
+    )
 
 
 def main(argv: list[str] | None = None) -> None:

@@ -18,15 +18,15 @@ Offline comparison uses saved inventories. NLP dependencies load only when neede
 
 ## Find missing vocabulary
 
-Place your frequency source under `data/sources/`, then run:
+Place your frequency source under `data/<language>/sources/`, then run:
 
 ```bash
 anki-insights deck-vocabulary --deck "🇮🇩" --language id --normalization lemma
-anki-insights frequency-vocabulary data/sources/id_frequent_words.txt --language id --normalization lemma
+anki-insights frequency-vocabulary data/indonesian/sources/frequent_words.txt --language id --normalization lemma
 anki-insights missing-words --language id --normalization lemma
 ```
 
-The results are in `data/vocabulary/`:
+The Indonesian results are in `data/indonesian/vocabulary/`:
 
 - `id_missing_lemmas.txt`: compact targets for planning new sentences.
 - `id_missing_words.txt`: original frequent forms still missing or requiring review.
@@ -41,7 +41,7 @@ three commands. Refresh the deck inventory and comparison after changing a deck.
 anki-insights dedup --deck "🇮🇩" --language id --normalization lemma --no-tag-duplicates
 ```
 
-Reports go to `data/reports/`. Omit `--no-tag-duplicates` to refresh the
+Indonesian reports go to `data/indonesian/reports/`. Omit `--no-tag-duplicates` to refresh the
 `lemma_review` and `lemma_duplicate` tags in Anki. The command does not remove
 notes. Review meaning and grammar before deleting candidates: vocabulary
 coverage is not sentence equivalence or a measure of mastery.
@@ -52,7 +52,7 @@ coverage is not sentence equivalence or a measure of mastery.
 src/anki_insights/  Application package and public Python API
 tests/             Unit and integration tests
 docs/              Command reference and architecture
-data/              Local learning inputs, outputs, and backups (ignored)
+data/              Local files grouped by language (ignored)
 .github/           CI, releases, and repository automation
 pyproject.toml     Dependencies, packaging, and development settings
 ```

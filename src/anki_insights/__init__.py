@@ -12,6 +12,14 @@ from .deduplicate import (
     run_deduplication,
     run_lemma_deduplication,
 )
+from .frequency import (
+    INDONESIAN_IGNORED_WORDS,
+    FrequencySelection,
+    no_frequency_found,
+    run_frequency_flag,
+    run_frequency_selection,
+    select_frequency_sentences,
+)
 from .inventory import (
     Inventory,
     LexicalCoverage,
@@ -49,6 +57,9 @@ from .vocabulary import (
 
 __all__ = [
     "AnalysisResult",
+    "FrequencySelection",
+    "select_frequency_sentences",
+    "run_frequency_selection",
     "AnkiClient",
     "AnkiClientError",
     "BatchTokenizer",
@@ -56,6 +67,7 @@ __all__ = [
     "Deduplicator",
     "DeckVocabulary",
     "Inventory",
+    "INDONESIAN_IGNORED_WORDS",
     "IndonesianTokenizer",
     "InvertConfig",
     "Inverter",
@@ -87,9 +99,11 @@ __all__ = [
     "import_frequency_vocabulary",
     "less_than_words",
     "load_words",
+    "no_frequency_found",
     "normalize_whitespace",
     "over_words",
     "run_deduplication",
+    "run_frequency_flag",
     "run_lemma_deduplication",
     "run_word_flag",
     "save_words",

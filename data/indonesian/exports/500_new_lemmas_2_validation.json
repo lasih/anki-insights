@@ -1,0 +1,161 @@
+{
+  "batch": 2,
+  "notes": 500,
+  "distinct_assigned_missing_lemmas": 500,
+  "every_row_has_assigned_new_lemma": true,
+  "every_row_adds_new_frequency_entry_in_order": true,
+  "duplicates_with_previous_batch": 0,
+  "duplicate_fronts": 0,
+  "baseline_includes_previous_batch": true,
+  "covered_before": 1793,
+  "covered_after": 2301,
+  "frequency_entries": 2981,
+  "additional_frequency_entries": 508,
+  "new_lemmas_including_incidental": 697,
+  "previously_excluded_targets": [
+    "masing",
+    "sarap",
+    "nasion",
+    "kitar",
+    "layan",
+    "kendara",
+    "salur",
+    "pupu",
+    "sero",
+    "suai",
+    "lingkung",
+    "libat",
+    "pakat",
+    "aju",
+    "ha",
+    "jurit",
+    "person",
+    "gilir"
+  ],
+  "newly_excluded_targets": [
+    {
+      "missing_rank": 54,
+      "target": "jenak",
+      "reason": "The ordinary form sejenak does not match jenak under this normalizer."
+    },
+    {
+      "missing_rank": 68,
+      "target": "baring",
+      "reason": "The ordinary verb berbaring does not match baring under this normalizer."
+    },
+    {
+      "missing_rank": 148,
+      "target": "uh",
+      "reason": "An ambiguous interjection spelling; preferred a clearer vocabulary target."
+    },
+    {
+      "missing_rank": 157,
+      "target": "ooh",
+      "reason": "An elongated interjection spelling; oh is already a target in this batch."
+    },
+    {
+      "missing_rank": 158,
+      "target": "aah",
+      "reason": "An elongated interjection spelling; ah is already a target in this batch."
+    },
+    {
+      "missing_rank": 159,
+      "target": "yep",
+      "reason": "An English-influenced acknowledgement; preferred a clearer Indonesian vocabulary target."
+    },
+    {
+      "missing_rank": 179,
+      "target": "selenggara",
+      "reason": "The natural verb menyelenggarakan maps to selenggarakan, not selenggara."
+    },
+    {
+      "missing_rank": 201,
+      "target": "langgan",
+      "reason": "The natural form berlangganan does not match langgan under this normalizer."
+    },
+    {
+      "missing_rank": 222,
+      "target": "damping",
+      "reason": "The natural verb mendampingi maps to dampingi, not damping."
+    },
+    {
+      "missing_rank": 224,
+      "target": "golong",
+      "reason": "The natural verb menggolongkan maps to golongkan, not golong."
+    },
+    {
+      "missing_rank": 232,
+      "target": "iring",
+      "reason": "The natural verb mengiringi maps to iringi, not iring."
+    },
+    {
+      "missing_rank": 253,
+      "target": "bayang",
+      "reason": "Replaced the draft rather than force an unusual bare form instead of a more ordinary expression."
+    },
+    {
+      "missing_rank": 281,
+      "target": "kisar",
+      "reason": "The natural form berkisar does not match kisar under this normalizer."
+    },
+    {
+      "missing_rank": 388,
+      "target": "cemar",
+      "reason": "The natural form tercemar does not match cemar under this normalizer."
+    },
+    {
+      "missing_rank": 483,
+      "target": "kelahi",
+      "reason": "The natural form berkelahi does not match kelahi under this normalizer."
+    },
+    {
+      "missing_rank": 489,
+      "target": "bita",
+      "reason": "A technical byte term; preferred a more useful everyday target."
+    },
+    {
+      "missing_rank": 502,
+      "target": "camil",
+      "reason": "The ordinary noun camilan does not match camil under this normalizer."
+    }
+  ],
+  "additional_targets": [
+    "terowongan",
+    "umbi",
+    "keripik",
+    "duo",
+    "tong",
+    "bagasi",
+    "kerang",
+    "kunyah",
+    "trio",
+    "semenanjung",
+    "enteng",
+    "panggul",
+    "gugup",
+    "ganteng",
+    "kepiting",
+    "wc",
+    "panda"
+  ],
+  "later_candidate_skipped": {
+    "cape": "Informal spelling of capek, which was already taught in batch 1; used panda instead."
+  },
+  "source_checksums": {
+    "data/indonesian/vocabulary/id_missing_lemmas.txt": "5f4749ad5456392c76bbf6b51e39661f444ee23040fee5c635a1ff2145a4e184",
+    "data/indonesian/vocabulary/id_deck_words.txt": "2e1ecbb168664967faf47704076ddf75e95676602887dc88fb782960de0b9bc5",
+    "data/indonesian/vocabulary/id_deck_words.analysis.json": "7a7a9a68bc80eac2560fb94918a5885e7a61fb85fc158c185311f97c3e875122",
+    "data/indonesian/vocabulary/id_frequent_words.txt": "9d934a91eb7248bffd261b18f198e5dc8daf5a652b7ba5a4abf6c7ebf72763c0",
+    "data/indonesian/exports/500_new_lemmas.txt": "f2b25c1461985f9b26515f7cde12ed37eb9f16bd0a84096688e9d26d2cd17a70"
+  },
+  "import_sha256": "23ba914c52e0e5abc7f12f256b47a81cadc99b15a33d450f7c1c2a4641fdc83e",
+  "normalization_profile": {
+    "strategy": "conservative-lemma-v3",
+    "language": "id",
+    "spacy": "3.8.16",
+    "lookups": "1.0.5",
+    "lookup_sha256": "a48ba9ba090cfed5a0cc7543ca8af41de7e14c170ebf50defc0b634920bc0a34"
+  },
+  "language_review": "Pairs drafted and reviewed by the assistant; automated checks verify coverage and structure, not an independent native-speaker certification.",
+  "anki_modified": false
+}

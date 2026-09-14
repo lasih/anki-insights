@@ -1,0 +1,1494 @@
+flagged_note_id,flagged_text,frequent_word,retained_note_id,retained_text,match_type,matched_forms
+1789368968276,Aku akan menunggu di sini,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789368968276,Aku akan menunggu di sini,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968276,Aku akan menunggu di sini,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968276,Aku akan menunggu di sini,sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789368968276,Aku akan menunggu di sini,tunggu,1789407397644,"Aku tunggu di lobi hotel, ya",exact,tunggu
+1789368968283,Apa kita sudah selesai?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968283,Apa kita sudah selesai?,kita,1789368968498,"Oke, kita lakukan saja",exact,kita
+1789368968283,Apa kita sudah selesai?,selesai,1789408769193,Proses identifikasi korban belum selesai,exact,selesai
+1789368968283,Apa kita sudah selesai?,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368968284,Apa kamu sedang jatuh cinta?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968284,Apa kamu sedang jatuh cinta?,cinta,1789368969743,Kamu tidak tahu betapa besar cintaku padamu,lemma,cintaku
+1789368968284,Apa kamu sedang jatuh cinta?,jatuh,1789407397460,"Nona, sepertinya dompet Anda jatuh",exact,jatuh
+1789368968284,Apa kamu sedang jatuh cinta?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968284,Apa kamu sedang jatuh cinta?,sedang,1789368969073,Aku sedang malas keluar,exact,sedang
+1789368968291,Bolehkah aku menelepon ke rumah?,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968291,Bolehkah aku menelepon ke rumah?,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789368968291,Bolehkah aku menelepon ke rumah?,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368968291,Bolehkah aku menelepon ke rumah?,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789368968291,Bolehkah aku menelepon ke rumah?,telepon,1789407397735,Aku hendak keluar ketika telepon berdering,exact,telepon
+1789368968298,Apakah semua burung bisa terbang?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968298,Apakah semua burung bisa terbang?,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368968298,Apakah semua burung bisa terbang?,burung,1789368968742,Burung itu ada di sarangnya,exact,burung
+1789368968298,Apakah semua burung bisa terbang?,semua,1789368968964,Semua daunnya sudah berguguran,exact,semua
+1789368968298,Apakah semua burung bisa terbang?,terbang,1789408769335,Helikopter terbang rendah di atas gedung itu,exact,terbang
+1789368968307,Aku berharap bisa bertahan hidup,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968307,Aku berharap bisa bertahan hidup,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368968307,Aku berharap bisa bertahan hidup,hidup,1789408769132,Biaya hidup di kota ini relatif murah,exact,hidup
+1789368968311,Aku main musik di sebuah band,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968311,Aku main musik di sebuah band,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968311,Aku main musik di sebuah band,main,1789407397598,"Mama, aku boleh main di luar?",exact,main
+1789368968311,Aku main musik di sebuah band,musik,1789368969549,Aku sangat suka musik klasik,exact,musik
+1789368968316,Itu ada di atas sofa,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968316,Itu ada di atas sofa,atas,1789368968743,Cangkir itu ada di atas meja,exact,atas
+1789368968316,Itu ada di atas sofa,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968316,Itu ada di atas sofa,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968316,Itu ada di atas sofa,sofa,1789407397851,Anak itu sembunyi di belakang sofa,exact,sofa
+1789368968320,Tak seorang pun membantu aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968320,Tak seorang pun membantu aku,bantu,1789407397789,Staf hotel membantu kami membawa koper,lemma,membantu
+1789368968320,Tak seorang pun membantu aku,pun,1789368968269,Tidak ada satu pun yang peduli,exact,pun
+1789368968320,Tak seorang pun membantu aku,tak,1789407397487,Bus yang kami tunggu tak kunjung datang,exact,tak
+1789368968326,Apa kalian semua sudah siap?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968326,Apa kalian semua sudah siap?,kalian,1789368968907,Aku rasa kalian berdua gila,exact,kalian
+1789368968326,Apa kalian semua sudah siap?,semua,1789368968964,Semua daunnya sudah berguguran,exact,semua
+1789368968326,Apa kalian semua sudah siap?,siap,1789407397666,Pepaya ini sudah matang dan siap dimakan,exact,siap
+1789368968326,Apa kalian semua sudah siap?,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368968343,Kadang lebih baik diam,baik,1789368969195,Tidak ada yang menyambut baik proposal itu,exact,baik
+1789368968343,Kadang lebih baik diam,diam,1789408769332,Buaya itu diam di tepi sungai,exact,diam
+1789368968343,Kadang lebih baik diam,kadang,1789408768944,"Anak itu kadang nakal, tetapi cepat meminta maaf",exact,kadang
+1789368968343,Kadang lebih baik diam,lebih,1789368968901,Aku lebih suka mebel modern,exact,lebih
+1789368968345,Bus itu baru saja berangkat,baru,1789368970019,Sistem baru sangat dibutuhkan,exact,baru
+1789368968345,Bus itu baru saja berangkat,berangkat,1789407397801,"Mak, aku berangkat dulu, ya",exact,berangkat
+1789368968345,Bus itu baru saja berangkat,bus,1789407397487,Bus yang kami tunggu tak kunjung datang,exact,bus
+1789368968345,Bus itu baru saja berangkat,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968345,Bus itu baru saja berangkat,saja,1789368969053,Tanya saja orang lain,exact,saja
+1789368968352,Apa kau punya rencana?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968352,Apa kau punya rencana?,kau,1789368968598,Apa kau tahu komik ini?,exact,kau
+1789368968352,Apa kau punya rencana?,punya,1789368968465,Aku punya tiga kamera,exact,punya
+1789368968352,Apa kau punya rencana?,rencana,1789407397765,Kami sedang menyusun rencana jangka panjang,exact,rencana
+1789368968355,Dia punya kucing putih,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368968355,Dia punya kucing putih,kucing,1789368968379,Kami memelihara tiga ekor kucing,exact,kucing
+1789368968355,Dia punya kucing putih,punya,1789368968465,Aku punya tiga kamera,exact,punya
+1789368968355,Dia punya kucing putih,putih,1789407397618,"Mbak, boleh minta air putih?",exact,putih
+1789368968370,Aku mau pergi ke pusat kota,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968370,Aku mau pergi ke pusat kota,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368968370,Aku mau pergi ke pusat kota,kota,1789407397584,Kami naik metro ke pusat kota,exact,kota
+1789368968370,Aku mau pergi ke pusat kota,mau,1789368968324,Apa kamu mau mengambil risiko?,exact,mau
+1789368968370,Aku mau pergi ke pusat kota,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368968370,Aku mau pergi ke pusat kota,pusat,1789407397584,Kami naik metro ke pusat kota,exact,pusat
+1789368968372,Ayahku orangnya terus terang,ayah,1789407397468,Ayah duduk di belakang kemudi,exact,ayah
+1789368968372,Ayahku orangnya terus terang,orang,1789368969053,Tanya saja orang lain,exact,orang
+1789368968372,Ayahku orangnya terus terang,terang,1789408768915,"Wah, rumahmu sekarang jauh lebih terang!",exact,terang
+1789368968372,Ayahku orangnya terus terang,terus,1789368969305,"Biar lambat, yang penting terus maju",exact,terus
+1789368968383,Aku harus pakai baju apa?,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968383,Aku harus pakai baju apa?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968383,Aku harus pakai baju apa?,baju,1789407397599,Baca petunjuk pada label sebelum mencuci baju ini,exact,baju
+1789368968383,Aku harus pakai baju apa?,harus,1789368968711,Aku harus pergi ke toilet,exact,harus
+1789368968383,Aku harus pakai baju apa?,pakai,1789368968765,Bisa bayar pakai kartu kredit?,exact,pakai
+1789368968384,Di dalam kotak ini ada apa?,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968384,Di dalam kotak ini ada apa?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968384,Di dalam kotak ini ada apa?,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368968384,Di dalam kotak ini ada apa?,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968384,Di dalam kotak ini ada apa?,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968384,Di dalam kotak ini ada apa?,kotak,1789407397502,Tekan tutup kotak ini sampai rapat,exact,kotak
+1789368968387,Anda bisa belajar di sini,anda,1789407397460,"Nona, sepertinya dompet Anda jatuh",exact,anda
+1789368968387,Anda bisa belajar di sini,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368968387,Anda bisa belajar di sini,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968387,Anda bisa belajar di sini,sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789368968388,Kamu benar-benar membuatku senang hari ini,buat,1789368969030,Hal ini membuatnya curiga,lemma,membuatnya
+1789368968388,Kamu benar-benar membuatku senang hari ini,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368968388,Kamu benar-benar membuatku senang hari ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968388,Kamu benar-benar membuatku senang hari ini,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968388,Kamu benar-benar membuatku senang hari ini,senang,1789408769394,Anak itu senang melihat panda makan bambu,exact,senang
+1789368968397,Hari ini aku membeli susu,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968397,Hari ini aku membeli susu,beli,1789408768935,"Jaket barumu keren, beli di mana?",exact,beli
+1789368968397,Hari ini aku membeli susu,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368968397,Hari ini aku membeli susu,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968397,Hari ini aku membeli susu,susu,1789407397897,Susu ini dibuat dari kedelai,exact,susu
+1789368968398,Aku tidak boleh makan ayam,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968398,Aku tidak boleh makan ayam,ayam,1789407397658,Ibu memasak sop ayam untuk makan siang,exact,ayam
+1789368968398,Aku tidak boleh makan ayam,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789368968398,Aku tidak boleh makan ayam,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789368968398,Aku tidak boleh makan ayam,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968400,Aku sudah tidak sabar untuk mati,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968400,Aku sudah tidak sabar untuk mati,mati,1789368969427,Mengapa lebah mati setelah menyengat?,exact,mati
+1789368968400,Aku sudah tidak sabar untuk mati,sabar,1789408769140,Nenek adalah sosok yang paling sabar dalam keluarga kami,exact,sabar
+1789368968400,Aku sudah tidak sabar untuk mati,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368968400,Aku sudah tidak sabar untuk mati,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968400,Aku sudah tidak sabar untuk mati,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368968416,Aku ingin ikut pergi juga,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968416,Aku ingin ikut pergi juga,ikut,1789407397419,Sayang sekali kamu tidak bisa ikut,exact,ikut
+1789368968416,Aku ingin ikut pergi juga,ingin,1789368969182,Aku ingin membeli dua kilo apel,exact,ingin
+1789368968416,Aku ingin ikut pergi juga,juga,1789368968584,"Iya, menurutku juga begitu",exact,juga
+1789368968416,Aku ingin ikut pergi juga,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368968418,Aku akan pulang naik taksi,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789368968418,Aku akan pulang naik taksi,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968418,Aku akan pulang naik taksi,naik,1789407397584,Kami naik metro ke pusat kota,exact,naik
+1789368968418,Aku akan pulang naik taksi,pulang,1789408769062,Boleh aku antar kamu pulang?,exact,pulang
+1789368968418,Aku akan pulang naik taksi,taksi,1789407397623,Handphone saya tertinggal di taksi,exact,taksi
+1789368968424,Aku sedang dalam perjalanan ke gereja,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968424,Aku sedang dalam perjalanan ke gereja,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368968424,Aku sedang dalam perjalanan ke gereja,gereja,1789407397694,Anak itu menerima komuni pertama di gereja,exact,gereja
+1789368968424,Aku sedang dalam perjalanan ke gereja,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368968424,Aku sedang dalam perjalanan ke gereja,sedang,1789368969073,Aku sedang malas keluar,exact,sedang
+1789368968429,Leher aku sakit hari ini,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968429,Leher aku sakit hari ini,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368968429,Leher aku sakit hari ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968429,Leher aku sakit hari ini,leher,1789408769232,Rasa sakitnya terasa di pangkal leher,exact,leher
+1789368968429,Leher aku sakit hari ini,sakit,1789407397619,Tas ini membuat bahuku sakit,exact,sakit
+1789368968449,Dia menangkap tiga ekor ikan,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368968449,Dia menangkap tiga ekor ikan,ekor,1789368968379,Kami memelihara tiga ekor kucing,exact,ekor
+1789368968449,Dia menangkap tiga ekor ikan,ikan,1789368968542,Aku tidak suka ikan mentah,exact,ikan
+1789368968449,Dia menangkap tiga ekor ikan,tangkap,1789407397529,Polisi menangkap bandar narkoba di kota itu,lemma,menangkap
+1789368968449,Dia menangkap tiga ekor ikan,tiga,1789368968465,Aku punya tiga kamera,exact,tiga
+1789368968453,Dia ada di kamar mandi,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968453,Dia ada di kamar mandi,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968453,Dia ada di kamar mandi,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368968453,Dia ada di kamar mandi,kamar,1789407397787,Setiap kamar di hotel ini punya desain unik,exact,kamar
+1789368968453,Dia ada di kamar mandi,mandi,1789407397621,Air di bak mandi sudah penuh,exact,mandi
+1789368968470,Aku berenang di musim panas,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968470,Aku berenang di musim panas,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968470,Aku berenang di musim panas,musim,1789407397448,Kami ingin melihat bunga sakura saat musim semi,exact,musim
+1789368968470,Aku berenang di musim panas,panas,1789368970047,"Anginnya berembus, tapi panas banget",exact,panas
+1789368968480,Aku memakai alat pacu jantung,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968480,Aku memakai alat pacu jantung,alat,1789408768918,Ayah membawa alat pancing ke sungai,exact,alat
+1789368968480,Aku memakai alat pacu jantung,jantung,1789407397566,Dokter membawa alat kejut jantung ke ruangan itu,exact,jantung
+1789368968480,Aku memakai alat pacu jantung,pakai,1789368968765,Bisa bayar pakai kartu kredit?,exact,pakai
+1789368968484,Sekarang jam enam lewat dua puluh menit,dua,1789368969118,Es ini tebalnya dua inci,exact,dua
+1789368968484,Sekarang jam enam lewat dua puluh menit,enam,1789368968675,Segi enam mempunyai enam sisi,exact,enam
+1789368968484,Sekarang jam enam lewat dua puluh menit,jam,1789368969453,Berapa tarif Kamu per jam?,exact,jam
+1789368968484,Sekarang jam enam lewat dua puluh menit,lewat,1789407397810,Kirim fotonya lewat WA saja,exact,lewat
+1789368968484,Sekarang jam enam lewat dua puluh menit,menit,1789368969096,Jalan kaki cuma sekitar sepuluh menit,exact,menit
+1789368968484,Sekarang jam enam lewat dua puluh menit,puluh,1789368968648,Hanya lima puluh orang yang hadir,exact,puluh
+1789368968484,Sekarang jam enam lewat dua puluh menit,sekarang,1789368968399,Aku tidak boleh menyerah sekarang,exact,sekarang
+1789368968485,Coba aku lihat daftar itu,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968485,Coba aku lihat daftar itu,coba,1789407397492,Mobil itu sedang menjalani uji coba,exact,coba
+1789368968485,Coba aku lihat daftar itu,daftar,1789407397439,"Mas, boleh minta daftar menunya?",exact,daftar
+1789368968485,Coba aku lihat daftar itu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968485,Coba aku lihat daftar itu,lihat,1789407397406,Semua yang kamu lihat di sini nyata,exact,lihat
+1789368968491,Boleh aku pegang tangan kamu?,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968491,Boleh aku pegang tangan kamu?,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789368968491,Boleh aku pegang tangan kamu?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968491,Boleh aku pegang tangan kamu?,pegang,1789408769213,Dia memegang tanganku erat saat menyeberang jalan,lemma,memegang
+1789368968491,Boleh aku pegang tangan kamu?,tangan,1789368969450,Dia mendapat sorakan dan tepuk tangan,exact,tangan
+1789368968502,Tanda tangan di atas garis ini,atas,1789368968743,Cangkir itu ada di atas meja,exact,atas
+1789368968502,Tanda tangan di atas garis ini,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968502,Tanda tangan di atas garis ini,garis,1789408769035,Jangan melewati batas yang ditandai dengan garis merah,exact,garis
+1789368968502,Tanda tangan di atas garis ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968502,Tanda tangan di atas garis ini,tanda,1789408768968,Dia mengangkat jempol sebagai tanda setuju,exact,tanda
+1789368968502,Tanda tangan di atas garis ini,tangan,1789368969450,Dia mendapat sorakan dan tepuk tangan,exact,tangan
+1789368968504,Mereka akan aman di sini,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789368968504,Mereka akan aman di sini,aman,1789408769171,Aku menyimpan file master di tempat yang aman,exact,aman
+1789368968504,Mereka akan aman di sini,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968504,Mereka akan aman di sini,mereka,1789368969506,Kenapa kau menghukum mereka?,exact,mereka
+1789368968504,Mereka akan aman di sini,sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789368968509,Kami bertemu di tengah perjalanan,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968509,Kami bertemu di tengah perjalanan,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368968509,Kami bertemu di tengah perjalanan,tengah,1789408769328,Mobil kami mogok di tengah perjalanan,exact,tengah
+1789368968513,Apa yang tertulis di situ?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968513,Apa yang tertulis di situ?,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968513,Apa yang tertulis di situ?,situ,1789408769027,"Huh, sudah kubilang jangan taruh di situ",exact,situ
+1789368968513,Apa yang tertulis di situ?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968514,Itu ada di rak yang mana?,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968514,Itu ada di rak yang mana?,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968514,Itu ada di rak yang mana?,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968514,Itu ada di rak yang mana?,mana,1789368968583,Halte busnya di mana?,exact,mana
+1789368968514,Itu ada di rak yang mana?,rak,1789407397554,Jangan letakkan benda berat di rak itu,exact,rak
+1789368968514,Itu ada di rak yang mana?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968520,Tambahkan air ke dalam sup,air,1789368969054,Darah lebih kental dari air,exact,air
+1789368968520,Tambahkan air ke dalam sup,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368968520,Tambahkan air ke dalam sup,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368968520,Tambahkan air ke dalam sup,sup,1789407397457,"Sup ini agak asin, ya",exact,sup
+1789368968526,"Mampir ke rumah gue, ya",gue,1789368969386,Gue cabut nanti pas dia balik,exact,gue
+1789368968526,"Mampir ke rumah gue, ya",ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368968526,"Mampir ke rumah gue, ya",mampir,1789408768986,Aku mampir ke minimarket untuk membeli air minum,exact,mampir
+1789368968526,"Mampir ke rumah gue, ya",rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789368968526,"Mampir ke rumah gue, ya",ya,1789407397457,"Sup ini agak asin, ya",exact,ya
+1789368968529,Apakah Kamu percaya pada Tuhan?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968529,Apakah Kamu percaya pada Tuhan?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968529,Apakah Kamu percaya pada Tuhan?,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789368968529,Apakah Kamu percaya pada Tuhan?,percaya,1789368968396,Aku percaya akan adanya hantu,exact,percaya
+1789368968529,Apakah Kamu percaya pada Tuhan?,tuhan,1789407397884,Kami percaya bahwa Tuhan Maha Pengasih,exact,tuhan
+1789368968531,Apa ada kamar yang kosong?,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968531,Apa ada kamar yang kosong?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968531,Apa ada kamar yang kosong?,kamar,1789407397787,Setiap kamar di hotel ini punya desain unik,exact,kamar
+1789368968531,Apa ada kamar yang kosong?,kosong,1789408768920,Jangan percaya omong kosong itu,exact,kosong
+1789368968531,Apa ada kamar yang kosong?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968535,Dia melupakan hari ulang tahunku,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368968535,Dia melupakan hari ulang tahunku,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368968535,Dia melupakan hari ulang tahunku,tahun,1789407397774,Apa tema acara tahun ini?,exact,tahun
+1789368968535,Dia melupakan hari ulang tahunku,ulang,1789407397432,Ulang tahun Ibu jatuh pada bulan Mei,exact,ulang
+1789368968539,Aku tidak boleh makan cokelat,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968539,Aku tidak boleh makan cokelat,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789368968539,Aku tidak boleh makan cokelat,cokelat,1789408769021,Aku membeli donat berlapis cokelat untuk adikku,exact,cokelat
+1789368968539,Aku tidak boleh makan cokelat,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789368968539,Aku tidak boleh makan cokelat,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968546,Aku harus mencuci mobil aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968546,Aku harus mencuci mobil aku,cuci,1789407397681,Cuci selada ini sebelum dimasukkan ke dalam roti lapis,exact,cuci
+1789368968546,Aku harus mencuci mobil aku,harus,1789368968711,Aku harus pergi ke toilet,exact,harus
+1789368968546,Aku harus mencuci mobil aku,mobil,1789368968572,Dia tidak bisa menyetir mobil,exact,mobil
+1789368968550,Aku harus segera pergi ke kelas,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968550,Aku harus segera pergi ke kelas,harus,1789368968711,Aku harus pergi ke toilet,exact,harus
+1789368968550,Aku harus segera pergi ke kelas,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368968550,Aku harus segera pergi ke kelas,kelas,1789368968980,Dia selalu telat ke kelas,exact,kelas
+1789368968550,Aku harus segera pergi ke kelas,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368968550,Aku harus segera pergi ke kelas,segera,1789408769090,"Kamu tunggu di sini aja, aku segera kembali",exact,segera
+1789368968555,Aku ingin membeli sebuah peta,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968555,Aku ingin membeli sebuah peta,beli,1789408768935,"Jaket barumu keren, beli di mana?",exact,beli
+1789368968555,Aku ingin membeli sebuah peta,ingin,1789368969182,Aku ingin membeli dua kilo apel,exact,ingin
+1789368968555,Aku ingin membeli sebuah peta,peta,1789408769160,Peta ini dibuat dengan skala yang cukup besar,exact,peta
+1789368968559,Aku malu pada diriku sendiri,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968559,Aku malu pada diriku sendiri,diri,1789368970011,Dia diduga membunuh pria itu untuk membela diri,exact,diri
+1789368968559,Aku malu pada diriku sendiri,malu,1789407397873,"Malu bertanya, sesat di jalan",exact,malu
+1789368968559,Aku malu pada diriku sendiri,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789368968559,Aku malu pada diriku sendiri,sendiri,1789368968960,Kamu sedang menipu dirimu sendiri,exact,sendiri
+1789368968564,Ini membutuhkan kerja sama kedua pihak,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968564,Ini membutuhkan kerja sama kedua pihak,kerja,1789368969891,Sial! Aku harus kerja lembur lagi,exact,kerja
+1789368968564,Ini membutuhkan kerja sama kedua pihak,pihak,1789408769072,Kita perlu mencari solusi yang bisa diterima semua pihak,exact,pihak
+1789368968564,Ini membutuhkan kerja sama kedua pihak,sama,1789368969422,"Kita dalam grup yang sama, kan?",exact,sama
+1789368968565,Sekarang jam dua kurang seperempat,dua,1789368969118,Es ini tebalnya dua inci,exact,dua
+1789368968565,Sekarang jam dua kurang seperempat,jam,1789368969453,Berapa tarif Kamu per jam?,exact,jam
+1789368968565,Sekarang jam dua kurang seperempat,kurang,1789408769269,Kualitas audio rekaman ini kurang jelas,exact,kurang
+1789368968565,Sekarang jam dua kurang seperempat,sekarang,1789368968399,Aku tidak boleh menyerah sekarang,exact,sekarang
+1789368968571,Tidak ada yang mengerti aku,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968571,Tidak ada yang mengerti aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968571,Tidak ada yang mengerti aku,erti,1789408769009,Aku tidak mengerti lelucon yang baru kamu ceritakan,lemma,mengerti
+1789368968571,Tidak ada yang mengerti aku,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968571,Tidak ada yang mengerti aku,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968576,Tidak ada acara menarik di TV,acara,1789407397510,Semoga acara besok sukses,exact,acara
+1789368968576,Tidak ada acara menarik di TV,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968576,Tidak ada acara menarik di TV,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968576,Tidak ada acara menarik di TV,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968579,Kita bisa pergi setelah makan siang,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368968579,Kita bisa pergi setelah makan siang,kita,1789368968498,"Oke, kita lakukan saja",exact,kita
+1789368968579,Kita bisa pergi setelah makan siang,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789368968579,Kita bisa pergi setelah makan siang,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368968579,Kita bisa pergi setelah makan siang,siang,1789407397755,Kami makan siang di kantin kampus,exact,siang
+1789368968580,Apa yang membuatmu begitu sedih?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968580,Apa yang membuatmu begitu sedih?,begitu,1789368968584,"Iya, menurutku juga begitu",exact,begitu
+1789368968580,Apa yang membuatmu begitu sedih?,buat,1789368969030,Hal ini membuatnya curiga,lemma,membuatnya
+1789368968580,Apa yang membuatmu begitu sedih?,sedih,1789408769141,Aku mencoba menghibur teman yang sedang sedih,exact,sedih
+1789368968580,Apa yang membuatmu begitu sedih?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968582,Apa yang ada di dalam kantongmu?,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968582,Apa yang ada di dalam kantongmu?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968582,Apa yang ada di dalam kantongmu?,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368968582,Apa yang ada di dalam kantongmu?,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968582,Apa yang ada di dalam kantongmu?,kantong,1789408769029,Kakek selalu membawa saputangan di kantong kemejanya,exact,kantong
+1789368968582,Apa yang ada di dalam kantongmu?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968587,Aku baru saja digigit nyamuk,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968587,Aku baru saja digigit nyamuk,baru,1789368970019,Sistem baru sangat dibutuhkan,exact,baru
+1789368968587,Aku baru saja digigit nyamuk,gigit,1789408768966,Lenganku gatal setelah digigit nyamuk,lemma,digigit
+1789368968587,Aku baru saja digigit nyamuk,nyamuk,1789408768966,Lenganku gatal setelah digigit nyamuk,exact,nyamuk
+1789368968587,Aku baru saja digigit nyamuk,saja,1789368969053,Tanya saja orang lain,exact,saja
+1789368968592,Utamakan membantu keluarga sendiri,bantu,1789407397789,Staf hotel membantu kami membawa koper,lemma,membantu
+1789368968592,Utamakan membantu keluarga sendiri,keluarga,1789408769281,Keluarga itu masih diliputi duka,exact,keluarga
+1789368968592,Utamakan membantu keluarga sendiri,sendiri,1789368968960,Kamu sedang menipu dirimu sendiri,exact,sendiri
+1789368968594,Pintu-pintunya sudah kamu kunci?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968594,Pintu-pintunya sudah kamu kunci?,kunci,1789408769348,Aku menyimpan kunci di saku celana,exact,kunci
+1789368968594,Pintu-pintunya sudah kamu kunci?,pintu,1789408769007,"Aduh, jariku terjepit pintu!",exact,pintu
+1789368968594,Pintu-pintunya sudah kamu kunci?,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368968605,Dia sering muncul di televisi,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968605,Dia sering muncul di televisi,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368968605,Dia sering muncul di televisi,muncul,1789407397611,Pangeran itu muncul di akhir cerita,exact,muncul
+1789368968605,Dia sering muncul di televisi,sering,1789368968804,Aku sering pergi ke bioskop,exact,sering
+1789368968605,Dia sering muncul di televisi,televisi,1789407397826,Adikku suka menonton balap motor di televisi,exact,televisi
+1789368968620,Aku menemukan dompetku yang hilang,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968620,Aku menemukan dompetku yang hilang,hilang,1789407397677,Ada satu kancing yang hilang dari kemejaku,exact,hilang
+1789368968620,Aku menemukan dompetku yang hilang,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968623,Aku tahu apa artinya ini,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968623,Aku tahu apa artinya ini,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968623,Aku tahu apa artinya ini,arti,1789407397845,Arti kata itu tergantung pada konteks kalimatnya,exact,arti
+1789368968623,Aku tahu apa artinya ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968623,Aku tahu apa artinya ini,tahu,1789368968598,Apa kau tahu komik ini?,exact,tahu
+1789368968628,Aku bermain catur setiap hari,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968628,Aku bermain catur setiap hari,catur,1789407397761,Dia menantangku bermain catur,exact,catur
+1789368968628,Aku bermain catur setiap hari,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368968640,Apakah foto ini baru diambil?,ambil,1789407397591,"Tunggu bentar, aku ambil dompet dulu",exact,ambil
+1789368968640,Apakah foto ini baru diambil?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968640,Apakah foto ini baru diambil?,baru,1789368970019,Sistem baru sangat dibutuhkan,exact,baru
+1789368968640,Apakah foto ini baru diambil?,foto,1789407397844,Foto ini belum aku edit,exact,foto
+1789368968640,Apakah foto ini baru diambil?,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968642,Hujan deras turun selama sehari penuh,deras,1789407397511,Aku tetap datang walau hujan deras,exact,deras
+1789368968642,Hujan deras turun selama sehari penuh,hujan,1789407397657,Ada pelangi setelah hujan reda,exact,hujan
+1789368968642,Hujan deras turun selama sehari penuh,penuh,1789368968923,Alam penuh dengan misteri,exact,penuh
+1789368968642,Hujan deras turun selama sehari penuh,turun,1789407397415,Hujan turun tanpa henti sejak pagi,exact,turun
+1789368968661,Para wanita itu sangat kuat,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968661,Para wanita itu sangat kuat,kuat,1789408768932,Daya isap penyedot debu ini cukup kuat,exact,kuat
+1789368968661,Para wanita itu sangat kuat,para,1789407397877,Kami mengenang jasa para pahlawan,exact,para
+1789368968661,Para wanita itu sangat kuat,sangat,1789368968625,Aku sangat suka piza,exact,sangat
+1789368968661,Para wanita itu sangat kuat,wanita,1789368969254,Dia tertarik pada wanita berkulit hitam,exact,wanita
+1789368968687,Apakah Kamu bekerja pada hari Sabtu?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968687,Apakah Kamu bekerja pada hari Sabtu?,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368968687,Apakah Kamu bekerja pada hari Sabtu?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968687,Apakah Kamu bekerja pada hari Sabtu?,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789368968687,Apakah Kamu bekerja pada hari Sabtu?,sabtu,1789407397893,Aku ikut kursus memasak setiap Sabtu,exact,sabtu
+1789368968696,Aku tidak bisa menemukan kacamataku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968696,Aku tidak bisa menemukan kacamataku,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368968696,Aku tidak bisa menemukan kacamataku,kacamata,1789408769349,"Mataku minus, jadi aku perlu kacamata untuk melihat jauh",exact,kacamata
+1789368968696,Aku tidak bisa menemukan kacamataku,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968697,Aku tidak menyentuh apa pun,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968697,Aku tidak menyentuh apa pun,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968697,Aku tidak menyentuh apa pun,pun,1789368968269,Tidak ada satu pun yang peduli,exact,pun
+1789368968697,Aku tidak menyentuh apa pun,sentuh,1789408769175,Jangan sentuh bara yang masih menyala itu,exact,sentuh
+1789368968697,Aku tidak menyentuh apa pun,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968701,Aku tidak suka toko itu,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968701,Aku tidak suka toko itu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968701,Aku tidak suka toko itu,suka,1789368968625,Aku sangat suka piza,exact,suka
+1789368968701,Aku tidak suka toko itu,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968701,Aku tidak suka toko itu,toko,1789407397500,Toko ini menjual berbagai macam alat tulis,exact,toko
+1789368968704,Aku harus menjaga rahasia aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968704,Aku harus menjaga rahasia aku,harus,1789368968711,Aku harus pergi ke toilet,exact,harus
+1789368968704,Aku harus menjaga rahasia aku,jaga,1789408769126,Suhu ruangan perlu dijaga tetap stabil,lemma,dijaga
+1789368968704,Aku harus menjaga rahasia aku,rahasia,1789368969542,Aku tidak bisa mengingat kode rahasianya,lemma,rahasianya
+1789368968707,Dompet aku tertinggal di rumah,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968707,Dompet aku tertinggal di rumah,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968707,Dompet aku tertinggal di rumah,dompet,1789407397460,"Nona, sepertinya dompet Anda jatuh",exact,dompet
+1789368968707,Dompet aku tertinggal di rumah,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789368968714,Aku ingin dia ada di kantor aku,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968714,Aku ingin dia ada di kantor aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968714,Aku ingin dia ada di kantor aku,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968714,Aku ingin dia ada di kantor aku,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368968714,Aku ingin dia ada di kantor aku,ingin,1789368969182,Aku ingin membeli dua kilo apel,exact,ingin
+1789368968714,Aku ingin dia ada di kantor aku,kantor,1789408769327,Surat ini belum diberi cap kantor,exact,kantor
+1789368968722,Aku belum pernah melihat laut,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968722,Aku belum pernah melihat laut,belum,1789407397844,Foto ini belum aku edit,exact,belum
+1789368968722,Aku belum pernah melihat laut,laut,1789408768965,Bulan purnama tampak terang di atas laut,exact,laut
+1789368968722,Aku belum pernah melihat laut,lihat,1789407397406,Semua yang kamu lihat di sini nyata,exact,lihat
+1789368968722,Aku belum pernah melihat laut,pernah,1789368968782,Dia belum pernah bermain golf,exact,pernah
+1789368968723,Apakah bahasa Prancis susah dipelajari?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968723,Apakah bahasa Prancis susah dipelajari?,bahasa,1789368968835,Belajar bahasa Jepang itu asyik,exact,bahasa
+1789368968723,Apakah bahasa Prancis susah dipelajari?,susah,1789407397834,Suara itu bikin aku susah tidur,exact,susah
+1789368968728,Rumah aku berada di tepi danau,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968728,Rumah aku berada di tepi danau,danau,1789368969664,Sungai ini mengalir ke Danau Ontario,exact,danau
+1789368968728,Rumah aku berada di tepi danau,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968728,Rumah aku berada di tepi danau,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789368968728,Rumah aku berada di tepi danau,tepi,1789408769332,Buaya itu diam di tepi sungai,exact,tepi
+1789368968736,Tolong tunjukkan bekas lukanya kepada aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968736,Tolong tunjukkan bekas lukanya kepada aku,bekas,1789407397670,Ada bekas luka kecil di dahi Rina,exact,bekas
+1789368968736,Tolong tunjukkan bekas lukanya kepada aku,kepada,1789407397712,Warga menyampaikan keluhan mereka kepada camat,exact,kepada
+1789368968736,Tolong tunjukkan bekas lukanya kepada aku,luka,1789407397670,Ada bekas luka kecil di dahi Rina,exact,luka
+1789368968736,Tolong tunjukkan bekas lukanya kepada aku,tolong,1789407397521,Tolong timbang buah ini dulu,exact,tolong
+1789368968737,Dia tidak suka sepak bola,bola,1789408769192,Bola itu lewat tipis di samping gawang,exact,bola
+1789368968737,Dia tidak suka sepak bola,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368968737,Dia tidak suka sepak bola,sepak,1789408768895,Tim sekolah kami ikut turnamen sepak bola antarsekolah,exact,sepak
+1789368968737,Dia tidak suka sepak bola,suka,1789368968625,Aku sangat suka piza,exact,suka
+1789368968737,Dia tidak suka sepak bola,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968761,Sebuah truk melindas anjing kami,anjing,1789368969488,Anjing itu tidur di atas tikar,exact,anjing
+1789368968761,Sebuah truk melindas anjing kami,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368968761,Sebuah truk melindas anjing kami,truk,1789407397549,Truk ini bisa mengangkut lima ton pasir,exact,truk
+1789368968764,Hindari porsi yang terlalu besar,besar,1789368969802,Awas! Ada lubang besar di sana,exact,besar
+1789368968764,Hindari porsi yang terlalu besar,porsi,1789407397883,"Uni, berapa harga rendang satu porsi?",exact,porsi
+1789368968764,Hindari porsi yang terlalu besar,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968775,Dilarang merokok di ruangan ini,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968775,Dilarang merokok di ruangan ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968775,Dilarang merokok di ruangan ini,larang,1789407397859,Kami dilarang masuk ke zona berbahaya,lemma,dilarang
+1789368968775,Dilarang merokok di ruangan ini,rokok,1789368969600,Apakah ada area bebas rokok?,exact,rokok
+1789368968785,Bantu aku membuka jendela ini,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968785,Bantu aku membuka jendela ini,bantu,1789407397789,Staf hotel membantu kami membawa koper,lemma,membantu
+1789368968785,Bantu aku membuka jendela ini,buka,1789368969106,Buka bukumu di halaman sembilan,exact,buka
+1789368968785,Bantu aku membuka jendela ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968785,Bantu aku membuka jendela ini,jendela,1789407397869,Jangan tendang bolanya ke arah jendela,exact,jendela
+1789368968799,Aku tahu cara memasang perangkap,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968799,Aku tahu cara memasang perangkap,cara,1789368968837,Begini cara menanak nasi,exact,cara
+1789368968799,Aku tahu cara memasang perangkap,pasang,1789408769334,Poster acara itu sudah dipasang di depan sekolah,lemma,dipasang
+1789368968799,Aku tahu cara memasang perangkap,tahu,1789368968598,Apa kau tahu komik ini?,exact,tahu
+1789368968805,Aku tidak sengaja bertemu teman lama,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968805,Aku tidak sengaja bertemu teman lama,lama,1789407397630,"Hai, sudah lama kita tidak bertemu!",exact,lama
+1789368968805,Aku tidak sengaja bertemu teman lama,sengaja,1789408769023,Dia tidak sengaja menyikut perutku saat berbalik,exact,sengaja
+1789368968805,Aku tidak sengaja bertemu teman lama,teman,1789408769141,Aku mencoba menghibur teman yang sedang sedih,exact,teman
+1789368968805,Aku tidak sengaja bertemu teman lama,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968810,Aku mau makan nasi goreng,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968810,Aku mau makan nasi goreng,goreng,1789408768949,Tempe goreng ini masih hangat,exact,goreng
+1789368968810,Aku mau makan nasi goreng,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789368968810,Aku mau makan nasi goreng,mau,1789368968324,Apa kamu mau mengambil risiko?,exact,mau
+1789368968810,Aku mau makan nasi goreng,nasi,1789368968837,Begini cara menanak nasi,exact,nasi
+1789368968821,Apakah ada aplikasi untuk itu?,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968821,Apakah ada aplikasi untuk itu?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968821,Apakah ada aplikasi untuk itu?,aplikasi,1789408769248,Aku belum sempat instal aplikasi itu,exact,aplikasi
+1789368968821,Apakah ada aplikasi untuk itu?,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968821,Apakah ada aplikasi untuk itu?,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368968824,Sudah tugas kami membantu Kamu,bantu,1789407397789,Staf hotel membantu kami membawa koper,lemma,membantu
+1789368968824,Sudah tugas kami membantu Kamu,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368968824,Sudah tugas kami membantu Kamu,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968824,Sudah tugas kami membantu Kamu,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368968824,Sudah tugas kami membantu Kamu,tugas,1789408769041,Pembagian tugas ini menurutku belum adil,exact,tugas
+1789368968838,Ini alamat e-mail aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968838,Ini alamat e-mail aku,alamat,1789407397707,Alamat yang kamu kirim belum lengkap,exact,alamat
+1789368968838,Ini alamat e-mail aku,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968847,Di mana aku bisa beli tiket?,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968847,Di mana aku bisa beli tiket?,beli,1789408768935,"Jaket barumu keren, beli di mana?",exact,beli
+1789368968847,Di mana aku bisa beli tiket?,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368968847,Di mana aku bisa beli tiket?,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968847,Di mana aku bisa beli tiket?,mana,1789368968583,Halte busnya di mana?,exact,mana
+1789368968847,Di mana aku bisa beli tiket?,tiket,1789408769144,Kami membeli tiket melalui agen perjalanan,exact,tiket
+1789368968851,Silakan datang jika Kamu berkenan,datang,1789368968682,Apa kau datang kemari sendirian?,exact,datang
+1789368968851,Silakan datang jika Kamu berkenan,jika,1789408769002,Sirop ini terlalu manis jika tidak dicampur air,exact,jika
+1789368968851,Silakan datang jika Kamu berkenan,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968852,Kau memberi contoh yang buruk,beri,1789368969890,Tolong beri aku bantal dan selimut,exact,beri
+1789368968852,Kau memberi contoh yang buruk,buruk,1789408768901,Jangan tiru kebiasaan buruk itu,exact,buruk
+1789368968852,Kau memberi contoh yang buruk,contoh,1789407397837,Bisa berikan contoh yang lebih spesifik?,exact,contoh
+1789368968852,Kau memberi contoh yang buruk,kau,1789368968598,Apa kau tahu komik ini?,exact,kau
+1789368968852,Kau memberi contoh yang buruk,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968854,Seekor tikus berlari melintasi jalan,jalan,1789407397873,"Malu bertanya, sesat di jalan",exact,jalan
+1789368968854,Seekor tikus berlari melintasi jalan,tikus,1789407397885,Botol itu berisi racun tikus,exact,tikus
+1789368968862,Menurutmu aku yang patut disalahkan?,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968862,Menurutmu aku yang patut disalahkan?,patut,1789407397736,Semangat juang tim itu patut dicontoh,exact,patut
+1789368968862,Menurutmu aku yang patut disalahkan?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968871,Kulitnya membiru karena kedinginan,biru,1789408768990,Dia memakai hijab berwarna biru muda,exact,biru
+1789368968871,Kulitnya membiru karena kedinginan,karena,1789408768999,Alah bisa karena biasa,exact,karena
+1789368968871,Kulitnya membiru karena kedinginan,kulit,1789408769344,Kain sutra ini terasa lembut di kulit,exact,kulit
+1789368968873,Bagaimana wawancara Kamu tadi?,bagaimana,1789368969695,Bagaimana undang-undang hak cipta bisa ditegakkan?,exact,bagaimana
+1789368968873,Bagaimana wawancara Kamu tadi?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968873,Bagaimana wawancara Kamu tadi?,tadi,1789407397617,Anakku demam sejak tadi malam,exact,tadi
+1789368968873,Bagaimana wawancara Kamu tadi?,wawancara,1789408769149,Aku belum tahu apakah dia lolos wawancara,exact,wawancara
+1789368968876,Berapa banyak cincin yang kamu punya?,banyak,1789368968434,Kita butuh lebih banyak kursi,exact,banyak
+1789368968876,Berapa banyak cincin yang kamu punya?,berapa,1789368969453,Berapa tarif Kamu per jam?,exact,berapa
+1789368968876,Berapa banyak cincin yang kamu punya?,cincin,1789408769316,Cincin itu dihiasi batu permata berwarna biru,exact,cincin
+1789368968876,Berapa banyak cincin yang kamu punya?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968876,Berapa banyak cincin yang kamu punya?,punya,1789368968465,Aku punya tiga kamera,exact,punya
+1789368968876,Berapa banyak cincin yang kamu punya?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368968878,Aku hampir saja ditabrak mobil,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968878,Aku hampir saja ditabrak mobil,hampir,1789407397451,Saldo rekeningku hampir nol,exact,hampir
+1789368968878,Aku hampir saja ditabrak mobil,mobil,1789368968572,Dia tidak bisa menyetir mobil,exact,mobil
+1789368968878,Aku hampir saja ditabrak mobil,saja,1789368969053,Tanya saja orang lain,exact,saja
+1789368968878,Aku hampir saja ditabrak mobil,tabrak,1789408769151,Perahu itu hampir menabrak karang di dekat pantai,lemma,menabrak
+1789368968890,Aku tidak mengenal tetangga-tetanggaku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968890,Aku tidak mengenal tetangga-tetanggaku,kenal,1789407397820,Daerah ini dikenal sebagai sentra produksi tahu,lemma,dikenal
+1789368968890,Aku tidak mengenal tetangga-tetanggaku,tetangga,1789407397636,Mangga dari kebun tetangga manis sekali,exact,tetangga
+1789368968890,Aku tidak mengenal tetangga-tetanggaku,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368968900,Aku perlu seseorang untuk diajak bicara,ajak,1789407397638,Tante Rina mengajak kami makan di rumahnya,lemma,mengajak
+1789368968900,Aku perlu seseorang untuk diajak bicara,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968900,Aku perlu seseorang untuk diajak bicara,bicara,1789407397459,"Halo, apakah saya bisa bicara dengan Bu Rina?",exact,bicara
+1789368968900,Aku perlu seseorang untuk diajak bicara,perlu,1789368968712,Aku perlu tahu secara pasti,exact,perlu
+1789368968900,Aku perlu seseorang untuk diajak bicara,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368968904,Aku jarang makan makanan Meksiko,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968904,Aku jarang makan makanan Meksiko,jarang,1789408768933,Kucing kami makin gemuk sejak jarang keluar rumah,exact,jarang
+1789368968904,Aku jarang makan makanan Meksiko,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789368968920,Boleh aku minta jadwal bus?,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968920,Boleh aku minta jadwal bus?,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789368968920,Boleh aku minta jadwal bus?,bus,1789407397487,Bus yang kami tunggu tak kunjung datang,exact,bus
+1789368968920,Boleh aku minta jadwal bus?,jadwal,1789407397723,Hubungi kami apabila ada perubahan jadwal,exact,jadwal
+1789368968920,Boleh aku minta jadwal bus?,minta,1789407397618,"Mbak, boleh minta air putih?",exact,minta
+1789368968921,Apartemen aku ada di dekat sini,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968921,Apartemen aku ada di dekat sini,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968921,Apartemen aku ada di dekat sini,apartemen,1789407397501,Ada satu unit apartemen yang masih kosong,exact,apartemen
+1789368968921,Apartemen aku ada di dekat sini,dekat,1789368969011,Apakah ada apotek di dekat sini?,exact,dekat
+1789368968921,Apartemen aku ada di dekat sini,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968921,Apartemen aku ada di dekat sini,sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789368968922,Adik laki-laki aku seorang insinyur,adik,1789368968463,Aku punya adik kembar perempuan,exact,adik
+1789368968922,Adik laki-laki aku seorang insinyur,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968922,Adik laki-laki aku seorang insinyur,insinyur,1789408769150,Kakakku bekerja sebagai insinyur sipil,exact,insinyur
+1789368968933,Rapat itu diadakan di sini,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968933,Rapat itu diadakan di sini,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968933,Rapat itu diadakan di sini,rapat,1789407397502,Tekan tutup kotak ini sampai rapat,exact,rapat
+1789368968933,Rapat itu diadakan di sini,sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789368968935,Wanita itu memeluk bayi tersebut,bayi,1789408769014,Aku perlu mengganti popok bayi sebelum berangkat,exact,bayi
+1789368968935,Wanita itu memeluk bayi tersebut,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368968935,Wanita itu memeluk bayi tersebut,peluk,1789407397581,Dia memeluk buku itu erat-erat di dadanya,lemma,memeluk
+1789368968935,Wanita itu memeluk bayi tersebut,wanita,1789368969254,Dia tertarik pada wanita berkulit hitam,exact,wanita
+1789368968944,Kami berjalan di antara pepohonan,antara,1789408769230,Ada selisih harga yang cukup besar antara kedua toko,exact,antara
+1789368968944,Kami berjalan di antara pepohonan,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968944,Kami berjalan di antara pepohonan,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368968951,Stasiun kereta ada di mana?,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368968951,Stasiun kereta ada di mana?,di,1789368968583,Halte busnya di mana?,exact,di
+1789368968951,Stasiun kereta ada di mana?,kereta,1789408769350,Palang pintu kereta sudah mulai turun,exact,kereta
+1789368968951,Stasiun kereta ada di mana?,mana,1789368968583,Halte busnya di mana?,exact,mana
+1789368968951,Stasiun kereta ada di mana?,stasiun,1789407397538,Berapa jarak dari rumahmu ke stasiun?,exact,stasiun
+1789368968963,"5 tambah 2, hasilnya 7",hasil,1789407397795,Hasil tesnya negatif,exact,hasil
+1789368968963,"5 tambah 2, hasilnya 7",tambah,1789408769071,Aku ingin menambah variasi menu makan siang,lemma,menambah
+1789368968968,Apakah Kamu memiliki asuransi jiwa?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968968,Apakah Kamu memiliki asuransi jiwa?,asuransi,1789408769137,Perusahaan asuransi sedang memeriksa klaim kami,exact,asuransi
+1789368968968,Apakah Kamu memiliki asuransi jiwa?,jiwa,1789408769238,Olahraga membantu menjaga kesehatan jiwa dan raga,exact,jiwa
+1789368968968,Apakah Kamu memiliki asuransi jiwa?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968975,Apa kamu sudah membaca artikel ini?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968975,Apa kamu sudah membaca artikel ini?,artikel,1789408769147,Artikel itu diterbitkan dalam jurnal ilmiah,exact,artikel
+1789368968975,Apa kamu sudah membaca artikel ini?,baca,1789368968830,Baca teks ini dengan saksama,exact,baca
+1789368968975,Apa kamu sudah membaca artikel ini?,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368968975,Apa kamu sudah membaca artikel ini?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368968975,Apa kamu sudah membaca artikel ini?,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368968982,Aku mohon maaf atas keterlambatan aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968982,Aku mohon maaf atas keterlambatan aku,atas,1789368968743,Cangkir itu ada di atas meja,exact,atas
+1789368968982,Aku mohon maaf atas keterlambatan aku,maaf,1789408769393,"Maaf, WC di sini ada di sebelah mana?",exact,maaf
+1789368968982,Aku mohon maaf atas keterlambatan aku,mohon,1789408769092,"Mohon tenang, sedang ada kegiatan ibadah",exact,mohon
+1789368968989,Aku tidak tahu mau memesan apa,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368968989,Aku tidak tahu mau memesan apa,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368968989,Aku tidak tahu mau memesan apa,mau,1789368968324,Apa kamu mau mengambil risiko?,exact,mau
+1789368968989,Aku tidak tahu mau memesan apa,pesan,1789407397444,Aku pesan mi goreng tanpa telur,exact,pesan
+1789368968989,Aku tidak tahu mau memesan apa,tahu,1789368968598,Apa kau tahu komik ini?,exact,tahu
+1789368968989,Aku tidak tahu mau memesan apa,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969017,Warna favorit aku adalah hijau,adalah,1789368969047,Kau dan aku adalah sahabat,exact,adalah
+1789368969017,Warna favorit aku adalah hijau,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969017,Warna favorit aku adalah hijau,favorit,1789368969102,Warna favorit aku adalah jingga,exact,favorit
+1789368969017,Warna favorit aku adalah hijau,hijau,1789408769017,Brokoli ini masih segar dan warnanya hijau cerah,exact,hijau
+1789368969017,Warna favorit aku adalah hijau,warna,1789368969102,Warna favorit aku adalah jingga,exact,warna
+1789368969019,Dia tidak mencukur bulu kakinya,bulu,1789407397450,Kami main bulu tangkis setiap Minggu pagi,exact,bulu
+1789368969019,Dia tidak mencukur bulu kakinya,cukur,1789408768994,Dia mencukur jenggot sebelum menghadiri pernikahan temannya,lemma,mencukur
+1789368969019,Dia tidak mencukur bulu kakinya,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969019,Dia tidak mencukur bulu kakinya,kaki,1789368969124,Mereka mengecat kuku kaki mereka,exact,kaki
+1789368969019,Dia tidak mencukur bulu kakinya,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969021,Dia diundang ke sebuah pesta,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969021,Dia diundang ke sebuah pesta,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368969021,Dia diundang ke sebuah pesta,pesta,1789408769234,Suasana pesta itu sangat meriah,exact,pesta
+1789368969021,Dia diundang ke sebuah pesta,undang,1789408769098,Ulama itu sering diundang untuk berbicara di masjid,lemma,diundang
+1789368969032,Buku ini membahas Cina,bahas,1789407397399,Kami membahas makna sila pertama Pancasila,lemma,membahas
+1789368969032,Buku ini membahas Cina,buku,1789407397539,Aku baru bergabung dengan klub buku,exact,buku
+1789368969032,Buku ini membahas Cina,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368969040,Kami sedang mencari harta karun,cari,1789408768943,"Eh, bukankah itu tas yang kamu cari?",exact,cari
+1789368969040,Kami sedang mencari harta karun,harta,1789408769325,"Dalam cerita itu, naga menjaga harta di gunung",exact,harta
+1789368969040,Kami sedang mencari harta karun,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368969040,Kami sedang mencari harta karun,sedang,1789368969073,Aku sedang malas keluar,exact,sedang
+1789368969041,Selamat datang di rumah sederhana kami,datang,1789368968682,Apa kau datang kemari sendirian?,exact,datang
+1789368969041,Selamat datang di rumah sederhana kami,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969041,Selamat datang di rumah sederhana kami,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368969041,Selamat datang di rumah sederhana kami,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789368969041,Selamat datang di rumah sederhana kami,sederhana,1789407397519,Aku lebih suka model tas yang sederhana,exact,sederhana
+1789368969041,Selamat datang di rumah sederhana kami,selamat,1789407397808,"Syukur, semua orang pulang dengan selamat",exact,selamat
+1789368969055,Bisakah aku pergi hiking hari Minggu depan?,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969055,Bisakah aku pergi hiking hari Minggu depan?,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368969055,Bisakah aku pergi hiking hari Minggu depan?,depan,1789368968603,Dia punya masa depan yang cerah,exact,depan
+1789368969055,Bisakah aku pergi hiking hari Minggu depan?,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368969055,Bisakah aku pergi hiking hari Minggu depan?,minggu,1789408769199,Film itu mulai tayang minggu depan,exact,minggu
+1789368969055,Bisakah aku pergi hiking hari Minggu depan?,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368969069,Dia akan datang sore ini,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789368969069,Dia akan datang sore ini,datang,1789368968682,Apa kau datang kemari sendirian?,exact,datang
+1789368969069,Dia akan datang sore ini,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969069,Dia akan datang sore ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368969069,Dia akan datang sore ini,sore,1789408769189,Tolong beri konfirmasi sebelum Jumat sore,exact,sore
+1789368969071,Berapa banyak kain yang kau beli?,banyak,1789368968434,Kita butuh lebih banyak kursi,exact,banyak
+1789368969071,Berapa banyak kain yang kau beli?,beli,1789408768935,"Jaket barumu keren, beli di mana?",exact,beli
+1789368969071,Berapa banyak kain yang kau beli?,berapa,1789368969453,Berapa tarif Kamu per jam?,exact,berapa
+1789368969071,Berapa banyak kain yang kau beli?,kain,1789408769344,Kain sutra ini terasa lembut di kulit,exact,kain
+1789368969071,Berapa banyak kain yang kau beli?,kau,1789368968598,Apa kau tahu komik ini?,exact,kau
+1789368969071,Berapa banyak kain yang kau beli?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368969087,Aku pergi ke Hawaii dengan kapal,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969087,Aku pergi ke Hawaii dengan kapal,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789368969087,Aku pergi ke Hawaii dengan kapal,kapal,1789408769338,Kami menunggu kapal di ujung dermaga,exact,kapal
+1789368969087,Aku pergi ke Hawaii dengan kapal,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368969087,Aku pergi ke Hawaii dengan kapal,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368969104,Kakekku dulunya adalah seorang petani,adalah,1789368969047,Kau dan aku adalah sahabat,exact,adalah
+1789368969104,Kakekku dulunya adalah seorang petani,kakek,1789407397555,Kakek membaca kitab suci setiap pagi,exact,kakek
+1789368969105,Ibuku memiliki 4 saudara laki-laki,ibu,1789408768912,Aku rindu masakan Ibu,exact,ibu
+1789368969105,Ibuku memiliki 4 saudara laki-laki,saudara,1789408769179,"Dia anak tunggal, jadi tidak punya saudara kandung",exact,saudara
+1789368969111,Ada yang bocor di dalam tas,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368969111,Ada yang bocor di dalam tas,bocor,1789408768916,Ada pipa bocor di bawah wastafel,exact,bocor
+1789368969111,Ada yang bocor di dalam tas,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368969111,Ada yang bocor di dalam tas,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969111,Ada yang bocor di dalam tas,tas,1789407397619,Tas ini membuat bahuku sakit,exact,tas
+1789368969111,Ada yang bocor di dalam tas,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368969114,Terima kasih sudah membalas dengan cepat,balas,1789407397819,Aku heran kenapa dia belum membalas pesan,lemma,membalas
+1789368969114,Terima kasih sudah membalas dengan cepat,cepat,1789407397806,Semoga kamu cepat sembuh,exact,cepat
+1789368969114,Terima kasih sudah membalas dengan cepat,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789368969114,Terima kasih sudah membalas dengan cepat,kasih,1789368969112,Terima kasih atas minat Kamu,exact,kasih
+1789368969114,Terima kasih sudah membalas dengan cepat,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368969114,Terima kasih sudah membalas dengan cepat,terima,1789368969112,Terima kasih atas minat Kamu,exact,terima
+1789368969119,Cuaca di pulau itu hangat sepanjang tahun,cuaca,1789408768974,Teh jahe ini cocok diminum saat cuaca dingin,exact,cuaca
+1789368969119,Cuaca di pulau itu hangat sepanjang tahun,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969119,Cuaca di pulau itu hangat sepanjang tahun,hangat,1789408768949,Tempe goreng ini masih hangat,exact,hangat
+1789368969119,Cuaca di pulau itu hangat sepanjang tahun,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969119,Cuaca di pulau itu hangat sepanjang tahun,pulau,1789368969786,Pulau itu mudah dijangkau dengan perahu,exact,pulau
+1789368969119,Cuaca di pulau itu hangat sepanjang tahun,tahun,1789407397774,Apa tema acara tahun ini?,exact,tahun
+1789368969120,Bendera mereka berwarna biru dan emas,bendera,1789407397811,Sekolah kami mengadakan upacara bendera setiap Senin,exact,bendera
+1789368969120,Bendera mereka berwarna biru dan emas,biru,1789408768990,Dia memakai hijab berwarna biru muda,exact,biru
+1789368969120,Bendera mereka berwarna biru dan emas,dan,1789368969303,"Dia buta, tuli, dan bisu",exact,dan
+1789368969120,Bendera mereka berwarna biru dan emas,emas,1789368969286,Besi lebih berguna daripada emas,exact,emas
+1789368969120,Bendera mereka berwarna biru dan emas,mereka,1789368969506,Kenapa kau menghukum mereka?,exact,mereka
+1789368969152,Jangan lupa untuk membayar biaya sewanya,bayar,1789368968765,Bisa bayar pakai kartu kredit?,exact,bayar
+1789368969152,Jangan lupa untuk membayar biaya sewanya,biaya,1789408769132,Biaya hidup di kota ini relatif murah,exact,biaya
+1789368969152,Jangan lupa untuk membayar biaya sewanya,jangan,1789368969060,Jangan ribut di ruangan ini,exact,jangan
+1789368969152,Jangan lupa untuk membayar biaya sewanya,lupa,1789368968894,Aku lupa membawa gunting kuku,exact,lupa
+1789368969152,Jangan lupa untuk membayar biaya sewanya,sewa,1789408769369,Kami menyewa vila untuk liburan keluarga,lemma,menyewa
+1789368969152,Jangan lupa untuk membayar biaya sewanya,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368969160,Dia alergi pada debu rumah,alergi,1789368969554,Aku alergi pada karet sintetis,exact,alergi
+1789368969160,Dia alergi pada debu rumah,debu,1789408768932,Daya isap penyedot debu ini cukup kuat,exact,debu
+1789368969160,Dia alergi pada debu rumah,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969160,Dia alergi pada debu rumah,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789368969160,Dia alergi pada debu rumah,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789368969164,Aku pergi kerja naik sepeda,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969164,Aku pergi kerja naik sepeda,kerja,1789368969891,Sial! Aku harus kerja lembur lagi,exact,kerja
+1789368969164,Aku pergi kerja naik sepeda,naik,1789407397584,Kami naik metro ke pusat kota,exact,naik
+1789368969164,Aku pergi kerja naik sepeda,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368969164,Aku pergi kerja naik sepeda,sepeda,1789407397633,Papa sedang memperbaiki sepeda di garasi,exact,sepeda
+1789368969165,Jari aku tersayat pisau,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969165,Jari aku tersayat pisau,jari,1789408769026,Jari kelingking saya terluka saat membuka kaleng,exact,jari
+1789368969165,Jari aku tersayat pisau,pisau,1789368969205,Pisau itu menembus paru-parunya,exact,pisau
+1789368969169,Aku ada janji dengan dokter gigi,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368969169,Aku ada janji dengan dokter gigi,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969169,Aku ada janji dengan dokter gigi,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789368969169,Aku ada janji dengan dokter gigi,dokter,1789407397417,Aku ada janji dengan dokter hari Rabu,exact,dokter
+1789368969169,Aku ada janji dengan dokter gigi,gigi,1789368969455,Aku membeli sampo dan pasta gigi,exact,gigi
+1789368969169,Aku ada janji dengan dokter gigi,janji,1789407397417,Aku ada janji dengan dokter hari Rabu,exact,janji
+1789368969177,Aku berdiri di belakang pintu yang terbuka,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969177,Aku berdiri di belakang pintu yang terbuka,belakang,1789407397468,Ayah duduk di belakang kemudi,exact,belakang
+1789368969177,Aku berdiri di belakang pintu yang terbuka,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969177,Aku berdiri di belakang pintu yang terbuka,pintu,1789408769007,"Aduh, jariku terjepit pintu!",exact,pintu
+1789368969177,Aku berdiri di belakang pintu yang terbuka,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368969189,Tiada kata terlambat untuk belajar,kata,1789408768964,Aku lupa kata sandi akun emailku,exact,kata
+1789368969189,Tiada kata terlambat untuk belajar,tiada,1789408769188,Rasa senangnya tiada tara saat bertemu anaknya lagi,exact,tiada
+1789368969189,Tiada kata terlambat untuk belajar,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368969200,Mainan itu terbuat dari kayu,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789368969200,Mainan itu terbuat dari kayu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969200,Mainan itu terbuat dari kayu,kayu,1789407397790,Meja ini dibuat dari kayu jati,exact,kayu
+1789368969210,Tidak ada rumput di Bulan,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368969210,Tidak ada rumput di Bulan,bulan,1789368968986,Bulan lalu aku pilek,exact,bulan
+1789368969210,Tidak ada rumput di Bulan,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969210,Tidak ada rumput di Bulan,rumput,1789407397890,Kambing itu sedang makan rumput di kebun,exact,rumput
+1789368969210,Tidak ada rumput di Bulan,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969233,Kenapa kamu tidak makan sayur?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368969233,Kenapa kamu tidak makan sayur?,kenapa,1789368969506,Kenapa kau menghukum mereka?,exact,kenapa
+1789368969233,Kenapa kamu tidak makan sayur?,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789368969233,Kenapa kamu tidak makan sayur?,sayur,1789407397526,Kami membeli sayur dari petani lokal,exact,sayur
+1789368969233,Kenapa kamu tidak makan sayur?,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969245,Bisakah kau mematikan lampu-lampunya?,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368969245,Bisakah kau mematikan lampu-lampunya?,kau,1789368968598,Apa kau tahu komik ini?,exact,kau
+1789368969245,Bisakah kau mematikan lampu-lampunya?,lampu,1789408769220,Lampu ini hanya memakai daya lima watt,exact,lampu
+1789368969247,Keringkan celananya di atas radiator,atas,1789368968743,Cangkir itu ada di atas meja,exact,atas
+1789368969247,Keringkan celananya di atas radiator,celana,1789408769348,Aku menyimpan kunci di saku celana,exact,celana
+1789368969247,Keringkan celananya di atas radiator,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969251,Apa kamu sudah memikirkannya matang-matang?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368969251,Apa kamu sudah memikirkannya matang-matang?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368969251,Apa kamu sudah memikirkannya matang-matang?,matang,1789407397666,Pepaya ini sudah matang dan siap dimakan,exact,matang
+1789368969251,Apa kamu sudah memikirkannya matang-matang?,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368969269,Aku punya sebuah jeruk dan sebuah apel,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969269,Aku punya sebuah jeruk dan sebuah apel,apel,1789368969182,Aku ingin membeli dua kilo apel,exact,apel
+1789368969269,Aku punya sebuah jeruk dan sebuah apel,dan,1789368969303,"Dia buta, tuli, dan bisu",exact,dan
+1789368969269,Aku punya sebuah jeruk dan sebuah apel,jeruk,1789407397465,"Aku membawa dua jenis buah, yaitu apel dan jeruk",exact,jeruk
+1789368969269,Aku punya sebuah jeruk dan sebuah apel,punya,1789368968465,Aku punya tiga kamera,exact,punya
+1789368969277,Aku menyarankan agar dia pergi sendirian,agar,1789407397674,Dia memakai jaket oranye agar mudah terlihat,exact,agar
+1789368969277,Aku menyarankan agar dia pergi sendirian,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969277,Aku menyarankan agar dia pergi sendirian,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969277,Aku menyarankan agar dia pergi sendirian,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368969281,Aku akan mengikuti ujian pada bulan Januari,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789368969281,Aku akan mengikuti ujian pada bulan Januari,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969281,Aku akan mengikuti ujian pada bulan Januari,bulan,1789368968986,Bulan lalu aku pilek,exact,bulan
+1789368969281,Aku akan mengikuti ujian pada bulan Januari,januari,1789408769073,Pendaftaran dibuka untuk periode Januari sampai Maret,exact,januari
+1789368969281,Aku akan mengikuti ujian pada bulan Januari,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789368969292,Mari istirahat dan minum kopi,dan,1789368969303,"Dia buta, tuli, dan bisu",exact,dan
+1789368969292,Mari istirahat dan minum kopi,istirahat,1789407397442,"Kamu terlihat lelah, istirahat dulu saja",exact,istirahat
+1789368969292,Mari istirahat dan minum kopi,kopi,1789407397469,Bajuku kena tumpahan kopi,exact,kopi
+1789368969292,Mari istirahat dan minum kopi,mari,1789368968826,Mari kita sambut tamu-tamu kita,exact,mari
+1789368969292,Mari istirahat dan minum kopi,minum,1789368968360,Aku tidak boleh minum anggur,exact,minum
+1789368969301,Dia melihatnya memakan roti lapis,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969301,Dia melihatnya memakan roti lapis,lapis,1789408768962,Saya pesan roti lapis tuna tanpa mayones,exact,lapis
+1789368969301,Dia melihatnya memakan roti lapis,lihat,1789407397406,Semua yang kamu lihat di sini nyata,exact,lihat
+1789368969301,Dia melihatnya memakan roti lapis,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789368969301,Dia melihatnya memakan roti lapis,roti,1789368968870,Dia suka roti dengan mentega,exact,roti
+1789368969304,Dia menulis dengan tangan kiri,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789368969304,Dia menulis dengan tangan kiri,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969304,Dia menulis dengan tangan kiri,kiri,1789408769235,Geser kursinya sedikit ke kiri,exact,kiri
+1789368969304,Dia menulis dengan tangan kiri,tangan,1789368969450,Dia mendapat sorakan dan tepuk tangan,exact,tangan
+1789368969304,Dia menulis dengan tangan kiri,tulis,1789407397595,Tulis namamu di papan ini,exact,tulis
+1789368969315,Raja itu telah menindas rakyatnya,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969315,Raja itu telah menindas rakyatnya,raja,1789368969204,Sang raja tinggal di istana,exact,raja
+1789368969315,Raja itu telah menindas rakyatnya,rakyat,1789408768909,Kota ini akan mengadakan pesta rakyat akbar,exact,rakyat
+1789368969315,Raja itu telah menindas rakyatnya,telah,1789368969381,Sepertinya koper aku telah dicuri,exact,telah
+1789368969319,Kata itu memiliki beberapa makna,beberapa,1789368968558,Aku akan mengambil beberapa gelas,exact,beberapa
+1789368969319,Kata itu memiliki beberapa makna,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969319,Kata itu memiliki beberapa makna,kata,1789408768964,Aku lupa kata sandi akun emailku,exact,kata
+1789368969319,Kata itu memiliki beberapa makna,makna,1789407397399,Kami membahas makna sila pertama Pancasila,exact,makna
+1789368969327,Ruangan ini terlalu sempit untuk kita,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368969327,Ruangan ini terlalu sempit untuk kita,kita,1789368968498,"Oke, kita lakukan saja",exact,kita
+1789368969327,Ruangan ini terlalu sempit untuk kita,sempit,1789407397662,Celana ini agak sempit di bagian pinggul,exact,sempit
+1789368969327,Ruangan ini terlalu sempit untuk kita,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368969332,Kami berbincang-bincang hingga larut malam,hingga,1789368969925,Aku tidak ingin diganggu hingga jam sepuluh,exact,hingga
+1789368969332,Kami berbincang-bincang hingga larut malam,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368969332,Kami berbincang-bincang hingga larut malam,larut,1789407397809,"Pantas kamu mengantuk, semalam tidur terlalu larut",exact,larut
+1789368969332,Kami berbincang-bincang hingga larut malam,malam,1789408769353,Aku punya kencan malam ini,exact,malam
+1789368969341,Kamu lebih manis daripada adik perempuanmu,adik,1789368968463,Aku punya adik kembar perempuan,exact,adik
+1789368969341,Kamu lebih manis daripada adik perempuanmu,daripada,1789368968479,Aku lebih pintar daripada kamu,exact,daripada
+1789368969341,Kamu lebih manis daripada adik perempuanmu,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368969341,Kamu lebih manis daripada adik perempuanmu,lebih,1789368968901,Aku lebih suka mebel modern,exact,lebih
+1789368969341,Kamu lebih manis daripada adik perempuanmu,manis,1789407397636,Mangga dari kebun tetangga manis sekali,exact,manis
+1789368969341,Kamu lebih manis daripada adik perempuanmu,perempuan,1789368968463,Aku punya adik kembar perempuan,exact,perempuan
+1789368969347,Apa kau suka bermain voli?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368969347,Apa kau suka bermain voli?,kau,1789368968598,Apa kau tahu komik ini?,exact,kau
+1789368969347,Apa kau suka bermain voli?,suka,1789368968625,Aku sangat suka piza,exact,suka
+1789368969347,Apa kau suka bermain voli?,voli,1789408768954,Bolanya menyangkut di net saat kami bermain voli,exact,voli
+1789368969357,Dia tidak mendengar namanya dipanggil,dengar,1789368968501,Ia menangis mendengar berita itu,lemma,mendengar
+1789368969357,Dia tidak mendengar namanya dipanggil,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969357,Dia tidak mendengar namanya dipanggil,nama,1789407397466,Nama kedua kota itu ditulis dengan tanda hubung,exact,nama
+1789368969357,Dia tidak mendengar namanya dipanggil,panggil,1789407397588,Asisten dokter memanggil namaku dari pintu,lemma,memanggil
+1789368969357,Dia tidak mendengar namanya dipanggil,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969359,Dia merasa bingung dan tidak nyaman,bingung,1789408769214,Aku masih bingung menentukan subjek dalam kalimat ini,exact,bingung
+1789368969359,Dia merasa bingung dan tidak nyaman,dan,1789368969303,"Dia buta, tuli, dan bisu",exact,dan
+1789368969359,Dia merasa bingung dan tidak nyaman,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969359,Dia merasa bingung dan tidak nyaman,nyaman,1789408769237,Aku lebih nyaman mengendarai mobil manual,exact,nyaman
+1789368969359,Dia merasa bingung dan tidak nyaman,rasa,1789368968907,Aku rasa kalian berdua gila,exact,rasa
+1789368969359,Dia merasa bingung dan tidak nyaman,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969376,Aku sangat suka rasa semangka,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969376,Aku sangat suka rasa semangka,rasa,1789368968907,Aku rasa kalian berdua gila,exact,rasa
+1789368969376,Aku sangat suka rasa semangka,sangat,1789368968625,Aku sangat suka piza,exact,sangat
+1789368969376,Aku sangat suka rasa semangka,semangka,1789407397536,Tolong belah semangka ini menjadi dua,exact,semangka
+1789368969376,Aku sangat suka rasa semangka,suka,1789368968625,Aku sangat suka piza,exact,suka
+1789368969404,Belerang terbakar dengan nyala berwarna biru,biru,1789408768990,Dia memakai hijab berwarna biru muda,exact,biru
+1789368969404,Belerang terbakar dengan nyala berwarna biru,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789368969404,Belerang terbakar dengan nyala berwarna biru,nyala,1789408769175,Jangan sentuh bara yang masih menyala itu,lemma,menyala
+1789368969414,Meja ini terlalu berat untuk diangkat,angkat,1789408768968,Dia mengangkat jempol sebagai tanda setuju,lemma,mengangkat
+1789368969414,Meja ini terlalu berat untuk diangkat,berat,1789408769293,Berat paket itu tercatat lima pon,exact,berat
+1789368969414,Meja ini terlalu berat untuk diangkat,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368969414,Meja ini terlalu berat untuk diangkat,meja,1789368968743,Cangkir itu ada di atas meja,exact,meja
+1789368969414,Meja ini terlalu berat untuk diangkat,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368969432,Kau akan melupakanku suatu hari nanti,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789368969432,Kau akan melupakanku suatu hari nanti,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368969432,Kau akan melupakanku suatu hari nanti,kau,1789368968598,Apa kau tahu komik ini?,exact,kau
+1789368969432,Kau akan melupakanku suatu hari nanti,nanti,1789368969386,Gue cabut nanti pas dia balik,exact,nanti
+1789368969432,Kau akan melupakanku suatu hari nanti,suatu,1789407397876,Dia ingin mencoba terjun payung suatu hari nanti,exact,suatu
+1789368969437,Hubungi aku untuk informasi lebih lanjut,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969437,Hubungi aku untuk informasi lebih lanjut,informasi,1789408769265,Dia sedang membaca informasi nutrisi pada kemasan makanan,exact,informasi
+1789368969437,Hubungi aku untuk informasi lebih lanjut,lanjut,1789407397656,"Aku capek, kita lanjut besok saja",exact,lanjut
+1789368969437,Hubungi aku untuk informasi lebih lanjut,lebih,1789368968901,Aku lebih suka mebel modern,exact,lebih
+1789368969437,Hubungi aku untuk informasi lebih lanjut,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368969451,Ibunya membuatkan gaun baru untuknya,baru,1789368970019,Sistem baru sangat dibutuhkan,exact,baru
+1789368969451,Ibunya membuatkan gaun baru untuknya,gaun,1789408768977,Gaun itu membuatnya terlihat lebih langsing,exact,gaun
+1789368969451,Ibunya membuatkan gaun baru untuknya,ibu,1789408768912,Aku rindu masakan Ibu,exact,ibu
+1789368969451,Ibunya membuatkan gaun baru untuknya,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368969462,Aku mau sampah ini dibuang,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969462,Aku mau sampah ini dibuang,buang,1789408769382,Tolong buang sampahnya ke dalam tong di luar,exact,buang
+1789368969462,Aku mau sampah ini dibuang,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368969462,Aku mau sampah ini dibuang,mau,1789368968324,Apa kamu mau mengambil risiko?,exact,mau
+1789368969462,Aku mau sampah ini dibuang,sampah,1789408769053,Kami mengolah sampah dapur menjadi kompos,exact,sampah
+1789368969466,Aku menabung untuk hari tuaku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969466,Aku menabung untuk hari tuaku,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789368969466,Aku menabung untuk hari tuaku,tabung,1789408769207,Tabung oksigen itu diletakkan di samping tempat tidur pasien,exact,tabung
+1789368969466,Aku menabung untuk hari tuaku,tua,1789368968310,Aku mungkin sudah terlalu tua,exact,tua
+1789368969466,Aku menabung untuk hari tuaku,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368969480,Dia menolak untuk menerima uang itu,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969480,Dia menolak untuk menerima uang itu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969480,Dia menolak untuk menerima uang itu,terima,1789368969112,Terima kasih atas minat Kamu,exact,terima
+1789368969480,Dia menolak untuk menerima uang itu,tolak,1789407397462,Dia menolak perintah yang bertentangan dengan aturan,lemma,menolak
+1789368969480,Dia menolak untuk menerima uang itu,uang,1789408769202,Uang ini terlihat palsu,exact,uang
+1789368969480,Dia menolak untuk menerima uang itu,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368969495,Proyek itu tidak pernah diselesaikan,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969495,Proyek itu tidak pernah diselesaikan,pernah,1789368968782,Dia belum pernah bermain golf,exact,pernah
+1789368969495,Proyek itu tidak pernah diselesaikan,proyek,1789407397490,Proyek itu menelan biaya dua miliar rupiah,exact,proyek
+1789368969495,Proyek itu tidak pernah diselesaikan,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969504,Kami menginap di hotel bintang tiga,bintang,1789408768911,Kami takjub melihat begitu banyak bintang malam itu,exact,bintang
+1789368969504,Kami menginap di hotel bintang tiga,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969504,Kami menginap di hotel bintang tiga,hotel,1789407397644,"Aku tunggu di lobi hotel, ya",exact,hotel
+1789368969504,Kami menginap di hotel bintang tiga,inap,1789407397651,Aku lupa membawa sisir saat menginap,lemma,menginap
+1789368969504,Kami menginap di hotel bintang tiga,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368969504,Kami menginap di hotel bintang tiga,tiga,1789368968465,Aku punya tiga kamera,exact,tiga
+1789368969507,Kapan tes pendengaran terakhir Kamu?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368969507,Kapan tes pendengaran terakhir Kamu?,kapan,1789368969905,Kapan terakhir kali kamu makan udang?,exact,kapan
+1789368969507,Kapan tes pendengaran terakhir Kamu?,tes,1789407397795,Hasil tesnya negatif,lemma,tesnya
+1789368969515,"""Berapa umurmu?"" ""Enam belas tahun""",belas,1789407397431,Kami memasang bendera menjelang tanggal tujuh belas Agustus,exact,belas
+1789368969515,"""Berapa umurmu?"" ""Enam belas tahun""",berapa,1789368969453,Berapa tarif Kamu per jam?,exact,berapa
+1789368969515,"""Berapa umurmu?"" ""Enam belas tahun""",enam,1789368968675,Segi enam mempunyai enam sisi,exact,enam
+1789368969515,"""Berapa umurmu?"" ""Enam belas tahun""",tahun,1789407397774,Apa tema acara tahun ini?,exact,tahun
+1789368969515,"""Berapa umurmu?"" ""Enam belas tahun""",umur,1789407397830,Kucing itu belum cukup umur untuk kawin,exact,umur
+1789368969516,Seorang sopir sedang tidur di dalam mobil,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368969516,Seorang sopir sedang tidur di dalam mobil,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969516,Seorang sopir sedang tidur di dalam mobil,mobil,1789368968572,Dia tidak bisa menyetir mobil,exact,mobil
+1789368969516,Seorang sopir sedang tidur di dalam mobil,sedang,1789368969073,Aku sedang malas keluar,exact,sedang
+1789368969516,Seorang sopir sedang tidur di dalam mobil,sopir,1789408769076,Sopir kehilangan kendali saat mobil melewati tikungan,exact,sopir
+1789368969516,Seorang sopir sedang tidur di dalam mobil,tidur,1789368968361,Aku tidak dapat tidur nyenyak,exact,tidur
+1789368969518,Alkohol juga murah di Jerman,alkohol,1789368968767,Apa kalian punya bir rendah alkohol?,exact,alkohol
+1789368969518,Alkohol juga murah di Jerman,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969518,Alkohol juga murah di Jerman,juga,1789368968584,"Iya, menurutku juga begitu",exact,juga
+1789368969518,Alkohol juga murah di Jerman,murah,1789408769132,Biaya hidup di kota ini relatif murah,exact,murah
+1789368969522,Tutup matamu dan hitung sampai sepuluh,dan,1789368969303,"Dia buta, tuli, dan bisu",exact,dan
+1789368969522,Tutup matamu dan hitung sampai sepuluh,hitung,1789407397794,Kami sedang belajar menghitung luas jajar genjang,lemma,menghitung
+1789368969522,Tutup matamu dan hitung sampai sepuluh,mata,1789368970161,Dia duduk di bangku dengan mata tertutup,exact,mata
+1789368969522,Tutup matamu dan hitung sampai sepuluh,sampai,1789368968651,Sampai jumpa besok pagi,exact,sampai
+1789368969522,Tutup matamu dan hitung sampai sepuluh,tutup,1789407397445,"Yah, tokonya sudah tutup",exact,tutup
+1789368969533,Apakah kamu sudah minum obat?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368969533,Apakah kamu sudah minum obat?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368969533,Apakah kamu sudah minum obat?,minum,1789368968360,Aku tidak boleh minum anggur,exact,minum
+1789368969533,Apakah kamu sudah minum obat?,obat,1789407397634,Obat ini rasanya pahit sekali,exact,obat
+1789368969533,Apakah kamu sudah minum obat?,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789368969582,Kamu paling suka jenis seni apa?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789368969582,Kamu paling suka jenis seni apa?,jenis,1789407397465,"Aku membawa dua jenis buah, yaitu apel dan jeruk",exact,jenis
+1789368969582,Kamu paling suka jenis seni apa?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368969582,Kamu paling suka jenis seni apa?,paling,1789408769140,Nenek adalah sosok yang paling sabar dalam keluarga kami,exact,paling
+1789368969582,Kamu paling suka jenis seni apa?,seni,1789407397804,Kakakku kuliah di institut seni,exact,seni
+1789368969582,Kamu paling suka jenis seni apa?,suka,1789368968625,Aku sangat suka piza,exact,suka
+1789368969611,Dia menyembunyikan kesedihannya di balik senyum,balik,1789368969386,Gue cabut nanti pas dia balik,exact,balik
+1789368969611,Dia menyembunyikan kesedihannya di balik senyum,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969611,Dia menyembunyikan kesedihannya di balik senyum,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969611,Dia menyembunyikan kesedihannya di balik senyum,senyum,1789408769314,Kedua pengantin menyambut tamu dengan senyum lebar,exact,senyum
+1789368969617,Inilah yang aku temukan di garasi,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969617,Inilah yang aku temukan di garasi,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969617,Inilah yang aku temukan di garasi,garasi,1789407397633,Papa sedang memperbaiki sepeda di garasi,exact,garasi
+1789368969617,Inilah yang aku temukan di garasi,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,dengar,1789368968501,Ia menangis mendengar berita itu,lemma,mendengar
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,kabar,1789407397403,Kami turut senang mendengar kabar baik itu,exact,kabar
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,pernah,1789368968782,Dia belum pernah bermain golf,exact,pernah
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,sejak,1789407397617,Anakku demam sejak tadi malam,exact,sejak
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,tentang,1789368969737,Apa yang dikatakan Alkitab tentang hal ini?,exact,tentang
+1789368969625,Sejak itu aku tidak pernah mendengar kabar tentang dia,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969653,Balai kota tidak jauh dari sini,balai,1789407397751,Wartawan sedang meliput acara di balai desa,exact,balai
+1789368969653,Balai kota tidak jauh dari sini,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789368969653,Balai kota tidak jauh dari sini,jauh,1789407397454,Aku haus sekali setelah berjalan jauh,exact,jauh
+1789368969653,Balai kota tidak jauh dari sini,kota,1789407397584,Kami naik metro ke pusat kota,exact,kota
+1789368969653,Balai kota tidak jauh dari sini,sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789368969653,Balai kota tidak jauh dari sini,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969655,Taplak meja ada di dalam lemari,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368969655,Taplak meja ada di dalam lemari,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368969655,Taplak meja ada di dalam lemari,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969655,Taplak meja ada di dalam lemari,lemari,1789408769373,Pistol itu disimpan dalam lemari yang terkunci,exact,lemari
+1789368969655,Taplak meja ada di dalam lemari,meja,1789368968743,Cangkir itu ada di atas meja,exact,meja
+1789368969656,Pak guru memeriksa isi tas aku,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969656,Pak guru memeriksa isi tas aku,guru,1789407397713,Guru mengajarkan teknik bernapas saat berenang,exact,guru
+1789368969656,Pak guru memeriksa isi tas aku,isi,1789408769336,"Kulit manggis ini tebal, tetapi isinya lembut",lemma,isinya
+1789368969656,Pak guru memeriksa isi tas aku,pak,1789368969935,"Maaf, Pak, kupon ini sudah kedaluwarsa",exact,pak
+1789368969656,Pak guru memeriksa isi tas aku,periksa,1789408769082,Aku ingin memeriksa status pengiriman paketku,lemma,memeriksa
+1789368969656,Pak guru memeriksa isi tas aku,tas,1789407397619,Tas ini membuat bahuku sakit,exact,tas
+1789368969657,Angin bertiup dari arah timur,angin,1789407397446,Daun-daun kering mulai gugur tertiup angin,exact,angin
+1789368969657,Angin bertiup dari arah timur,arah,1789368969685,Jarum kompas menunjuk ke arah utara,exact,arah
+1789368969657,Angin bertiup dari arah timur,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789368969657,Angin bertiup dari arah timur,timur,1789408769229,Keluarga saya berasal dari Nusa Tenggara Timur,exact,timur
+1789368969668,Pada pukul berapa kamu pergi ke pasar?,berapa,1789368969453,Berapa tarif Kamu per jam?,exact,berapa
+1789368969668,Pada pukul berapa kamu pergi ke pasar?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368969668,Pada pukul berapa kamu pergi ke pasar?,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368969668,Pada pukul berapa kamu pergi ke pasar?,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789368969668,Pada pukul berapa kamu pergi ke pasar?,pasar,1789407397400,Kue buatan Ibu selalu laku di pasar,exact,pasar
+1789368969668,Pada pukul berapa kamu pergi ke pasar?,pergi,1789368968711,Aku harus pergi ke toilet,exact,pergi
+1789368969668,Pada pukul berapa kamu pergi ke pasar?,pukul,1789368969669,Pukul berapa kontes itu dimulai?,exact,pukul
+1789368969699,Aku menjawab soal-soalnya dengan benar,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368969699,Aku menjawab soal-soalnya dengan benar,benar,1789368969509,Siapa yang menebak angkanya dengan benar akan menang,exact,benar
+1789368969699,Aku menjawab soal-soalnya dengan benar,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789368969699,Aku menjawab soal-soalnya dengan benar,jawab,1789407397684,Orang tua punya tanggung jawab mendidik anak,exact,jawab
+1789368969699,Aku menjawab soal-soalnya dengan benar,soal,1789408768904,Aku tahu kamu bohong soal uang itu,exact,soal
+1789368969718,"Tiba-tiba, dia mendengar suara yang aneh",aneh,1789408769158,Anak itu suka menggambar makhluk aneh dari imajinasinya,exact,aneh
+1789368969718,"Tiba-tiba, dia mendengar suara yang aneh",dengar,1789368968501,Ia menangis mendengar berita itu,lemma,mendengar
+1789368969718,"Tiba-tiba, dia mendengar suara yang aneh",dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368969718,"Tiba-tiba, dia mendengar suara yang aneh",suara,1789407397834,Suara itu bikin aku susah tidur,exact,suara
+1789368969718,"Tiba-tiba, dia mendengar suara yang aneh",yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368969719,Negara itu memiliki sumber daya alam,alam,1789368968923,Alam penuh dengan misteri,exact,alam
+1789368969719,Negara itu memiliki sumber daya alam,daya,1789408768932,Daya isap penyedot debu ini cukup kuat,exact,daya
+1789368969719,Negara itu memiliki sumber daya alam,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969719,Negara itu memiliki sumber daya alam,negara,1789407397865,Garuda menjadi lambang negara Indonesia,exact,negara
+1789368969719,Negara itu memiliki sumber daya alam,sumber,1789368969961,Bauksit adalah sumber utama aluminium,exact,sumber
+1789368969720,Kondisi pasien itu terus membaik,baik,1789368969195,Tidak ada yang menyambut baik proposal itu,exact,baik
+1789368969720,Kondisi pasien itu terus membaik,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969720,Kondisi pasien itu terus membaik,kondisi,1789407397849,Kondisi pasien itu masih kritis,exact,kondisi
+1789368969720,Kondisi pasien itu terus membaik,pasien,1789407397849,Kondisi pasien itu masih kritis,exact,pasien
+1789368969720,Kondisi pasien itu terus membaik,terus,1789368969305,"Biar lambat, yang penting terus maju",exact,terus
+1789368969807,Mengapa kamu menatapku seperti itu?,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969807,Mengapa kamu menatapku seperti itu?,kamu,1789368969048,Kamu menang atau kalah,exact,kamu
+1789368969807,Mengapa kamu menatapku seperti itu?,mengapa,1789368969337,Mengapa orang-orang saling iri?,exact,mengapa
+1789368969807,Mengapa kamu menatapku seperti itu?,seperti,1789368968461,Aku benci polisi seperti dia,exact,seperti
+1789368969807,Mengapa kamu menatapku seperti itu?,tatap,1789408769294,Kepalaku pusing setelah terlalu lama menatap layar,lemma,menatap
+1789368969808,Mengapa kebahagiaan sangat sulit diraih?,mengapa,1789368969337,Mengapa orang-orang saling iri?,exact,mengapa
+1789368969808,Mengapa kebahagiaan sangat sulit diraih?,raih,1789408769271,Dia meraih gelar doktor di bidang sejarah,lemma,meraih
+1789368969808,Mengapa kebahagiaan sangat sulit diraih?,sangat,1789368968625,Aku sangat suka piza,exact,sangat
+1789368969808,Mengapa kebahagiaan sangat sulit diraih?,sulit,1789407397544,Permainan ini makin sulit di setiap level,exact,sulit
+1789368969849,Istana kerajaan tersebut dibangun di atas bukit,atas,1789368968743,Cangkir itu ada di atas meja,exact,atas
+1789368969849,Istana kerajaan tersebut dibangun di atas bukit,bangun,1789368969765,Aku bangun setiap pagi sebelum fajar,exact,bangun
+1789368969849,Istana kerajaan tersebut dibangun di atas bukit,bukit,1789408769258,Candi itu terletak di atas bukit,exact,bukit
+1789368969849,Istana kerajaan tersebut dibangun di atas bukit,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969849,Istana kerajaan tersebut dibangun di atas bukit,istana,1789368969204,Sang raja tinggal di istana,exact,istana
+1789368969852,Mereka mengajukan kasus itu ke pengadilan,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368969852,Mereka mengajukan kasus itu ke pengadilan,kasus,1789408769263,Kasus itu sedang ditangani oleh penyidik kriminal,exact,kasus
+1789368969852,Mereka mengajukan kasus itu ke pengadilan,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789368969852,Mereka mengajukan kasus itu ke pengadilan,mereka,1789368969506,Kenapa kau menghukum mereka?,exact,mereka
+1789368969865,Berhati-hatilah ketika menyeberang jalan yang ramai!,jalan,1789407397873,"Malu bertanya, sesat di jalan",exact,jalan
+1789368969865,Berhati-hatilah ketika menyeberang jalan yang ramai!,ketika,1789407397735,Aku hendak keluar ketika telepon berdering,exact,ketika
+1789368969865,Berhati-hatilah ketika menyeberang jalan yang ramai!,ramai,1789408769079,Aku cenderung memilih tempat yang tidak terlalu ramai,exact,ramai
+1789368969865,Berhati-hatilah ketika menyeberang jalan yang ramai!,seberang,1789408768993,Kami menyeberang ke pulau itu dengan kapal feri,lemma,menyeberang
+1789368969865,Berhati-hatilah ketika menyeberang jalan yang ramai!,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368969885,Tidak ada yang boleh keluar tanpa izin,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368969885,Tidak ada yang boleh keluar tanpa izin,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789368969885,Tidak ada yang boleh keluar tanpa izin,izin,1789407397557,Kapal itu menunggu izin labuh di pelabuhan,exact,izin
+1789368969885,Tidak ada yang boleh keluar tanpa izin,tanpa,1789407397444,Aku pesan mi goreng tanpa telur,exact,tanpa
+1789368969885,Tidak ada yang boleh keluar tanpa izin,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969885,Tidak ada yang boleh keluar tanpa izin,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368969913,"Mata ganti mata, gigi ganti gigi",ganti,1789408769331,Mekanik sedang mengganti oli mesin,lemma,mengganti
+1789368969913,"Mata ganti mata, gigi ganti gigi",gigi,1789368969455,Aku membeli sampo dan pasta gigi,exact,gigi
+1789368969913,"Mata ganti mata, gigi ganti gigi",mata,1789368970161,Dia duduk di bangku dengan mata tertutup,exact,mata
+1789368969948,Ada sebuah restoran di gedung ini,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789368969948,Ada sebuah restoran di gedung ini,di,1789368968583,Halte busnya di mana?,exact,di
+1789368969948,Ada sebuah restoran di gedung ini,gedung,1789408768897,"Di dalam gedung ini, sinyal ponselku lemah",exact,gedung
+1789368969948,Ada sebuah restoran di gedung ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368969948,Ada sebuah restoran di gedung ini,restoran,1789407397586,Restoran ini hanya menyajikan makanan halal,exact,restoran
+1789368969951,Tumbuhan ini tidak memerlukan banyak cahaya,banyak,1789368968434,Kita butuh lebih banyak kursi,exact,banyak
+1789368969951,Tumbuhan ini tidak memerlukan banyak cahaya,cahaya,1789408769047,Aku tidak suka efek cahaya pada foto ini,exact,cahaya
+1789368969951,Tumbuhan ini tidak memerlukan banyak cahaya,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368969951,Tumbuhan ini tidak memerlukan banyak cahaya,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368969978,Festival sekolah kami diadakan bulan lalu,bulan,1789368968986,Bulan lalu aku pilek,exact,bulan
+1789368969978,Festival sekolah kami diadakan bulan lalu,festival,1789407397812,Festival ini menampilkan ragam budaya Indonesia,exact,festival
+1789368969978,Festival sekolah kami diadakan bulan lalu,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789368969978,Festival sekolah kami diadakan bulan lalu,lalu,1789368968986,Bulan lalu aku pilek,exact,lalu
+1789368969978,Festival sekolah kami diadakan bulan lalu,sekolah,1789368968883,Aku bersekolah di sekolah swasta,exact,sekolah
+1789368970007,Rasanya seperti menonton film dalam gerak lambat,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368970007,Rasanya seperti menonton film dalam gerak lambat,film,1789368970002,Aku tidak ingat judul film itu,exact,film
+1789368970007,Rasanya seperti menonton film dalam gerak lambat,gerak,1789407397867,Dia menjalani terapi untuk memulihkan gerak tangannya,exact,gerak
+1789368970007,Rasanya seperti menonton film dalam gerak lambat,lambat,1789368969305,"Biar lambat, yang penting terus maju",exact,lambat
+1789368970007,Rasanya seperti menonton film dalam gerak lambat,rasa,1789368968907,Aku rasa kalian berdua gila,exact,rasa
+1789368970007,Rasanya seperti menonton film dalam gerak lambat,seperti,1789368968461,Aku benci polisi seperti dia,exact,seperti
+1789368970007,Rasanya seperti menonton film dalam gerak lambat,tonton,1789368969971,Aku menonton video sepanjang malam,lemma,menonton
+1789368970016,Kelompok tersebut berusaha untuk memecahkan masalah-masalah sosial,kelompok,1789407397699,Kelompok tani itu mengadakan pertemuan setiap bulan,exact,kelompok
+1789368970016,Kelompok tersebut berusaha untuk memecahkan masalah-masalah sosial,sosial,1789407397708,Aku jarang membagikan foto pribadi di media sosial,exact,sosial
+1789368970016,Kelompok tersebut berusaha untuk memecahkan masalah-masalah sosial,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368970017,Museum ini buka dari Senin hingga Jumat,buka,1789368969106,Buka bukumu di halaman sembilan,exact,buka
+1789368970017,Museum ini buka dari Senin hingga Jumat,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789368970017,Museum ini buka dari Senin hingga Jumat,hingga,1789368969925,Aku tidak ingin diganggu hingga jam sepuluh,exact,hingga
+1789368970017,Museum ini buka dari Senin hingga Jumat,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789368970017,Museum ini buka dari Senin hingga Jumat,jumat,1789408769189,Tolong beri konfirmasi sebelum Jumat sore,exact,jumat
+1789368970017,Museum ini buka dari Senin hingga Jumat,museum,1789408768987,Senapan tua itu dipajang di museum,exact,museum
+1789368970017,Museum ini buka dari Senin hingga Jumat,senin,1789407397811,Sekolah kami mengadakan upacara bendera setiap Senin,exact,senin
+1789368970024,Pesawatnya dijadwalkan mendarat jam berapa?,berapa,1789368969453,Berapa tarif Kamu per jam?,exact,berapa
+1789368970024,Pesawatnya dijadwalkan mendarat jam berapa?,darat,1789407397627,Pilot mengumumkan bahwa pesawat akan segera mendarat,lemma,mendarat
+1789368970024,Pesawatnya dijadwalkan mendarat jam berapa?,jam,1789368969453,Berapa tarif Kamu per jam?,exact,jam
+1789368970024,Pesawatnya dijadwalkan mendarat jam berapa?,pesawat,1789368969573,Pesawat itu masih belum lepas landas,exact,pesawat
+1789368970026,Semua siswa di kelasku ramah,di,1789368968583,Halte busnya di mana?,exact,di
+1789368970026,Semua siswa di kelasku ramah,kelas,1789368968980,Dia selalu telat ke kelas,exact,kelas
+1789368970026,Semua siswa di kelasku ramah,ramah,1789407397458,Nyonya rumah menyambut kami dengan ramah,exact,ramah
+1789368970026,Semua siswa di kelasku ramah,semua,1789368968964,Semua daunnya sudah berguguran,exact,semua
+1789368970026,Semua siswa di kelasku ramah,siswa,1789408769078,Pameran ini menampilkan kreasi para siswa,exact,siswa
+1789368970054,Di dalam kelas tidak boleh berisik,berisik,1789408769161,Pekerjaan konstruksi di sebelah rumah sangat berisik,exact,berisik
+1789368970054,Di dalam kelas tidak boleh berisik,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789368970054,Di dalam kelas tidak boleh berisik,dalam,1789368969728,Ada yoghurt di dalam kulkas,exact,dalam
+1789368970054,Di dalam kelas tidak boleh berisik,di,1789368968583,Halte busnya di mana?,exact,di
+1789368970054,Di dalam kelas tidak boleh berisik,kelas,1789368968980,Dia selalu telat ke kelas,exact,kelas
+1789368970054,Di dalam kelas tidak boleh berisik,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368970067,Ibu ingin aku kuliah di Swiss,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368970067,Ibu ingin aku kuliah di Swiss,di,1789368968583,Halte busnya di mana?,exact,di
+1789368970067,Ibu ingin aku kuliah di Swiss,ibu,1789408768912,Aku rindu masakan Ibu,exact,ibu
+1789368970067,Ibu ingin aku kuliah di Swiss,ingin,1789368969182,Aku ingin membeli dua kilo apel,exact,ingin
+1789368970067,Ibu ingin aku kuliah di Swiss,kuliah,1789407397804,Kakakku kuliah di institut seni,exact,kuliah
+1789368970070,Orang-orang tidak suka melawan arus,lawan,1789407397506,Dia mencari lawan tanding untuk latihan catur,exact,lawan
+1789368970070,Orang-orang tidak suka melawan arus,suka,1789368968625,Aku sangat suka piza,exact,suka
+1789368970070,Orang-orang tidak suka melawan arus,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368970098,Dia terpilih dari sepuluh ribu pendaftar,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789368970098,Dia terpilih dari sepuluh ribu pendaftar,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789368970098,Dia terpilih dari sepuluh ribu pendaftar,ribu,1789407397435,Harga tas itu dua ratus ribu rupiah,exact,ribu
+1789368970127,Bawalah payung untuk berjaga-jaga kalau hujan,bawa,1789368970199,Tas belanja yang mereka bawa terlalu kecil,exact,bawa
+1789368970127,Bawalah payung untuk berjaga-jaga kalau hujan,hujan,1789407397657,Ada pelangi setelah hujan reda,exact,hujan
+1789368970127,Bawalah payung untuk berjaga-jaga kalau hujan,kalau,1789368969633,Wajar saja kalau dia marah,exact,kalau
+1789368970127,Bawalah payung untuk berjaga-jaga kalau hujan,payung,1789407397475,Kami selalu sedia payung di mobil,exact,payung
+1789368970127,Bawalah payung untuk berjaga-jaga kalau hujan,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789368970137,Kroasia berada di bagian tenggara Eropa,di,1789368968583,Halte busnya di mana?,exact,di
+1789368970137,Kroasia berada di bagian tenggara Eropa,tenggara,1789408769229,Keluarga saya berasal dari Nusa Tenggara Timur,exact,tenggara
+1789368970149,Edisi pertama terbit sepuluh tahun yang lalu,lalu,1789368968986,Bulan lalu aku pilek,exact,lalu
+1789368970149,Edisi pertama terbit sepuluh tahun yang lalu,pertama,1789407397785,Kakakku sedang hamil anak pertama,exact,pertama
+1789368970149,Edisi pertama terbit sepuluh tahun yang lalu,tahun,1789407397774,Apa tema acara tahun ini?,exact,tahun
+1789368970149,Edisi pertama terbit sepuluh tahun yang lalu,terbit,1789407397695,Aktivitas di pasar dimulai sebelum matahari terbit,exact,terbit
+1789368970149,Edisi pertama terbit sepuluh tahun yang lalu,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368970150,Luas pulau itu enam kali luas Manhattan,enam,1789368968675,Segi enam mempunyai enam sisi,exact,enam
+1789368970150,Luas pulau itu enam kali luas Manhattan,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368970150,Luas pulau itu enam kali luas Manhattan,kali,1789368969905,Kapan terakhir kali kamu makan udang?,exact,kali
+1789368970150,Luas pulau itu enam kali luas Manhattan,luas,1789407397794,Kami sedang belajar menghitung luas jajar genjang,exact,luas
+1789368970150,Luas pulau itu enam kali luas Manhattan,pulau,1789368969786,Pulau itu mudah dijangkau dengan perahu,exact,pulau
+1789368970153,Resesi menyebabkan banyak usaha tutup,banyak,1789368968434,Kita butuh lebih banyak kursi,exact,banyak
+1789368970153,Resesi menyebabkan banyak usaha tutup,tutup,1789407397445,"Yah, tokonya sudah tutup",exact,tutup
+1789368970153,Resesi menyebabkan banyak usaha tutup,usaha,1789408769040,Ayah punya usaha dagang kecil di pasar,exact,usaha
+1789368970160,Kabel listrik yang terkelupas bisa sangat berbahaya,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368970160,Kabel listrik yang terkelupas bisa sangat berbahaya,kabel,1789408769011,Cabut kabel setrika sebelum meninggalkan rumah,exact,kabel
+1789368970160,Kabel listrik yang terkelupas bisa sangat berbahaya,listrik,1789368969227,Apa yang menyebabkan listrik padam?,exact,listrik
+1789368970160,Kabel listrik yang terkelupas bisa sangat berbahaya,sangat,1789368968625,Aku sangat suka piza,exact,sangat
+1789368970160,Kabel listrik yang terkelupas bisa sangat berbahaya,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789368970193,Nenekku meninggal dengan tenang semalam,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789368970193,Nenekku meninggal dengan tenang semalam,nenek,1789408768971,Nenek merebus ubi jalar untuk sarapan,exact,nenek
+1789368970193,Nenekku meninggal dengan tenang semalam,tenang,1789408769166,Kami menginap di desa kecil nan tenang,exact,tenang
+1789368970193,Nenekku meninggal dengan tenang semalam,tinggal,1789368969204,Sang raja tinggal di istana,exact,tinggal
+1789368970209,Mau kumpul-kumpul lagi akhir pekan depan?,akhir,1789407397434,Ayah pensiun pada akhir Februari,exact,akhir
+1789368970209,Mau kumpul-kumpul lagi akhir pekan depan?,depan,1789368968603,Dia punya masa depan yang cerah,exact,depan
+1789368970209,Mau kumpul-kumpul lagi akhir pekan depan?,lagi,1789368968897,Aku punya satu saran lagi,exact,lagi
+1789368970209,Mau kumpul-kumpul lagi akhir pekan depan?,mau,1789368968324,Apa kamu mau mengambil risiko?,exact,mau
+1789368970209,Mau kumpul-kumpul lagi akhir pekan depan?,pekan,1789408769291,Adikku mengikuti latihan tinju setiap akhir pekan,exact,pekan
+1789368970217,Matematika bukan sekadar menghafal rumus,bukan,1789368969202,"Bumi itu bulat, bukan datar",exact,bukan
+1789368970217,Matematika bukan sekadar menghafal rumus,hafal,1789408768910,"Aku suka lagu ini, tetapi belum hafal liriknya",exact,hafal
+1789368970217,Matematika bukan sekadar menghafal rumus,matematika,1789368969679,Aljabar adalah salah satu cabang matematika,exact,matematika
+1789368970218,Aku tidak bisa membiarkanmu melakukannya. Titik,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789368970218,Aku tidak bisa membiarkanmu melakukannya. Titik,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789368970218,Aku tidak bisa membiarkanmu melakukannya. Titik,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789368970218,Aku tidak bisa membiarkanmu melakukannya. Titik,titik,1789407397405,Kami belum menemukan titik temu mengenai masalah ini,exact,titik
+1789368970226,Perusahaan itu akan mengiklankan produk barunya di televisi,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789368970226,Perusahaan itu akan mengiklankan produk barunya di televisi,baru,1789368970019,Sistem baru sangat dibutuhkan,exact,baru
+1789368970226,Perusahaan itu akan mengiklankan produk barunya di televisi,di,1789368968583,Halte busnya di mana?,exact,di
+1789368970226,Perusahaan itu akan mengiklankan produk barunya di televisi,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789368970226,Perusahaan itu akan mengiklankan produk barunya di televisi,produk,1789407397472,Apa beda kedua produk ini?,exact,produk
+1789368970226,Perusahaan itu akan mengiklankan produk barunya di televisi,televisi,1789407397826,Adikku suka menonton balap motor di televisi,exact,televisi
+1789407397407,Kepercayaan adalah dasar hubungan yang sehat,adalah,1789368969047,Kau dan aku adalah sahabat,exact,adalah
+1789407397407,Kepercayaan adalah dasar hubungan yang sehat,dasar,1789407397571,Dia kawan lamaku dari sekolah dasar,exact,dasar
+1789407397407,Kepercayaan adalah dasar hubungan yang sehat,sehat,1789368968333,Aku merasa sehat hari ini,exact,sehat
+1789407397407,Kepercayaan adalah dasar hubungan yang sehat,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789407397408,Tolong tarik kursinya sedikit ke sini,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789407397408,Tolong tarik kursinya sedikit ke sini,sedikit,1789408769012,Ada sedikit saus di dagu Rina,exact,sedikit
+1789407397408,Tolong tarik kursinya sedikit ke sini,sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789407397408,Tolong tarik kursinya sedikit ke sini,tarik,1789407397418,"Tolong dorong pintunya, jangan ditarik",lemma,ditarik
+1789407397408,Tolong tarik kursinya sedikit ke sini,tolong,1789407397521,Tolong timbang buah ini dulu,exact,tolong
+1789407397410,Aku belum paham maksud pertanyaanmu,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397410,Aku belum paham maksud pertanyaanmu,belum,1789407397844,Foto ini belum aku edit,exact,belum
+1789407397410,Aku belum paham maksud pertanyaanmu,maksud,1789368968990,Aku tidak tahu apa maksudmu,lemma,maksudmu
+1789407397410,Aku belum paham maksud pertanyaanmu,paham,1789408769028,Aku belum begitu paham aturan permainan bisbol,exact,paham
+1789407397411,Tolong kirim alamatnya lewat pesan,alamat,1789407397707,Alamat yang kamu kirim belum lengkap,exact,alamat
+1789407397411,Tolong kirim alamatnya lewat pesan,kirim,1789407397810,Kirim fotonya lewat WA saja,exact,kirim
+1789407397411,Tolong kirim alamatnya lewat pesan,lewat,1789407397810,Kirim fotonya lewat WA saja,exact,lewat
+1789407397411,Tolong kirim alamatnya lewat pesan,pesan,1789407397444,Aku pesan mi goreng tanpa telur,exact,pesan
+1789407397411,Tolong kirim alamatnya lewat pesan,tolong,1789407397521,Tolong timbang buah ini dulu,exact,tolong
+1789407397412,Aku naik motor ke kantor setiap pagi,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397412,Aku naik motor ke kantor setiap pagi,kantor,1789408769327,Surat ini belum diberi cap kantor,exact,kantor
+1789407397412,Aku naik motor ke kantor setiap pagi,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789407397412,Aku naik motor ke kantor setiap pagi,motor,1789407397826,Adikku suka menonton balap motor di televisi,exact,motor
+1789407397412,Aku naik motor ke kantor setiap pagi,naik,1789407397584,Kami naik metro ke pusat kota,exact,naik
+1789407397412,Aku naik motor ke kantor setiap pagi,pagi,1789368968651,Sampai jumpa besok pagi,exact,pagi
+1789407397416,Kami berjalan menyusuri jalan setapak di hutan,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397416,Kami berjalan menyusuri jalan setapak di hutan,hutan,1789408769250,Dewi dalam cerita itu menjaga hutan dan sungai,exact,hutan
+1789407397416,Kami berjalan menyusuri jalan setapak di hutan,jalan,1789407397873,"Malu bertanya, sesat di jalan",exact,jalan
+1789407397416,Kami berjalan menyusuri jalan setapak di hutan,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397423,Badanku masih lemah setelah sakit,badan,1789368968332,Aku sedang tidak enak badan,exact,badan
+1789407397423,Badanku masih lemah setelah sakit,lemah,1789408768897,"Di dalam gedung ini, sinyal ponselku lemah",exact,lemah
+1789407397423,Badanku masih lemah setelah sakit,masih,1789368968721,Aku masih jadi bos di sini,exact,masih
+1789407397423,Badanku masih lemah setelah sakit,sakit,1789407397619,Tas ini membuat bahuku sakit,exact,sakit
+1789407397429,Aku sudah bekerja di sini sejak Maret,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397429,Aku sudah bekerja di sini sejak Maret,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397429,Aku sudah bekerja di sini sejak Maret,maret,1789408769073,Pendaftaran dibuka untuk periode Januari sampai Maret,exact,maret
+1789407397429,Aku sudah bekerja di sini sejak Maret,sejak,1789407397617,Anakku demam sejak tadi malam,exact,sejak
+1789407397429,Aku sudah bekerja di sini sejak Maret,sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789407397429,Aku sudah bekerja di sini sejak Maret,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789407397440,Ada noda kecil pada cermin itu,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789407397440,Ada noda kecil pada cermin itu,cermin,1789408768997,Ayah sedang merapikan kumis di depan cermin,exact,cermin
+1789407397440,Ada noda kecil pada cermin itu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397440,Ada noda kecil pada cermin itu,kecil,1789407397413,Si kecil sudah tidur sejak tadi,exact,kecil
+1789407397440,Ada noda kecil pada cermin itu,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789407397447,"Pisang ini belum matang, tunggu beberapa hari lagi",beberapa,1789368968558,Aku akan mengambil beberapa gelas,exact,beberapa
+1789407397447,"Pisang ini belum matang, tunggu beberapa hari lagi",belum,1789407397844,Foto ini belum aku edit,exact,belum
+1789407397447,"Pisang ini belum matang, tunggu beberapa hari lagi",hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789407397447,"Pisang ini belum matang, tunggu beberapa hari lagi",ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397447,"Pisang ini belum matang, tunggu beberapa hari lagi",lagi,1789368968897,Aku punya satu saran lagi,exact,lagi
+1789407397447,"Pisang ini belum matang, tunggu beberapa hari lagi",matang,1789407397666,Pepaya ini sudah matang dan siap dimakan,exact,matang
+1789407397447,"Pisang ini belum matang, tunggu beberapa hari lagi",pisang,1789408769380,Aku membawa keripik pisang untuk teman-teman di kantor,exact,pisang
+1789407397447,"Pisang ini belum matang, tunggu beberapa hari lagi",tunggu,1789407397644,"Aku tunggu di lobi hotel, ya",exact,tunggu
+1789407397464,"Setelah sampai di rumah, aku langsung tidur",aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397464,"Setelah sampai di rumah, aku langsung tidur",di,1789368968583,Halte busnya di mana?,exact,di
+1789407397464,"Setelah sampai di rumah, aku langsung tidur",langsung,1789407397833,Kami membeli barang langsung dari produsen,exact,langsung
+1789407397464,"Setelah sampai di rumah, aku langsung tidur",rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789407397464,"Setelah sampai di rumah, aku langsung tidur",sampai,1789368968651,Sampai jumpa besok pagi,exact,sampai
+1789407397464,"Setelah sampai di rumah, aku langsung tidur",tidur,1789368968361,Aku tidak dapat tidur nyenyak,exact,tidur
+1789407397470,Jalan ini makin ramai menjelang sore,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397470,Jalan ini makin ramai menjelang sore,jalan,1789407397873,"Malu bertanya, sesat di jalan",exact,jalan
+1789407397470,Jalan ini makin ramai menjelang sore,jelang,1789408768972,Kami tiba di rumah menjelang petang,lemma,menjelang
+1789407397470,Jalan ini makin ramai menjelang sore,makin,1789407397544,Permainan ini makin sulit di setiap level,exact,makin
+1789407397470,Jalan ini makin ramai menjelang sore,ramai,1789408769079,Aku cenderung memilih tempat yang tidak terlalu ramai,exact,ramai
+1789407397470,Jalan ini makin ramai menjelang sore,sore,1789408769189,Tolong beri konfirmasi sebelum Jumat sore,exact,sore
+1789407397474,Siapa yang akan memimpin rapat besok?,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789407397474,Siapa yang akan memimpin rapat besok?,besok,1789368968651,Sampai jumpa besok pagi,exact,besok
+1789407397474,Siapa yang akan memimpin rapat besok?,pimpin,1789408769273,Deputi direktur akan memimpin rapat hari ini,lemma,memimpin
+1789407397474,Siapa yang akan memimpin rapat besok?,rapat,1789407397502,Tekan tutup kotak ini sampai rapat,exact,rapat
+1789407397474,Siapa yang akan memimpin rapat besok?,siapa,1789368969426,Siapa yang akan merawat bayinya?,exact,siapa
+1789407397474,Siapa yang akan memimpin rapat besok?,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789407397476,Kursi ini khusus untuk penumpang lanjut usia,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397476,Kursi ini khusus untuk penumpang lanjut usia,khusus,1789407397659,Dokter memeriksa tenggorok pasien dengan alat khusus,exact,khusus
+1789407397476,Kursi ini khusus untuk penumpang lanjut usia,kursi,1789368968434,Kita butuh lebih banyak kursi,exact,kursi
+1789407397476,Kursi ini khusus untuk penumpang lanjut usia,lanjut,1789407397656,"Aku capek, kita lanjut besok saja",exact,lanjut
+1789407397476,Kursi ini khusus untuk penumpang lanjut usia,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789407397476,Kursi ini khusus untuk penumpang lanjut usia,usia,1789368969255,Berapa usia anak-anakmu saat ini?,exact,usia
+1789407397477,Aku belum sempat membalas pesanmu,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397477,Aku belum sempat membalas pesanmu,balas,1789407397819,Aku heran kenapa dia belum membalas pesan,lemma,membalas
+1789407397477,Aku belum sempat membalas pesanmu,belum,1789407397844,Foto ini belum aku edit,exact,belum
+1789407397477,Aku belum sempat membalas pesanmu,pesan,1789407397444,Aku pesan mi goreng tanpa telur,exact,pesan
+1789407397477,Aku belum sempat membalas pesanmu,sempat,1789408769248,Aku belum sempat instal aplikasi itu,exact,sempat
+1789407397481,Tolong kirim lokasi tempat kita akan bertemu,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789407397481,Tolong kirim lokasi tempat kita akan bertemu,kirim,1789407397810,Kirim fotonya lewat WA saja,exact,kirim
+1789407397481,Tolong kirim lokasi tempat kita akan bertemu,kita,1789368968498,"Oke, kita lakukan saja",exact,kita
+1789407397481,Tolong kirim lokasi tempat kita akan bertemu,lokasi,1789408769218,Aku mengirim koordinat lokasi kami lewat ponsel,exact,lokasi
+1789407397481,Tolong kirim lokasi tempat kita akan bertemu,tempat,1789407397626,Kafe itu punya tempat duduk di luar,exact,tempat
+1789407397481,Tolong kirim lokasi tempat kita akan bertemu,tolong,1789407397521,Tolong timbang buah ini dulu,exact,tolong
+1789407397482,Semua bahan untuk membuat kue sudah siap,bahan,1789408769308,Daerah ini menghasilkan kakao untuk bahan cokelat,exact,bahan
+1789407397482,Semua bahan untuk membuat kue sudah siap,buat,1789368969030,Hal ini membuatnya curiga,lemma,membuatnya
+1789407397482,Semua bahan untuk membuat kue sudah siap,kue,1789407397400,Kue buatan Ibu selalu laku di pasar,exact,kue
+1789407397482,Semua bahan untuk membuat kue sudah siap,semua,1789368968964,Semua daunnya sudah berguguran,exact,semua
+1789407397482,Semua bahan untuk membuat kue sudah siap,siap,1789407397666,Pepaya ini sudah matang dan siap dimakan,exact,siap
+1789407397482,Semua bahan untuk membuat kue sudah siap,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789407397482,Semua bahan untuk membuat kue sudah siap,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789407397485,"Kini, rumah itu sudah kosong",itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397485,"Kini, rumah itu sudah kosong",kini,1789407397714,Desa itu kini menjadi tujuan wisata,exact,kini
+1789407397485,"Kini, rumah itu sudah kosong",kosong,1789408768920,Jangan percaya omong kosong itu,exact,kosong
+1789407397485,"Kini, rumah itu sudah kosong",rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789407397485,"Kini, rumah itu sudah kosong",sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789407397486,Adikku akan tampil di acara sekolah besok,acara,1789407397510,Semoga acara besok sukses,exact,acara
+1789407397486,Adikku akan tampil di acara sekolah besok,adik,1789368968463,Aku punya adik kembar perempuan,exact,adik
+1789407397486,Adikku akan tampil di acara sekolah besok,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789407397486,Adikku akan tampil di acara sekolah besok,besok,1789368968651,Sampai jumpa besok pagi,exact,besok
+1789407397486,Adikku akan tampil di acara sekolah besok,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397486,Adikku akan tampil di acara sekolah besok,sekolah,1789368968883,Aku bersekolah di sekolah swasta,exact,sekolah
+1789407397486,Adikku akan tampil di acara sekolah besok,tampil,1789408769268,Atlet itu bermimpi tampil di Olimpiade,exact,tampil
+1789407397488,Tubuh kita butuh waktu untuk beristirahat,butuh,1789368968434,Kita butuh lebih banyak kursi,exact,butuh
+1789407397488,Tubuh kita butuh waktu untuk beristirahat,kita,1789368968498,"Oke, kita lakukan saja",exact,kita
+1789407397488,Tubuh kita butuh waktu untuk beristirahat,tubuh,1789408769287,Dokter menunjukkan letak usus pada gambar tubuh manusia,exact,tubuh
+1789407397488,Tubuh kita butuh waktu untuk beristirahat,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789407397488,Tubuh kita butuh waktu untuk beristirahat,waktu,1789368969545,Aku tidak punya waktu luang hari ini,exact,waktu
+1789407397491,Posisi dudukku kurang nyaman,duduk,1789407397468,Ayah duduk di belakang kemudi,exact,duduk
+1789407397491,Posisi dudukku kurang nyaman,kurang,1789408769269,Kualitas audio rekaman ini kurang jelas,exact,kurang
+1789407397491,Posisi dudukku kurang nyaman,nyaman,1789408769237,Aku lebih nyaman mengendarai mobil manual,exact,nyaman
+1789407397491,Posisi dudukku kurang nyaman,posisi,1789407397791,Apakah masih ada posisi lowong di perusahaan ini?,exact,posisi
+1789407397494,Anak itu menggambar rumah dengan tiga jendela,anak,1789368968575,Anak laki-laki itu melempar batu,exact,anak
+1789407397494,Anak itu menggambar rumah dengan tiga jendela,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789407397494,Anak itu menggambar rumah dengan tiga jendela,gambar,1789408769389,Dokter menunjukkan letak tulang panggul pada gambar,exact,gambar
+1789407397494,Anak itu menggambar rumah dengan tiga jendela,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397494,Anak itu menggambar rumah dengan tiga jendela,jendela,1789407397869,Jangan tendang bolanya ke arah jendela,exact,jendela
+1789407397494,Anak itu menggambar rumah dengan tiga jendela,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789407397494,Anak itu menggambar rumah dengan tiga jendela,tiga,1789368968465,Aku punya tiga kamera,exact,tiga
+1789407397497,"Dari sini, gunung itu tampak sangat dekat",dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789407397497,"Dari sini, gunung itu tampak sangat dekat",dekat,1789368969011,Apakah ada apotek di dekat sini?,exact,dekat
+1789407397497,"Dari sini, gunung itu tampak sangat dekat",gunung,1789368969796,Ada salju di puncak gunung itu,exact,gunung
+1789407397497,"Dari sini, gunung itu tampak sangat dekat",itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397497,"Dari sini, gunung itu tampak sangat dekat",sangat,1789368968625,Aku sangat suka piza,exact,sangat
+1789407397497,"Dari sini, gunung itu tampak sangat dekat",sini,1789368968475,Andai saja kamu di sini!,exact,sini
+1789407397497,"Dari sini, gunung itu tampak sangat dekat",tampak,1789408768965,Bulan purnama tampak terang di atas laut,exact,tampak
+1789407397514,"Maaf, aku tidak ingin membahas masalah pribadi",aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397514,"Maaf, aku tidak ingin membahas masalah pribadi",bahas,1789407397399,Kami membahas makna sila pertama Pancasila,lemma,membahas
+1789407397514,"Maaf, aku tidak ingin membahas masalah pribadi",ingin,1789368969182,Aku ingin membeli dua kilo apel,exact,ingin
+1789407397514,"Maaf, aku tidak ingin membahas masalah pribadi",maaf,1789408769393,"Maaf, WC di sini ada di sebelah mana?",exact,maaf
+1789407397514,"Maaf, aku tidak ingin membahas masalah pribadi",masalah,1789368969334,Kami punya masalah arus kas,exact,masalah
+1789407397514,"Maaf, aku tidak ingin membahas masalah pribadi",pribadi,1789407397708,Aku jarang membagikan foto pribadi di media sosial,exact,pribadi
+1789407397514,"Maaf, aku tidak ingin membahas masalah pribadi",tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789407397516,Pengumuman resmi akan disampaikan besok pagi,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789407397516,Pengumuman resmi akan disampaikan besok pagi,besok,1789368968651,Sampai jumpa besok pagi,exact,besok
+1789407397516,Pengumuman resmi akan disampaikan besok pagi,pagi,1789368968651,Sampai jumpa besok pagi,exact,pagi
+1789407397516,Pengumuman resmi akan disampaikan besok pagi,resmi,1789408769249,Toko ini menyediakan busana untuk acara resmi,exact,resmi
+1789407397524,Tim kami menang berkat gol di menit terakhir,berkat,1789368970034,"Menurutnya, keberhasilannya itu berkat keberuntungan",exact,berkat
+1789407397524,Tim kami menang berkat gol di menit terakhir,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397524,Tim kami menang berkat gol di menit terakhir,gol,1789408769064,Tim kami unggul satu gol sampai akhir pertandingan,exact,gol
+1789407397524,Tim kami menang berkat gol di menit terakhir,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397524,Tim kami menang berkat gol di menit terakhir,menang,1789368969048,Kamu menang atau kalah,exact,menang
+1789407397524,Tim kami menang berkat gol di menit terakhir,menit,1789368969096,Jalan kaki cuma sekitar sepuluh menit,exact,menit
+1789407397524,Tim kami menang berkat gol di menit terakhir,tim,1789368968639,Aku bangga dengan tim ini,exact,tim
+1789407397527,Jalan ke rumahku terputus akibat banjir,akibat,1789368969559,Sebagian besar kerusakan akibat perang terjadi di sana,exact,akibat
+1789407397527,Jalan ke rumahku terputus akibat banjir,banjir,1789407397726,Gubernur mengunjungi warga yang terdampak banjir,exact,banjir
+1789407397527,Jalan ke rumahku terputus akibat banjir,jalan,1789407397873,"Malu bertanya, sesat di jalan",exact,jalan
+1789407397527,Jalan ke rumahku terputus akibat banjir,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789407397527,Jalan ke rumahku terputus akibat banjir,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789407397530,Ayah sedang salat di kamar,ayah,1789407397468,Ayah duduk di belakang kemudi,exact,ayah
+1789407397530,Ayah sedang salat di kamar,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397530,Ayah sedang salat di kamar,kamar,1789407397787,Setiap kamar di hotel ini punya desain unik,exact,kamar
+1789407397530,Ayah sedang salat di kamar,salat,1789408769103,Dia diminta menjadi imam salat malam itu,exact,salat
+1789407397530,Ayah sedang salat di kamar,sedang,1789368969073,Aku sedang malas keluar,exact,sedang
+1789407397532,Kami akan pindah ke rumah baru minggu depan,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789407397532,Kami akan pindah ke rumah baru minggu depan,baru,1789368970019,Sistem baru sangat dibutuhkan,exact,baru
+1789407397532,Kami akan pindah ke rumah baru minggu depan,depan,1789368968603,Dia punya masa depan yang cerah,exact,depan
+1789407397532,Kami akan pindah ke rumah baru minggu depan,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397532,Kami akan pindah ke rumah baru minggu depan,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789407397532,Kami akan pindah ke rumah baru minggu depan,minggu,1789408769199,Film itu mulai tayang minggu depan,exact,minggu
+1789407397532,Kami akan pindah ke rumah baru minggu depan,pindah,1789408769106,Kami baru pindah ke kompleks perumahan ini,exact,pindah
+1789407397532,Kami akan pindah ke rumah baru minggu depan,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789407397534,Adikku menang lomba menggambar di sekolah,adik,1789368968463,Aku punya adik kembar perempuan,exact,adik
+1789407397534,Adikku menang lomba menggambar di sekolah,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397534,Adikku menang lomba menggambar di sekolah,gambar,1789408769389,Dokter menunjukkan letak tulang panggul pada gambar,exact,gambar
+1789407397534,Adikku menang lomba menggambar di sekolah,lomba,1789407397891,Dia meraih medali perak dalam lomba renang,exact,lomba
+1789407397534,Adikku menang lomba menggambar di sekolah,menang,1789368969048,Kamu menang atau kalah,exact,menang
+1789407397534,Adikku menang lomba menggambar di sekolah,sekolah,1789368968883,Aku bersekolah di sekolah swasta,exact,sekolah
+1789407397537,Terima kasih atas doa dan dukungannya,atas,1789368968743,Cangkir itu ada di atas meja,exact,atas
+1789407397537,Terima kasih atas doa dan dukungannya,dan,1789368969303,"Dia buta, tuli, dan bisu",exact,dan
+1789407397537,Terima kasih atas doa dan dukungannya,doa,1789408769330,Kami mengucapkan doa Bapa Kami bersama-sama,exact,doa
+1789407397537,Terima kasih atas doa dan dukungannya,kasih,1789368969112,Terima kasih atas minat Kamu,exact,kasih
+1789407397537,Terima kasih atas doa dan dukungannya,terima,1789368969112,Terima kasih atas minat Kamu,exact,terima
+1789407397542,Masjid itu berada di seberang pasar,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397542,Masjid itu berada di seberang pasar,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397542,Masjid itu berada di seberang pasar,masjid,1789408768961,Suara azan terdengar dari masjid dekat rumah,exact,masjid
+1789407397542,Masjid itu berada di seberang pasar,pasar,1789407397400,Kue buatan Ibu selalu laku di pasar,exact,pasar
+1789407397542,Masjid itu berada di seberang pasar,seberang,1789408768993,Kami menyeberang ke pulau itu dengan kapal feri,lemma,menyeberang
+1789407397543,Bicaralah pelan-pelan supaya aku bisa mengerti,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397543,Bicaralah pelan-pelan supaya aku bisa mengerti,bicara,1789407397459,"Halo, apakah saya bisa bicara dengan Bu Rina?",exact,bicara
+1789407397543,Bicaralah pelan-pelan supaya aku bisa mengerti,bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789407397543,Bicaralah pelan-pelan supaya aku bisa mengerti,erti,1789408769009,Aku tidak mengerti lelucon yang baru kamu ceritakan,lemma,mengerti
+1789407397543,Bicaralah pelan-pelan supaya aku bisa mengerti,supaya,1789408769190,Mundur sedikit supaya pintunya bisa dibuka,exact,supaya
+1789407397546,Ada toko roti di samping apotek,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789407397546,Ada toko roti di samping apotek,apotek,1789368969011,Apakah ada apotek di dekat sini?,exact,apotek
+1789407397546,Ada toko roti di samping apotek,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397546,Ada toko roti di samping apotek,roti,1789368968870,Dia suka roti dengan mentega,exact,roti
+1789407397546,Ada toko roti di samping apotek,samping,1789408769192,Bola itu lewat tipis di samping gawang,exact,samping
+1789407397546,Ada toko roti di samping apotek,toko,1789407397500,Toko ini menjual berbagai macam alat tulis,exact,toko
+1789407397547,Aku memilih naik tangga daripada menunggu lift,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397547,Aku memilih naik tangga daripada menunggu lift,daripada,1789368968479,Aku lebih pintar daripada kamu,exact,daripada
+1789407397547,Aku memilih naik tangga daripada menunggu lift,lift,1789368969681,Apakah kita diperbolehkan menggunakan lift?,exact,lift
+1789407397547,Aku memilih naik tangga daripada menunggu lift,naik,1789407397584,Kami naik metro ke pusat kota,exact,naik
+1789407397547,Aku memilih naik tangga daripada menunggu lift,pilih,1789368969420,Kami memilih nomor itu secara acak,lemma,memilih
+1789407397547,Aku memilih naik tangga daripada menunggu lift,tangga,1789407397628,Lututku sakit saat naik tangga,exact,tangga
+1789407397547,Aku memilih naik tangga daripada menunggu lift,tunggu,1789407397644,"Aku tunggu di lobi hotel, ya",exact,tunggu
+1789407397548,Gelas itu pecah saat jatuh ke lantai,gelas,1789368968558,Aku akan mengambil beberapa gelas,exact,gelas
+1789407397548,Gelas itu pecah saat jatuh ke lantai,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397548,Gelas itu pecah saat jatuh ke lantai,jatuh,1789407397460,"Nona, sepertinya dompet Anda jatuh",exact,jatuh
+1789407397548,Gelas itu pecah saat jatuh ke lantai,ke,1789368968711,Aku harus pergi ke toilet,exact,ke
+1789407397548,Gelas itu pecah saat jatuh ke lantai,lantai,1789368969887,Pungut kertas yang ada di lantai itu,exact,lantai
+1789407397548,Gelas itu pecah saat jatuh ke lantai,pecah,1789408769205,Simbol pada kemasan menunjukkan bahwa barang ini mudah pecah,exact,pecah
+1789407397548,Gelas itu pecah saat jatuh ke lantai,saat,1789407397628,Lututku sakit saat naik tangga,exact,saat
+1789407397551,Suasana kampung terasa tenang pada pagi hari,hari,1789368968333,Aku merasa sehat hari ini,exact,hari
+1789407397551,Suasana kampung terasa tenang pada pagi hari,kampung,1789407397574,Kami akan pulang kampung saat Lebaran,exact,kampung
+1789407397551,Suasana kampung terasa tenang pada pagi hari,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789407397551,Suasana kampung terasa tenang pada pagi hari,pagi,1789368968651,Sampai jumpa besok pagi,exact,pagi
+1789407397551,Suasana kampung terasa tenang pada pagi hari,suasana,1789408769234,Suasana pesta itu sangat meriah,exact,suasana
+1789407397551,Suasana kampung terasa tenang pada pagi hari,tenang,1789408769166,Kami menginap di desa kecil nan tenang,exact,tenang
+1789407397553,Layar ponselku retak karena terjatuh,karena,1789408768999,Alah bisa karena biasa,exact,karena
+1789407397553,Layar ponselku retak karena terjatuh,layar,1789408769294,Kepalaku pusing setelah terlalu lama menatap layar,exact,layar
+1789407397560,Nenek sering menceritakan kisah masa kecilnya,kecil,1789407397413,Si kecil sudah tidur sejak tadi,exact,kecil
+1789407397560,Nenek sering menceritakan kisah masa kecilnya,kisah,1789408769063,Guru menjelaskan kisah Nabi Ibrahim kepada murid-murid,exact,kisah
+1789407397560,Nenek sering menceritakan kisah masa kecilnya,masa,1789368968603,Dia punya masa depan yang cerah,exact,masa
+1789407397560,Nenek sering menceritakan kisah masa kecilnya,nenek,1789408768971,Nenek merebus ubi jalar untuk sarapan,exact,nenek
+1789407397560,Nenek sering menceritakan kisah masa kecilnya,sering,1789368968804,Aku sering pergi ke bioskop,exact,sering
+1789407397563,Jadwal acaranya ada di situs web kami,acara,1789407397510,Semoga acara besok sukses,exact,acara
+1789407397563,Jadwal acaranya ada di situs web kami,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789407397563,Jadwal acaranya ada di situs web kami,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397563,Jadwal acaranya ada di situs web kami,jadwal,1789407397723,Hubungi kami apabila ada perubahan jadwal,exact,jadwal
+1789407397563,Jadwal acaranya ada di situs web kami,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397563,Jadwal acaranya ada di situs web kami,situs,1789368969557,Aku telah mengubah tata letak situs webku,exact,situs
+1789407397563,Jadwal acaranya ada di situs web kami,web,1789408768938,Silakan unduh formulirnya dari situs web kami,exact,web
+1789407397567,"Hati-hati, ikan ini banyak tulangnya",banyak,1789368968434,Kita butuh lebih banyak kursi,exact,banyak
+1789407397567,"Hati-hati, ikan ini banyak tulangnya",ikan,1789368968542,Aku tidak suka ikan mentah,exact,ikan
+1789407397567,"Hati-hati, ikan ini banyak tulangnya",ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397567,"Hati-hati, ikan ini banyak tulangnya",tulang,1789408769389,Dokter menunjukkan letak tulang panggul pada gambar,exact,tulang
+1789407397570,Boleh saya melihat menu makanannya?,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789407397570,Boleh saya melihat menu makanannya?,lihat,1789407397406,Semua yang kamu lihat di sini nyata,exact,lihat
+1789407397570,Boleh saya melihat menu makanannya?,menu,1789408769071,Aku ingin menambah variasi menu makan siang,exact,menu
+1789407397570,Boleh saya melihat menu makanannya?,saya,1789368968266,Saya melihat seekor rusa betina,exact,saya
+1789407397576,Perutku sakit setelah makan terlalu banyak,banyak,1789368968434,Kita butuh lebih banyak kursi,exact,banyak
+1789407397576,Perutku sakit setelah makan terlalu banyak,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789407397576,Perutku sakit setelah makan terlalu banyak,perut,1789408769023,Dia tidak sengaja menyikut perutku saat berbalik,lemma,perutku
+1789407397576,Perutku sakit setelah makan terlalu banyak,sakit,1789407397619,Tas ini membuat bahuku sakit,exact,sakit
+1789407397577,Bus terakhir berangkat dari terminal pukul sembilan,berangkat,1789407397801,"Mak, aku berangkat dulu, ya",exact,berangkat
+1789407397577,Bus terakhir berangkat dari terminal pukul sembilan,bus,1789407397487,Bus yang kami tunggu tak kunjung datang,exact,bus
+1789407397577,Bus terakhir berangkat dari terminal pukul sembilan,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789407397577,Bus terakhir berangkat dari terminal pukul sembilan,pukul,1789368969669,Pukul berapa kontes itu dimulai?,exact,pukul
+1789407397577,Bus terakhir berangkat dari terminal pukul sembilan,sembilan,1789368969106,Buka bukumu di halaman sembilan,exact,sembilan
+1789407397577,Bus terakhir berangkat dari terminal pukul sembilan,terminal,1789408769298,Berapa ongkos naik bus sampai terminal?,exact,terminal
+1789407397580,Kain ini terlalu tipis untuk dibuat selimut,buat,1789368969030,Hal ini membuatnya curiga,lemma,membuatnya
+1789407397580,Kain ini terlalu tipis untuk dibuat selimut,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397580,Kain ini terlalu tipis untuk dibuat selimut,kain,1789408769344,Kain sutra ini terasa lembut di kulit,exact,kain
+1789407397580,Kain ini terlalu tipis untuk dibuat selimut,selimut,1789368969890,Tolong beri aku bantal dan selimut,exact,selimut
+1789407397580,Kain ini terlalu tipis untuk dibuat selimut,tipis,1789407397652,Iris tomat ini tipis-tipis untuk salad,exact,tipis
+1789407397580,Kain ini terlalu tipis untuk dibuat selimut,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789407397583,Kami makan siang di warung dekat kantor,dekat,1789368969011,Apakah ada apotek di dekat sini?,exact,dekat
+1789407397583,Kami makan siang di warung dekat kantor,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397583,Kami makan siang di warung dekat kantor,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397583,Kami makan siang di warung dekat kantor,kantor,1789408769327,Surat ini belum diberi cap kantor,exact,kantor
+1789407397583,Kami makan siang di warung dekat kantor,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789407397583,Kami makan siang di warung dekat kantor,siang,1789407397755,Kami makan siang di kantin kampus,exact,siang
+1789407397583,Kami makan siang di warung dekat kantor,warung,1789408768989,Warung ini terkenal dengan soto ayamnya,exact,warung
+1789407397587,Otot kakiku terasa kaku setelah berolahraga,kaki,1789368969124,Mereka mengecat kuku kaki mereka,exact,kaki
+1789407397587,Otot kakiku terasa kaku setelah berolahraga,kaku,1789408768996,Rahang saya terasa kaku saat bangun tidur,exact,kaku
+1789407397587,Otot kakiku terasa kaku setelah berolahraga,otot,1789408768942,Otot paha saya masih sakit setelah latihan kemarin,exact,otot
+1789407397592,Sepatuku masih basah karena kehujanan,basah,1789408769301,Bajuku basah oleh keringat setelah berlari,exact,basah
+1789407397592,Sepatuku masih basah karena kehujanan,karena,1789408768999,Alah bisa karena biasa,exact,karena
+1789407397592,Sepatuku masih basah karena kehujanan,masih,1789368968721,Aku masih jadi bos di sini,exact,masih
+1789407397592,Sepatuku masih basah karena kehujanan,sepatu,1789408769019,Tumit saya lecet karena sepatu baru ini,exact,sepatu
+1789407397606,Tombol lift di lantai ini tidak berfungsi,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397606,Tombol lift di lantai ini tidak berfungsi,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397606,Tombol lift di lantai ini tidak berfungsi,lantai,1789368969887,Pungut kertas yang ada di lantai itu,exact,lantai
+1789407397606,Tombol lift di lantai ini tidak berfungsi,lift,1789368969681,Apakah kita diperbolehkan menggunakan lift?,exact,lift
+1789407397606,Tombol lift di lantai ini tidak berfungsi,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789407397606,Tombol lift di lantai ini tidak berfungsi,tombol,1789408769333,Beberapa tombol keyboard laptopku tidak berfungsi,exact,tombol
+1789407397608,Cincin ini terbuat dari perak,cincin,1789408769316,Cincin itu dihiasi batu permata berwarna biru,exact,cincin
+1789407397608,Cincin ini terbuat dari perak,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789407397608,Cincin ini terbuat dari perak,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397608,Cincin ini terbuat dari perak,perak,1789407397891,Dia meraih medali perak dalam lomba renang,exact,perak
+1789407397610,Kami berkumpul bersama keluarga saat Idul Adha,idul,1789407397612,Kami saling berkunjung saat Idul Fitri,exact,idul
+1789407397610,Kami berkumpul bersama keluarga saat Idul Adha,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397610,Kami berkumpul bersama keluarga saat Idul Adha,keluarga,1789408769281,Keluarga itu masih diliputi duka,exact,keluarga
+1789407397610,Kami berkumpul bersama keluarga saat Idul Adha,saat,1789407397628,Lututku sakit saat naik tangga,exact,saat
+1789407397620,Aku hanya menambahkan sedikit cabai,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397620,Aku hanya menambahkan sedikit cabai,cabai,1789407397895,Sisihkan biji cabainya sebelum dipotong,lemma,cabainya
+1789407397620,Aku hanya menambahkan sedikit cabai,hanya,1789368968648,Hanya lima puluh orang yang hadir,exact,hanya
+1789407397620,Aku hanya menambahkan sedikit cabai,sedikit,1789408769012,Ada sedikit saus di dagu Rina,exact,sedikit
+1789407397635,"Sabunnya habis, bisa ambilkan yang baru?",baru,1789368970019,Sistem baru sangat dibutuhkan,exact,baru
+1789407397635,"Sabunnya habis, bisa ambilkan yang baru?",bisa,1789408768999,Alah bisa karena biasa,exact,bisa
+1789407397635,"Sabunnya habis, bisa ambilkan yang baru?",habis,1789408769288,Pulsa saya habis saat menelepon,exact,habis
+1789407397635,"Sabunnya habis, bisa ambilkan yang baru?",sabun,1789408769304,Sabun ini wanginya lembut dan tidak menyengat,exact,sabun
+1789407397635,"Sabunnya habis, bisa ambilkan yang baru?",yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789407397639,Kami membeli dua kaleng susu,beli,1789408768935,"Jaket barumu keren, beli di mana?",exact,beli
+1789407397639,Kami membeli dua kaleng susu,dua,1789368969118,Es ini tebalnya dua inci,exact,dua
+1789407397639,Kami membeli dua kaleng susu,kaleng,1789408769026,Jari kelingking saya terluka saat membuka kaleng,exact,kaleng
+1789407397639,Kami membeli dua kaleng susu,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397639,Kami membeli dua kaleng susu,susu,1789407397897,Susu ini dibuat dari kedelai,exact,susu
+1789407397640,"Bawa jaket, nanti malam mungkin dingin",bawa,1789368970199,Tas belanja yang mereka bawa terlalu kecil,exact,bawa
+1789407397640,"Bawa jaket, nanti malam mungkin dingin",dingin,1789407397590,Bibir saya kering karena udara dingin,exact,dingin
+1789407397640,"Bawa jaket, nanti malam mungkin dingin",jaket,1789408768935,"Jaket barumu keren, beli di mana?",exact,jaket
+1789407397640,"Bawa jaket, nanti malam mungkin dingin",malam,1789408769353,Aku punya kencan malam ini,exact,malam
+1789407397640,"Bawa jaket, nanti malam mungkin dingin",mungkin,1789368968310,Aku mungkin sudah terlalu tua,exact,mungkin
+1789407397640,"Bawa jaket, nanti malam mungkin dingin",nanti,1789368969386,Gue cabut nanti pas dia balik,exact,nanti
+1789407397647,Kami menyalakan lilin saat listrik padam,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397647,Kami menyalakan lilin saat listrik padam,lilin,1789408769323,Tiup lilinnya setelah membuat permohonan,lemma,lilinnya
+1789407397647,Kami menyalakan lilin saat listrik padam,listrik,1789368969227,Apa yang menyebabkan listrik padam?,exact,listrik
+1789407397647,Kami menyalakan lilin saat listrik padam,padam,1789368969227,Apa yang menyebabkan listrik padam?,exact,padam
+1789407397647,Kami menyalakan lilin saat listrik padam,saat,1789407397628,Lututku sakit saat naik tangga,exact,saat
+1789407397653,Suara petir membuat anak itu terbangun,anak,1789368968575,Anak laki-laki itu melempar batu,exact,anak
+1789407397653,Suara petir membuat anak itu terbangun,buat,1789368969030,Hal ini membuatnya curiga,lemma,membuatnya
+1789407397653,Suara petir membuat anak itu terbangun,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397653,Suara petir membuat anak itu terbangun,petir,1789408769354,Kami melihat kilat sebelum terdengar suara petir,exact,petir
+1789407397653,Suara petir membuat anak itu terbangun,suara,1789407397834,Suara itu bikin aku susah tidur,exact,suara
+1789407397661,"Aku mau saus tomat, bukan saus cabai",aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397661,"Aku mau saus tomat, bukan saus cabai",bukan,1789368969202,"Bumi itu bulat, bukan datar",exact,bukan
+1789407397661,"Aku mau saus tomat, bukan saus cabai",cabai,1789407397895,Sisihkan biji cabainya sebelum dipotong,lemma,cabainya
+1789407397661,"Aku mau saus tomat, bukan saus cabai",mau,1789368968324,Apa kamu mau mengambil risiko?,exact,mau
+1789407397661,"Aku mau saus tomat, bukan saus cabai",saus,1789408769012,Ada sedikit saus di dagu Rina,exact,saus
+1789407397661,"Aku mau saus tomat, bukan saus cabai",tomat,1789408769030,Aku ingin spageti dengan saus tomat,exact,tomat
+1789407397682,Aku minta sedikit mayones saja,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397682,Aku minta sedikit mayones saja,mayones,1789408768962,Saya pesan roti lapis tuna tanpa mayones,exact,mayones
+1789407397682,Aku minta sedikit mayones saja,minta,1789407397618,"Mbak, boleh minta air putih?",exact,minta
+1789407397682,Aku minta sedikit mayones saja,saja,1789368969053,Tanya saja orang lain,exact,saja
+1789407397682,Aku minta sedikit mayones saja,sedikit,1789408769012,Ada sedikit saus di dagu Rina,exact,sedikit
+1789407397697,Kualitas kain ini lebih bagus daripada yang itu,bagus,1789368968426,Apakah ini ide yang bagus?,exact,bagus
+1789407397697,Kualitas kain ini lebih bagus daripada yang itu,daripada,1789368968479,Aku lebih pintar daripada kamu,exact,daripada
+1789407397697,Kualitas kain ini lebih bagus daripada yang itu,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397697,Kualitas kain ini lebih bagus daripada yang itu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397697,Kualitas kain ini lebih bagus daripada yang itu,kain,1789408769344,Kain sutra ini terasa lembut di kulit,exact,kain
+1789407397697,Kualitas kain ini lebih bagus daripada yang itu,kualitas,1789408769269,Kualitas audio rekaman ini kurang jelas,exact,kualitas
+1789407397697,Kualitas kain ini lebih bagus daripada yang itu,lebih,1789368968901,Aku lebih suka mebel modern,exact,lebih
+1789407397697,Kualitas kain ini lebih bagus daripada yang itu,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789407397698,Para korban banjir mendapat bantuan makanan,banjir,1789407397726,Gubernur mengunjungi warga yang terdampak banjir,exact,banjir
+1789407397698,Para korban banjir mendapat bantuan makanan,dapat,1789368968361,Aku tidak dapat tidur nyenyak,exact,dapat
+1789407397698,Para korban banjir mendapat bantuan makanan,korban,1789408769193,Proses identifikasi korban belum selesai,exact,korban
+1789407397698,Para korban banjir mendapat bantuan makanan,para,1789407397877,Kami mengenang jasa para pahlawan,exact,para
+1789407397720,Rumah kami tidak jauh dari jalan raya,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789407397720,Rumah kami tidak jauh dari jalan raya,jalan,1789407397873,"Malu bertanya, sesat di jalan",exact,jalan
+1789407397720,Rumah kami tidak jauh dari jalan raya,jauh,1789407397454,Aku haus sekali setelah berjalan jauh,exact,jauh
+1789407397720,Rumah kami tidak jauh dari jalan raya,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789407397720,Rumah kami tidak jauh dari jalan raya,raya,1789408769091,Harga kebutuhan pokok naik menjelang hari raya,exact,raya
+1789407397720,Rumah kami tidak jauh dari jalan raya,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789407397720,Rumah kami tidak jauh dari jalan raya,tidak,1789368968637,Aku tidak jago olahraga,exact,tidak
+1789407397725,Direktur perusahaan itu sedang menghadiri rapat,direktur,1789408769273,Deputi direktur akan memimpin rapat hari ini,exact,direktur
+1789407397725,Direktur perusahaan itu sedang menghadiri rapat,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397725,Direktur perusahaan itu sedang menghadiri rapat,rapat,1789407397502,Tekan tutup kotak ini sampai rapat,exact,rapat
+1789407397725,Direktur perusahaan itu sedang menghadiri rapat,sedang,1789368969073,Aku sedang malas keluar,exact,sedang
+1789407397728,Aku menemukan kamar ini lewat iklan di internet,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397728,Aku menemukan kamar ini lewat iklan di internet,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397728,Aku menemukan kamar ini lewat iklan di internet,iklan,1789408769117,Iklan ini menyasar orang yang baru mulai bekerja,exact,iklan
+1789407397728,Aku menemukan kamar ini lewat iklan di internet,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397728,Aku menemukan kamar ini lewat iklan di internet,internet,1789368969888,Silakan cek koneksi internet Kamu,exact,internet
+1789407397728,Aku menemukan kamar ini lewat iklan di internet,kamar,1789407397787,Setiap kamar di hotel ini punya desain unik,exact,kamar
+1789407397728,Aku menemukan kamar ini lewat iklan di internet,lewat,1789407397810,Kirim fotonya lewat WA saja,exact,lewat
+1789407397729,Aku justru merasa lebih tenang setelah berbicara dengannya,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397729,Aku justru merasa lebih tenang setelah berbicara dengannya,justru,1789407397840,"Dulu mereka musuh, sekarang justru berteman",exact,justru
+1789407397729,Aku justru merasa lebih tenang setelah berbicara dengannya,lebih,1789368968901,Aku lebih suka mebel modern,exact,lebih
+1789407397729,Aku justru merasa lebih tenang setelah berbicara dengannya,rasa,1789368968907,Aku rasa kalian berdua gila,exact,rasa
+1789407397729,Aku justru merasa lebih tenang setelah berbicara dengannya,tenang,1789408769166,Kami menginap di desa kecil nan tenang,exact,tenang
+1789407397733,Dia melanjutkan studi di luar negeri,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397733,Dia melanjutkan studi di luar negeri,dia,1789368968532,Apakah dia punya piano?,exact,dia
+1789407397733,Dia melanjutkan studi di luar negeri,luar,1789407397598,"Mama, aku boleh main di luar?",exact,luar
+1789407397733,Dia melanjutkan studi di luar negeri,negeri,1789368969964,Bahasa Inggris telah menyebar ke seluruh negeri,exact,negeri
+1789407397733,Dia melanjutkan studi di luar negeri,studi,1789408769110,Dia sedang menyelesaikan studi magister di bidang pendidikan,exact,studi
+1789407397741,Aku suka desain rumah yang banyak jendelanya,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397741,Aku suka desain rumah yang banyak jendelanya,banyak,1789368968434,Kita butuh lebih banyak kursi,exact,banyak
+1789407397741,Aku suka desain rumah yang banyak jendelanya,desain,1789407397787,Setiap kamar di hotel ini punya desain unik,exact,desain
+1789407397741,Aku suka desain rumah yang banyak jendelanya,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789407397741,Aku suka desain rumah yang banyak jendelanya,suka,1789368968625,Aku sangat suka piza,exact,suka
+1789407397741,Aku suka desain rumah yang banyak jendelanya,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789407397742,Saya mau cetak foto ukuran kecil,cetak,1789408769312,Para suporter bersorak setelah tim mereka mencetak gol,lemma,mencetak
+1789407397742,Saya mau cetak foto ukuran kecil,foto,1789407397844,Foto ini belum aku edit,exact,foto
+1789407397742,Saya mau cetak foto ukuran kecil,kecil,1789407397413,Si kecil sudah tidur sejak tadi,exact,kecil
+1789407397742,Saya mau cetak foto ukuran kecil,mau,1789368968324,Apa kamu mau mengambil risiko?,exact,mau
+1789407397742,Saya mau cetak foto ukuran kecil,saya,1789368968266,Saya melihat seekor rusa betina,exact,saya
+1789407397763,Masakan ini punya aroma khas yang kuat,aroma,1789408769311,Aroma harum kopi memenuhi dapur,exact,aroma
+1789407397763,Masakan ini punya aroma khas yang kuat,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397763,Masakan ini punya aroma khas yang kuat,khas,1789408769227,Toko ini menjual aneka oleh-oleh khas daerah,exact,khas
+1789407397763,Masakan ini punya aroma khas yang kuat,kuat,1789408768932,Daya isap penyedot debu ini cukup kuat,exact,kuat
+1789407397763,Masakan ini punya aroma khas yang kuat,punya,1789368968465,Aku punya tiga kamera,exact,punya
+1789407397763,Masakan ini punya aroma khas yang kuat,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789407397766,Apakah ini barang asli atau tiruan?,apa,1789368968598,Apa kau tahu komik ini?,exact,apa
+1789407397766,Apakah ini barang asli atau tiruan?,asli,1789408769119,Tolong kutip kalimat itu persis seperti aslinya,lemma,aslinya
+1789407397766,Apakah ini barang asli atau tiruan?,atau,1789368969048,Kamu menang atau kalah,exact,atau
+1789407397766,Apakah ini barang asli atau tiruan?,barang,1789407397857,Barang pesananmu masih ada di gudang,exact,barang
+1789407397766,Apakah ini barang asli atau tiruan?,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789407397769,Diskusi tadi membantuku memahami masalahnya,bantu,1789407397789,Staf hotel membantu kami membawa koper,lemma,membantu
+1789407397769,Diskusi tadi membantuku memahami masalahnya,diskusi,1789408769116,Pertanyaan itu bisa diajukan di forum diskusi,exact,diskusi
+1789407397769,Diskusi tadi membantuku memahami masalahnya,masalah,1789368969334,Kami punya masalah arus kas,exact,masalah
+1789407397769,Diskusi tadi membantuku memahami masalahnya,tadi,1789407397617,Anakku demam sejak tadi malam,exact,tadi
+1789407397776,Paket untukmu sudah sampai di resepsionis,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397776,Paket untukmu sudah sampai di resepsionis,paket,1789408769293,Berat paket itu tercatat lima pon,exact,paket
+1789407397776,Paket untukmu sudah sampai di resepsionis,sampai,1789368968651,Sampai jumpa besok pagi,exact,sampai
+1789407397776,Paket untukmu sudah sampai di resepsionis,sudah,1789407397445,"Yah, tokonya sudah tutup",exact,sudah
+1789407397776,Paket untukmu sudah sampai di resepsionis,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789407397784,Jangan campur baju putih dengan baju berwarna,baju,1789407397599,Baca petunjuk pada label sebelum mencuci baju ini,exact,baju
+1789407397784,Jangan campur baju putih dengan baju berwarna,campur,1789408769002,Sirop ini terlalu manis jika tidak dicampur air,lemma,dicampur
+1789407397784,Jangan campur baju putih dengan baju berwarna,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789407397784,Jangan campur baju putih dengan baju berwarna,jangan,1789368969060,Jangan ribut di ruangan ini,exact,jangan
+1789407397784,Jangan campur baju putih dengan baju berwarna,putih,1789407397618,"Mbak, boleh minta air putih?",exact,putih
+1789407397786,Aku makan siang bersama rekan kerja,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397786,Aku makan siang bersama rekan kerja,kerja,1789368969891,Sial! Aku harus kerja lembur lagi,exact,kerja
+1789407397786,Aku makan siang bersama rekan kerja,makan,1789368968794,Aku makan karena aku lapar,exact,makan
+1789407397786,Aku makan siang bersama rekan kerja,rekan,1789408769178,Rekan senior membantuku memahami tugas baru ini,exact,rekan
+1789407397786,Aku makan siang bersama rekan kerja,siang,1789407397755,Kami makan siang di kantin kampus,exact,siang
+1789407397792,Apoteknya ada di ujung jalan,ada,1789368969412,Tidak ada awan di langit,exact,ada
+1789407397792,Apoteknya ada di ujung jalan,apotek,1789368969011,Apakah ada apotek di dekat sini?,exact,apotek
+1789407397792,Apoteknya ada di ujung jalan,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397792,Apoteknya ada di ujung jalan,jalan,1789407397873,"Malu bertanya, sesat di jalan",exact,jalan
+1789407397792,Apoteknya ada di ujung jalan,ujung,1789408769338,Kami menunggu kapal di ujung dermaga,exact,ujung
+1789407397802,Aku menyimpan salinan digital semua dokumen penting,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397802,Aku menyimpan salinan digital semua dokumen penting,digital,1789407397882,Aku membaca buku digital lewat tablet,exact,digital
+1789407397802,Aku menyimpan salinan digital semua dokumen penting,dokumen,1789368969694,Dia dipaksa menandatangani dokumen itu,exact,dokumen
+1789407397802,Aku menyimpan salinan digital semua dokumen penting,penting,1789368969979,Memuji anak adalah hal yang penting,exact,penting
+1789407397802,Aku menyimpan salinan digital semua dokumen penting,semua,1789368968964,Semua daunnya sudah berguguran,exact,semua
+1789407397802,Aku menyimpan salinan digital semua dokumen penting,simpan,1789407397531,Simpan sisa makanannya di kulkas,exact,simpan
+1789407397813,Atlet itu berlatih setiap pagi sebelum matahari terbit,atlet,1789408769268,Atlet itu bermimpi tampil di Olimpiade,exact,atlet
+1789407397813,Atlet itu berlatih setiap pagi sebelum matahari terbit,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397813,Atlet itu berlatih setiap pagi sebelum matahari terbit,matahari,1789368968482,Es mencair di bawah sinar matahari,exact,matahari
+1789407397813,Atlet itu berlatih setiap pagi sebelum matahari terbit,pagi,1789368968651,Sampai jumpa besok pagi,exact,pagi
+1789407397813,Atlet itu berlatih setiap pagi sebelum matahari terbit,terbit,1789407397695,Aktivitas di pasar dimulai sebelum matahari terbit,exact,terbit
+1789407397846,Boleh saya melihat sampel kainnya dulu?,boleh,1789368968360,Aku tidak boleh minum anggur,exact,boleh
+1789407397846,Boleh saya melihat sampel kainnya dulu?,kain,1789408769344,Kain sutra ini terasa lembut di kulit,exact,kain
+1789407397846,Boleh saya melihat sampel kainnya dulu?,lihat,1789407397406,Semua yang kamu lihat di sini nyata,exact,lihat
+1789407397846,Boleh saya melihat sampel kainnya dulu?,sampel,1789408769152,Sampel air itu sudah dikirim ke laboratorium,exact,sampel
+1789407397846,Boleh saya melihat sampel kainnya dulu?,saya,1789368968266,Saya melihat seekor rusa betina,exact,saya
+1789407397868,Sepatuku penuh lumpur setelah melewati jalan itu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789407397868,Sepatuku penuh lumpur setelah melewati jalan itu,jalan,1789407397873,"Malu bertanya, sesat di jalan",exact,jalan
+1789407397868,Sepatuku penuh lumpur setelah melewati jalan itu,lumpur,1789408769253,Pelat nomor mobil itu tertutup lumpur,exact,lumpur
+1789407397868,Sepatuku penuh lumpur setelah melewati jalan itu,penuh,1789368968923,Alam penuh dengan misteri,exact,penuh
+1789407397868,Sepatuku penuh lumpur setelah melewati jalan itu,sepatu,1789408769019,Tumit saya lecet karena sepatu baru ini,exact,sepatu
+1789407397871,Aku akan selalu mengenang kebaikanmu,akan,1789368968816,Aku akan jadi paman,exact,akan
+1789407397871,Aku akan selalu mengenang kebaikanmu,aku,1789368968816,Aku akan jadi paman,exact,aku
+1789407397871,Aku akan selalu mengenang kebaikanmu,kenang,1789407397877,Kami mengenang jasa para pahlawan,lemma,mengenang
+1789407397881,Sawah di belakang rumah mulai menguning,belakang,1789407397468,Ayah duduk di belakang kemudi,exact,belakang
+1789407397881,Sawah di belakang rumah mulai menguning,di,1789368968583,Halte busnya di mana?,exact,di
+1789407397881,Sawah di belakang rumah mulai menguning,kuning,1789368969101,Anak perempuanku suka kuning telur,exact,kuning
+1789407397881,Sawah di belakang rumah mulai menguning,rumah,1789407397894,"Kita makan di rumah saja, deh",exact,rumah
+1789407397881,Sawah di belakang rumah mulai menguning,sawah,1789408769292,Bendung itu dibangun untuk mengatur aliran air ke sawah,exact,sawah
+1789408768898,Kami membeli jagung bakar di tepi pantai,bakar,1789368969489,Api itu membakar habis sepuluh rumah,lemma,membakar
+1789408768898,Kami membeli jagung bakar di tepi pantai,beli,1789408768935,"Jaket barumu keren, beli di mana?",exact,beli
+1789408768898,Kami membeli jagung bakar di tepi pantai,di,1789368968583,Halte busnya di mana?,exact,di
+1789408768898,Kami membeli jagung bakar di tepi pantai,jagung,1789408769319,Kami melewati ladang jagung dalam perjalanan pulang,exact,jagung
+1789408768898,Kami membeli jagung bakar di tepi pantai,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789408768898,Kami membeli jagung bakar di tepi pantai,pantai,1789408769151,Perahu itu hampir menabrak karang di dekat pantai,exact,pantai
+1789408768898,Kami membeli jagung bakar di tepi pantai,tepi,1789408769332,Buaya itu diam di tepi sungai,exact,tepi
+1789408768900,Tolong tempel foto ini di pojok kanan atas,atas,1789368968743,Cangkir itu ada di atas meja,exact,atas
+1789408768900,Tolong tempel foto ini di pojok kanan atas,di,1789368968583,Halte busnya di mana?,exact,di
+1789408768900,Tolong tempel foto ini di pojok kanan atas,foto,1789407397844,Foto ini belum aku edit,exact,foto
+1789408768900,Tolong tempel foto ini di pojok kanan atas,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789408768900,Tolong tempel foto ini di pojok kanan atas,kanan,1789407397528,Putar kuncinya ke kanan untuk membuka pintu,exact,kanan
+1789408768900,Tolong tempel foto ini di pojok kanan atas,pojok,1789368969490,Rumah di pojok itu adalah rumah kita,exact,pojok
+1789408768900,Tolong tempel foto ini di pojok kanan atas,tempel,1789408769305,Tempel catatan itu di kulkas dengan magnet,exact,tempel
+1789408768900,Tolong tempel foto ini di pojok kanan atas,tolong,1789407397521,Tolong timbang buah ini dulu,exact,tolong
+1789408768917,Baterai ponselku tinggal lima persen,baterai,1789408769081,Baterai ini terdiri dari beberapa sel,exact,baterai
+1789408768917,Baterai ponselku tinggal lima persen,lima,1789368968648,Hanya lima puluh orang yang hadir,exact,lima
+1789408768917,Baterai ponselku tinggal lima persen,persen,1789368970069,Hampir 80 persen wilayah ini berupa pegunungan,exact,persen
+1789408768917,Baterai ponselku tinggal lima persen,tinggal,1789368969204,Sang raja tinggal di istana,exact,tinggal
+1789408768940,"Bicaralah lebih pelan, aku sedang mencatat",aku,1789368968816,Aku akan jadi paman,exact,aku
+1789408768940,"Bicaralah lebih pelan, aku sedang mencatat",bicara,1789407397459,"Halo, apakah saya bisa bicara dengan Bu Rina?",exact,bicara
+1789408768940,"Bicaralah lebih pelan, aku sedang mencatat",catat,1789368969007,Aku akan mencatat kehadiran terlebih dahulu,lemma,mencatat
+1789408768940,"Bicaralah lebih pelan, aku sedang mencatat",lebih,1789368968901,Aku lebih suka mebel modern,exact,lebih
+1789408768940,"Bicaralah lebih pelan, aku sedang mencatat",pelan,1789408769003,Kura-kura itu bergerak pelan di atas pasir,exact,pelan
+1789408768940,"Bicaralah lebih pelan, aku sedang mencatat",sedang,1789368969073,Aku sedang malas keluar,exact,sedang
+1789408769031,Proses pendaftaran ini hanya memerlukan beberapa menit,beberapa,1789368968558,Aku akan mengambil beberapa gelas,exact,beberapa
+1789408769031,Proses pendaftaran ini hanya memerlukan beberapa menit,hanya,1789368968648,Hanya lima puluh orang yang hadir,exact,hanya
+1789408769031,Proses pendaftaran ini hanya memerlukan beberapa menit,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789408769031,Proses pendaftaran ini hanya memerlukan beberapa menit,menit,1789368969096,Jalan kaki cuma sekitar sepuluh menit,exact,menit
+1789408769031,Proses pendaftaran ini hanya memerlukan beberapa menit,proses,1789408769193,Proses identifikasi korban belum selesai,exact,proses
+1789408769046,Kami dilarang merokok di kawasan ini,di,1789368968583,Halte busnya di mana?,exact,di
+1789408769046,Kami dilarang merokok di kawasan ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789408769046,Kami dilarang merokok di kawasan ini,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789408769046,Kami dilarang merokok di kawasan ini,kawasan,1789408769056,Kawasan hutan lindung itu tidak boleh dibuka untuk kebun,exact,kawasan
+1789408769046,Kami dilarang merokok di kawasan ini,larang,1789407397859,Kami dilarang masuk ke zona berbahaya,lemma,dilarang
+1789408769046,Kami dilarang merokok di kawasan ini,rokok,1789368969600,Apakah ada area bebas rokok?,exact,rokok
+1789408769049,Langkah pertama adalah mengisi formulir ini,adalah,1789368969047,Kau dan aku adalah sahabat,exact,adalah
+1789408769049,Langkah pertama adalah mengisi formulir ini,ini,1789407397457,"Sup ini agak asin, ya",exact,ini
+1789408769049,Langkah pertama adalah mengisi formulir ini,isi,1789408769336,"Kulit manggis ini tebal, tetapi isinya lembut",lemma,isinya
+1789408769049,Langkah pertama adalah mengisi formulir ini,langkah,1789408769074,Langkah sederhana ini bisa mencegah kesalahan yang sama,exact,langkah
+1789408769049,Langkah pertama adalah mengisi formulir ini,pertama,1789407397785,Kakakku sedang hamil anak pertama,exact,pertama
+1789408769130,Dokter sedang memeriksa kemungkinan infeksi pada luka itu,dokter,1789407397417,Aku ada janji dengan dokter hari Rabu,exact,dokter
+1789408769130,Dokter sedang memeriksa kemungkinan infeksi pada luka itu,infeksi,1789408769372,Dia pernah mengalami infeksi saluran kemih,exact,infeksi
+1789408769130,Dokter sedang memeriksa kemungkinan infeksi pada luka itu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789408769130,Dokter sedang memeriksa kemungkinan infeksi pada luka itu,luka,1789407397670,Ada bekas luka kecil di dahi Rina,exact,luka
+1789408769130,Dokter sedang memeriksa kemungkinan infeksi pada luka itu,pada,1789368968753,Kita harus fokus pada apa?,exact,pada
+1789408769130,Dokter sedang memeriksa kemungkinan infeksi pada luka itu,periksa,1789408769082,Aku ingin memeriksa status pengiriman paketku,lemma,memeriksa
+1789408769130,Dokter sedang memeriksa kemungkinan infeksi pada luka itu,sedang,1789368969073,Aku sedang malas keluar,exact,sedang
+1789408769148,Kami mendapat undangan untuk pemutaran perdana film itu,dapat,1789368968361,Aku tidak dapat tidur nyenyak,exact,dapat
+1789408769148,Kami mendapat undangan untuk pemutaran perdana film itu,film,1789368970002,Aku tidak ingat judul film itu,exact,film
+1789408769148,Kami mendapat undangan untuk pemutaran perdana film itu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789408769148,Kami mendapat undangan untuk pemutaran perdana film itu,kami,1789368969039,Kami akan pergi ke teater,exact,kami
+1789408769148,Kami mendapat undangan untuk pemutaran perdana film itu,perdana,1789408769341,Produser film itu datang menghadiri pemutaran perdana,exact,perdana
+1789408769148,Kami mendapat undangan untuk pemutaran perdana film itu,untuk,1789368968937,Tidak ada alasan untuk ragu,exact,untuk
+1789408769252,Bicaralah dengan nada yang lebih lembut,bicara,1789407397459,"Halo, apakah saya bisa bicara dengan Bu Rina?",exact,bicara
+1789408769252,Bicaralah dengan nada yang lebih lembut,dengan,1789368968277,Aku muak dengan hal itu,exact,dengan
+1789408769252,Bicaralah dengan nada yang lebih lembut,lebih,1789368968901,Aku lebih suka mebel modern,exact,lebih
+1789408769252,Bicaralah dengan nada yang lebih lembut,lembut,1789408769344,Kain sutra ini terasa lembut di kulit,exact,lembut
+1789408769252,Bicaralah dengan nada yang lebih lembut,nada,1789408769194,Nada bicaranya terdengar lebih tenang sekarang,exact,nada
+1789408769252,Bicaralah dengan nada yang lebih lembut,yang,1789368969022,"Ada yang nggak beres, nih",exact,yang
+1789408769262,Pagar kebun itu dibuat dari bambu,bambu,1789408769394,Anak itu senang melihat panda makan bambu,exact,bambu
+1789408769262,Pagar kebun itu dibuat dari bambu,buat,1789368969030,Hal ini membuatnya curiga,lemma,membuatnya
+1789408769262,Pagar kebun itu dibuat dari bambu,dari,1789368969054,Darah lebih kental dari air,exact,dari
+1789408769262,Pagar kebun itu dibuat dari bambu,itu,1789368968277,Aku muak dengan hal itu,exact,itu
+1789408769262,Pagar kebun itu dibuat dari bambu,kebun,1789407397629,Kami melihat ular kecil di kebun,exact,kebun
+1789408769262,Pagar kebun itu dibuat dari bambu,pagar,1789408768913,Jangan lupa menutup pagar sebelum pergi,exact,pagar

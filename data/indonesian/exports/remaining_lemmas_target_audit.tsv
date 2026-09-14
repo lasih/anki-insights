@@ -1,0 +1,681 @@
+missing_rank	target_lemma	status	import_rows	example	suggested_natural_form	normalizer_result	reason
+1	masing	EXCLUDED			masing-masing	masing-masing	Use the full reduplicated word; the isolated half is not a standalone learning target.
+2	sarap	EXCLUDED			sarapan	sarapan	Sarapan is the ordinary contemporary breakfast form and is already in the deck; no less-natural menyarap example was added just to match this root.
+3	nasion	DEDICATED_NOTE	1	Buku ini membahas proses terbentuknya nasion Indonesia.			
+4	kitar	EXCLUDED			sekitar	sekitar	The ordinary form sekitar is already present; broad root-family coverage is not enabled.
+5	layan	EXCLUDED			melayani	layani	The normalizer preserves the derivational -i in layani.
+6	kendara	EXCLUDED			kendaraan	kendaraan	The natural noun kendaraan is not reduced to kendara.
+7	salur	EXCLUDED			menyalurkan	salurkan	The natural verb matches salurkan, not salur.
+8	pupu	EXCLUDED			sepupu	sepupu	The ordinary kinship word is sepupu; using pupu alone would teach the wrong form.
+9	sero	DEDICATED_NOTE	2	Nelayan memasang sero di perairan dangkal.			
+10	suai	EXCLUDED			sesuai	sesuai	The normalizer keeps sesuai distinct from suai.
+11	lingkung	EXCLUDED			lingkungan	lingkungan	The ordinary noun lingkungan is already present and remains a distinct lemma.
+12	libat	EXCLUDED			melibatkan	libatkan	The natural verb matches libatkan, not libat.
+13	pakat	EXCLUDED			sepakat	sepakat	Prefer the ordinary agreement word sepakat, already present, rather than force the rare bare pakat.
+14	aju	EXCLUDED			mengajukan	ajukan	The ordinary verb is already present but matches ajukan, not aju.
+15	ha	DEDICATED_NOTE	3	Ha, akhirnya ketahuan juga siapa yang menghabiskan kuenya!			
+16	jurit	EXCLUDED			prajurit	prajurit	Bare jurit is archaic for war; prajurit is the ordinary soldier word and is already present. No artificial archaic example was added.
+17	gilir	DEDICATED_NOTE	4	Moderator mengatur gilir bicara agar semua peserta mendapat kesempatan.			
+18	person	EXCLUDED			orang	orang	No sufficiently natural standalone Indonesian use of this English-like target was approved; do not force contact-person code switching just to match it.
+19	jenak	EXCLUDED			sejenak	sejenak	The natural adverb sejenak is kept distinct from jenak.
+20	baring	EXCLUDED			berbaring	berbaring	The normalizer preserves berbaring; the draft does not strip ber- from an ordinary sentence.
+21	uh	EXCLUDED			aduh	aduh	Ambiguous interjection spelling; no example was approved in preference to the clearer familiar aduh.
+22	ooh	EXCLUDED			oh	oh	Elongated interjection spelling; oh is already taught. No extra spelling-variant card was added.
+23	aah	EXCLUDED			ah	ah	Elongated interjection spelling; ah is already taught. No extra spelling-variant card was added.
+24	yep	EXCLUDED			ya	ya	English-influenced acknowledgment; no extra code-switching example was approved solely to meet this spelling.
+25	selenggara	EXCLUDED			menyelenggarakan	selenggarakan	The ordinary verb matches selenggarakan, not selenggara.
+26	langgan	EXCLUDED			berlangganan	berlangganan	The normalizer keeps berlangganan distinct from the bare root.
+27	damping	EXCLUDED			mendampingi	dampingi	The ordinary verb matches dampingi, not damping.
+28	golong	EXCLUDED			menggolongkan	golongkan	The ordinary verb matches golongkan, not golong.
+29	iring	EXCLUDED			mengiringi	iringi	The ordinary verb matches iringi, not iring.
+30	bayang	DEDICATED_NOTE	5	Bayang pepohonan memanjang saat matahari mulai turun.			
+31	kisar	EXCLUDED			berkisar	berkisar	The normalizer keeps berkisar distinct.
+32	cemar	DEDICATED_NOTE	6	Nama baiknya menjadi cemar akibat skandal itu.			
+33	kelahi	EXCLUDED			berkelahi	berkelahi	The ordinary full verb is berkelahi and stays distinct; no clipped or regional example was approved for this root.
+34	bita	DEDICATED_NOTE	7	Berkas kosong itu berukuran nol bita.			
+35	camil	EXCLUDED			camilan	camilan	The ordinary noun camilan stays distinct from camil.
+36	cape	DEDICATED_NOTE	8	Aku masih cape setelah perjalanan semalam.			
+37	rambutan	DEDICATED_NOTE	9	Kupas rambutan ini dulu sebelum dimakan.			
+38	ludah	DEDICATED_NOTE	10	Jangan buang ludah sembarangan.			
+39	ronde	DEDICATED_NOTE	11	Petinju itu menang pada ronde ketiga.			
+40	katun	DEDICATED_NOTE	12	Aku lebih suka kemeja katun karena nyaman dipakai.			
+41	katak	DEDICATED_NOTE	13	Suara katak terdengar dari sawah belakang rumah.			
+42	bungkuk	DEDICATED_NOTE	14	Punggung kakek sudah agak bungkuk.			
+43	bayam	DEDICATED_NOTE	15	Ibu memasak sayur bayam untuk makan siang.			
+44	liur	DEDICATED_NOTE	16	Aroma masakan itu membuat air liurku menetes.			
+45	ceroboh	DEDICATED_NOTE	17	Aku ceroboh sekali sampai lupa mengunci pintu.			
+46	licik	DEDICATED_NOTE	18	Dia memakai cara licik untuk mengalahkan lawannya.			
+47	botak	DEDICATED_NOTE	19	Paman memilih mencukur kepalanya sampai botak.			
+48	siku	DEDICATED_NOTE	20	Sikuku terbentur ujung meja.			
+49	balkon	DEDICATED_NOTE	21	Kami duduk di balkon sambil minum teh.			
+50	imut	DEDICATED_NOTE	22	Boneka kelinci ini imut sekali.			
+51	kelelawar	DEDICATED_NOTE	23	Seekor kelelawar terbang masuk lewat jendela.			
+52	lumba-lumba	DEDICATED_NOTE	24	Kami melihat lumba-lumba berenang di samping kapal.			
+53	sereal	DEDICATED_NOTE	25	Anakku suka makan sereal dengan susu dingin.			
+54	sosis	DEDICATED_NOTE	26	Tolong potong sosis ini kecil-kecil.			
+55	lili	DEDICATED_NOTE	27	Bunga lili putih itu harum sekali.			
+56	teratai	DEDICATED_NOTE	28	Bunga teratai bermekaran di kolam itu.			
+57	terung	DEDICATED_NOTE	29	Aku memesan terung balado sebagai lauk tambahan.			
+58	duh	DEDICATED_NOTE	30	Duh, kunciku tertinggal di dalam rumah!			
+59	angsa	DEDICATED_NOTE	31	Angsa itu mengejar orang yang mendekati sarangnya.			
+60	wajan	DEDICATED_NOTE	32	Minyak di wajan sudah panas.			
+61	gagak	DEDICATED_NOTE	33	Seekor gagak bertengger di pagar.			
+62	kiwi	DEDICATED_NOTE	34	Buah kiwi ini masih agak asam.			
+63	mentimun	DEDICATED_NOTE	35	Iris mentimun ini tipis-tipis untuk lalapan.			
+64	kubis	DEDICATED_NOTE	36	Kubis itu sudah layu, jadi aku tidak membelinya.			
+65	janggut	DEDICATED_NOTE	37	Dia memelihara janggut sejak kuliah.			
+66	timun	DEDICATED_NOTE	38	Tambahkan beberapa potong timun ke dalam salad.			
+67	limau	DEDICATED_NOTE	39	Peras sedikit jeruk limau ke dalam sambal.			
+68	vanili	DEDICATED_NOTE	40	Aroma vanili dari kue itu memenuhi dapur.			
+69	seledri	DEDICATED_NOTE	41	Taburkan seledri cincang di atas sup sebelum disajikan.			
+70	spons	DEDICATED_NOTE	42	Spons cuci piring ini sudah perlu diganti.			
+71	papi	DEDICATED_NOTE	43	Papi, nanti jemput aku jam berapa?			
+72	yard	DEDICATED_NOTE	44	Lapangan itu panjangnya seratus yard.			
+73	jerapah	DEDICATED_NOTE	45	Jerapah itu menjulurkan lehernya untuk meraih daun.			
+74	gorila	DEDICATED_NOTE	46	Gorila itu sedang merawat anaknya.			
+75	beker	DEDICATED_NOTE	47	Tuangkan air ke dalam gelas beker yang bersih.			
+76	serbet	DEDICATED_NOTE	48	Lap mulutmu dengan serbet ini.			
+77	rugbi	DEDICATED_NOTE	49	Kakakku bergabung dengan tim rugbi di kampusnya.			
+78	bukti	DEDICATED_NOTE	50	Aku menyimpan bukti pembayaran di ponsel.			
+79	kelola	DEDICATED_NOTE	51	Siapa yang mengelola toko ini sekarang?			
+80	investasi	DEDICATED_NOTE	52	Dia menganggap pendidikan sebagai investasi untuk masa depan.			
+81	strategi	COVERED_IN_OTHER_NEW_NOTE	515	Kami membandingkan strategi kooperasi dan nonkooperasi dalam sejarah pergerakan nasional.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+82	saham	DEDICATED_NOTE	53	Dia menjual sebagian saham miliknya bulan lalu.			
+83	analisis	DEDICATED_NOTE	54	Hasil analisis itu belum diumumkan.			
+84	wajib	DEDICATED_NOTE	55	Semua pengunjung wajib memakai kartu identitas.			
+85	terap	EXCLUDED			menerapkan	terapkan	The ordinary verb matches terapkan, not terap.
+86	real	COVERED_IN_OTHER_NEW_NOTE	408 | 583	Kakaknya bekerja di bidang real estate.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+87	wujud	DEDICATED_NOTE	56	Dia memberi bantuan sebagai wujud rasa terima kasihnya.			
+88	syarat	DEDICATED_NOTE	57	Apa saja syarat untuk mendaftar kursus ini?			
+89	kinerja	DEDICATED_NOTE	58	Kinerja tim ini meningkat sejak ada pembagian tugas yang jelas.			
+90	rugi	DEDICATED_NOTE	59	Toko itu terus rugi selama beberapa bulan terakhir.			
+91	fakultas	DEDICATED_NOTE	60	Kantor fakultas ada di lantai dua.			
+92	kalang	EXCLUDED			kalangan	kalangan	The ordinary social-circle word kalangan stays distinct; no obscure homonym was forced.
+93	sarana	DEDICATED_NOTE	61	Desa ini masih kekurangan sarana olahraga.			
+94	rangka	DEDICATED_NOTE	62	Mereka mengadakan pameran dalam rangka ulang tahun sekolah.			
+95	kurus	DEDICATED_NOTE	63	Kucing yang kami temukan itu sangat kurus.			
+96	administrasi	DEDICATED_NOTE	64	Aku harus menyelesaikan urusan administrasi sebelum mulai kuliah.			
+97	bina	DEDICATED_NOTE	65	Pelatih itu membina para pemain muda dengan sabar.			
+98	agung	DEDICATED_NOTE	66	Ruang utama istana itu tampak agung.			
+99	langgar	DEDICATED_NOTE	67	Pengendara itu melanggar lampu merah.			
+100	prestasi	DEDICATED_NOTE	68	Orang tuanya bangga dengan prestasi anak mereka.			
+101	kaji	DEDICATED_NOTE	69	Tim kami sedang mengkaji dampak perubahan itu.			
+102	papar	EXCLUDED			memaparkan	paparkan	The natural explanatory verb matches paparkan, not papar.
+103	dosen	DEDICATED_NOTE	70	Dosen kami memberi waktu tambahan untuk mengerjakan tugas.			
+104	teori	DEDICATED_NOTE	71	Aku paham teori ini, tetapi masih kesulitan saat praktik.			
+105	iman	DEDICATED_NOTE	72	Dia tetap teguh dalam iman meskipun menghadapi banyak cobaan.			
+106	beban	DEDICATED_NOTE	73	Jangan menanggung semua beban itu sendirian.			
+107	syariat	DEDICATED_NOTE	74	Dia sedang mempelajari dasar-dasar syariat Islam.			
+108	kapasitas	DEDICATED_NOTE	75	Ruang pertemuan ini memiliki kapasitas lima puluh orang.			
+109	haji	COVERED_IN_OTHER_NEW_NOTE	257	Jemaah haji itu bersiap untuk melontar jumrah.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+110	distribusi	DEDICATED_NOTE	76	Banjir menghambat distribusi bahan makanan ke desa itu.			
+111	tambang	DEDICATED_NOTE	77	Ayah dulu bekerja di tambang batu bara.			
+112	tegak	DEDICATED_NOTE	78	Cobalah duduk tegak agar punggungmu tidak pegal.			
+113	simpul	DEDICATED_NOTE	79	Simpul pada tali ini terlalu kencang untuk dibuka.			
+114	huni	DEDICATED_NOTE	80	Rumah tua itu sudah lama tidak dihuni.			
+115	ternak	DEDICATED_NOTE	81	Warga membawa ternak mereka ke tempat yang lebih tinggi.			
+116	pasuk	EXCLUDED			pasukan	pasukan	The ordinary troop/unit noun pasukan stays distinct.
+117	krisis	DEDICATED_NOTE	82	Perusahaan itu berhasil melewati masa krisis.			
+118	mitra	DEDICATED_NOTE	83	Kami sedang mencari mitra untuk membuka usaha baru.			
+119	bursa	DEDICATED_NOTE	84	Dia mendapat pekerjaan lewat bursa kerja di kampus.			
+120	konflik	DEDICATED_NOTE	85	Mereka berusaha menyelesaikan konflik melalui dialog.			
+121	wenang	EXCLUDED			berwenang	berwenang	The natural form berwenang stays distinct.
+122	mahkamah	DEDICATED_NOTE	86	Mahkamah Konstitusi akan membacakan putusannya besok.			
+123	lurah	DEDICATED_NOTE	87	Pak lurah datang untuk mendengar keluhan warga.			
+124	aparat	DEDICATED_NOTE	88	Aparat keamanan berjaga di pintu masuk gedung.			
+125	bea	DEDICATED_NOTE	89	Aku harus membayar bea masuk untuk barang kiriman itu.			
+126	optimal	DEDICATED_NOTE	90	Mesin ini belum bekerja secara optimal.			
+127	edar	DEDICATED_NOTE	91	Produk ini sudah memiliki izin edar.			
+128	dominan	DEDICATED_NOTE	92	Warna biru cukup dominan dalam lukisan ini.			
+129	form	DEDICATED_NOTE	93	Isi form pendaftaran ini sebelum masuk ke ruangan.			
+130	narkotika	DEDICATED_NOTE	94	Petugas menemukan narkotika di dalam koper itu.			
+131	legislasi	DEDICATED_NOTE	95	Kami mengikuti seminar tentang proses legislasi.			
+132	istilah	COVERED_IN_OTHER_NEW_NOTE	163	Kita perlu menyepakati definisi istilah ini terlebih dahulu.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+133	mutu	DEDICATED_NOTE	96	Mutu bahan yang dipakai sangat memengaruhi hasil akhirnya.			
+134	sumbang	DEDICATED_NOTE	97	Warga menyumbang pakaian untuk korban banjir.			
+135	kontribusi	DEDICATED_NOTE	98	Dia memberi kontribusi besar pada keberhasilan proyek ini.			
+136	ajang	DEDICATED_NOTE	99	Lomba ini menjadi ajang bagi anak muda untuk menunjukkan bakat.			
+137	transportasi	COVERED_IN_OTHER_NEW_NOTE	547	Kereta menjadi moda transportasi pilihanku untuk perjalanan antarkota.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+138	seminar	COVERED_IN_OTHER_NEW_NOTE	95	Kami mengikuti seminar tentang proses legislasi.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+139	partisipasi	DEDICATED_NOTE	100	Keberhasilan acara ini bergantung pada partisipasi warga.			
+140	kampanye	DEDICATED_NOTE	101	Sekolah kami mengadakan kampanye hemat energi.			
+141	alias	DEDICATED_NOTE	102	Dia dikenal dengan nama Budi alias Si Cepat.			
+142	pasok	DEDICATED_NOTE	103	Petani setempat memasok sayuran ke pasar ini.			
+143	agam	EXCLUDED			beragam	beragam	No sufficiently useful contemporary standalone example was approved for rare agam; the ordinary diversity word beragam is a distinct lemma.
+144	koperasi	DEDICATED_NOTE	104	Ibu membeli beras di koperasi karyawan.			
+145	padang	DEDICATED_NOTE	105	Kuda-kuda itu merumput di padang yang luas.			
+146	riset	DEDICATED_NOTE	106	Tim itu melakukan riset tentang kebiasaan membaca anak.			
+147	era	DEDICATED_NOTE	107	Cara orang berbelanja berubah pada era digital.			
+148	berantas	DEDICATED_NOTE	108	Kami bekerja sama untuk memberantas buta huruf di desa.			
+149	non	EXCLUDED			nonanggota	nonanggota	Non- is normally a bound prefix. It should not be separated from a lowercase Indonesian base simply to trigger a match.
+150	kiai	DEDICATED_NOTE	109	Kiai itu dihormati oleh warga sekitar.			
+151	buruh	DEDICATED_NOTE	110	Para buruh meminta kondisi kerja yang lebih baik.			
+152	dakwa	DEDICATED_NOTE	111	Jaksa mendakwa terdakwa melakukan penipuan.			
+153	rekomendasi	DEDICATED_NOTE	112	Punya rekomendasi tempat makan yang enak di sekitar sini?			
+154	presentasi	DEDICATED_NOTE	113	Aku gugup karena harus memberi presentasi di depan banyak orang.			
+155	sastra	DEDICATED_NOTE	114	Dia mengambil jurusan sastra Indonesia.			
+156	detail	DEDICATED_NOTE	115	Bisa jelaskan rencananya dengan lebih detail?			
+157	urut	DEDICATED_NOTE	116	Urut nama-nama ini berdasarkan abjad.			
+158	agenda	DEDICATED_NOTE	117	Masalah itu belum masuk agenda rapat hari ini.			
+159	cakup	DEDICATED_NOTE	118	Harga tiket ini sudah mencakup makan siang.			
+160	statistik	DEDICATED_NOTE	119	Dia menggunakan statistik untuk menjelaskan hasil survei.			
+161	instansi	DEDICATED_NOTE	120	Surat ini harus dikirim ke instansi yang bersangkutan.			
+162	prioritas	DEDICATED_NOTE	121	Keselamatan penumpang menjadi prioritas kami.			
+163	prosedur	DEDICATED_NOTE	122	Petugas menjelaskan prosedur pengembalian barang.			
+164	direktorat	DEDICATED_NOTE	123	Permohonan itu sudah diteruskan ke direktorat terkait.			
+165	hektare	DEDICATED_NOTE	124	Kebun milik keluarga kami luasnya dua hektare.			
+166	jalin	DEDICATED_NOTE	125	Kami ingin menjalin hubungan baik dengan tetangga baru.			
+167	rombong	EXCLUDED			rombongan	rombongan	The ordinary group noun rombongan is already present and remains distinct.
+168	kerap	DEDICATED_NOTE	126	Dia kerap lupa membawa payung saat musim hujan.			
+169	seru	DEDICATED_NOTE	127	Pertandingannya seru sampai menit terakhir.			
+170	mayoritas	DEDICATED_NOTE	128	Mayoritas warga mendukung pembangunan taman itu.			
+171	adat	DEDICATED_NOTE	129	Mereka masih menjalankan adat yang diwariskan orang tua.			
+172	nasabah	DEDICATED_NOTE	130	Bank itu membuka layanan khusus untuk nasabah lanjut usia.			
+173	ciri	DEDICATED_NOTE	131	Apa ciri yang membedakan kedua jenis tanaman ini?			
+174	personel	DEDICATED_NOTE	132	Beberapa personel tambahan dikerahkan untuk membantu pencarian.			
+175	transfer	DEDICATED_NOTE	133	Aku sudah melakukan transfer, tetapi uangnya belum masuk.			
+176	laba	DEDICATED_NOTE	134	Usaha kecil itu mulai menghasilkan laba.			
+177	gugat	DEDICATED_NOTE	135	Warga menggugat perusahaan yang mencemari sungai.			
+178	sembah	DEDICATED_NOTE	136	Sembah sujudku untuk kedua orang tuaku.			
+179	bekal	DEDICATED_NOTE	137	Aku membawa bekal dari rumah agar tidak perlu membeli makan siang.			
+180	urai	DEDICATED_NOTE	138	Petugas berusaha mengurai kemacetan di persimpangan itu.			
+181	gagas	DEDICATED_NOTE	139	Para pemuda menggagas kegiatan membaca bersama untuk anak-anak.			
+182	yayasan	DEDICATED_NOTE	140	Yayasan itu membantu anak-anak yang putus sekolah.			
+183	lantik	DEDICATED_NOTE	141	Ketua yang baru akan dilantik besok pagi.			
+184	tau	DEDICATED_NOTE	142	Aku nggak tau harus mulai dari mana.			
+185	tuntas	DEDICATED_NOTE	143	Kita perlu membahas masalah ini sampai tuntas.			
+186	lantar	EXCLUDED			lantaran	lantaran	The ordinary connective lantaran stays distinct from this root.
+187	tanjung	DEDICATED_NOTE	144	Dari tanjung itu, kami bisa melihat laut di kedua sisi.			
+188	dinamis	DEDICATED_NOTE	145	Suasana kerja di perusahaan ini sangat dinamis.			
+189	om	DEDICATED_NOTE	146	Om, boleh aku pinjam sepedanya sebentar?			
+190	himpun	DEDICATED_NOTE	147	Panitia menghimpun dana untuk memperbaiki jembatan.			
+191	lemak	DEDICATED_NOTE	148	Tolong buang bagian lemak yang tebal pada daging ini.			
+192	bibit	DEDICATED_NOTE	149	Kami membeli bibit cabai untuk ditanam di halaman.			
+193	pulih	DEDICATED_NOTE	150	Kondisinya sudah pulih setelah beristirahat beberapa hari.			
+194	dialog	COVERED_IN_OTHER_NEW_NOTE	85	Mereka berusaha menyelesaikan konflik melalui dialog.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+195	asas	DEDICATED_NOTE	151	Kerja sama ini dibangun atas asas saling percaya.			
+196	abdi	DEDICATED_NOTE	152	Kakeknya dulu bekerja sebagai abdi dalem di keraton.			
+197	riwayat	COVERED_IN_OTHER_NEW_NOTE	466	Dokter menanyakan apakah aku punya riwayat asma.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+198	bantah	DEDICATED_NOTE	153	Dia membantah telah menyebarkan kabar itu.			
+199	jajah	DEDICATED_NOTE	154	Negeri itu pernah dijajah oleh bangsa asing.			
+200	inspirasi	DEDICATED_NOTE	155	Aku mendapat inspirasi dari cerita nenek.			
+201	induk	DEDICATED_NOTE	156	Anak ayam itu terus mengikuti induknya.			
+202	publikasi	DEDICATED_NOTE	157	Naskah ini masih perlu diperiksa sebelum publikasi.			
+203	bakteri	DEDICATED_NOTE	158	Peneliti mengamati pertumbuhan bakteri di laboratorium.			
+204	senantiasa	DEDICATED_NOTE	159	Semoga keluargamu senantiasa diberi kesehatan.			
+205	siklus	DEDICATED_NOTE	160	Kami belajar tentang siklus air di sekolah.			
+206	konsisten	DEDICATED_NOTE	161	Hasilnya akan terlihat kalau kamu berlatih secara konsisten.			
+207	lelang	DEDICATED_NOTE	162	Lukisan itu terjual dengan harga tinggi dalam sebuah lelang.			
+208	definisi	DEDICATED_NOTE	163	Kita perlu menyepakati definisi istilah ini terlebih dahulu.			
+209	cadang	DEDICATED_NOTE	164	Suku cadang untuk mobil ini sulit ditemukan.			
+210	alumni	DEDICATED_NOTE	165	Para alumni kembali ke sekolah untuk menghadiri reuni.			
+211	deteksi	DEDICATED_NOTE	166	Alat ini dipakai untuk deteksi kebocoran gas.			
+212	timpa	DEDICATED_NOTE	167	Pohon tumbang menimpa atap rumah itu.			
+213	arsitek	DEDICATED_NOTE	168	Kami meminta arsitek merancang rumah yang banyak mendapat cahaya alami.			
+214	filsafat	DEDICATED_NOTE	169	Dia tertarik pada filsafat sejak masih kuliah.			
+215	maskapai	DEDICATED_NOTE	170	Maskapai itu menawarkan perubahan jadwal tanpa biaya tambahan.			
+216	adab	DEDICATED_NOTE	171	Anak-anak diajari adab bertamu sejak kecil.			
+217	bakti	DEDICATED_NOTE	172	Warga mengadakan kerja bakti untuk membersihkan selokan.			
+218	intelek	DEDICATED_NOTE	173	Kemampuan intelek saja tidak cukup tanpa kepedulian terhadap orang lain.			
+219	nuklir	DEDICATED_NOTE	174	Museum itu memiliki pameran tentang sejarah energi nuklir.			
+220	rujuk	DEDICATED_NOTE	175	Dokter merujuk pasien itu ke rumah sakit yang lebih lengkap.			
+221	biro	DEDICATED_NOTE	176	Kami memesan paket perjalanan melalui biro wisata.			
+222	limbah	DEDICATED_NOTE	177	Pabrik itu mengolah limbah sebelum membuangnya.			
+223	asosiasi	DEDICATED_NOTE	178	Dia menjadi anggota asosiasi penerjemah.			
+224	pakar	DEDICATED_NOTE	179	Kami meminta pendapat pakar sebelum mengambil keputusan.			
+225	cantum	EXCLUDED			mencantumkan	cantumkan	The natural verb is already present but matches cantumkan, not cantum.
+226	inspeksi	DEDICATED_NOTE	180	Petugas melakukan inspeksi rutin di pasar.			
+227	motif	DEDICATED_NOTE	181	Aku suka motif bunga pada kain ini.			
+228	suap	DEDICATED_NOTE	182	Pejabat itu menolak suap dari pengusaha tersebut.			
+229	mudik	DEDICATED_NOTE	183	Kami tidak mudik tahun ini karena tiketnya terlalu mahal.			
+230	abai	DEDICATED_NOTE	184	Jangan abai terhadap keselamatan diri sendiri.			
+231	limpah	DEDICATED_NOTE	185	Hasil panen tahun ini melimpah.			
+232	lampau	DEDICATED_NOTE	186	Dia sering bercerita tentang masa lampau.			
+233	kelak	DEDICATED_NOTE	187	Kelak, aku ingin membuka perpustakaan kecil di desa.			
+234	anjur	EXCLUDED			menganjurkan	anjurkan	The ordinary recommendation verb matches anjurkan, not anjur.
+235	bongkar	DEDICATED_NOTE	188	Mereka membongkar rumah tua itu untuk dibangun kembali.			
+236	kudus	DEDICATED_NOTE	189	Mereka berdoa memohon bimbingan Roh Kudus.			
+237	protein	DEDICATED_NOTE	190	Kami membandingkan kandungan protein pada kedua produk itu.			
+238	tular	DEDICATED_NOTE	191	Penyakit itu mudah menular di tempat yang padat.			
+239	kongres	DEDICATED_NOTE	192	Organisasi itu akan mengadakan kongres tahun depan.			
+240	revolusi	DEDICATED_NOTE	193	Buku itu membahas dampak revolusi industri pada kehidupan sehari-hari.			
+241	mulus	DEDICATED_NOTE	194	Jalan menuju desa itu sekarang sudah mulus.			
+242	marak	DEDICATED_NOTE	195	Penipuan lewat pesan singkat semakin marak.			
+243	landa	DEDICATED_NOTE	196	Badai melanda wilayah pesisir tadi malam.			
+244	ibnu	DEDICATED_NOTE	197	Kami membaca buku tentang pemikiran Ibnu Sina.			
+245	naskah	COVERED_IN_OTHER_NEW_NOTE	157 | 309	Naskah ini masih perlu diperiksa sebelum publikasi.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+246	kuartal	DEDICATED_NOTE	198	Penjualan meningkat pada kuartal terakhir tahun ini.			
+247	doktorandus	DEDICATED_NOTE	199	Kakek menyandang gelar doktorandus.			
+248	revisi	DEDICATED_NOTE	200	Aku sudah mengirim versi terbaru setelah revisi.			
+249	kandidat	DEDICATED_NOTE	201	Ada tiga kandidat untuk posisi tersebut.			
+250	pedoman	DEDICATED_NOTE	202	Buku ini menjadi pedoman bagi anggota baru.			
+251	komersial	DEDICATED_NOTE	203	Foto ini tidak boleh dipakai untuk tujuan komersial.			
+252	frekuensi	COVERED_IN_OTHER_NEW_NOTE	561	Frekuensi bunyi itu diukur dalam hertz.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+253	lini	DEDICATED_NOTE	204	Dia bermain di lini tengah sejak awal musim.			
+254	verifikasi	DEDICATED_NOTE	205	Akunmu akan aktif setelah proses verifikasi selesai.			
+255	rawan	DEDICATED_NOTE	206	Daerah ini rawan banjir saat hujan deras.			
+256	utus	DEDICATED_NOTE	207	Kantor mengutus dua orang untuk mengikuti pelatihan.			
+257	parlemen	DEDICATED_NOTE	208	Usulan itu sedang dibahas di parlemen.			
+258	striker	DEDICATED_NOTE	209	Striker itu mencetak dua gol dalam satu pertandingan.			
+259	bung	DEDICATED_NOTE	210	Tenang, Bung, kita bicarakan baik-baik dulu.			
+260	transparan	DEDICATED_NOTE	211	Aku menyimpan bumbu dalam wadah transparan.			
+261	jamu	DEDICATED_NOTE	212	Nenek membuat jamu dari kunyit dan asam jawa.			
+262	lingkar	DEDICATED_NOTE	213	Penjahit mengukur lingkar pinggangku sebelum membuat celana.			
+263	kuantitas	DEDICATED_NOTE	214	Kami mengutamakan kualitas daripada kuantitas.			
+264	payudara	DEDICATED_NOTE	215	Dokter menjelaskan hasil pemeriksaan payudara itu dengan tenang.			
+265	gus	DEDICATED_NOTE	216	Gus, pengajiannya mulai jam berapa?			
+266	adaptasi	DEDICATED_NOTE	217	Dia masih membutuhkan waktu untuk adaptasi di tempat baru.			
+267	kultur	DEDICATED_NOTE	218	Kultur kerja di kantor ini cukup terbuka.			
+268	tekad	DEDICATED_NOTE	219	Dia punya tekad kuat untuk menyelesaikan kuliahnya.			
+269	hulu	DEDICATED_NOTE	220	Hujan deras di hulu membuat air sungai naik.			
+270	dusun	DEDICATED_NOTE	221	Jalan kecil itu menghubungkan dua dusun.			
+271	gede	DEDICATED_NOTE	222	Wah, rumahmu gede sekali!			
+272	cacat	DEDICATED_NOTE	223	Ada cacat kecil pada permukaan meja ini.			
+273	awak	DEDICATED_NOTE	224	Seluruh awak kapal sudah kembali dengan selamat.			
+274	sari	DEDICATED_NOTE	225	Lebah mengumpulkan serbuk sari dari bunga.			
+275	salin	DEDICATED_NOTE	226	Tolong salin alamat ini ke buku catatanmu.			
+276	kabinet	DEDICATED_NOTE	227	Presiden mengadakan rapat bersama anggota kabinet.			
+277	rangsang	DEDICATED_NOTE	228	Warna-warna cerah dapat merangsang imajinasi anak.			
+278	lonjak	DEDICATED_NOTE	229	Harga cabai melonjak menjelang hari raya.			
+279	lingkup	DEDICATED_NOTE	230	Masalah itu berada di luar lingkup pekerjaanku.			
+280	visual	DEDICATED_NOTE	231	Tampilan visual aplikasi ini sederhana dan mudah dipahami.			
+281	silam	DEDICATED_NOTE	232	Aku pernah tinggal di kota ini beberapa tahun silam.			
+282	interior	DEDICATED_NOTE	233	Interior kafe itu didominasi warna hangat.			
+283	undur	DEDICATED_NOTE	234	Jadwal pertemuannya diundur sampai minggu depan.			
+284	tunduk	DEDICATED_NOTE	235	Semua peserta harus tunduk pada aturan yang sama.			
+285	grafik	COVERED_IN_OTHER_NEW_NOTE	534	Pembicara memakai penunjuk laser saat menjelaskan grafik.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+286	bareng	DEDICATED_NOTE	236	Besok kita berangkat bareng saja.			
+287	seksi	DEDICATED_NOTE	237	Dia ditunjuk sebagai ketua seksi konsumsi.			
+288	tangguh	DEDICATED_NOTE	238	Tim ini punya pertahanan yang tangguh.			
+289	federal	DEDICATED_NOTE	239	Sistem federal membagi kekuasaan antara pemerintah pusat dan negara bagian.			
+290	relevan	DEDICATED_NOTE	240	Pengalamannya sangat relevan dengan pekerjaan yang dilamar.			
+291	via	DEDICATED_NOTE	241	Kirim saja dokumennya via email.			
+292	sorot	DEDICATED_NOTE	242	Lampu itu menyorot panggung dari samping.			
+293	primer	DEDICATED_NOTE	243	Kami mengumpulkan data primer melalui wawancara langsung.			
+294	mantap	DEDICATED_NOTE	244	Rasa sambal buatanmu mantap sekali.			
+295	etnis	DEDICATED_NOTE	245	Festival ini menampilkan budaya dari berbagai kelompok etnis.			
+296	lho	DEDICATED_NOTE	246	Aku sudah mengingatkanmu dari kemarin, lho.			
+297	problem	DEDICATED_NOTE	247	Problem utamanya adalah kurangnya komunikasi.			
+298	unjuk	DEDICATED_NOTE	248	Warga menggelar unjuk rasa di depan kantor pemerintah.			
+299	jenjang	DEDICATED_NOTE	249	Dia ingin melanjutkan pendidikan ke jenjang yang lebih tinggi.			
+300	liat	DEDICATED_NOTE	250	Pot ini dibuat dari tanah liat.			
+301	mikro	DEDICATED_NOTE	251	Program ini mendukung usaha mikro di daerah pedesaan.			
+302	herbal	DEDICATED_NOTE	252	Toko itu menjual teh herbal tanpa tambahan gula.			
+303	maya	DEDICATED_NOTE	253	Pertemanan di dunia maya kadang berlanjut ke dunia nyata.			
+304	hamba	DEDICATED_NOTE	254	Hamba memohon izin untuk pergi, Tuanku.			
+305	rasio	DEDICATED_NOTE	255	Rasio guru dan murid di sekolah ini cukup seimbang.			
+306	kencang	COVERED_IN_OTHER_NEW_NOTE	79	Simpul pada tali ini terlalu kencang untuk dibuka.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+307	memori	DEDICATED_NOTE	256	Memori ponselku hampir penuh.			
+308	lontar	DEDICATED_NOTE	257	Jemaah haji itu bersiap untuk melontar jumrah.			
+309	stok	DEDICATED_NOTE	258	Stok beras di rumah tinggal sedikit.			
+310	nyeri	DEDICATED_NOTE	259	Aku merasakan nyeri di bahu setelah mengangkat koper.			
+311	eksternal	DEDICATED_NOTE	260	Simpan salinannya di perangkat penyimpanan eksternal.			
+312	penalti	DEDICATED_NOTE	261	Wasit memberikan penalti setelah terjadi pelanggaran di kotak terlarang.			
+313	tonjol	DEDICATED_NOTE	262	Warna merahnya paling menonjol di antara warna lain.			
+314	bedah	DEDICATED_NOTE	263	Dia bekerja sebagai dokter bedah di rumah sakit itu.			
+315	juluk	EXCLUDED			menjuluki	juluki	The natural verb matches juluki; the reviewed sentence failed the exact-or-lemma target check.
+316	tagih	DEDICATED_NOTE	264	Aku akan menagih uang yang kamu pinjam minggu lalu.			
+317	kasar	DEDICATED_NOTE	265	Jangan berbicara kasar kepada pelanggan.			
+318	impi	EXCLUDED			impian	impian	The ordinary noun impian stays distinct; no forced bare-root example was approved.
+319	massal	DEDICATED_NOTE	266	Pabrik itu mulai memproduksi masker secara massal.			
+320	kokoh	DEDICATED_NOTE	267	Pagar kayu itu masih kokoh meskipun sudah tua.			
+321	kiper	DEDICATED_NOTE	268	Kiper itu berhasil menepis tendangan lawan.			
+322	arena	DEDICATED_NOTE	269	Para pemain sudah memasuki arena pertandingan.			
+323	pentas	DEDICATED_NOTE	270	Adikku akan tampil dalam pentas seni sekolah.			
+324	lambung	DEDICATED_NOTE	271	Dokter bertanya apakah lambungku sering terasa perih.			
+325	momen	DEDICATED_NOTE	272	Aku ingin menikmati momen ini tanpa memikirkan pekerjaan.			
+326	otomotif	DEDICATED_NOTE	273	Dia tertarik bekerja di industri otomotif.			
+327	esok	DEDICATED_NOTE	274	Esok pagi, kami akan berangkat sebelum matahari terbit.			
+328	jebak	DEDICATED_NOTE	275	Jangan menjebak temanmu agar dia yang disalahkan.			
+329	bincang	DEDICATED_NOTE	276	Acara bincang santai itu berlangsung hampir dua jam.			
+330	jemput	COVERED_IN_OTHER_NEW_NOTE	43 | 314	Papi, nanti jemput aku jam berapa?			The target is already present in a retained new sentence; a redundant extra card was omitted.
+331	longsor	DEDICATED_NOTE	277	Hujan semalaman menyebabkan longsor di lereng bukit.			
+332	orde	DEDICATED_NOTE	278	Buku itu mengulas kehidupan politik pada masa Orde Baru.			
+333	curah	DEDICATED_NOTE	279	Curah hujan di daerah ini cukup tinggi.			
+334	rehabilitasi	DEDICATED_NOTE	280	Gedung tua itu sedang menjalani proses rehabilitasi.			
+335	denda	DEDICATED_NOTE	281	Aku harus membayar denda karena terlambat mengembalikan buku.			
+336	tabel	DEDICATED_NOTE	282	Data lengkapnya bisa dilihat pada tabel berikut.			
+337	musibah	DEDICATED_NOTE	283	Kami datang untuk membantu tetangga yang tertimpa musibah.			
+338	hijrah	DEDICATED_NOTE	284	Dia memutuskan hijrah ke kota lain untuk memulai hidup baru.			
+339	hina	DEDICATED_NOTE	285	Jangan menghina orang hanya karena pekerjaannya.			
+340	kijang	DEDICATED_NOTE	286	Seekor kijang melintas di jalan setapak.			
+341	keliru	DEDICATED_NOTE	287	Maaf, aku keliru membaca alamatnya.			
+342	serba	DEDICATED_NOTE	288	Semuanya terasa serba baru bagiku di kota ini.			
+343	rendam	DEDICATED_NOTE	289	Rendam kacang ini semalaman sebelum dimasak.			
+344	opsi	DEDICATED_NOTE	290	Kita masih punya beberapa opsi lain.			
+345	dong	DEDICATED_NOTE	291	Tolong geser sedikit, dong, supaya aku bisa duduk.			
+346	diagnosis	DEDICATED_NOTE	292	Dokter belum memberikan diagnosis pasti.			
+347	kelamin	DEDICATED_NOTE	293	Jenis kelamin anak kucing ini belum bisa kami tentukan.			
+348	mega	DEDICATED_NOTE	294	Mega merah menghiasi langit senja.			
+349	tekun	DEDICATED_NOTE	295	Dia tekun berlatih meskipun belum pernah menang.			
+350	liberal	DEDICATED_NOTE	296	Pandangan politiknya lebih liberal daripada pandangan orang tuanya.			
+351	premier	DEDICATED_NOTE	297	Kami menonton pertandingan Liga Premier di rumah teman.			
+352	gairah	DEDICATED_NOTE	298	Ia kembali bekerja dengan gairah baru setelah liburan.			
+353	dekan	DEDICATED_NOTE	299	Dekan akan membuka acara penyambutan mahasiswa baru.			
+354	angkasa	DEDICATED_NOTE	300	Roket itu membawa satelit ke luar angkasa.			
+355	adegan	COVERED_IN_OTHER_NEW_NOTE	322	Sutradara meminta para pemain mengulang adegan itu.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+356	wulan	EXCLUDED			bulan	bulan	Wulan is a regional month/moon word and a personal name; a name-only sentence would not establish the intended general Indonesian vocabulary.
+357	muara	DEDICATED_NOTE	301	Perahu-perahu kecil berkumpul di muara sungai.			
+358	getar	DEDICATED_NOTE	302	Aktifkan mode getar agar dering ponsel tidak mengganggu.			
+359	kacau	DEDICATED_NOTE	303	Jadwalku jadi kacau karena keretanya terlambat.			
+360	barel	DEDICATED_NOTE	304	Harga minyak biasanya dinyatakan per barel.			
+361	opini	DEDICATED_NOTE	305	Kolom opini itu membahas masalah pendidikan.			
+362	emang	DEDICATED_NOTE	306	Kamu emang belum pernah ke sini?			
+363	kenan	EXCLUDED			berkenan	berkenan	The ordinary polite verb berkenan stays distinct.
+364	studio	DEDICATED_NOTE	307	Band itu sedang merekam lagu di studio.			
+365	obrol	DEDICATED_NOTE	308	Kami mengobrol sampai lupa waktu.			
+366	orisinal	DEDICATED_NOTE	309	Naskah orisinal itu disimpan di perpustakaan.			
+367	benteng	DEDICATED_NOTE	310	Kami berjalan mengelilingi benteng tua di tepi laut.			
+368	letus	DEDICATED_NOTE	311	Balon itu meletus saat terkena ujung pensil.			
+369	siaga	DEDICATED_NOTE	312	Petugas pemadam tetap siaga sepanjang malam.			
+370	kurun	DEDICATED_NOTE	313	Banyak perubahan terjadi dalam kurun waktu sepuluh tahun.			
+371	repot	DEDICATED_NOTE	314	Jangan repot menjemput, aku bisa naik taksi.			
+372	komandan	DEDICATED_NOTE	315	Komandan memberi arahan sebelum latihan dimulai.			
+373	mode	COVERED_IN_OTHER_NEW_NOTE	302	Aktifkan mode getar agar dering ponsel tidak mengganggu.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+374	ras	DEDICATED_NOTE	316	Kami belajar tentang berbagai ras anjing.			
+375	registrasi	DEDICATED_NOTE	317	Registrasi peserta ditutup pukul lima sore.			
+376	genang	DEDICATED_NOTE	318	Air hujan menggenang di depan pintu.			
+377	bentur	DEDICATED_NOTE	319	Kepalaku membentur rak saat aku berdiri.			
+378	tulus	DEDICATED_NOTE	320	Aku berterima kasih atas bantuanmu yang tulus.			
+379	bengkel	COVERED_IN_OTHER_NEW_NOTE	453	Aku membawa motor ke bengkel untuk servis rutin.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+380	profil	DEDICATED_NOTE	321	Jangan lupa memperbarui foto profil di akunmu.			
+381	sutradara	DEDICATED_NOTE	322	Sutradara meminta para pemain mengulang adegan itu.			
+382	rusuh	DEDICATED_NOTE	323	Suasana berubah rusuh setelah terjadi saling dorong.			
+383	kolaborasi	DEDICATED_NOTE	324	Lagu ini lahir dari kolaborasi dua musisi.			
+384	ramal	DEDICATED_NOTE	325	Sulit meramal apa yang akan terjadi tahun depan.			
+385	gulir	EXCLUDED			bergulir	bergulir	The ordinary form bergulir stays distinct.
+386	formasi	DEDICATED_NOTE	326	Pelatih mengubah formasi setelah turun minum.			
+387	bidik	DEDICATED_NOTE	327	Fotografer membidik burung itu dengan kameranya.			
+388	judi	DEDICATED_NOTE	328	Dia kehilangan banyak uang karena judi.			
+389	korporat	DEDICATED_NOTE	329	Hotel ini sering dipakai untuk acara korporat.			
+390	surut	DEDICATED_NOTE	330	Air banjir mulai surut sejak pagi.			
+391	semesta	DEDICATED_NOTE	331	Aku suka membaca buku tentang asal-usul alam semesta.			
+392	edukasi	DEDICATED_NOTE	332	Pameran ini menggabungkan hiburan dan edukasi.			
+393	domain	DEDICATED_NOTE	333	Nama domain untuk situs kami sudah terdaftar.			
+394	skuad	DEDICATED_NOTE	334	Pemain muda itu masuk skuad utama musim ini.			
+395	kabul	DEDICATED_NOTE	335	Prosesi ijab kabul disaksikan oleh keluarga kedua mempelai.			
+396	pompa	DEDICATED_NOTE	336	Pompa air di rumah kami sedang rusak.			
+397	toh	DEDICATED_NOTE	337	Tidak usah terburu-buru, toh acaranya belum mulai.			
+398	uap	DEDICATED_NOTE	338	Uap panas mengepul dari cangkir itu.			
+399	selam	DEDICATED_NOTE	339	Kami mengikuti kursus selam sebelum berlibur ke pulau itu.			
+400	pol	DEDICATED_NOTE	340	Sambalnya pedas pol!			
+401	start	DEDICATED_NOTE	341	Para pelari sudah berdiri di garis start.			
+402	beton	DEDICATED_NOTE	342	Jalan masuk rumah itu dilapisi beton.			
+403	universal	DEDICATED_NOTE	343	Tema kasih sayang dalam cerita ini bersifat universal.			
+404	marga	DEDICATED_NOTE	344	Dia memakai marga ibunya sebagai nama belakang.			
+405	hidang	DEDICATED_NOTE	345	Dia mengikuti pelatihan tata hidang di sekolah perhotelan.			
+406	jin	DEDICATED_NOTE	346	Dalam dongeng itu, seorang anak bertemu jin di dalam gua.			
+407	deposito	DEDICATED_NOTE	347	Dia menyimpan sebagian tabungannya dalam deposito.			
+408	bengkak	DEDICATED_NOTE	348	Pergelangan kakiku masih bengkak setelah jatuh kemarin.			
+409	jatah	DEDICATED_NOTE	349	Setiap peserta mendapat jatah makan siang.			
+410	reguler	DEDICATED_NOTE	350	Aku memilih kelas reguler yang berlangsung setiap Sabtu.			
+411	gender	DEDICATED_NOTE	351	Diskusi itu membahas kesetaraan gender di tempat kerja.			
+412	dosis	DEDICATED_NOTE	352	Dokter menuliskan dosis obatnya di resep.			
+413	sponsor	DEDICATED_NOTE	353	Acara ini belum mendapat sponsor.			
+414	bentrok	DEDICATED_NOTE	354	Jadwal rapatku bentrok dengan jadwal kuliah.			
+415	imbal	DEDICATED_NOTE	355	Dia menolak menerima imbal jasa atas bantuannya.			
+416	lakon	DEDICATED_NOTE	356	Dalam lakon itu, dia memerankan seorang pedagang.			
+417	radang	DEDICATED_NOTE	357	Dokter mengatakan ada radang di tenggorokanku.			
+418	platform	DEDICATED_NOTE	358	Kami memakai platform daring untuk berdiskusi.			
+419	tembakau	DEDICATED_NOTE	359	Kakek dulu menanam tembakau di ladangnya.			
+420	injak	DEDICATED_NOTE	360	Hati-hati, jangan menginjak kabel itu.			
+421	kalori	DEDICATED_NOTE	361	Informasi jumlah kalori tercantum pada kemasan.			
+422	pijat	DEDICATED_NOTE	362	Aku ingin pijat setelah seharian berjalan kaki.			
+423	cukai	DEDICATED_NOTE	363	Petugas memeriksa pita cukai pada bungkus rokok itu.			
+424	animasi	DEDICATED_NOTE	364	Film animasi itu cocok ditonton bersama keluarga.			
+425	deklarasi	DEDICATED_NOTE	365	Para peserta membacakan deklarasi perdamaian.			
+426	religi	DEDICATED_NOTE	366	Perpustakaan ini punya bagian khusus untuk buku religi.			
+427	panti	DEDICATED_NOTE	367	Kami mengunjungi nenek di panti jompo setiap minggu.			
+428	sinema	DEDICATED_NOTE	368	Festival ini memperkenalkan sinema dari berbagai negara.			
+429	rentang	DEDICATED_NOTE	369	Ada beberapa pilihan dalam rentang harga yang sama.			
+430	vokal	DEDICATED_NOTE	370	Suara vokal penyanyi itu terdengar jelas meskipun musiknya keras.			
+431	isyarat	DEDICATED_NOTE	371	Dia memberi isyarat agar kami diam.			
+432	kios	DEDICATED_NOTE	372	Aku membeli koran di kios dekat stasiun.			
+433	elpiji	DEDICATED_NOTE	373	Tabung elpiji di dapur sudah kosong.			
+434	riil	DEDICATED_NOTE	374	Kita perlu melihat kondisi riil di lapangan.			
+435	junior	DEDICATED_NOTE	375	Dia sering membantu rekan junior yang baru masuk.			
+436	kompak	DEDICATED_NOTE	376	Warga di sini kompak menjaga kebersihan lingkungan.			
+437	perihal	DEDICATED_NOTE	377	Aku ingin bertanya perihal jadwal wawancara.			
+438	inisial	DEDICATED_NOTE	378	Dia hanya menulis inisial namanya di akhir surat.			
+439	silang	DEDICATED_NOTE	379	Beri tanda silang pada jawaban yang salah.			
+440	order	DEDICATED_NOTE	380	Toko kami sedang menerima banyak order dari luar kota.			
+441	tropis	DEDICATED_NOTE	381	Tanaman tropis ini membutuhkan udara hangat.			
+442	filosofi	DEDICATED_NOTE	382	Aku tertarik pada filosofi di balik desain rumah itu.			
+443	santap	DEDICATED_NOTE	383	Hidangan ini siap disantap selagi hangat.			
+444	ekstra	DEDICATED_NOTE	384	Kami membawa air ekstra untuk perjalanan jauh.			
+445	kolom	COVERED_IN_OTHER_NEW_NOTE	305	Kolom opini itu membahas masalah pendidikan.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+446	bang	DEDICATED_NOTE	385	Bang, nasi gorengnya satu, jangan pedas.			
+447	dekade	DEDICATED_NOTE	386	Daerah ini berubah pesat dalam dua dekade terakhir.			
+448	kecam	DEDICATED_NOTE	387	Warga mengecam tindakan perusakan fasilitas umum.			
+449	majikan	DEDICATED_NOTE	388	Majikan saya memberi izin untuk pulang lebih awal.			
+450	curang	DEDICATED_NOTE	389	Jangan curang saat bermain, nanti tidak ada yang mau bermain denganmu.			
+451	penjuru	DEDICATED_NOTE	390	Orang datang dari segala penjuru untuk menyaksikan festival itu.			
+452	figur	DEDICATED_NOTE	391	Dia menjadi figur yang dihormati di kampungnya.			
+453	miring	DEDICATED_NOTE	392	Lukisan di dinding itu agak miring.			
+454	diskriminasi	DEDICATED_NOTE	393	Tidak boleh ada diskriminasi dalam proses penerimaan karyawan.			
+455	natural	DEDICATED_NOTE	394	Riasan pengantin itu terlihat natural.			
+456	asa	DEDICATED_NOTE	395	Dia tetap menjaga asa meskipun berkali-kali gagal.			
+457	iblis	DEDICATED_NOTE	396	Dalam cerita itu, sang pahlawan berhadapan dengan iblis.			
+458	bodi	DEDICATED_NOTE	397	Ada goresan kecil di bodi mobilku.			
+459	tuai	DEDICATED_NOTE	398	Petani mulai menuai padi saat cuaca cerah.			
+460	filtrasi	DEDICATED_NOTE	399	Air itu melewati proses filtrasi sebelum masuk ke tangki.			
+461	semenjak	DEDICATED_NOTE	400	Aku jarang bertemu dengannya semenjak dia pindah kerja.			
+462	imajinasi	COVERED_IN_OTHER_NEW_NOTE	228	Warna-warna cerah dapat merangsang imajinasi anak.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+463	nekat	DEDICATED_NOTE	401	Dia nekat menerobos hujan tanpa membawa payung.			
+464	aktual	DEDICATED_NOTE	402	Program radio itu membahas isu-isu aktual.			
+465	tetes	COVERED_IN_OTHER_NEW_NOTE	16	Aroma masakan itu membuat air liurku menetes.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+466	ama	DEDICATED_NOTE	403	Aku berangkat ama kakak nanti sore.			
+467	ijazah	DEDICATED_NOTE	404	Aku perlu membawa fotokopi ijazah untuk melamar pekerjaan ini.			
+468	sekuritas	DEDICATED_NOTE	405	Dia bekerja di perusahaan sekuritas.			
+469	palu	DEDICATED_NOTE	406	Tolong ambilkan palu dari kotak perkakas.			
+470	browser	DEDICATED_NOTE	407	Coba buka halaman itu lewat browser lain.			
+471	estate	DEDICATED_NOTE	408	Kakaknya bekerja di bidang real estate.			
+472	keramik	DEDICATED_NOTE	409	Lantai keramik ini terasa dingin di kaki.			
+473	aspal	DEDICATED_NOTE	410	Aspal jalan itu masih basah setelah hujan.			
+474	ilustrasi	DEDICATED_NOTE	411	Ilustrasi dalam buku ini membantu anak memahami ceritanya.			
+475	hantam	DEDICATED_NOTE	412	Ombak besar menghantam dinding pelabuhan.			
+476	tenda	DEDICATED_NOTE	413	Kami mendirikan tenda sebelum hari gelap.			
+477	oposisi	DEDICATED_NOTE	414	Pihak oposisi meminta penjelasan atas kebijakan baru itu.			
+478	kurung	DEDICATED_NOTE	415	Jangan mengurung kucing di ruangan yang panas.			
+479	selingkuh	DEDICATED_NOTE	416	Dia mengaku pernah selingkuh saat mereka masih bersama.			
+480	merpati	DEDICATED_NOTE	417	Merpati berkumpul di alun-alun untuk mencari makan.			
+481	peluru	DEDICATED_NOTE	418	Petugas menemukan bekas peluru di dinding.			
+482	ikon	DEDICATED_NOTE	419	Klik ikon bergambar amplop untuk membuka pesan.			
+483	geologi	DEDICATED_NOTE	420	Dia mempelajari geologi karena tertarik pada batuan.			
+484	atmosfer	DEDICATED_NOTE	421	Atmosfer di ruang rapat terasa tegang.			
+485	radar	DEDICATED_NOTE	422	Kapal itu tidak terlihat di layar radar.			
+486	pop	DEDICATED_NOTE	423	Aku lebih suka musik pop daripada musik metal.			
+487	irama	DEDICATED_NOTE	424	Anak itu bertepuk tangan mengikuti irama lagu.			
+488	peras	DEDICATED_NOTE	39 | 425	Peras sedikit jeruk limau ke dalam sambal.			
+489	embus	DEDICATED_NOTE	426	Dia mengembus napas panjang sebelum menjawab.			
+490	episode	DEDICATED_NOTE	427	Aku belum menonton episode terakhir serial itu.			
+491	koridor	DEDICATED_NOTE	428	Jangan berlari di koridor rumah sakit.			
+492	yoga	DEDICATED_NOTE	429	Aku mengikuti kelas yoga setiap Rabu sore.			
+493	sedot	DEDICATED_NOTE	430	Anak itu menyedot jus dengan sedotan.			
+494	minoritas	DEDICATED_NOTE	431	Pendapat kelompok minoritas juga perlu didengar.			
+495	resepsi	DEDICATED_NOTE	432	Resepsi pernikahan mereka diadakan di halaman rumah.			
+496	pencil	EXCLUDED			terpencil	terpencil	The natural remote/isolated adjective is terpencil. An English pencil example would teach a different word.
+497	waduk	DEDICATED_NOTE	433	Warga memancing di tepi waduk pada sore hari.			
+498	tawan	DEDICATED_NOTE	434	Para prajurit yang ditawan akhirnya dibebaskan.			
+499	biotik	DEDICATED_NOTE	435	Guru menjelaskan perbedaan komponen biotik dan abiotik.			
+500	proteksi	DEDICATED_NOTE	436	Kata sandi memberikan proteksi tambahan pada dokumen ini.			
+501	kosmetik	DEDICATED_NOTE	437	Dia selalu memeriksa tanggal kedaluwarsa sebelum membeli kosmetik.			
+502	ambang	DEDICATED_NOTE	438	Dia berdiri di ambang pintu sambil membawa tas.			
+503	ring	DEDICATED_NOTE	439	Kedua petinju masuk ke ring diiringi sorak penonton.			
+504	kanak-kanak	DEDICATED_NOTE	440	Aku masih ingat permainan favoritku saat kanak-kanak.			
+505	fiksi	DEDICATED_NOTE	441	Aku suka membaca fiksi sebelum tidur.			
+506	anjak	EXCLUDED			beranjak	beranjak	The ordinary verb beranjak stays distinct.
+507	sesak	DEDICATED_NOTE	442	Ruangan ini terasa sesak karena terlalu banyak orang.			
+508	singgah	DEDICATED_NOTE	443	Kami singgah sebentar di warung untuk minum teh.			
+509	kostum	DEDICATED_NOTE	444	Anak-anak memakai kostum hewan untuk pertunjukan sekolah.			
+510	undi	DEDICATED_NOTE	445	Nomor peserta akan diundi sebelum lomba dimulai.			
+511	aduk	DEDICATED_NOTE	446	Aduk supnya perlahan agar tidak tumpah.			
+512	rel	DEDICATED_NOTE	447	Jangan berjalan di atas rel kereta.			
+513	tangki	COVERED_IN_OTHER_NEW_NOTE	399	Air itu melewati proses filtrasi sebelum masuk ke tangki.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+514	lebat	DEDICATED_NOTE	448	Hujan lebat membuat pertandingan ditunda.			
+515	jodoh	DEDICATED_NOTE	449	Soal jodoh, aku tidak mau terburu-buru.			
+516	jemur	COVERED_IN_OTHER_NEW_NOTE	425	Peras kainnya sebelum dijemur.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+517	bis	DEDICATED_NOTE	450	Bis terakhir sudah berangkat sepuluh menit lalu.			
+518	distrik	DEDICATED_NOTE	451	Dia bekerja di kantor distrik yang tidak jauh dari rumah.			
+519	trofi	DEDICATED_NOTE	452	Tim pemenang mengangkat trofi di tengah lapangan.			
+520	servis	DEDICATED_NOTE	453	Aku membawa motor ke bengkel untuk servis rutin.			
+521	fit	DEDICATED_NOTE	454	Aku belum merasa fit untuk kembali bekerja.			
+522	selebritas	DEDICATED_NOTE	455	Selebritas itu berusaha menjaga kehidupan pribadinya.			
+523	blokir	DEDICATED_NOTE	456	Nomor yang terus mengganggumu itu bisa kamu blokir.			
+524	cuman	DEDICATED_NOTE	457	Aku cuman mau tanya sebentar.			
+525	puri	DEDICATED_NOTE	458	Kami mengunjungi puri tua saat berlibur di Bali.			
+526	tera	DEDICATED_NOTE	459	Petugas memeriksa tanda tera pada timbangan pedagang.			
+527	oto	DEDICATED_NOTE	460	Kami naik oto ke pasar bersama nenek.			
+528	tugu	DEDICATED_NOTE	461	Kami janjian bertemu di dekat tugu kota.			
+529	dual	DEDICATED_NOTE	462	Kami mencari ponsel dengan fitur dual SIM.			
+530	virtual	DEDICATED_NOTE	463	Pameran virtual itu bisa diakses dari rumah.			
+531	patroli	DEDICATED_NOTE	464	Petugas melakukan patroli di sekitar pasar malam.			
+532	outlet	DEDICATED_NOTE	465	Produk baru itu sudah tersedia di semua outlet kami.			
+533	asma	DEDICATED_NOTE	466	Dokter menanyakan apakah aku punya riwayat asma.			
+534	rawa	DEDICATED_NOTE	467	Kami melihat burung air di sekitar rawa.			
+535	lintang	DEDICATED_NOTE	468	Peta itu mencantumkan garis lintang dan garis bujur.			
+536	pin	DEDICATED_NOTE	469	Aku memasang pin kecil di kerah jaket.			
+537	selat	DEDICATED_NOTE	470	Kapal feri itu menyeberangi selat setiap pagi.			
+538	syiah	DEDICATED_NOTE	471	Buku itu membahas sejarah komunitas Syiah di wilayah tersebut.			
+539	tengkar	EXCLUDED			bertengkar	bertengkar	The ordinary verb bertengkar stays distinct.
+540	duet	DEDICATED_NOTE	472	Mereka menyanyikan lagu itu secara duet.			
+541	tongkat	DEDICATED_NOTE	473	Kakek berjalan dengan bantuan tongkat.			
+542	kerbau	DEDICATED_NOTE	474	Petani menggiring kerbau kembali ke kandang.			
+543	canda	DEDICATED_NOTE	475	Canda dan tawa mereka membuat suasana lebih hangat.			
+544	sedan	DEDICATED_NOTE	476	Dia memilih sedan kecil untuk perjalanan sehari-hari.			
+545	mo	EXCLUDED			mau	mau	Inconsistent text-message shortening of mau, which is already covered; no additional spelling-only card was approved.
+546	raup	DEDICATED_NOTE	477	Dia meraup uang receh yang berserakan di meja.			
+547	kuras	DEDICATED_NOTE	478	Kuras bak mandi ini sebelum diisi kembali.			
+548	fosil	DEDICATED_NOTE	479	Anak-anak melihat fosil dinosaurus di museum.			
+549	debut	DEDICATED_NOTE	480	Penyanyi itu merilis album debut tahun lalu.			
+550	palem	DEDICATED_NOTE	481	Pohon palem ditanam di sepanjang jalan masuk hotel.			
+551	pijak	DEDICATED_NOTE	482	Hati-hati memilih batu yang akan dipijak saat menyeberang sungai.			
+552	rival	DEDICATED_NOTE	483	Kedua tim itu sudah lama menjadi rival.			
+553	loncat	DEDICATED_NOTE	484	Kucing itu loncat dari kursi ke meja.			
+554	mahkota	DEDICATED_NOTE	485	Pengantin perempuan mengenakan mahkota bunga.			
+555	tanggul	DEDICATED_NOTE	486	Warga memperkuat tanggul sebelum musim hujan.			
+556	literatur	DEDICATED_NOTE	487	Aku sedang mencari literatur tentang sejarah kota ini.			
+557	kemah	DEDICATED_NOTE	488	Anak-anak mengikuti kemah pramuka selama tiga hari.			
+558	portal	DEDICATED_NOTE	489	Portal jalan itu ditutup setelah pukul sepuluh malam.			
+559	idap	DEDICATED_NOTE	490	Dia mengidap penyakit yang sama dengan ayahnya.			
+560	misterius	DEDICATED_NOTE	491	Kami mendengar suara misterius dari loteng.			
+561	benam	EXCLUDED			terbenam	terbenam	The ordinary intransitive form terbenam stays distinct.
+562	jepit	DEDICATED_NOTE	492	Jepit ujung kertas ini agar tidak bergeser.			
+563	gegas	EXCLUDED			bergegas	bergegas	The ordinary verb bergegas stays distinct.
+564	kanal	DEDICATED_NOTE	493	Perahu kecil itu menyusuri kanal di tengah kota.			
+565	spot	DEDICATED_NOTE	494	Tempat ini menjadi spot favorit untuk melihat matahari terbenam.			
+566	maut	DEDICATED_NOTE	495	Dia berhasil lolos dari maut setelah diselamatkan warga.			
+567	jilat	DEDICATED_NOTE	496	Anjing itu menjilat tanganku dengan lembut.			
+568	rontok	DEDICATED_NOTE	497	Daun-daun mulai rontok saat musim kemarau.			
+569	jerit	DEDICATED_NOTE	498	Anak itu menjerit saat melihat kecoak.			
+570	slogan	DEDICATED_NOTE	499	Slogan pada poster itu mudah diingat.			
+571	macan	DEDICATED_NOTE	500	Macan itu bersembunyi di balik semak.			
+572	verba	DEDICATED_NOTE	501	Guru meminta kami mencari verba dalam kalimat itu.			
+573	kondom	DEDICATED_NOTE	502	Dia membeli kondom di apotek.			
+574	rating	DEDICATED_NOTE	503	Film itu mendapat rating tinggi dari penonton.			
+575	ranjang	DEDICATED_NOTE	504	Kucingku tidur di bawah ranjang.			
+576	cicip	DEDICATED_NOTE	505	Boleh aku cicip sedikit kuenya?			
+577	pantat	DEDICATED_NOTE	506	Pantatku pegal setelah duduk terlalu lama.			
+578	dekorasi	DEDICATED_NOTE	507	Mereka membuat dekorasi pesta dari kertas bekas.			
+579	sukar	DEDICATED_NOTE	508	Soal terakhir itu paling sukar dijawab.			
+580	gamelan	DEDICATED_NOTE	509	Suara gamelan terdengar dari pendopo.			
+581	jurang	DEDICATED_NOTE	510	Jalan sempit itu berada di tepi jurang.			
+582	regu	DEDICATED_NOTE	511	Setiap regu terdiri atas lima orang.			
+583	moyang	DEDICATED_NOTE	512	Cerita itu diwariskan oleh nenek moyang kami.			
+584	obesitas	DEDICATED_NOTE	513	Penelitian itu membahas hubungan antara pola tidur dan obesitas.			
+585	tunas	DEDICATED_NOTE	514	Tunas baru mulai tumbuh di batang yang dipotong.			
+586	kooperasi	DEDICATED_NOTE	515	Kami membandingkan strategi kooperasi dan nonkooperasi dalam sejarah pergerakan nasional.			
+587	navigasi	DEDICATED_NOTE	516	Aplikasi navigasi itu menyarankan jalan yang lebih singkat.			
+588	gosip	DEDICATED_NOTE	517	Jangan langsung percaya pada gosip yang kamu dengar.			
+589	unta	DEDICATED_NOTE	518	Unta itu berlutut agar penumpangnya bisa turun.			
+590	ultra	EXCLUDED			ultralebar	ultralebar	Ultra- is a bound form in this use. Do not insert a space into ultralebar or use a product name merely to force coverage.
+591	rias	DEDICATED_NOTE	519	Alat rias miliknya tertata rapi di meja.			
+592	gosok	DEDICATED_NOTE	520	Gosok noda itu perlahan dengan kain basah.			
+593	rank	DEDICATED_NOTE	521	Aku ingin menaikkan rank sebelum musim ini berakhir.			
+594	rangkul	DEDICATED_NOTE	522	Ibu merangkul adik yang sedang menangis.			
+595	balon	COVERED_IN_OTHER_NEW_NOTE	311	Balon itu meletus saat terkena ujung pensil.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+596	mual	DEDICATED_NOTE	523	Aku merasa mual setelah naik kapal.			
+597	transit	DEDICATED_NOTE	524	Kami harus transit dua jam sebelum melanjutkan penerbangan.			
+598	hero	DEDICATED_NOTE	525	Aku belum terbiasa memakai hero ini dalam permainan.			
+599	kru	DEDICATED_NOTE	526	Kru film mulai bekerja sebelum matahari terbit.			
+600	kapsul	DEDICATED_NOTE	527	Obat itu tersedia dalam bentuk kapsul.			
+601	parfum	DEDICATED_NOTE	528	Aroma parfum ini terlalu kuat bagiku.			
+602	kartun	DEDICATED_NOTE	529	Adikku suka menggambar tokoh kartun.			
+603	karung	DEDICATED_NOTE	530	Petani memasukkan hasil panen ke dalam karung.			
+604	kipas	DEDICATED_NOTE	531	Kipas angin di kamarku berbunyi cukup keras.			
+605	pepatah	DEDICATED_NOTE	532	Nenek sering menyelipkan pepatah saat memberi nasihat.			
+606	auditorium	DEDICATED_NOTE	533	Para peserta mulai memenuhi auditorium.			
+607	laser	DEDICATED_NOTE	534	Pembicara memakai penunjuk laser saat menjelaskan grafik.			
+608	alarm	DEDICATED_NOTE	535	Alarm kebakaran berbunyi saat kami sedang rapat.			
+609	kabin	DEDICATED_NOTE	536	Aku menyimpan tas kecil di kabin pesawat.			
+610	ramping	DEDICATED_NOTE	537	Desain ponsel ini ramping dan ringan.			
+611	anggun	DEDICATED_NOTE	538	Dia berjalan dengan anggun menuju panggung.			
+612	dandan	DEDICATED_NOTE	539	Aku butuh waktu sebentar untuk dandan.			
+613	simpel	DEDICATED_NOTE	540	Aku mencari resep yang simpel untuk makan malam.			
+614	bazar	DEDICATED_NOTE	541	Kami membeli makanan di bazar sekolah.			
+615	senja	COVERED_IN_OTHER_NEW_NOTE	294	Mega merah menghiasi langit senja.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+616	remas	DEDICATED_NOTE	542	Jangan remas kertas itu, masih akan dipakai.			
+617	kontainer	DEDICATED_NOTE	543	Kontainer itu diturunkan dari kapal dengan alat berat.			
+618	sok	DEDICATED_NOTE	544	Jangan sok tahu kalau belum membaca penjelasannya.			
+619	toleh	DEDICATED_NOTE	545	Dia menoleh saat mendengar namanya dipanggil.			
+620	pirsa	EXCLUDED			pemirsa	pemirsa	The ordinary viewer noun pemirsa stays distinct from this root.
+621	jengkel	DEDICATED_NOTE	546	Aku jengkel karena dia terus memotong pembicaraanku.			
+622	moda	DEDICATED_NOTE	547	Kereta menjadi moda transportasi pilihanku untuk perjalanan antarkota.			
+623	relaks	DEDICATED_NOTE	548	Setelah mandi air hangat, tubuhku terasa lebih relaks.			
+624	penyu	DEDICATED_NOTE	549	Petugas melepas anak penyu ke laut.			
+625	finis	DEDICATED_NOTE	550	Dia mencapai garis finis beberapa detik lebih awal.			
+626	elang	DEDICATED_NOTE	551	Seekor elang berputar-putar di atas bukit.			
+627	letih	DEDICATED_NOTE	552	Wajahnya tampak letih setelah perjalanan panjang.			
+628	itik	DEDICATED_NOTE	553	Beberapa ekor itik berenang di saluran air.			
+629	protestan	DEDICATED_NOTE	554	Keluarganya beragama Kristen Protestan.			
+630	suster	DEDICATED_NOTE	555	Suster itu membantu nenek duduk di tepi tempat tidur.			
+631	keranjang	DEDICATED_NOTE	556	Masukkan pakaian kotor ke dalam keranjang ini.			
+632	parade	DEDICATED_NOTE	557	Anak-anak melambaikan tangan kepada peserta parade.			
+633	gay	DEDICATED_NOTE	558	Dia sudah memberi tahu keluarganya bahwa dia gay.			
+634	gurih	DEDICATED_NOTE	559	Kuah sup ini gurih tanpa terasa terlalu asin.			
+635	zaitun	DEDICATED_NOTE	560	Aku menambahkan sedikit minyak zaitun ke dalam salad.			
+636	hertz	DEDICATED_NOTE	561	Frekuensi bunyi itu diukur dalam hertz.			
+637	tenar	DEDICATED_NOTE	562	Warung kecil itu menjadi tenar setelah muncul di televisi.			
+638	rajawali	DEDICATED_NOTE	563	Gambar rajawali menghiasi sampul buku itu.			
+639	arogan	DEDICATED_NOTE	564	Sikapnya yang arogan membuat orang enggan bekerja sama dengannya.			
+640	badak	DEDICATED_NOTE	565	Kami melihat badak dari jarak aman.			
+641	banteng	DEDICATED_NOTE	566	Banteng itu berdiri di tepi hutan.			
+642	selancar	DEDICATED_NOTE	567	Aku menyewa papan selancar di pantai.			
+643	riang	DEDICATED_NOTE	568	Anak-anak bernyanyi dengan riang sepanjang perjalanan.			
+644	pusar	DEDICATED_NOTE	569	Ada bekas luka kecil di dekat pusarnya.			
+645	busa	DEDICATED_NOTE	570	Busa sabun meluap dari ember.			
+646	lelap	DEDICATED_NOTE	571	Bayi itu tidur lelap meskipun di luar ramai.			
+647	kuis	DEDICATED_NOTE	572	Guru memberi kuis singkat sebelum pelajaran dimulai.			
+648	mendung	DEDICATED_NOTE	573	Langit mendung, tetapi hujan belum turun.			
+649	audisi	DEDICATED_NOTE	574	Adikku lolos audisi untuk pertunjukan musik sekolah.			
+650	volt	DEDICATED_NOTE	575	Tegangan baterai ini tertulis dalam satuan volt.			
+651	aksen	DEDICATED_NOTE	576	Aku masih bisa mengenali aksen daerahnya saat dia berbicara.			
+652	medikasi	DEDICATED_NOTE	577	Dokter menanyakan medikasi yang sedang dijalani pasien.			
+653	ngak	EXCLUDED			nggak	nggak	Questionable spelling of the informal negative nggak; no typo-based example was added.
+654	versus	DEDICATED_NOTE	578	Malam ini kita menonton pertandingan tim merah versus tim biru.			
+655	tahi	DEDICATED_NOTE	579	Hati-hati, ada tahi ayam di dekat pintu.			
+656	ketiak	DEDICATED_NOTE	580	Baju ini terasa sempit di bagian ketiak.			
+657	manga	DEDICATED_NOTE	581	Dia mengoleksi manga sejak masih sekolah.			
+658	piramida	DEDICATED_NOTE	582	Anak-anak menyusun balok menjadi bentuk piramida.			
+659	santan	COVERED_IN_OTHER_NEW_NOTE	595	Ibu memasak nangka muda dengan santan.			The target is already present in a retained new sentence; a redundant extra card was omitted.
+660	alfa	DEDICATED_NOTE	583	Dalam persamaan ini, alfa menyatakan sebuah bilangan real.			
+661	kukus	DEDICATED_NOTE	584	Kukus kentang sampai empuk.			
+662	pedal	DEDICATED_NOTE	585	Kakiku belum bisa menjangkau pedal sepeda itu.			
+663	teka-teki	DEDICATED_NOTE	586	Ayah memberi kami teka-teki saat listrik padam.			
+664	akuatik	DEDICATED_NOTE	587	Taman itu memiliki koleksi tanaman akuatik.			
+665	tumpul	DEDICATED_NOTE	588	Pisau ini sudah tumpul dan perlu diasah.			
+666	karnaval	DEDICATED_NOTE	589	Kami berdiri di tepi jalan untuk menonton karnaval.			
+667	kerikil	DEDICATED_NOTE	590	Ada kerikil kecil yang masuk ke sepatuku.			
+668	gulma	DEDICATED_NOTE	591	Petani mencabut gulma yang tumbuh di antara tanaman.			
+669	kanvas	DEDICATED_NOTE	592	Pelukis itu menyiapkan kanvas baru.			
+670	melon	DEDICATED_NOTE	593	Melon yang kamu pilih ternyata manis sekali.			
+671	dengue	DEDICATED_NOTE	594	Peneliti itu mempelajari penyebaran virus dengue.			
+672	nangka	DEDICATED_NOTE	595	Ibu memasak nangka muda dengan santan.			
+673	ransel	DEDICATED_NOTE	596	Aku memasukkan jas hujan ke dalam ransel.			
+674	dek	DEDICATED_NOTE	597	Dek, tolong tutup pintunya pelan-pelan.			
+675	kolagen	DEDICATED_NOTE	598	Penelitian itu membahas pembentukan kolagen pada kulit.			
+676	dansa	DEDICATED_NOTE	599	Mereka mengikuti kelas dansa setiap akhir pekan.			
+677	hit	DEDICATED_NOTE	600	Lagu itu menjadi hit setelah diputar di berbagai stasiun radio.			
+678	gendut	DEDICATED_NOTE	601	Kucing gendut itu suka tidur di kursiku.			
+679	pramugara	DEDICATED_NOTE	602	Pramugara itu membantu penumpang menyimpan koper.			
+680	karcis	DEDICATED_NOTE	603	Simpan karcis parkirnya sampai kamu keluar.			

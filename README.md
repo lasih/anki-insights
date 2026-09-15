@@ -18,6 +18,9 @@ Indonesian needs no model download. Saved inventories can be compared offline.
 
 ## Use
 
+Language command guides: [Indonesian 🇮🇩](data/indonesian/README.md) ·
+[Mandarin 🇨🇳](data/mandarin/README.md) · [English 🇦🇺](data/english/README.md).
+
 Put a UTF-8 frequency list in `data/indonesian/sources/frequent_words.txt`, one word
 per line, most frequent first. Replace `🇮🇩` with your deck name.
 

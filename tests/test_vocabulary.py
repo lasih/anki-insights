@@ -272,6 +272,37 @@ def test_deck_vocabulary_uses_bounded_batches():
     assert tokenizer.sizes == [256, 44]
 
 
+@pytest.mark.parametrize("batch", [False, True])
+def test_surface_dedup_and_inventory_share_canonical_tokens(batch):
+    from anki_insights import dedup_texts
+    from anki_insights.tokenization import SurfaceTokenizer
+
+    class CaseSensitiveTokenizer:
+        def tokenize(self, text):
+            return set(text.split())
+
+    class BatchTokenizer(CaseSensitiveTokenizer):
+        def tokenize_many(self, texts):
+            return (self.tokenize(text) for text in texts)
+
+    tokenizer = BatchTokenizer() if batch else CaseSensitiveTokenizer()
+    texts = [
+        "<b>APPLE</b><br>CAFE\u0301 don’t {{c1::pear::secret}}",
+        "apple café don't pear",
+        "&lt;pear&gt;",
+        "&amp;lt;pear&amp;gt;",
+    ]
+    vocabulary = deck_vocabulary(
+        (note(i, text) for i, text in enumerate(texts)), tokenizer
+    )
+    result = dedup_texts(texts, SurfaceTokenizer(tokenizer))
+    expected = {"apple", "café", "don't", "pear", "<pear>", "&lt;pear&gt;"}
+    assert set(vocabulary.words) == result.seen_tokens == expected
+    assert result.keep_ids == [1, 3, 4]
+    assert result.duplicate_ids == [2]
+    assert set(frequency_vocabulary(texts, tokenizer)) == expected
+
+
 @pytest.mark.parametrize("limit", [0, -1, True, 1.5])
 def test_invalid_limits(limit):
     with pytest.raises(ValueError, match="positive integer"):

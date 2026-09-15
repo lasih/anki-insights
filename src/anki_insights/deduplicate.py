@@ -120,22 +120,15 @@ def run_deduplication(
     *,
     client: AnkiClient | None = None,
 ) -> AnalysisResult:
+    """Analyze the current deck from scratch and optionally save its token snapshot.
+
+    The cache path is an output only: previously observed tokens do not establish
+    coverage in the current deck, including on repeated runs or after note edits.
+    """
     client = client if client is not None else AnkiClient(config.anki_url)
     cache = Path(config.token_cache_path) if config.token_cache_path else None
-    initial_seen: set[str] = set()
-    if cache and cache.exists():
-        try:
-            cached = json.loads(cache.read_text(encoding="utf-8"))
-            if not isinstance(cached, list) or not all(
-                isinstance(t, str) for t in cached
-            ):
-                raise ValueError("expected a JSON list of tokens")
-            initial_seen = set(cached)
-        except (OSError, ValueError) as exc:
-            logger.warning("Ignoring unreadable token cache %s: %s", cache, exc)
-
     notes = client.iter_notes(client.find_notes(deck_query(config.deck_name)))
-    result = Deduplicator(tokenizer, config.front_field).analyze(notes, initial_seen)
+    result = Deduplicator(tokenizer, config.front_field).analyze(notes)
     export_csv(result.rows, config.export_csv_path)
     if config.tag_duplicates:
         client.add_tags(result.duplicate_ids, config.duplicate_tag)

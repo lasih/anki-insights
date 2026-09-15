@@ -39,3 +39,23 @@ jobs:
       - name: Build distribution
         if: matrix.extras == 'testing'
         run: python -m build
+
+  minimum-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install minimum supported Typer
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install '.[testing]' 'typer==0.19.0' 'click==8.2.1'
+          python -m pip check
+      - name: Verify installed CLI and command workflows
+        run: |
+          anki-insights --help
+          anki-insights version
+          pytest tests/test_cli.py tests/test_layout.py -q

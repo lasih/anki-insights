@@ -79,6 +79,37 @@ def test_shared_dedup_cleanup_and_tokenization(batch):
     )
 
 
+@pytest.mark.parametrize("batch", [False, True])
+def test_frequency_matching_preserves_visible_html_word_boundaries(batch):
+    class BatchDummy(DummyTokenizer):
+        def tokenize_many(self, texts):
+            return (self.tokenize(text) for text in texts)
+
+    tokenizer = BatchDummy() if batch else DummyTokenizer()
+    assert no_frequency_found(
+        [
+            note(1, "apple<br>pear"),
+            note(2, "<div>apple</div><div>pear</div>"),
+            note(3, 'apple<img src="picture.jpg">pear'),
+            note(4, "ap<b>ple</b> pear"),
+            note(5, "<script>apple</script><style>apple</style>pear"),
+            note(6, "[sound:apple]pear"),
+        ],
+        ["apple"],
+        tokenizer,
+        language="en",
+    ) == [5, 6]
+
+
+def test_frequency_matching_preserves_escaped_visible_text():
+    assert no_frequency_found(
+        [note(1, "&lt;apple&gt;"), note(2, "apple"), note(3, "")],
+        ["&lt;apple&gt;"],
+        DummyTokenizer(),
+        language="en",
+    ) == [2, 3]
+
+
 def test_real_indonesian_tokenizer():
     pytest.importorskip("spacy")
     assert no_frequency_found(

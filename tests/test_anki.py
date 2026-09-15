@@ -10,6 +10,40 @@ def test_quoted_deck_query():
     assert deck_query('a "quote" \\ path') == 'deck:"a \\"quote\\" \\\\ path"'
 
 
+@pytest.mark.parametrize(
+    ("name", "query"),
+    [
+        ("English_*", r'deck:"English\_\*"'),
+        (r"a\_*", r'deck:"a\\\_\*"'),
+        ('a_"quote"\\*', r'deck:"a\_\"quote\"\\\*"'),
+    ],
+)
+def test_deck_names_escape_wildcards(name, query):
+    assert deck_query(name) == query
+
+
+@pytest.mark.parametrize(
+    ("name", "unrelated"),
+    [("English_1", "EnglishA1"), ("English*", "EnglishExtra")],
+)
+def test_literal_deck_query_in_anki_collection(tmp_path, name, unrelated):
+    collection_module = pytest.importorskip("anki.collection")
+    collection = collection_module.Collection(str(tmp_path / "collection.anki2"))
+    try:
+        notetype = collection.models.by_name("Basic")
+        assert notetype is not None
+        note_ids = []
+        for deck_name in (name, f"{name}::Child", unrelated, f"{unrelated}::Child"):
+            deck_id = collection.decks.id(deck_name)
+            anki_note = collection.new_note(notetype)
+            anki_note["Front"] = deck_name
+            collection.add_note(anki_note, deck_id)
+            note_ids.append(anki_note.id)
+        assert set(collection.find_notes(deck_query(name))) == set(note_ids[:2])
+    finally:
+        collection.close()
+
+
 def test_quoted_literal_tag_query():
     assert tag_query('a_"quote"\\*') == r'tag:"a\_\"quote\"\\\*"'
 

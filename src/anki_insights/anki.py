@@ -12,17 +12,22 @@ from .paths import ANKI_URL
 
 
 def _quoted_query(kind: str, value: str) -> str:
-    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    escaped = (
+        value.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("*", r"\*")
+        .replace("_", r"\_")
+    )
     return f'{kind}:"{escaped}"'
 
 
 def deck_query(deck: str) -> str:
-    """Quote deck names, including embedded quotes and backslashes."""
+    """Match a literal deck name and its subdecks, including wildcard characters."""
     return _quoted_query("deck", deck)
 
 
 def tag_query(tag: str) -> str:
-    return _quoted_query("tag", tag).replace("*", r"\*").replace("_", r"\_")
+    return _quoted_query("tag", tag)
 
 
 class AnkiClientError(RuntimeError):

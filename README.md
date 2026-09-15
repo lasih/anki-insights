@@ -39,5 +39,9 @@ candidates outside the selected deck and its subdecks.
 After editing Anki, rerun `deck-vocabulary` and `missing-words`. Coverage measures
 words represented in the deck, not mastery or sentence quality.
 
+After upgrading from an earlier normalization profile, regenerate both frequency
+and deck inventories with `--normalization lemma`. The corrected Indonesian rules
+reject conflicting suffix splits; old lemma evidence must be regenerated.
+
 Use `anki-insights COMMAND --help` for options.
 [Commands and files](docs/usage.md) · [Development](docs/architecture.md)

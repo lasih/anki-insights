@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 from .iterables import batches, validate_limit
-from .normalization import Lexeme, LexicalNormalizer
+from .normalization import NORMALIZATION_STRATEGY, Lexeme, LexicalNormalizer
 from .storage import atomic_text, save_csv, word_lines
 
 
@@ -88,6 +88,15 @@ def load_inventory(path: Path, language: str) -> Inventory:
         raise ValueError(f"Inventory language mismatch: {path}")
     if not all(isinstance(k, str) and isinstance(v, str) for k, v in profile.items()):
         raise ValueError(f"Invalid normalization profile: {path}")
+    strategy = profile.get("strategy", "")
+    if (
+        strategy.startswith("conservative-lemma-")
+        and strategy != NORMALIZATION_STRATEGY
+    ):
+        raise ValueError(
+            f"Outdated normalization analysis for {path}; regenerate both inventories "
+            "with --normalization lemma"
+        )
     if hashlib.sha256(contents).hexdigest() != evidence.get("words_sha256"):
         raise ValueError(
             f"Stale lemma analysis for {path}; regenerate with --normalization lemma"

@@ -20,6 +20,7 @@ from .invert import InvertConfig, Inverter
 from .normalization import LexicalNormalizer
 from .paths import ANKI_URL, BACKUPS_DIR, output_directory
 from .prune import run_word_flag
+from .tokenization import SurfaceTokenizer
 from .tokenizers import build_tokenizer, build_vocabulary_tokenizer, language_code
 from .vocabulary import (
     export_deck_vocabulary,
@@ -59,7 +60,10 @@ def dedup(
     output_dir: str | None = typer.Option(
         None, help="Report folder; default: data/<language>/reports."
     ),
-    cache_path: str | None = None,
+    cache_path: str | None = typer.Option(
+        None,
+        help="Write observed tokens as a JSON snapshot; never used to seed deduplication.",
+    ),
     normalization: Literal["surface", "lemma"] | None = typer.Option(
         None,
         help="Use shared normalization; lemma mode protects new forms for review. Default keeps legacy behavior.",
@@ -91,7 +95,7 @@ def dedup(
         return
     try:
         tokenizer = (
-            build_vocabulary_tokenizer(language)
+            SurfaceTokenizer(build_vocabulary_tokenizer(language))
             if normalization == "surface"
             else build_tokenizer(language)
         )

@@ -90,6 +90,51 @@ def test_indonesian_keeps_voice_and_clitic_evidence(indonesian):
     assert indonesian.analyze("sepatuku").grammar == "Clitic=ku"
 
 
+@pytest.mark.parametrize(
+    ("form", "lemma", "root", "grammar"),
+    [
+        ("memangku", "pangku", "pangku", "Voice=Act"),
+        ("memangkulah", "pangku", "pangku", "Clitic=lah|Voice=Act"),
+        ("selaku", "selaku", "laku", ""),
+        ("selakulah", "selaku", "laku", "Clitic=lah"),
+        ("terpaku", "terpaku", "paku", ""),
+        ("terpakulah", "terpaku", "paku", "Clitic=lah"),
+        ("akhirnyalah", "akhirnya", "akhir", "Clitic=lah"),
+        ("sepatukulah", "sepatu", "sepatu", "Clitic=kulah"),
+        ("menurutkulah", "menurut", "turut", "Clitic=kulah"),
+        ("bukulah", "buku", "buku", "Clitic=lah"),
+        ("tamulah", "tamu", "tamu", "Clitic=lah"),
+        ("kamulah", "kamu", "kamu", "Clitic=lah"),
+    ],
+)
+def test_clitic_splits_respect_whole_words_and_inner_boundaries(
+    indonesian, form, lemma, root, grammar
+):
+    lookup = {
+        **indonesian.lookup,
+        "memangnya": "memang",
+        "memangku": "pangku",
+        "selanya": "sela",
+        "selaku": "laku",
+        "menerpa": "terpa",
+        "terpaku": "paku",
+    }
+    assert IndonesianNormalizer(lookup).analyze(form) == Lexeme(
+        form, lemma, root, grammar
+    )
+
+
+@pytest.mark.parametrize(
+    "suffix", ["nya", "ku", "mu", "lah", "nyalah", "kulah", "mulah"]
+)
+def test_contradictory_whole_word_evidence_cannot_become_clitic_coverage(suffix):
+    normalizer = IndonesianNormalizer({"host": "host", "host" + suffix: "different"})
+    word = normalizer.analyze("host" + suffix)
+    assert word.lemma == word.form
+    assert word.root == "different"
+    assert "Clitic=" not in word.grammar
+
+
 def test_real_indonesian_lookup_uses_string_keys():
     pytest.importorskip("spacy")
     pytest.importorskip("spacy_lookups_data")

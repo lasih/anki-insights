@@ -14,6 +14,7 @@ from .text import cloze_text, normalize_whitespace, visible_text
 from .tokenizers import build_tokenizer, has_word_character
 
 _APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'"})
+NORMALIZATION_STRATEGY = "conservative-lemma-v4"
 
 
 def word_form(text: str) -> str:
@@ -124,32 +125,63 @@ class IndonesianNormalizer:
                 return candidate, root
         return None
 
+    def _host_root(self, word: str) -> str | None:
+        """Require lexical evidence before treating a remainder as a clitic host."""
+        if root := self.lookup.get(word):
+            return root
+        if (
+            word in self.roots
+            or word in self._lexical_forms
+            or word in self._question_hosts
+        ):
+            return word
+        if passive := self._passive_base(word):
+            return passive[1]
+        return None
+
+    def _clitic_base(self, form: str, suffix: str) -> str | None:
+        if not form.endswith(suffix):
+            return None
+        candidate = form[: -len(suffix)].removesuffix("-")
+        candidate_root = self._host_root(candidate) if candidate else None
+        if candidate_root is None:
+            return None
+        full_root = self.lookup.get(form)
+        # A valid remainder alone is not evidence for a suffix boundary:
+        # memangku belongs to pangku, not memang + ku. Contradictory or
+        # ambiguous dictionary evidence must not establish vocabulary coverage.
+        if full_root is not None and full_root != candidate_root:
+            return None
+        if suffix in {"nyalah", "kulah", "mulah"}:
+            intermediate = form[:-3].removesuffix("-")
+            intermediate_root = self.lookup.get(intermediate)
+            # Check the inner boundary too: removing -lah must not hide a
+            # lexical ending (memangkulah) or an exception (akhirnyalah).
+            if (
+                intermediate in self.roots
+                or intermediate in self._lexical_forms
+                or (
+                    intermediate_root is not None
+                    and intermediate_root != candidate_root
+                )
+            ):
+                return None
+        if (
+            suffix in {"kah", "tah"}
+            and candidate not in self._question_hosts
+            and not form.endswith("-" + suffix)
+            and full_root != candidate_root
+        ):
+            return None
+        return candidate
+
     def analyze(self, surface: str) -> Lexeme:
         form = word_form(surface)
         base = form
         features: list[str] = []
         if form not in self.roots and form not in self._lexical_forms:
             for suffix in self._clitics:
-                candidate = (
-                    form[: -len(suffix)].removesuffix("-")
-                    if form.endswith(suffix)
-                    else ""
-                )
-                if (
-                    candidate
-                    and suffix in {"kah", "tah"}
-                    and candidate not in self._question_hosts
-                    and not form.endswith("-" + suffix)
-                    and self.lookup.get(form) != self.lookup.get(candidate, candidate)
-                ):
-                    continue
-                if candidate and (
-                    candidate in self.lookup
-                    or candidate in self.roots
-                    or candidate in self._lexical_forms
-                    or candidate in self._question_hosts
-                    or self._passive_base(candidate)
-                ):
+                if candidate := self._clitic_base(form, suffix):
                     base = candidate
                     features.append(f"Clitic={suffix}")
                     break
@@ -187,7 +219,7 @@ class LexicalNormalizer:
     def __init__(self, language: str) -> None:
         self.language = language_code(language)
         spec = LANGUAGES[self.language]
-        self.profile = {"strategy": "conservative-lemma-v3", "language": self.language}
+        self.profile = {"strategy": NORMALIZATION_STRATEGY, "language": self.language}
         self._nlp = None
         self._indonesian = None
         self._tokenizer = None

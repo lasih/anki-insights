@@ -11,7 +11,7 @@ from anki_insights.inventory import (
     load_inventory,
     save_inventory,
 )
-from anki_insights.normalization import Lexeme
+from anki_insights.normalization import NORMALIZATION_STRATEGY, Lexeme
 from tests.helpers import ExampleNormalizer
 
 
@@ -152,3 +152,22 @@ def test_collected_profile_is_an_independent_snapshot():
     inventory = collect_inventory(["menjual"], normalizer)
     normalizer.profile["strategy"] = "changed"
     assert inventory.profile["strategy"] == "original"
+
+
+@pytest.mark.parametrize("strategy", ["conservative-lemma-v1", "conservative-lemma-v3"])
+def test_outdated_builtin_evidence_requires_regeneration_even_when_files_match(
+    tmp_path, strategy
+):
+    inventory = collect_inventory(["menjual"], ExampleNormalizer())
+    inventory = replace(inventory, profile={"language": "id", "strategy": strategy})
+    path = tmp_path / "id_deck_words.txt"
+    save_inventory(inventory, path)
+    with pytest.raises(ValueError, match="regenerate both inventories"):
+        load_inventory(path, "id")
+    save_inventory(
+        replace(
+            inventory, profile={**inventory.profile, "strategy": NORMALIZATION_STRATEGY}
+        ),
+        path,
+    )
+    assert load_inventory(path, "id").lexemes == inventory.lexemes

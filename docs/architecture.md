@@ -26,11 +26,15 @@ the optional libraries/models are installed. CI tests base and NLP installations
 | `storage`, `iterables` | Atomic files, word lists, bounded iteration |
 
 The CLI calls the public operations. NLP imports occur only when needed; saved
-inventory comparisons need neither models nor Anki. Legacy tokenization preserves
-its existing behavior; lemma workflows share one normalization profile.
+inventory comparisons need neither models nor Anki. Default dedup keeps its
+language-specific token rules with visible HTML boundaries. Explicit surface
+dedup and vocabulary inventories share text cleanup and word normalization;
+lemma workflows share one versioned normalization profile.
 
 Inventory checksums reject stale evidence, and profiles reject incompatible
-analyses. Frequency selection independently compares coverage before and after
+analyses, including obsolete built-in profiles in offline comparisons.
+Full-deck dedup starts with fresh coverage; its optional token snapshot is output
+only. Frequency selection independently compares coverage before and after
 selection before writing reports or tags. Individual output files are replaced
 atomically; interrupted multi-file refreshes may require regeneration.
 

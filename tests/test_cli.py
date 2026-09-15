@@ -1,3 +1,4 @@
+import csv
 import subprocess
 import sys
 
@@ -71,6 +72,82 @@ def test_dedup_live_adapter(monkeypatch, client, tmp_path):
     assert result.exit_code == 0, result.output
     assert "kept=1 duplicates=1" in result.output
     assert (tmp_path / "dedup_test_report.csv").exists()
+    assert client.tags == [([2], "token_duplicate")]
+
+
+def test_explicit_surface_dedup_matches_inventory_normalization(
+    monkeypatch, client, tmp_path
+):
+    from anki_insights import build_vocabulary_tokenizer, deck_vocabulary
+
+    pytest.importorskip("spacy")
+    client.notes = [
+        note(1, "APPLE café don't banana pear"),
+        note(
+            2,
+            "<b>apple</b><br>CAFE\u0301 <span>don’t</span> "
+            "{{c1::banana::hidden}}<div>pear</div>"
+            "[sound:hidden.mp3]<script>hidden</script><style>hidden</style>",
+        ),
+    ]
+    monkeypatch.setattr("anki_insights.deduplicate.AnkiClient", lambda url: client)
+    result = runner.invoke(
+        app,
+        [
+            "dedup",
+            "--deck",
+            "test",
+            "--normalization",
+            "surface",
+            "--output-dir",
+            str(tmp_path),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert "kept=1 duplicates=1" in result.output
+    with (tmp_path / "dedup_test_report.csv").open() as handle:
+        rows = list(csv.DictReader(handle))
+    inventory = deck_vocabulary(client.notes, build_vocabulary_tokenizer("en"))
+    assert rows[0]["tokens"] == rows[1]["tokens"] == " | ".join(inventory.words)
+    assert client.tags == [([2], "token_duplicate")]
+
+
+def test_explicit_surface_dedup_decodes_raw_fields_once(monkeypatch, client, tmp_path):
+    class CaseSensitiveTokenizer:
+        def tokenize(self, text):
+            return set(text.split())
+
+    monkeypatch.setattr(
+        "anki_insights.cli.build_vocabulary_tokenizer",
+        lambda lang: CaseSensitiveTokenizer(),
+    )
+    monkeypatch.setattr("anki_insights.deduplicate.AnkiClient", lambda url: client)
+    client.notes = [
+        note(1, "&lt;APPLE&gt;"),
+        note(2, "&lt;apple&gt;"),
+        note(3, "&amp;lt;apple&amp;gt;"),
+    ]
+    result = runner.invoke(
+        app,
+        [
+            "dedup",
+            "--deck",
+            "test",
+            "--normalization",
+            "surface",
+            "--output-dir",
+            str(tmp_path),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert "kept=2 duplicates=1" in result.output
+    with (tmp_path / "dedup_test_report.csv").open() as handle:
+        rows = list(csv.DictReader(handle))
+    assert [row["tokens"] for row in rows] == [
+        "<apple>",
+        "<apple>",
+        "&lt;apple&gt;",
+    ]
     assert client.tags == [([2], "token_duplicate")]
 
 

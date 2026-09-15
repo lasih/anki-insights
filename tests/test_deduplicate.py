@@ -1,5 +1,6 @@
 import csv
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -88,7 +89,112 @@ def test_runner_exports_tags_and_cache(client, tmp_path):
         ]
     client.notes = []
     run_deduplication(config, DummyTokenizer(), client=client)
-    assert json.loads(cache.read_text()) == ["apple", "pear"]
+    assert json.loads(cache.read_text()) == []
+
+
+@pytest.mark.parametrize("preview", [False, True])
+def test_cached_rerun_preserves_keepers_and_tags(client, tmp_path, preview):
+    client.notes = [note(1, "makan"), note(2, "minum"), note(3, "makan minum")]
+    config = DedupConfig(
+        "unused",
+        "Indonesian",
+        "Front",
+        str(tmp_path / "report.csv"),
+        tag_duplicates=not preview,
+        token_cache_path=str(tmp_path / "tokens.json"),
+    )
+    first = run_deduplication(config, DummyTokenizer(), client=client)
+    assert first.keep_ids == [1, 2]
+    assert first.duplicate_ids == [3]
+    assert client.tags == ([] if preview else [([3], "token_duplicate")])
+
+    applied = run_deduplication(
+        replace(config, tag_duplicates=True), DummyTokenizer(), client=client
+    )
+    assert applied == first
+    assert client.tags[-1] == ([3], "token_duplicate")
+
+
+@pytest.mark.parametrize(
+    "previous",
+    ['["makan", "minum", "obsolete"]', '{"tokens": ["makan"]}', "invalid JSON"],
+)
+def test_existing_snapshot_does_not_seed_analysis(client, tmp_path, previous):
+    cache = tmp_path / "tokens.json"
+    cache.write_text(previous)
+    client.notes = [note(1, "makan"), note(2, "minum"), note(3, "makan")]
+    config = DedupConfig(
+        "unused",
+        "test",
+        "Front",
+        str(tmp_path / "report.csv"),
+        token_cache_path=str(cache),
+    )
+    result = run_deduplication(config, DummyTokenizer(), client=client)
+    assert result.keep_ids == [1, 2]
+    assert result.duplicate_ids == [3]
+    assert client.tags == [([3], "token_duplicate")]
+    assert json.loads(cache.read_text()) == ["makan", "minum"]
+
+
+@pytest.mark.parametrize(
+    ("updated_notes", "kept", "duplicates", "tokens"),
+    [
+        ([note(2, "pir"), note(3, "apel")], [2, 3], [], ["apel", "pir"]),
+        (
+            [note(1, "pir"), note(2, "pir"), note(3, "apel")],
+            [1, 3],
+            [2],
+            ["apel", "pir"],
+        ),
+        ([note(2, "pir")], [2], [], ["pir"]),
+    ],
+)
+def test_cached_rerun_uses_current_note_evidence(
+    client, tmp_path, updated_notes, kept, duplicates, tokens
+):
+    cache = tmp_path / "tokens.json"
+    client.notes = [note(1, "apel"), note(2, "pir"), note(3, "apel")]
+    config = DedupConfig(
+        "unused",
+        "test",
+        "Front",
+        str(tmp_path / "report.csv"),
+        tag_duplicates=False,
+        token_cache_path=str(cache),
+    )
+    run_deduplication(config, DummyTokenizer(), client=client)
+    client.notes = updated_notes
+    result = run_deduplication(config, DummyTokenizer(), client=client)
+    assert result.keep_ids == kept
+    assert result.duplicate_ids == duplicates
+    assert json.loads(cache.read_text()) == tokens
+
+
+def test_token_snapshot_can_be_reused_across_decks_and_tokenizers(client, tmp_path):
+    class SurfaceTokenizer:
+        def tokenize(self, text):
+            return set(text.split())
+
+    cache = tmp_path / "tokens.json"
+    config = DedupConfig(
+        "unused",
+        "English",
+        "Front",
+        str(tmp_path / "report.csv"),
+        token_cache_path=str(cache),
+    )
+    client.notes = [note(1, "AIR")]
+    run_deduplication(config, DummyTokenizer(), client=client)
+    # The same word has different meanings in English and Indonesian, and the
+    # snapshot may also come from a different normalization strategy.
+    client.notes = [note(2, "air"), note(3, "air")]
+    result = run_deduplication(
+        replace(config, deck_name="Indonesian"), SurfaceTokenizer(), client=client
+    )
+    assert result.keep_ids == [2]
+    assert result.duplicate_ids == [3]
+    assert client.tags == [([3], "token_duplicate")]
 
 
 def test_runner_can_disable_tagging(client, tmp_path):

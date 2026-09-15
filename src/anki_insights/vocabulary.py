@@ -20,18 +20,17 @@ from .inventory import (
     save_coverage_report,
     save_inventory,
 )
-from .iterables import batches, unique, validate_limit
-from .normalization import LexicalNormalizer, learning_text, word_form
+from .iterables import unique, validate_limit
+from .normalization import LexicalNormalizer
 from .notes import AnkiNote, required_field_value
 from .paths import ANKI_URL, output_directory
 from .storage import load_words as load_words
 from .storage import save_words as save_words
+from .tokenization import surface_tokens
 from .tokenizers import (
     Tokenizer,
     build_vocabulary_tokenizer,
-    has_word_character,
     language_code,
-    tokenize_many,
 )
 
 VocabularyKind = Literal["deck", "frequent", "missing"]
@@ -45,26 +44,6 @@ def vocabulary_path(
         output_directory(language, "vocabulary", output_dir)
         / f"{language_code(language)}_{kind}_words.txt"
     )
-
-
-def _text(text: str) -> str:
-    return word_form(learning_text(text))
-
-
-def _tokens(
-    texts: Iterable[str], tokenizer: Tokenizer, *, batch_size: int = 256
-) -> Iterator[set[str]]:
-    for batch in batches((_text(text) for text in texts), batch_size):
-        for text, tokens in zip(batch, tokenize_many(tokenizer, batch), strict=True):
-            yield (
-                {
-                    word
-                    for token in tokens
-                    if (word := word_form(token)) and has_word_character(word)
-                }
-                if text
-                else set()
-            )
 
 
 @dataclass(frozen=True)
@@ -97,7 +76,7 @@ def deck_vocabulary(
 
     words: set[str] = set()
     total = empty = 0
-    for tokens in _tokens(_deck_texts(notes, field), tokenizer):
+    for _, tokens in surface_tokens(_deck_texts(notes, field), tokenizer):
         total += 1
         empty += not tokens
         words.update(tokens)
@@ -187,9 +166,9 @@ def frequency_vocabulary(
 ) -> list[str]:
     """Deduplicate tokens by first entry; tokens within an entry sort alphabetically."""
     validate_limit(limit)
-    tokens = _tokens(entries, tokenizer, batch_size=1 if limit else 256)
+    tokens = surface_tokens(entries, tokenizer, batch_size=1 if limit else 256)
     return list(
-        islice(unique(word for group in tokens for word in sorted(group)), limit)
+        islice(unique(word for _, group in tokens for word in sorted(group)), limit)
     )
 
 

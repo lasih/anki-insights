@@ -3,6 +3,7 @@
 Follow the [README workflow](../README.md) to import targets, measure coverage,
 and preview compaction. Commands reading Anki include subdecks and all card states,
 including suspended cards. Tags apply to notes, which may have multiple cards.
+Deck names are literal: `*` and `_` in a name do not select other decks.
 
 ## Commands
 
@@ -30,6 +31,14 @@ Use the same normalization mode for frequency import, deck export, and compariso
 In lemma coverage, `exact` and `lemma` count as covered; `related` and `missing`
 remain in the missing list. Related roots alone never establish coverage.
 
+Indonesian analysis preserves derivational forms and lexical exceptions. Voice
+and clitic matches require supporting dictionary evidence; a conflicting
+whole-word root prevents a guessed suffix split from establishing coverage.
+This also applies inside combined endings such as `-kulah`: `memangkulah`
+can represent `pangku`, but cannot represent `memang`. Ambiguous dictionary
+entries remain distinct, so some valid grammatical forms may still appear as
+missing and need review.
+
 `frequency-dedup` requires a lemma frequency inventory. Each final keeper uniquely
 covers at least one entry; the selection need not be the smallest possible deck.
 The report lists matched, newly contributed, and essential frequency entries.
@@ -50,6 +59,12 @@ Omit the preview flag to apply these tags:
 Additive tags are not cleared when sentences change. Use the freshly refreshed
 `frequency_duplicate` tag for frequency compaction; other analyses select different
 candidates. Refresh the deck inventory and comparison after moving or editing notes.
+
+Default/surface `dedup --cache-path FILE` writes a JSON snapshot of the current
+deck's observed tokens. It never reads that file as prior coverage: previews,
+reruns, and changed decks are always analyzed from scratch. Explicit surface
+dedup shares vocabulary export's case, Unicode, apostrophe, and cloze rules.
+HTML blocks and line breaks separate words in default dedup and frequency flags.
 
 ## Input and output
 
@@ -95,6 +110,11 @@ both inventories with `--normalization lemma`. A coverage-verification failure
 stops frequency selection before reports or tags are written. After a partial tag
 failure, reconnect and rerun the tagging command. Inversion journals record created
 IDs for recovery; check them before retrying an interrupted copy.
+
+The corrected normalization profile is `conservative-lemma-v4`. Inventories made
+with earlier built-in profiles are rejected even when both saved profiles match.
+After upgrading, rerun `frequency-vocabulary` and `deck-vocabulary` with
+`--normalization lemma`, then rerun `missing-words` and preview `frequency-dedup`.
 
 ## Python
 

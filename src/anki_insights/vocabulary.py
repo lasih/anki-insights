@@ -20,17 +20,18 @@ from .inventory import (
     save_coverage_report,
     save_inventory,
 )
-from .iterables import batches
+from .iterables import batches, unique, validate_limit
 from .normalization import LexicalNormalizer, learning_text, word_form
 from .notes import AnkiNote, required_field_value
 from .paths import ANKI_URL, output_directory
-from .storage import atomic_text
+from .storage import load_words as load_words
+from .storage import save_words as save_words
 from .tokenizers import (
-    BatchTokenizer,
     Tokenizer,
     build_vocabulary_tokenizer,
     has_word_character,
     language_code,
+    tokenize_many,
 )
 
 VocabularyKind = Literal["deck", "frequent", "missing"]
@@ -54,12 +55,7 @@ def _tokens(
     texts: Iterable[str], tokenizer: Tokenizer, *, batch_size: int = 256
 ) -> Iterator[set[str]]:
     for batch in batches((_text(text) for text in texts), batch_size):
-        results = (
-            tokenizer.tokenize_many(batch)
-            if isinstance(tokenizer, BatchTokenizer)
-            else (tokenizer.tokenize(text) for text in batch)
-        )
-        for text, tokens in zip(batch, results, strict=True):
+        for text, tokens in zip(batch, tokenize_many(tokenizer, batch), strict=True):
             yield (
                 {
                     word
@@ -106,39 +102,6 @@ def deck_vocabulary(
         empty += not tokens
         words.update(tokens)
     return DeckVocabulary(sorted(words), total, empty)
-
-
-def save_words(words: Iterable[str], path: str | Path) -> None:
-    """Atomically save distinct, normalized tokens in their supplied order."""
-    with atomic_text(path) as handle:
-        seen: set[str] = set()
-        for word in words:
-            if not word or word != word.strip() or "\n" in word or "\r" in word:
-                raise ValueError("Each word must be non-empty and occupy one line")
-            if word not in seen:
-                handle.write(word + "\n")
-                seen.add(word)
-
-
-def _validate_limit(limit: int | None) -> None:
-    if limit is not None and (type(limit) is not int or limit < 1):
-        raise ValueError("limit must be a positive integer")
-
-
-def _unique(words: Iterable[str]) -> Iterator[str]:
-    seen: set[str] = set()
-    for word in words:
-        if word not in seen:
-            seen.add(word)
-            yield word
-
-
-def load_words(path: str | Path, *, limit: int | None = None) -> list[str]:
-    """Read an exported inventory without retokenizing already segmented words."""
-    _validate_limit(limit)
-    with Path(path).open(encoding="utf-8-sig") as handle:
-        words = _unique(word for line in handle if (word := line.strip()))
-        return list(islice(words, limit))
 
 
 def export_deck_vocabulary(
@@ -223,16 +186,11 @@ def frequency_vocabulary(
     entries: Iterable[str], tokenizer: Tokenizer, *, limit: int | None = None
 ) -> list[str]:
     """Deduplicate tokens by first entry; tokens within an entry sort alphabetically."""
-    _validate_limit(limit)
-    words: dict[str, None] = {}
-    # A single entry may satisfy the limit. Avoid prefetching later entries,
-    # which may be expensive or malformed and are outside the requested range.
-    for tokens in _tokens(entries, tokenizer, batch_size=1 if limit else 256):
-        for word in sorted(tokens):
-            words.setdefault(word, None)
-            if limit is not None and len(words) >= limit:
-                return list(words)
-    return list(words)
+    validate_limit(limit)
+    tokens = _tokens(entries, tokenizer, batch_size=1 if limit else 256)
+    return list(
+        islice(unique(word for group in tokens for word in sorted(group)), limit)
+    )
 
 
 def import_frequency_vocabulary(
@@ -247,7 +205,7 @@ def import_frequency_vocabulary(
     normalization: Literal["surface", "lemma"] = "surface",
 ) -> list[str]:
     """Normalize a UTF-8 word list; optionally select a 1-based word column."""
-    _validate_limit(limit)
+    validate_limit(limit)
     if normalization not in {"surface", "lemma"}:
         raise ValueError("normalization must be surface or lemma")
     if word_column is not None and (type(word_column) is not int or word_column < 1):
@@ -266,9 +224,8 @@ def import_frequency_vocabulary(
     ]
     outputs.extend(analysis_path(path) for path in outputs[:2])
     outputs.extend(Path(output_dir) / f"{code}_{suffix}" for suffix in _LEMMA_REPORTS)
-    for path in outputs:
-        if source.resolve() == path.resolve():
-            raise ValueError("Frequency source must differ from vocabulary outputs")
+    if source.resolve() in {path.resolve() for path in outputs}:
+        raise ValueError("Frequency source must differ from vocabulary outputs")
     with closing(
         _frequency_entries(source, word_column, delimiter, skip_lines)
     ) as entries:
@@ -311,9 +268,9 @@ def find_missing_words(
     limit: int | None = None,
 ) -> VocabularyCoverage:
     """Compare exact normalized tokens and retain frequency-list priority."""
-    _validate_limit(limit)
+    validate_limit(limit)
     deck = set(deck_words)
-    frequent = list(islice(_unique(frequent_words), limit))
+    frequent = list(islice(unique(frequent_words), limit))
     missing = [word for word in frequent if word not in deck]
     return VocabularyCoverage(
         len(deck), len(frequent), len(frequent) - len(missing), missing
@@ -324,11 +281,10 @@ def export_missing_words(
     language: str, *, output_dir: str | Path | None = None, limit: int | None = None
 ) -> VocabularyCoverage:
     """Compare saved lists offline; no Anki connection or NLP library is needed."""
-    _validate_limit(limit)
+    validate_limit(limit)
     result = find_missing_words(
         load_words(vocabulary_path(output_dir, language, "deck")),
         load_words(vocabulary_path(output_dir, language, "frequent"), limit=limit),
-        limit=limit,
     )
     _invalidate_coverage(output_dir, language)
     save_words(result.missing_words, vocabulary_path(output_dir, language, "missing"))
@@ -339,7 +295,7 @@ def export_lemma_coverage(
     language: str, *, output_dir: str | Path | None = None, limit: int | None = None
 ) -> LexicalCoverage:
     """Compare stored evidence; related roots remain in the missing/review list."""
-    _validate_limit(limit)
+    validate_limit(limit)
     code = language_code(language)
     output_dir = output_directory(code, "vocabulary", output_dir)
     result = compare_inventories(

@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .anki import AnkiClient, deck_query
+from .anki import AnkiClient, deck_query, tag_query
 from .iterables import batches
 from .notes import AnkiNote, field_value
 from .paths import BACKUPS_DIR
@@ -45,7 +45,11 @@ class Inverter:
         self.client = client if client is not None else AnkiClient(config.anki_url)
 
     def _find_source_notes(self) -> list[int]:
-        query = f"{deck_query(self.config.source_deck)} -tag:{self.config.source_tag}"
+        query = f"{deck_query(self.config.source_deck)} -{tag_query(self.config.source_tag)}"
+        source = self.config.source_deck.casefold()
+        target = self.config.target_deck.casefold()
+        if target == source or target.startswith(f"{source}::"):
+            query += f" -{tag_query(self.config.target_tag)}"
         return self.client.find_notes(query)
 
     def _build_notes(
@@ -70,27 +74,13 @@ class Inverter:
                         self.config.front_field: back,
                         self.config.back_field: front,
                     },
-                    "tags": [],
+                    "tags": [self.config.target_tag],
                     "options": {"allowDuplicate": True},
                 }
             )
             source_ids.append(note_id)
 
         return payload, source_ids
-
-    def _tag_notes(self, source_ids: list[int], created_ids: list[int | None]) -> None:
-        pairs = [
-            (source, target)
-            for source, target in zip(source_ids, created_ids, strict=True)
-            if target is not None
-        ]
-        if pairs:
-            self.client.add_tags(
-                [source for source, _ in pairs], self.config.source_tag
-            )
-            self.client.add_tags(
-                [target for _, target in pairs], self.config.target_tag
-            )
 
     def run(self) -> dict[str, int | str]:
         source_ids = self._find_source_notes()
@@ -113,14 +103,17 @@ class Inverter:
                     self.client.create_deck(self.config.target_deck)
                     deck_created = True
                 created_ids = self.client.add_notes(payload)
+                copied_sources = []
                 for source, target in zip(valid_ids, created_ids, strict=True):
                     if target is not None:
                         journal.write(
                             json.dumps({"source": source, "target": target}) + "\n"
                         )
                         created += 1
+                        copied_sources.append(source)
                 journal.flush()
-                self._tag_notes(valid_ids, created_ids)
+                if copied_sources:
+                    self.client.add_tags(copied_sources, self.config.source_tag)
 
         summary: dict[str, int | str] = {
             "found": len(source_notes),

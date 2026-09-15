@@ -228,6 +228,64 @@ def test_selection_keeps_exact_matches_with_different_lemmas():
     assert result.covered_words == {"menjual"}
 
 
+def test_selection_handles_ambiguous_lemmas_without_counting_related_roots():
+    from anki_insights import Inventory, Lexeme, select_frequency_sentences
+    from tests.helpers import ExampleNormalizer
+
+    class ContextualNormalizer(ExampleNormalizer):
+        mapping = {
+            "seen": Lexeme("seen", "see", "see"),
+            "cut": Lexeme("cut", "saw", "saw"),
+            "saw": Lexeme("saw", "other", "other"),
+            "wooden": Lexeme("wooden", "wooden", "wood"),
+        }
+
+    normalizer = ContextualNormalizer()
+    frequent = Inventory(
+        ["saw", "saws", "sawed", "wood"],
+        [
+            Lexeme("saw", "see", "see"),
+            Lexeme("saw", "saw", "saw"),
+            Lexeme("saws", "saw", "saw"),
+            Lexeme("sawed", "saw", "saw"),
+            Lexeme("wood", "wood", "wood"),
+        ],
+        normalizer.profile,
+    )
+    result = select_frequency_sentences(
+        [note(1, "seen"), note(2, "cut"), note(3, "saw"), note(4, "wooden")],
+        frequent,
+        normalizer,
+    )
+    assert result.keep_ids == [2]
+    assert result.redundant_ids == [1, 3, 4]
+    covered = {"saw", "saws", "sawed"}
+    assert result.covered_words_before == result.covered_words == covered
+    assert result.rows[1]["essential_frequent_words"] == "saw | sawed | saws"
+    assert result.rows[2]["matched_frequent_words"] == "saw"
+    assert result.rows[3]["status"] == "NO_FREQUENCY_FOUND"
+
+
+def test_selection_snapshots_normalizer_evidence_between_sentences():
+    from anki_insights import collect_inventory, select_frequency_sentences
+    from tests.helpers import ExampleNormalizer
+
+    class ReusingNormalizer(ExampleNormalizer):
+        def analyze_many(self, texts):
+            buffer = []
+            for words in super().analyze_many(texts):
+                buffer[:] = words
+                yield buffer
+
+    normalizer = ReusingNormalizer()
+    frequent = collect_inventory(["apple", "pear"], normalizer)
+    result = select_frequency_sentences(
+        [note(1, "apple"), note(2, "pear")], frequent, normalizer
+    )
+    assert result.keep_ids == [1, 2]
+    assert result.covered_words_before == result.covered_words == {"apple", "pear"}
+
+
 @pytest.mark.parametrize("dry_run", [True, False])
 def test_selection_runner_report_and_tags(monkeypatch, tmp_path, client, dry_run):
     from anki_insights import collect_inventory, run_frequency_selection

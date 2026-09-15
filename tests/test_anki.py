@@ -3,11 +3,15 @@ from unittest.mock import Mock
 import pytest
 import requests
 
-from anki_insights.anki import AnkiClient, AnkiClientError, deck_query
+from anki_insights.anki import AnkiClient, AnkiClientError, deck_query, tag_query
 
 
 def test_quoted_deck_query():
     assert deck_query('a "quote" \\ path') == 'deck:"a \\"quote\\" \\\\ path"'
+
+
+def test_quoted_literal_tag_query():
+    assert tag_query('a_"quote"\\*') == r'tag:"a\_\"quote\"\\\*"'
 
 
 def test_remove_tags_batches_only_requested_notes(monkeypatch):
@@ -69,6 +73,15 @@ def test_invalid_json(monkeypatch):
     response.json.side_effect = ValueError("invalid")
     monkeypatch.setattr("anki_insights.anki.requests.post", Mock(return_value=response))
     with pytest.raises(AnkiClientError, match="invalid JSON"):
+        AnkiClient().find_notes("x")
+
+
+@pytest.mark.parametrize("error", ["", False, 0, []])
+def test_only_null_error_means_success(monkeypatch, error):
+    response = Mock()
+    response.json.return_value = {"result": [], "error": error}
+    monkeypatch.setattr("anki_insights.anki.requests.post", Mock(return_value=response))
+    with pytest.raises(AnkiClientError):
         AnkiClient().find_notes("x")
 
 
@@ -155,3 +168,21 @@ def test_add_notes_rejects_invalid_ids(monkeypatch, response):
     monkeypatch.setattr(client, "_invoke", Mock(return_value=response))
     with pytest.raises(AnkiClientError, match="invalid note IDs"):
         client.add_notes([{}])
+
+
+@pytest.mark.parametrize(
+    ("method", "items", "response"),
+    [
+        ("get_notes", [1, 2], [{"noteId": 2}]),
+        ("add_notes", [{}, {}], [True]),
+    ],
+)
+def test_invalid_batch_stops_before_the_next_request(
+    monkeypatch, method, items, response
+):
+    client = AnkiClient(batch_size=1)
+    invoke = Mock(return_value=response)
+    monkeypatch.setattr(client, "_invoke", invoke)
+    with pytest.raises(AnkiClientError):
+        getattr(client, method)(items)
+    invoke.assert_called_once()

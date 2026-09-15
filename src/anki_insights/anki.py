@@ -11,10 +11,18 @@ from .notes import AnkiNote as AnkiNote
 from .paths import ANKI_URL
 
 
+def _quoted_query(kind: str, value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    return f'{kind}:"{escaped}"'
+
+
 def deck_query(deck: str) -> str:
     """Quote deck names, including embedded quotes and backslashes."""
-    escaped = deck.replace("\\", "\\\\").replace('"', '\\"')
-    return f'deck:"{escaped}"'
+    return _quoted_query("deck", deck)
+
+
+def tag_query(tag: str) -> str:
+    return _quoted_query("tag", tag).replace("*", r"\*").replace("_", r"\_")
 
 
 class AnkiClientError(RuntimeError):
@@ -55,7 +63,7 @@ class AnkiClient:
             raise AnkiClientError("AnkiConnect returned invalid JSON") from exc
         if not isinstance(data, dict) or "result" not in data or "error" not in data:
             raise AnkiClientError("Invalid AnkiConnect response")
-        if data.get("error"):
+        if data["error"] is not None:
             raise AnkiClientError(data["error"])
 
         return data["result"]
@@ -69,16 +77,18 @@ class AnkiClient:
         return result
 
     def get_notes(self, note_ids: list[int]) -> list[AnkiNote]:
-        notes = self._note_batches("notesInfo", note_ids)
-        for note, note_id in zip(notes, note_ids, strict=True):
-            if (
-                not isinstance(note, dict)
-                or type(note.get("noteId")) is not int
-                or note["noteId"] != note_id
-            ):
-                raise AnkiClientError(
-                    "notesInfo returned missing or mismatched note IDs"
-                )
+        notes: list[AnkiNote] = []
+        for batch, response in self._note_batches("notesInfo", note_ids):
+            for note, note_id in zip(response, batch, strict=True):
+                if (
+                    not isinstance(note, dict)
+                    or type(note.get("noteId")) is not int
+                    or note["noteId"] != note_id
+                ):
+                    raise AnkiClientError(
+                        "notesInfo returned missing or mismatched note IDs"
+                    )
+            notes.extend(response)
         return notes
 
     def iter_notes(self, note_ids: Iterable[int]) -> Iterator[AnkiNote]:
@@ -87,29 +97,35 @@ class AnkiClient:
             yield from self.get_notes(batch)
 
     def add_notes(self, notes: list[dict[str, Any]]) -> list[int | None]:
-        result = self._note_batches("addNotes", notes)
-        if any(note_id is not None and type(note_id) is not int for note_id in result):
-            raise AnkiClientError("addNotes returned invalid note IDs")
+        result: list[int | None] = []
+        for _, response in self._note_batches("addNotes", notes):
+            if any(
+                note_id is not None and type(note_id) is not int for note_id in response
+            ):
+                raise AnkiClientError("addNotes returned invalid note IDs")
+            result.extend(response)
         return result
 
-    def _note_batches(self, action: str, notes: list[Any]) -> list[Any]:
-        result: list[Any] = []
+    def _note_batches(
+        self, action: str, notes: list[Any]
+    ) -> Iterator[tuple[list[Any], list[Any]]]:
         for batch in batches(notes, self.batch_size):
             response = self._invoke(action, notes=batch)
             if not isinstance(response, list) or len(response) != len(batch):
                 raise AnkiClientError(
                     f"{action} returned an unexpected number of results"
                 )
-            result.extend(response)
-        return result
+            yield batch, response
 
     def add_tags(self, note_ids: list[int], tag: str) -> None:
-        for batch in batches(note_ids, self.batch_size):
-            self._invoke("addTags", notes=batch, tags=tag)
+        self._update_tags("addTags", note_ids, tag)
 
     def remove_tags(self, note_ids: list[int], tags: str) -> None:
+        self._update_tags("removeTags", note_ids, tags)
+
+    def _update_tags(self, action: str, note_ids: list[int], tags: str) -> None:
         for batch in batches(note_ids, self.batch_size):
-            self._invoke("removeTags", notes=batch, tags=tags)
+            self._invoke(action, notes=batch, tags=tags)
 
     def create_deck(self, deck_name: str) -> None:
         self._invoke("createDeck", deck=deck_name)

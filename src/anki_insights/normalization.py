@@ -6,11 +6,12 @@ import hashlib
 import json
 import unicodedata
 from collections.abc import Iterable, Iterator, Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from importlib.metadata import version
 
+from .languages import LANGUAGES, language_code
 from .text import cloze_text, normalize_whitespace, visible_text
-from .tokenizers import build_tokenizer, has_word_character, language_code
+from .tokenizers import build_tokenizer, has_word_character
 
 _APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'"})
 
@@ -34,7 +35,7 @@ class Lexeme:
     grammar: str = ""
 
     def to_dict(self) -> dict[str, str]:
-        return asdict(self)
+        return vars(self).copy()
 
 
 class IndonesianNormalizer:
@@ -183,15 +184,14 @@ class IndonesianNormalizer:
 class LexicalNormalizer:
     """No silent surface fallback when a lemmatizer/model is required."""
 
-    _models = {"en": "en_core_web_sm", "fr": "fr_core_news_sm", "es": "es_core_news_sm"}
-
     def __init__(self, language: str) -> None:
         self.language = language_code(language)
+        spec = LANGUAGES[self.language]
         self.profile = {"strategy": "conservative-lemma-v3", "language": self.language}
         self._nlp = None
         self._indonesian = None
         self._tokenizer = None
-        if self.language in {*self._models, "id"}:
+        if spec.package == "spacy":
             import spacy
 
             self.profile["spacy"] = spacy.__version__
@@ -216,7 +216,8 @@ class LexicalNormalizer:
                     ).encode()
                 ).hexdigest()
             else:
-                model = self._models[self.language]
+                model = spec.model
+                assert model is not None
                 try:
                     self._nlp = spacy.load(model, disable=["parser", "ner"])
                 except OSError as exc:
@@ -229,9 +230,7 @@ class LexicalNormalizer:
                 self.profile["model_version"] = self._nlp.meta["version"]
         else:
             self._tokenizer = build_tokenizer(self.language)
-            package = {"zh": "jieba", "ja": "sudachipy", "vi": "underthesea"}[
-                self.language
-            ]
+            package = spec.package
             self.profile[package] = version(package)
             if self.language == "ja":
                 self.profile["sudachidict-core"] = version("sudachidict-core")
@@ -249,9 +248,9 @@ class LexicalNormalizer:
             for text in cleaned:
                 yield sorted(
                     {
-                        Lexeme(word_form(t), word_form(t), word_form(t))
+                        Lexeme(form, form, form)
                         for t in self._tokenizer.tokenize(text)
-                        if has_word_character(t)
+                        if has_word_character(t) and (form := word_form(t))
                     }
                 )
             return

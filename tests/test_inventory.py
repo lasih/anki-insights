@@ -124,6 +124,19 @@ def test_failed_evidence_write_does_not_reuse_old_lemmas_for_same_words(
         load_inventory(path, "id")
 
 
+@pytest.mark.parametrize("word", ["", " word", "two\nwords", "two\rwords"])
+def test_invalid_words_preserve_previous_inventory_and_evidence(tmp_path, word):
+    path = tmp_path / "id_deck_words.txt"
+    original = collect_inventory(["menjual"], ExampleNormalizer())
+    save_inventory(original, path)
+    contents = path.read_bytes(), analysis_path(path).read_bytes()
+    invalid = replace(original, words=[word], lexemes=[Lexeme(word, word, word)])
+    with pytest.raises(ValueError, match="non-empty and occupy one line"):
+        save_inventory(invalid, path)
+    assert (path.read_bytes(), analysis_path(path).read_bytes()) == contents
+    assert load_inventory(path, "id").lexemes == original.lexemes
+
+
 def test_limited_collection_does_not_read_beyond_required_entries():
     def texts():
         yield "menjual"

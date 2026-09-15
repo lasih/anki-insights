@@ -5,6 +5,11 @@ import unicodedata
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any, Protocol, cast, runtime_checkable
 
+from .languages import LANGUAGES
+from .languages import language_code as language_code
+
+_WORD_EDGES = re.compile(r"^[^\w]+|[^\w]+$")
+
 
 class Tokenizer(Protocol):
     def tokenize(self, text: str) -> set[str]: ...
@@ -21,6 +26,12 @@ class LanguageTokenizer(Tokenizer, Protocol):
     def count_words(self, text: str) -> int: ...
 
 
+def tokenize_many(tokenizer: Tokenizer, texts: Iterable[str]) -> Iterable[set[str]]:
+    if isinstance(tokenizer, BatchTokenizer):
+        return tokenizer.tokenize_many(texts)
+    return (tokenizer.tokenize(text) for text in texts)
+
+
 def has_word_character(text: str) -> bool:
     """Include the written Chinese zero, whose Unicode category is numeric."""
     return any(char.isalpha() or char == "〇" for char in text)
@@ -30,38 +41,6 @@ def _count_units(units: Iterable[str]) -> int:
     return sum(any(char.isalnum() for char in unit) for unit in units)
 
 
-_SPACY_MODELS = {
-    "en": "en_core_web_sm",
-    "fr": "fr_core_news_sm",
-    "es": "es_core_news_sm",
-}
-_ALIASES = {
-    alias: code
-    for code, aliases in {
-        "en": "en english",
-        "fr": "fr french",
-        "es": "es spanish",
-        "id": "id indonesian",
-        "zh": "zh cn chinese mandarin",
-        "ja": "ja jp japanese",
-        "vi": "vi vietnamese",
-    }.items()
-    for alias in aliases.split()
-}
-
-
-def _language(language: str) -> str:
-    try:
-        return _ALIASES[language.lower().strip()]
-    except KeyError:
-        raise ValueError(f"Unsupported language: {language}") from None
-
-
-def language_code(language: str) -> str:
-    """Return the canonical code for a supported language or alias."""
-    return _language(language)
-
-
 def build_vocabulary_tokenizer(language: str) -> Tokenizer:
     """Keep surface forms and number words in spaCy vocabulary inventories.
 
@@ -69,8 +48,8 @@ def build_vocabulary_tokenizer(language: str) -> Tokenizer:
     and of the different grammatical contexts in sentences and word lists.
     Other languages use the project's existing segmenters and normalization.
     """
-    code = _language(language)
-    if code in {*_SPACY_MODELS, "id"}:
+    code = language_code(language)
+    if LANGUAGES[code].package == "spacy":
         return _VocabularySpacyTokenizer(code)
     return build_tokenizer(code)
 
@@ -79,8 +58,8 @@ def build_word_counter(language: str | None = None) -> Callable[[str], int]:
     """Load one segmenter per analysis; word counts do not need spaCy models."""
     if language is None:
         return lambda text: _count_units(text.split())
-    code = _language(language)
-    if code in {*_SPACY_MODELS, "id"}:
+    code = language_code(language)
+    if LANGUAGES[code].package == "spacy":
         import spacy
 
         nlp = spacy.blank(code)
@@ -92,9 +71,9 @@ def build_word_counter(language: str | None = None) -> Callable[[str], int]:
 
 def build_tokenizer(language: str) -> LanguageTokenizer:
     """Create a tokenizer, loading dependencies only for the requested language."""
-    code = _language(language)
-    if code in _SPACY_MODELS:
-        return SpacyTokenizer(_SPACY_MODELS[code])
+    code = language_code(language)
+    if model := LANGUAGES[code].model:
+        return SpacyTokenizer(model)
     return {
         "id": IndonesianTokenizer,
         "zh": MandarinTokenizer,
@@ -107,27 +86,23 @@ class SpacyTokenizer:
     def __init__(self, model_name: str) -> None:
         import spacy
 
+        code = next(
+            (code for code, spec in LANGUAGES.items() if spec.model == model_name),
+            None,
+        )
         try:
-            self._nlp = spacy.load(model_name)
-
+            # Dependency-based attribute rules need the parser to preserve lemmas.
+            self._nlp = spacy.load(model_name, disable=["ner"] if code else [])
         except OSError:
-            language_code = next(
-                (code for code, model in _SPACY_MODELS.items() if model == model_name),
-                None,
-            )
-
-            if language_code is None:
+            if code is None:
                 raise
-
-            self._nlp = spacy.blank(language_code)
+            self._nlp = spacy.blank(code)
 
     def _normalize(self, token: Any) -> str:
         if token.is_space or token.is_punct or token.like_num:
             return ""
 
-        return re.sub(
-            r"^[^\w]+|[^\w]+$", "", (token.lemma_ or token.text).lower().strip()
-        )
+        return _WORD_EDGES.sub("", (token.lemma_ or token.text).lower().strip())
 
     def _tokens(self, doc: Iterable[Any]) -> set[str]:
         return {normalized for token in doc if (normalized := self._normalize(token))}
@@ -284,7 +259,7 @@ class VietnameseTokenizer:
         normalized = token.lower().strip()
         if normalized.isnumeric():
             return ""
-        return re.sub(r"^[^\w]+|[^\w]+$", "", normalized)
+        return _WORD_EDGES.sub("", normalized)
 
     def _words(self, text: str) -> list[str]:
         return cast(str, self._segment(text or "", format="text")).split()

@@ -2,18 +2,17 @@
 
 from __future__ import annotations
 
-import csv
 import hashlib
 import json
 from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from pathlib import Path
 from typing import Literal
 
-from .iterables import batches
+from .iterables import batches, validate_limit
 from .normalization import Lexeme, LexicalNormalizer
-from .storage import atomic_text
+from .storage import atomic_text, save_csv, word_lines
 
 
 @dataclass(frozen=True)
@@ -28,8 +27,7 @@ class Inventory:
 def collect_inventory(
     texts: Iterable[str], normalizer: LexicalNormalizer, *, limit: int | None = None
 ) -> Inventory:
-    if limit is not None and (type(limit) is not int or limit < 1):
-        raise ValueError("limit must be a positive integer")
+    validate_limit(limit)
     forms: dict[str, None] = {}
     lexemes: set[Lexeme] = set()
     total = empty = 0
@@ -58,7 +56,7 @@ def save_inventory(
     inventory: Inventory, path: Path, *, sort_words: bool = False
 ) -> None:
     words = sorted(inventory.words) if sort_words else inventory.words
-    contents = "".join(word + "\n" for word in words)
+    contents = "".join(word_lines(words))
     evidence = {
         "schema": 1,
         "profile": inventory.profile,
@@ -154,8 +152,7 @@ class LexicalCoverage:
 def compare_inventories(
     deck: Inventory, frequent: Inventory, *, limit: int | None = None
 ) -> LexicalCoverage:
-    if limit is not None and (type(limit) is not int or limit < 1):
-        raise ValueError("limit must be a positive integer")
+    validate_limit(limit)
     if deck.profile != frequent.profile:
         raise ValueError(
             "Normalization profiles differ; regenerate both inventories with the same environment"
@@ -174,25 +171,30 @@ def compare_inventories(
     for rank, form in enumerate(frequent.words[:limit], 1):
         status: Literal["exact", "lemma", "related", "missing"]
         entry = entries[form]
-        matched = {value for word in entry for value in lemmas[word.lemma]}
-        related = {value for word in entry for value in roots[word.root]}
+        entry_lemmas = sorted({word.lemma for word in entry})
+        entry_roots = sorted({word.root for word in entry})
         if form in deck_forms:
             status, evidence = "exact", {form}
-        elif matched:
-            status, evidence = "lemma", matched
-        elif related:
-            status, evidence = "related", related
         else:
-            status, evidence = "missing", set()
+            evidence = {
+                value for lemma in entry_lemmas for value in lemmas.get(lemma, ())
+            }
+            if evidence:
+                status = "lemma"
+            else:
+                evidence = {
+                    value for root in entry_roots for value in roots.get(root, ())
+                }
+                status = "related" if evidence else "missing"
         if status in {"related", "missing"}:
-            for lemma in sorted({word.lemma for word in entry}):
+            for lemma in entry_lemmas:
                 missing_lemmas.setdefault(lemma, None)
         rows.append(
             Match(
                 rank,
                 form,
-                " | ".join(sorted({w.lemma for w in entry})),
-                " | ".join(sorted({w.root for w in entry})),
+                " | ".join(entry_lemmas),
+                " | ".join(entry_roots),
                 status,
                 " | ".join(sorted(evidence)),
             )
@@ -201,11 +203,8 @@ def compare_inventories(
 
 
 def save_coverage_report(result: LexicalCoverage, path: Path) -> None:
-    with atomic_text(path) as handle:
-        writer = csv.DictWriter(
-            handle,
-            fieldnames=["rank", "word", "lemmas", "roots", "status", "matched_forms"],
-        )
-        writer.writeheader()
-        for row in result.matches:
-            writer.writerow(vars(row))
+    save_csv(
+        (vars(row) for row in result.matches),
+        path,
+        [field.name for field in fields(Match)],
+    )

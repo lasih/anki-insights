@@ -31,3 +31,7 @@ htmlcov/
 /reports/
 /backup/
 /vocabulary/
+
+/data/*/vocabulary/
+/data/*/reports/
+/data/shared/backups/

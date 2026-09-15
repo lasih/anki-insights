@@ -1,6 +1,8 @@
 import pytest
 
-from anki_insights.normalization import IndonesianNormalizer, LexicalNormalizer
+from anki_insights.normalization import IndonesianNormalizer, Lexeme, LexicalNormalizer
+from anki_insights.tokenization import analyzed_notes
+from tests.helpers import ExampleNormalizer, note
 
 
 @pytest.fixture
@@ -183,3 +185,46 @@ def test_native_segmenters_work_in_shared_normalization(
     assert all(word.form == word.lemma == word.root for word in words)
     if language == "ja":
         assert "sudachidict-core" in normalizer.profile
+
+
+def test_note_analysis_preserves_order_and_uses_bounded_batches():
+    class RecordingNormalizer(ExampleNormalizer):
+        batch_sizes = []
+
+        def analyze_many(self, texts):
+            self.batch_sizes.append(len(texts))
+            assert all(text.startswith("<b>") for text in texts)
+            return super().analyze_many(texts)
+
+    normalizer = RecordingNormalizer()
+    notes = (note(i, f"<b>word{i}</b>") for i in range(258))
+    rows = list(analyzed_notes(notes, normalizer))
+    assert normalizer.batch_sizes == [256, 2]
+    assert rows == [
+        (i, f"word{i}", [Lexeme(f"word{i}", f"word{i}", f"word{i}")])
+        for i in range(258)
+    ]
+
+
+@pytest.mark.parametrize("difference", [-1, 1])
+def test_note_analysis_rejects_missing_or_extra_results_in_later_batches(difference):
+    class MismatchedNormalizer(ExampleNormalizer):
+        def analyze_many(self, texts):
+            results = list(super().analyze_many(texts))
+            if len(texts) < 256:
+                results = results[:-1] if difference < 0 else [*results, results[-1]]
+            return iter(results)
+
+    rows = analyzed_notes(
+        (note(i, f"word{i}") for i in range(258)), MismatchedNormalizer()
+    )
+    for i in range(256):
+        assert next(rows)[0] == i
+    with pytest.raises(ValueError, match="zip"):
+        list(rows)
+
+
+@pytest.mark.parametrize("fields", [{}, {"Front": {"value": None}}])
+def test_note_analysis_rejects_missing_or_invalid_fields(fields):
+    with pytest.raises(ValueError, match="Note 7 .* field"):
+        list(analyzed_notes([{"noteId": 7, "fields": fields}], ExampleNormalizer()))

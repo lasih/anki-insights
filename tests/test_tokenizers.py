@@ -5,7 +5,25 @@ from anki_insights.tokenizers import (
     JapaneseTokenizer,
     MandarinTokenizer,
     build_tokenizer,
+    language_code,
 )
+
+
+@pytest.mark.parametrize(
+    ("code", "aliases"),
+    [
+        ("en", ("en", "english")),
+        ("fr", ("fr", "french")),
+        ("es", ("es", "spanish")),
+        ("id", ("id", "indonesian")),
+        ("zh", ("zh", "cn", "chinese", "mandarin")),
+        ("ja", ("ja", "jp", "japanese")),
+        ("vi", ("vi", "vietnamese")),
+    ],
+)
+def test_language_aliases_remain_compatible(code, aliases):
+    for alias in aliases:
+        assert language_code(f" \t{alias.upper()} ") == code
 
 
 def test_build_tokenizer_supports_french(monkeypatch):
@@ -64,7 +82,7 @@ def test_spacy_falls_back_to_blank_without_model(monkeypatch):
     spacy = pytest.importorskip("spacy")
     from anki_insights.tokenizers import SpacyTokenizer
 
-    def missing_model(name):
+    def missing_model(name, **kwargs):
         raise OSError("model missing")
 
     monkeypatch.setattr(spacy, "load", missing_model)
@@ -106,3 +124,40 @@ def test_spacy_batch_tokenization_matches_individual_calls(monkeypatch):
     monkeypatch.setattr(tokenizer._nlp, "pipe", pipe)
     assert list(tokenizer.tokenize_many(iter(texts))) == expected
     pipe.assert_called_once()
+
+
+def test_known_spacy_model_keeps_full_pipeline_token_results():
+    from anki_insights.tokenizers import SpacyTokenizer
+
+    spacy = pytest.importorskip("spacy")
+    pytest.importorskip("en_core_web_sm")
+    texts = [
+        "My younger sibling is getting married in April",
+        "They feel guilty for having sinned",
+        "They've signed up for dance classes despite never having danced",
+        "We're going fishing at the lake tomorrow",
+        "I'd gone home. He's eaten. He's a cook.",
+        "I saw two dogs running. He read what I read yesterday.",
+        "US us U.S. Apple apple",
+        "The better runners were here. What does that mean?",
+        "Don't RUN! 123 one two.",
+        "",
+        "   ",
+    ]
+    tokenizer = SpacyTokenizer("en_core_web_sm")
+    full_pipeline = spacy.load("en_core_web_sm")
+    expected = [tokenizer._tokens(doc) for doc in full_pipeline.pipe(texts)]
+    assert list(tokenizer.tokenize_many(texts)) == expected
+    assert "parser" in tokenizer._nlp.pipe_names
+    assert "ner" not in tokenizer._nlp.pipe_names
+
+
+def test_custom_spacy_models_keep_all_pipeline_components(tmp_path):
+    from anki_insights.tokenizers import SpacyTokenizer
+
+    spacy = pytest.importorskip("spacy")
+    nlp = spacy.blank("en")
+    ruler = nlp.add_pipe("attribute_ruler", name="ner")
+    ruler.add(patterns=[[{"LOWER": "ran"}]], attrs={"LEMMA": "custom"})
+    nlp.to_disk(tmp_path)
+    assert SpacyTokenizer(str(tmp_path)).tokenize("ran") == {"custom"}

@@ -1,20 +1,19 @@
 """Additive tags for sentences containing no eligible frequent vocabulary."""
 
-import csv
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TypedDict
 
 from .anki import AnkiClient, deck_query
 from .inventory import Inventory, compare_inventories, load_inventory
-from .iterables import batches
-from .normalization import Lexeme, LexicalNormalizer, learning_text, word_form
+from .normalization import Lexeme, LexicalNormalizer, word_form
 from .notes import AnkiNote, required_field_value
 from .paths import ANKI_URL, output_directory
 from .prune import WordFlagResult
-from .storage import atomic_text
-from .tokenization import tokenized_notes
+from .storage import save_csv
+from .tokenization import analyzed_notes, tokenized_notes
 from .tokenizers import Tokenizer, build_tokenizer, language_code
 from .vocabulary import load_words, vocabulary_path
 
@@ -113,6 +112,15 @@ def run_frequency_flag(
     return result
 
 
+class FrequencyReportRow(TypedDict):
+    note_id: int
+    status: str
+    text: str
+    matched_frequent_words: str
+    new_frequent_words: str
+    essential_frequent_words: str
+
+
 @dataclass(frozen=True)
 class FrequencySelection:
     keep_ids: list[int]
@@ -120,7 +128,31 @@ class FrequencySelection:
     covered_words: set[str]
     covered_words_before: set[str]
     total_frequent_words: int
-    rows: list[dict[str, str | int]]
+    rows: list[FrequencyReportRow]
+
+
+def _frequency_keepers(
+    matches: list[set[str]], eligible: set[str]
+) -> tuple[set[int], Counter[str]]:
+    kept: set[int] = set()
+    covered: set[str] = set()
+    for index, matched in enumerate(matches):
+        if (matched & eligible) - covered:
+            kept.add(index)
+            covered.update(matched)
+    # Ignored words get representatives if the preferred selection misses them.
+    for index, matched in enumerate(matches):
+        if not matched <= covered:
+            kept.add(index)
+            covered.update(matched)
+
+    counts = Counter(word for index in kept for word in matches[index])
+    # A later sentence can make an earlier keeper redundant.
+    for index in sorted(kept, reverse=True):
+        if all(counts[word] > 1 for word in matches[index]):
+            kept.remove(index)
+            counts.subtract(matches[index])
+    return kept, counts
 
 
 def select_frequency_sentences(
@@ -154,83 +186,55 @@ def select_frequency_sentences(
     lemma_targets: dict[str, set[str]] = defaultdict(set)
     for word in frequent.lexemes:
         lemma_targets[word.lemma].add(word.form)
-    seen: set[str] = set()
-    rows: list[dict[str, str | int]] = []
+    sentences = [
+        (note_id, text, tuple(words))
+        for note_id, text, words in analyzed_notes(notes, normalizer, front_field)
+    ]
     matches: list[set[str]] = []
-    evidence: list[set[Lexeme]] = []
     all_targets = set(frequent.words)
-    kept_indices: list[int] = []
-    for batch in batches(notes, 256):
-        texts = [required_field_value(note, front_field) for note in batch]
-        for note, text, words in zip(
-            batch, texts, normalizer.analyze_many(texts), strict=True
-        ):
-            evidence.append(set(words))
-            matched = {word.form for word in words} & all_targets
-            for word in words:
-                matched.update(lemma_targets.get(word.lemma, ()))
-            matches.append(matched)
-            added = (matched & eligible) - seen
-            if added:
-                kept_indices.append(len(rows))
-                seen.update(added)
-                status = "KEEP"
-            else:
-                status = "FREQUENCY_DUPLICATE" if matched else "NO_FREQUENCY_FOUND"
-            rows.append(
-                {
-                    "note_id": note["noteId"],
-                    "status": status,
-                    "text": learning_text(text),
-                    "matched_frequent_words": " | ".join(sorted(matched)),
-                    "new_frequent_words": " | ".join(sorted(added)),
-                }
-            )
-    # Ignored particles must not silently lower full-file coverage. Restore
-    # representatives for any entries the preferred selection leaves uncovered.
-    selected_coverage: set[str] = set().union(*(matches[i] for i in kept_indices))
-    selected_indices = set(kept_indices)
-    for index, matched in enumerate(matches):
-        if index not in selected_indices and matched - selected_coverage:
-            kept_indices.append(index)
-            rows[index]["status"] = "KEEP"
-            selected_coverage.update(matched)
-    kept_indices.sort()
-    # A later keeper can make an earlier one unnecessary (e.g. "apple", then
-    # "apple pear"). Remove such notes without losing a single covered entry.
-    counts = Counter(word for index in kept_indices for word in matches[index])
-    retained = set(kept_indices)
-    for index in reversed(kept_indices):
-        if all(counts[word] > 1 for word in matches[index]):
-            retained.remove(index)
-            counts.subtract(matches[index])
-            rows[index]["status"] = "FREQUENCY_DUPLICATE"
+    for _, _, words in sentences:
+        matched = {word.form for word in words} & all_targets
+        for word in words:
+            matched.update(lemma_targets.get(word.lemma, ()))
+        matches.append(matched)
+    retained, counts = _frequency_keepers(matches, eligible)
 
     expected_coverage = set().union(*matches)
     covered_after: set[str] = set()
     keep: list[int] = []
     redundant: list[int] = []
-    for index, row in enumerate(rows):
-        row["new_frequent_words"] = ""
-        row["essential_frequent_words"] = ""
+    rows: list[FrequencyReportRow] = []
+    for index, ((note_id, text, _), matched) in enumerate(
+        zip(sentences, matches, strict=True)
+    ):
+        added: set[str] = set()
+        essential: set[str] = set()
         if index in retained:
-            keep.append(int(row["note_id"]))
-            row["new_frequent_words"] = " | ".join(
-                sorted(matches[index] - covered_after)
-            )
-            row["essential_frequent_words"] = " | ".join(
-                sorted(word for word in matches[index] if counts[word] == 1)
-            )
-            covered_after.update(matches[index])
+            keep.append(note_id)
+            status = "KEEP"
+            added = matched - covered_after
+            essential = {word for word in matched if counts[word] == 1}
+            covered_after.update(matched)
         else:
-            redundant.append(int(row["note_id"]))
+            redundant.append(note_id)
+            status = "FREQUENCY_DUPLICATE" if matched else "NO_FREQUENCY_FOUND"
+        rows.append(
+            {
+                "note_id": note_id,
+                "status": status,
+                "text": text,
+                "matched_frequent_words": " | ".join(sorted(matched)),
+                "new_frequent_words": " | ".join(sorted(added)),
+                "essential_frequent_words": " | ".join(sorted(essential)),
+            }
+        )
 
     # Rebuild both inventories from sentence evidence and use the existing
     # coverage implementation as an independent check of the selector's matches.
     def inventory_coverage(indices: Iterable[int]) -> set[str]:
         lexemes: set[Lexeme] = set()
         for index in indices:
-            lexemes.update(evidence[index])
+            lexemes.update(sentences[index][2])
         inventory = Inventory(
             sorted({word.form for word in lexemes}), sorted(lexemes), normalizer.profile
         )
@@ -299,20 +303,7 @@ def run_frequency_selection(
         if report_path is not None
         else (output_directory(code, "reports") / "frequency_selection.csv")
     )
-    with atomic_text(report) as handle:
-        writer = csv.DictWriter(
-            handle,
-            fieldnames=[
-                "note_id",
-                "status",
-                "text",
-                "matched_frequent_words",
-                "new_frequent_words",
-                "essential_frequent_words",
-            ],
-        )
-        writer.writeheader()
-        writer.writerows(result.rows)
+    save_csv(result.rows, report, list(FrequencyReportRow.__annotations__))
     if not dry_run:
         client.remove_tags(ids, "frequency_duplicate")
         client.add_tags(result.redundant_ids, "frequency_duplicate")

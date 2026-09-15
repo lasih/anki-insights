@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import csv
 import json
 import logging
 from collections.abc import Iterable
@@ -9,11 +8,10 @@ from pathlib import Path
 from typing import TypedDict
 
 from .anki import AnkiClient, deck_query
-from .iterables import batches
-from .normalization import LexicalNormalizer, learning_text
-from .notes import AnkiField, AnkiNote, required_field_value
-from .storage import atomic_text
-from .tokenization import tokenized_notes
+from .normalization import LexicalNormalizer
+from .notes import AnkiField, AnkiNote
+from .storage import atomic_text, save_csv
+from .tokenization import analyzed_notes, tokenized_notes
 from .tokenizers import Tokenizer
 
 __all__ = [
@@ -71,7 +69,7 @@ class Deduplicator:
     def analyze(
         self, notes: Iterable[AnkiNote], initial_seen: set[str] | None = None
     ) -> AnalysisResult:
-        seen: set[str] = set(initial_seen or set())
+        seen = set(initial_seen or ())
         keep_ids: list[int] = []
         duplicate_ids: list[int] = []
         rows: list[ReportRow] = []
@@ -83,7 +81,7 @@ class Deduplicator:
 
             if new_tokens:
                 keep_ids.append(note_id)
-                seen.update(tokens)
+                seen.update(new_tokens)
                 status = "KEEP"
             else:
                 duplicate_ids.append(note_id)
@@ -104,13 +102,7 @@ class Deduplicator:
 
 
 def export_csv(rows: Iterable[ReportRow], path: str) -> None:
-    with atomic_text(path) as csv_file:
-        writer = csv.DictWriter(
-            csv_file,
-            fieldnames=["order", "note_id", "status", "text", "tokens", "new_tokens"],
-        )
-        writer.writeheader()
-        writer.writerows(rows)
+    save_csv(rows, path, list(ReportRow.__annotations__))
 
 
 def dedup_texts(texts: Iterable[str], tokenizer: Tokenizer) -> AnalysisResult:
@@ -196,46 +188,39 @@ def dedup_lemmas(
     review: list[int] = []
     duplicates: list[int] = []
     rows: list[LemmaReportRow] = []
-    for batch in batches(notes, 256):
-        texts = [required_field_value(note, field) for note in batch]
-        for note, raw, words in zip(
-            batch, texts, normalizer.analyze_many(texts), strict=True
-        ):
-            text = learning_text(raw)
-            lemmas = {word.lemma for word in words}
-            forms = {word.form for word in words}
-            grammar = {
-                f"{word.lemma} [{word.grammar}]" for word in words if word.grammar
+    for note_id, text, words in analyzed_notes(notes, normalizer, field):
+        lemmas = {word.lemma for word in words}
+        forms = {word.form for word in words}
+        grammar = {f"{word.lemma} [{word.grammar}]" for word in words if word.grammar}
+        new_lemmas = lemmas - seen_lemmas
+        new_forms = forms - seen_forms
+        new_grammar = grammar - seen_grammar
+        if new_lemmas:
+            status = "KEEP"
+            keep.append(note_id)
+        elif new_forms or new_grammar:
+            status = "REVIEW_FORM"
+            review.append(note_id)
+        else:
+            status = "DUPLICATE" if words else "EMPTY"
+            duplicates.append(note_id)
+        rows.append(
+            {
+                "note_id": note_id,
+                "status": status,
+                "text": text,
+                "forms": " | ".join(sorted(forms)),
+                "normalization": " | ".join(
+                    sorted({f"{word.form} → {word.lemma}" for word in words})
+                ),
+                "new_lemmas": " | ".join(sorted(new_lemmas)),
+                "new_forms": " | ".join(sorted(new_forms)),
+                "new_grammar": " | ".join(sorted(new_grammar)),
             }
-            new_lemmas = lemmas - seen_lemmas
-            new_forms = forms - seen_forms
-            new_grammar = grammar - seen_grammar
-            if new_lemmas:
-                status = "KEEP"
-                keep.append(note["noteId"])
-            elif new_forms or new_grammar:
-                status = "REVIEW_FORM"
-                review.append(note["noteId"])
-            else:
-                status = "DUPLICATE" if words else "EMPTY"
-                duplicates.append(note["noteId"])
-            rows.append(
-                {
-                    "note_id": note["noteId"],
-                    "status": status,
-                    "text": text,
-                    "forms": " | ".join(sorted(forms)),
-                    "normalization": " | ".join(
-                        sorted({f"{word.form} → {word.lemma}" for word in words})
-                    ),
-                    "new_lemmas": " | ".join(sorted(new_lemmas)),
-                    "new_forms": " | ".join(sorted(new_forms)),
-                    "new_grammar": " | ".join(sorted(new_grammar)),
-                }
-            )
-            seen_lemmas.update(lemmas)
-            seen_forms.update(forms)
-            seen_grammar.update(grammar)
+        )
+        seen_lemmas.update(new_lemmas)
+        seen_forms.update(new_forms)
+        seen_grammar.update(new_grammar)
     return LemmaDedupResult(keep, review, duplicates, rows)
 
 
@@ -256,22 +241,7 @@ def run_lemma_deduplication(
         normalizer,
         config.front_field,
     )
-    with atomic_text(config.export_csv_path) as handle:
-        writer = csv.DictWriter(
-            handle,
-            fieldnames=[
-                "note_id",
-                "status",
-                "text",
-                "forms",
-                "normalization",
-                "new_lemmas",
-                "new_forms",
-                "new_grammar",
-            ],
-        )
-        writer.writeheader()
-        writer.writerows(result.rows)
+    save_csv(result.rows, config.export_csv_path, list(LemmaReportRow.__annotations__))
     with atomic_text(
         Path(config.export_csv_path).with_suffix(".profile.json")
     ) as handle:

@@ -1,4 +1,6 @@
 import json
+import re
+import shlex
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -27,11 +29,12 @@ def test_invert_preserves_html_skips_empty_and_tags_only_successes(client, tmp_p
     client.create_results = [101, None]
     config = InvertConfig("unused", "source", "target", backup_root=str(tmp_path))
     result = Inverter(config, client=client).run()
-    assert client.queries == ['deck:"source" -tag:copied_source']
+    assert client.queries == [r'deck:"source" -tag:"copied\_source"']
     assert client.created[0]["fields"] == {"Front": "one", "Back": "<b>uno</b>"}
     assert client.created[0]["options"] == {"allowDuplicate": True}
+    assert all(item["tags"] == ["copied_inverted"] for item in client.created)
     assert len(client.created) == 2
-    assert client.tags == [([1], "copied_source"), ([101], "copied_inverted")]
+    assert client.tags == [([1], "copied_source")]
     assert result["found"] == 3
     assert result["created"] == 1
     backup = Path(result["backup"])
@@ -51,6 +54,57 @@ def test_empty_inversion_writes_distinct_backups_without_mutations(client, tmp_p
     assert client.decks == client.created == client.tags == []
 
 
+@pytest.mark.parametrize(
+    "target", ["source", "SOURCE", "source::reverse", "SOURCE::a::b"]
+)
+def test_repeated_inversion_does_not_copy_its_own_targets(
+    client, tmp_path, monkeypatch, target
+):
+    client.notes = [note(1, "one", "uno")]
+    tags_by_id = {1: set()}
+    add_notes = client.add_notes
+
+    def create_notes(payload):
+        created_ids = add_notes(payload)
+        for note_id, item in zip(created_ids, payload, strict=True):
+            client.notes.append(
+                note(note_id, item["fields"]["Front"], item["fields"]["Back"])
+            )
+            tags_by_id[note_id] = set(item["tags"])
+        return created_ids
+
+    def find_notes(query):
+        client.queries.append(query)
+        excluded = {
+            re.sub(r"\\(.)", r"\1", term.removeprefix("-tag:"))
+            for term in shlex.split(query)
+            if term.startswith("-tag:")
+        }
+        for note_ids, tag in client.tags:
+            for note_id in note_ids:
+                tags_by_id[note_id].add(tag)
+        return [note_id for note_id, tags in tags_by_id.items() if not tags & excluded]
+
+    monkeypatch.setattr(client, "add_notes", create_notes)
+    monkeypatch.setattr(client, "find_notes", find_notes)
+    inverter = Inverter(
+        InvertConfig("unused", "source", target, backup_root=str(tmp_path)),
+        client=client,
+    )
+    assert inverter.run()["created"] == 1
+    assert inverter.run()["created"] == 0
+    assert len(client.created) == 1
+
+
+@pytest.mark.parametrize("target", ["other", "source-reverse", "source2::reverse"])
+def test_unrelated_target_preserves_source_selection(client, tmp_path, target):
+    Inverter(
+        InvertConfig("unused", "source", target, backup_root=str(tmp_path)),
+        client=client,
+    ).run()
+    assert client.queries == [r'deck:"source" -tag:"copied\_source"']
+
+
 def test_inversion_tags_each_batch_before_creating_the_next(
     client, tmp_path, monkeypatch
 ):
@@ -60,7 +114,7 @@ def test_inversion_tags_each_batch_before_creating_the_next(
 
     def fail_second_batch(notes):
         if client.created:
-            assert client.tags == [([1], "copied_source"), ([101], "copied_inverted")]
+            assert client.tags == [([1], "copied_source")]
             raise AnkiClientError("second batch failed")
         return add_notes(notes)
 
@@ -89,6 +143,7 @@ def test_creation_journal_survives_tagging_failure(client, tmp_path, monkeypatch
         ).run()
     journal = next(tmp_path.glob("*/created.jsonl"))
     assert json.loads(journal.read_text()) == {"source": 1, "target": 101}
+    assert client.created[0]["tags"] == ["copied_inverted"]
 
 
 def test_backup_failure_prevents_collection_changes(client, tmp_path):

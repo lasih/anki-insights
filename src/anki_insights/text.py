@@ -22,6 +22,8 @@ class HTMLStripper(HTMLParser):
 
 
 def strip_html(text: str) -> str:
+    if not text or ("<" not in text and "&" not in text):
+        return text or ""
     stripper = HTMLStripper()
     stripper.feed(html.unescape(text or ""))
     return stripper.get_data()
@@ -85,10 +87,13 @@ class _VisibleText(HTMLParser):
 
 def visible_text(front: str) -> str:
     """Extract front text, ignoring markup, scripts, styles and sound markers."""
-    parser = _VisibleText()
-    parser.feed(front or "")
-    parser.close()
-    return re.sub(r"\[sound:[^\]]*\]", " ", "".join(parser.parts))
+    text = front or ""
+    if "<" in text or "&" in text:
+        parser = _VisibleText()
+        parser.feed(text)
+        parser.close()
+        text = "".join(parser.parts)
+    return re.sub(r"\[sound:[^\]]*\]", " ", text)
 
 
 _CLOZE_MARKER = re.compile(r"{{c\d+::|::|}}")

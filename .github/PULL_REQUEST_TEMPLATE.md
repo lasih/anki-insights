@@ -1,6 +1,7 @@
-<!-- Describe the changes in this pull request -->
+## Change
 
-## Checklist
-- [ ] Tests added/updated
-- [ ] Documentation updated
-- [ ] Changelog entry
+Describe the problem and resulting behavior.
+
+## Validation
+
+List checks run and any remaining limitations.

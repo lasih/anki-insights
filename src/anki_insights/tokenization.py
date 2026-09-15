@@ -1,11 +1,23 @@
-"""Shared legacy dedup sentence cleanup and ordered batch tokenization."""
+"""Ordered note tokenization and lexical analysis."""
 
 from collections.abc import Iterable, Iterator
 
 from .iterables import batches
-from .notes import AnkiNote, field_value
+from .normalization import Lexeme, LexicalNormalizer, learning_text
+from .notes import AnkiNote, field_value, required_field_value
 from .text import normalize_whitespace, strip_html
 from .tokenizers import BatchTokenizer, Tokenizer
+
+
+def analyzed_notes(
+    notes: Iterable[AnkiNote], normalizer: LexicalNormalizer, field: str = "Front"
+) -> Iterator[tuple[int, str, list[Lexeme]]]:
+    for batch in batches(notes, 256):
+        texts = [required_field_value(note, field) for note in batch]
+        for note, text, words in zip(
+            batch, texts, normalizer.analyze_many(texts), strict=True
+        ):
+            yield note["noteId"], learning_text(text), words
 
 
 def tokenized_notes(

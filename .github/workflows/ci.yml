@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        extras: [testing, 'nlp,testing', 'warehouse,testing']
+        extras: [testing, 'nlp,testing']
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -23,9 +23,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e '.[${{ matrix.extras }}]'
-      - name: Install English model for lemma integration tests
-        if: matrix.extras == 'nlp,testing'
-        run: python -m spacy download en_core_web_sm
       - name: Run ruff
         run: |
           ruff check .
@@ -35,7 +32,7 @@ jobs:
           mypy src/anki_insights
       - name: Run tests
         run: |
-          pytest --cov=anki_insights -q
+          pytest --ignore=tests/warehouse --cov=anki_insights -q
       - name: Build distribution
         if: matrix.extras == 'testing'
         run: python -m build
@@ -59,3 +56,15 @@ jobs:
           anki-insights --help
           anki-insights version
           pytest tests/test_cli.py tests/test_layout.py -q
+
+  warehouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[testing]' -e ./warehouse
+      - run: mypy warehouse/src/anki_warehouse
+      - run: pytest tests/warehouse -q
+      - run: python -m build ./warehouse

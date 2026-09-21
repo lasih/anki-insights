@@ -27,11 +27,6 @@ coverage.xml
 htmlcov/
 *.log
 
-# Legacy output paths (for explicit overrides in older scripts)
-/reports/
-/backup/
-/vocabulary/
-
 /data/*/vocabulary/
 /data/*/reports/
 /data/shared/backups/
@@ -41,7 +36,7 @@ htmlcov/
 /data/gold/
 *.duckdb
 *.duckdb.wal
-/dbt/target/
-/dbt/logs/
-/dbt/dbt_packages/
-/dbt/.user.yml
+/warehouse/dbt/target/
+/warehouse/dbt/logs/
+/warehouse/dbt/dbt_packages/
+/warehouse/dbt/.user.yml

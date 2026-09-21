@@ -1,4 +1,4 @@
-from anki_insights.warehouse.normalization import (
+from anki_warehouse.normalization import (
     business_tags,
     clean_text,
     has_token_duplicate,

@@ -1,5 +1,8 @@
 # Three-language medallion warehouse
 
+This repository application depends on the separate `anki-insights` library. Run
+commands from the repository root; dbt models live in `warehouse/dbt/`.
+
 **Normalized hanzi is the sole phrase key.** Every phrase must have one Mandarin,
 one English, and one Indonesian note, with matching existing tags. Multiple notes
 with the same normalized hanzi fail, even if their text is identical.
@@ -10,8 +13,8 @@ From the repository root, with Anki and AnkiConnect running:
 
 ```bash
 source .venv/bin/activate
-pip install -e '.[warehouse]'
-anki-insights warehouse-check
+pip install -e . -e ./warehouse
+anki-warehouse check
 ```
 
 This command reads all three live decks, replaces the bronze snapshot, builds
@@ -22,7 +25,7 @@ the result. A note ID is used only as AnkiConnect's required writeback handle; i
 never participates in translation matching or business-key tests.
 
 Mandarin is authoritative for `token_duplicate`. After deduplicating Mandarin,
-run `warehouse-check`: it copies that tag to every English/Indonesian note with
+run `anki-warehouse check`: it copies that tag to every English/Indonesian note with
 the same normalized hanzi and removes the copied tag when Mandarin no longer has
 it. It never changes Mandarin's dedup tag. The `dedup` command also clears resolved
 duplicate tags on notes it now keeps. Preview the synchronization with `--dry-run`.
@@ -52,7 +55,7 @@ data/
     quality_issues.csv
     flagged_decks/        full export copies with refreshed issue tags
 
-dbt/
+warehouse/dbt/
   models/
     bronze/               brz_* raw-source models
     silver/               slv_* normalization and per-language models
@@ -60,7 +63,7 @@ dbt/
   tests/gold/             tests returning the same issue rows used for tags
   macros/                 schema naming
 
-src/anki_insights/warehouse/
+warehouse/src/anki_warehouse/
   bronze.py               TXT/Anki ingestion, raw snapshot
   normalization.py        pure hanzi/text/tag normalization
   quality.py              build, test, reports, verified tag synchronization
@@ -168,8 +171,8 @@ headers. Quoted tabs, quotes, and multiline fields are supported.
 | `data/bronze/anki/indonesian.txt` | front (Indonesian), back (English), hanzi |
 
 ```bash
-anki-insights warehouse-load
-anki-insights warehouse-check --offline
+anki-warehouse load
+anki-warehouse check --offline
 ```
 
 The offline command audits the loaded snapshot and emits flagged export copies;
@@ -184,13 +187,13 @@ For direct dbt work, use the same absolute database path:
 
 ```bash
 export ANKI_DUCKDB_PATH="$PWD/data/warehouse/anki.duckdb"
-dbt run --project-dir dbt --profiles-dir dbt
-dbt test --project-dir dbt --profiles-dir dbt
-dbt docs generate --project-dir dbt --profiles-dir dbt
+dbt run --project-dir warehouse/dbt --profiles-dir warehouse/dbt
+dbt test --project-dir warehouse/dbt --profiles-dir warehouse/dbt
+dbt docs generate --project-dir warehouse/dbt --profiles-dir warehouse/dbt
 ```
 
 Plain `dbt test` returns and stores issue rows under `quality_tests`; the
-`warehouse-check` command performs the Anki writeback. Run models before tests so
+`anki-warehouse check` command performs the Anki writeback. Run models before tests so
 all gold reports exist even if data fails. `dbt build` also works but may skip
 downstream models after a failed upstream test.
 

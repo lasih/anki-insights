@@ -1,8 +1,7 @@
 import pytest
+from anki_warehouse import load_warehouse, read_export
+from anki_warehouse.cli import app
 from typer.testing import CliRunner
-
-from anki_insights.cli import app
-from anki_insights.warehouse import load_warehouse, read_export
 
 from .conftest import write_export
 
@@ -65,7 +64,7 @@ def test_bad_exports_preserve_previous_snapshot(exports, tmp_path, problem):
 
 def test_cli_reimport_replaces_snapshot(exports, tmp_path):
     database = tmp_path / "notes.duckdb"
-    args = ["warehouse-load", "--database", str(database)]
+    args = ["load", "--database", str(database)]
     for spec in exports:
         args.extend([f"--{spec.language}", str(spec.path)])
     for _ in range(2):

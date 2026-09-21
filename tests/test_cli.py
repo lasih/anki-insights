@@ -1,4 +1,3 @@
-import csv
 import subprocess
 import sys
 
@@ -75,82 +74,6 @@ def test_dedup_live_adapter(monkeypatch, client, tmp_path):
     assert client.tags == [([2], "token_duplicate")]
 
 
-def test_explicit_surface_dedup_matches_inventory_normalization(
-    monkeypatch, client, tmp_path
-):
-    from anki_insights import build_vocabulary_tokenizer, deck_vocabulary
-
-    pytest.importorskip("spacy")
-    client.notes = [
-        note(1, "APPLE café don't banana pear"),
-        note(
-            2,
-            "<b>apple</b><br>CAFE\u0301 <span>don’t</span> "
-            "{{c1::banana::hidden}}<div>pear</div>"
-            "[sound:hidden.mp3]<script>hidden</script><style>hidden</style>",
-        ),
-    ]
-    monkeypatch.setattr("anki_insights.deduplicate.AnkiClient", lambda url: client)
-    result = runner.invoke(
-        app,
-        [
-            "dedup",
-            "--deck",
-            "test",
-            "--normalization",
-            "surface",
-            "--output-dir",
-            str(tmp_path),
-        ],
-    )
-    assert result.exit_code == 0, result.output
-    assert "kept=1 duplicates=1" in result.output
-    with (tmp_path / "dedup_test_report.csv").open() as handle:
-        rows = list(csv.DictReader(handle))
-    inventory = deck_vocabulary(client.notes, build_vocabulary_tokenizer("en"))
-    assert rows[0]["tokens"] == rows[1]["tokens"] == " | ".join(inventory.words)
-    assert client.tags == [([2], "token_duplicate")]
-
-
-def test_explicit_surface_dedup_decodes_raw_fields_once(monkeypatch, client, tmp_path):
-    class CaseSensitiveTokenizer:
-        def tokenize(self, text):
-            return set(text.split())
-
-    monkeypatch.setattr(
-        "anki_insights.cli.build_vocabulary_tokenizer",
-        lambda lang: CaseSensitiveTokenizer(),
-    )
-    monkeypatch.setattr("anki_insights.deduplicate.AnkiClient", lambda url: client)
-    client.notes = [
-        note(1, "&lt;APPLE&gt;"),
-        note(2, "&lt;apple&gt;"),
-        note(3, "&amp;lt;apple&amp;gt;"),
-    ]
-    result = runner.invoke(
-        app,
-        [
-            "dedup",
-            "--deck",
-            "test",
-            "--normalization",
-            "surface",
-            "--output-dir",
-            str(tmp_path),
-        ],
-    )
-    assert result.exit_code == 0, result.output
-    assert "kept=2 duplicates=1" in result.output
-    with (tmp_path / "dedup_test_report.csv").open() as handle:
-        rows = list(csv.DictReader(handle))
-    assert [row["tokens"] for row in rows] == [
-        "<apple>",
-        "<apple>",
-        "&lt;apple&gt;",
-    ]
-    assert client.tags == [([2], "token_duplicate")]
-
-
 def test_invert_command(monkeypatch, client, tmp_path):
     client.notes = [note(1, "front", "back")]
     monkeypatch.setattr("anki_insights.invert.AnkiClient", lambda url: client)
@@ -190,7 +113,7 @@ def test_cli_startup_does_not_import_nlp():
             """
 import sys
 from anki_insights.cli import app
-assert not {'spacy', 'jieba', 'underthesea', 'sudachipy', 'opencc'} & sys.modules.keys()
+assert not {'spacy', 'jieba'} & sys.modules.keys()
 """,
         ],
         check=True,
@@ -214,7 +137,7 @@ def test_vocabulary_workflow_commands(monkeypatch, client, tmp_path):
     client.notes = [note(1, "saya makan"), note(2, "makan nasi")]
     monkeypatch.setattr("anki_insights.vocabulary.AnkiClient", lambda url: client)
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     common = ["--language", "indonesian", "--output-dir", str(tmp_path)]
@@ -287,7 +210,7 @@ try:
     main(['missing-words', '--language', 'en', '--output-dir', sys.argv[1]])
 except SystemExit as exc:
     assert exc.code == 0
-assert not {'spacy', 'jieba', 'underthesea', 'sudachipy', 'opencc'} & sys.modules.keys()
+assert not {'spacy', 'jieba'} & sys.modules.keys()
 """,
             str(tmp_path),
         ],
@@ -298,7 +221,7 @@ assert not {'spacy', 'jieba', 'underthesea', 'sudachipy', 'opencc'} & sys.module
 
 def test_frequency_command_reports_invalid_csv(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     source = tmp_path / "broken.csv"

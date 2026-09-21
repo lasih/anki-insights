@@ -1,29 +1,32 @@
-from __future__ import annotations
+"""Case-insensitive surface words, without linguistic normalization."""
 
-import re
 import unicodedata
 from collections.abc import Callable, Iterable, Iterator
-from typing import Any, Protocol, cast, runtime_checkable
+from typing import Protocol, cast, runtime_checkable
 
-from .languages import LANGUAGES
-from .languages import language_code as language_code
-
-_WORD_EDGES = re.compile(r"^[^\w]+|[^\w]+$")
+from .languages import language_code
 
 
+@runtime_checkable
 class Tokenizer(Protocol):
     def tokenize(self, text: str) -> set[str]: ...
 
 
 @runtime_checkable
 class BatchTokenizer(Tokenizer, Protocol):
-    """Optional ordered batch interface for tokenizers that benefit from it."""
-
     def tokenize_many(self, texts: Iterable[str]) -> Iterable[set[str]]: ...
 
 
 class LanguageTokenizer(Tokenizer, Protocol):
     def count_words(self, text: str) -> int: ...
+
+
+def has_word_character(text: str) -> bool:
+    return any(char.isalpha() or char == "〇" for char in text)
+
+
+def _words(tokens: Iterable[str]) -> set[str]:
+    return {token.lower() for token in tokens if has_word_character(token)}
 
 
 def tokenize_many(tokenizer: Tokenizer, texts: Iterable[str]) -> Iterable[set[str]]:
@@ -32,244 +35,85 @@ def tokenize_many(tokenizer: Tokenizer, texts: Iterable[str]) -> Iterable[set[st
     return (tokenizer.tokenize(text) for text in texts)
 
 
-def has_word_character(text: str) -> bool:
-    """Include the written Chinese zero, whose Unicode category is numeric."""
-    return any(char.isalpha() or char == "〇" for char in text)
+class IndonesianTokenizer:
+    @staticmethod
+    def _split(text: str) -> Iterator[str]:
+        word: list[str] = []
+        for index, char in enumerate(text):
+            is_word = char.isalnum() or unicodedata.category(char).startswith("M")
+            internal = (
+                char in "-'’"
+                and bool(word)
+                and index + 1 < len(text)
+                and text[index + 1].isalnum()
+            )
+            if is_word or internal:
+                word.append(char)
+            elif word:
+                yield "".join(word)
+                word.clear()
+        if word:
+            yield "".join(word)
 
+    def tokenize(self, text: str) -> set[str]:
+        return _words(self._split(text))
 
-def _count_units(units: Iterable[str]) -> int:
-    return sum(any(char.isalnum() for char in unit) for unit in units)
-
-
-def build_vocabulary_tokenizer(language: str) -> Tokenizer:
-    """Keep surface forms and number words in spaCy vocabulary inventories.
-
-    Using blank language rules makes matching independent of installed models
-    and of the different grammatical contexts in sentences and word lists.
-    Other languages use the project's existing segmenters and normalization.
-    """
-    code = language_code(language)
-    if LANGUAGES[code].package == "spacy":
-        return _VocabularySpacyTokenizer(code)
-    return build_tokenizer(code)
-
-
-def build_word_counter(language: str | None = None) -> Callable[[str], int]:
-    """Load one segmenter per analysis; word counts do not need spaCy models."""
-    if language is None:
-        return lambda text: _count_units(text.split())
-    code = language_code(language)
-    if LANGUAGES[code].package == "spacy":
-        import spacy
-
-        nlp = spacy.blank(code)
-        return lambda text: _count_units(
-            token.text for token in nlp.make_doc(text or "")
-        )
-    return build_tokenizer(code).count_words
-
-
-def build_tokenizer(language: str) -> LanguageTokenizer:
-    """Create a tokenizer, loading dependencies only for the requested language."""
-    code = language_code(language)
-    if model := LANGUAGES[code].model:
-        return SpacyTokenizer(model)
-    return {
-        "id": IndonesianTokenizer,
-        "zh": MandarinTokenizer,
-        "ja": JapaneseTokenizer,
-        "vi": VietnameseTokenizer,
-    }[code]()
+    def count_words(self, text: str) -> int:
+        return sum(any(char.isalnum() for char in word) for word in self._split(text))
 
 
 class SpacyTokenizer:
-    def __init__(self, model_name: str) -> None:
-        import spacy
+    """English token boundaries only; no trained pipeline or model download."""
 
-        code = next(
-            (code for code, spec in LANGUAGES.items() if spec.model == model_name),
-            None,
-        )
-        try:
-            # Dependency-based attribute rules need the parser to preserve lemmas.
-            self._nlp = spacy.load(model_name, disable=["ner"] if code else [])
-        except OSError:
-            if code is None:
-                raise
-            self._nlp = spacy.blank(code)
-
-    def _normalize(self, token: Any) -> str:
-        if token.is_space or token.is_punct or token.like_num:
-            return ""
-
-        return _WORD_EDGES.sub("", (token.lemma_ or token.text).lower().strip())
-
-    def _tokens(self, doc: Iterable[Any]) -> set[str]:
-        return {normalized for token in doc if (normalized := self._normalize(token))}
-
-    def tokenize(self, text: str) -> set[str]:
-        return self._tokens(self._nlp(text or ""))
-
-    def tokenize_many(self, texts: Iterable[str]) -> Iterator[set[str]]:
-        """Run spaCy's pipeline in batches, preserving input order."""
-        return (self._tokens(doc) for doc in self._nlp.pipe(texts))
-
-    def count_words(self, text: str) -> int:
-        return _count_units(token.text for token in self._nlp.make_doc(text or ""))
-
-
-class IndonesianTokenizer(SpacyTokenizer):
     def __init__(self) -> None:
         import spacy
+        from spacy.tokenizer import Tokenizer as SpacyWordTokenizer
 
-        self._nlp = spacy.blank("id")
+        self._tokenizer = cast(SpacyWordTokenizer, spacy.blank("en").tokenizer)
 
+    def tokenize(self, text: str) -> set[str]:
+        return _words(token.text for token in self._tokenizer(text))
 
-class _VocabularySpacyTokenizer(SpacyTokenizer):
-    def __init__(self, language: str) -> None:
-        import spacy
+    def tokenize_many(self, texts: Iterable[str]) -> Iterator[set[str]]:
+        for doc in self._tokenizer.pipe(texts):
+            yield _words(token.text for token in doc)
 
-        self._nlp = spacy.blank(language)
-
-    def _normalize(self, token: Any) -> str:
-        if token.is_space or token.is_punct or token.like_url or token.like_email:
-            return ""
-        # Do not use like_num: it also excludes useful words such as "one".
-        return token.text if any(c.isalpha() for c in token.text) else ""
+    def count_words(self, text: str) -> int:
+        return sum(
+            any(char.isalnum() for char in token.text)
+            for token in self._tokenizer(text)
+        )
 
 
 class MandarinTokenizer:
-    _chinese_re: re.Pattern[str] = re.compile(r"[\u4e00-\u9fff]")
+    """Jieba segmentation, preserving simplified and traditional characters."""
 
-    def __init__(
-        self,
-        use_opencc: bool = True,
-        opencc_config: str = "t2s",
-        char_fallback: bool = True,
-    ) -> None:
+    def __init__(self) -> None:
         import jieba
 
-        # Isolate dictionary changes made through jieba's process-global API.
-        self._segment = jieba.Tokenizer().lcut
-        # Retain the legacy argument; the old fallback never changed the result.
-
-        self._converter: Any = None
-        if use_opencc:
-            try:
-                from opencc import OpenCC
-            except ImportError:
-                pass
-            else:
-                self._converter = OpenCC(opencc_config)
-
-    def _normalize_script(self, text: str) -> str:
-        if self._converter is not None:
-            return str(self._converter.convert(text))
-
-        return text
-
-    def _contains_chinese(self, text: str) -> bool:
-        return bool(self._chinese_re.search(text)) or any(
-            char == "〇"
-            or unicodedata.name(char, "").startswith(
-                ("CJK UNIFIED IDEOGRAPH-", "CJK COMPATIBILITY IDEOGRAPH-")
-            )
-            for char in text
-        )
+        self._tokenizer = jieba.Tokenizer()
 
     def tokenize(self, text: str) -> set[str]:
-        return {
-            word.strip()
-            for word in self._segment(self._normalize_script(text or ""), cut_all=False)
-            if self._contains_chinese(word)
-        }
+        return _words(self._tokenizer.lcut(text))
 
     def count_words(self, text: str) -> int:
-        return _count_units(
-            self._segment(self._normalize_script(text or ""), cut_all=False)
+        return sum(
+            any(char.isalnum() for char in word) for word in self._tokenizer.lcut(text)
         )
 
 
-class JapaneseTokenizer:
-    def __init__(self) -> None:
-        try:
-            from sudachipy import Dictionary, SplitMode
-        except ImportError as exc:
-            raise ImportError(
-                "SudachiPy is required for Japanese tokenization. "
-                "Install it with: pip install sudachipy sudachidict-core"
-            ) from exc
+def build_tokenizer(language: str) -> LanguageTokenizer:
+    code = language_code(language)
+    if code == "en":
+        return SpacyTokenizer()
+    if code == "id":
+        return IndonesianTokenizer()
+    return MandarinTokenizer()
 
-        self._tokenizer = Dictionary().create()
-        self._split_mode = SplitMode.C
 
-    @staticmethod
-    def _is_japanese(char: str) -> bool:
-        code = ord(char)
-
-        return (
-            0x3040 <= code <= 0x309F  # Hiragana
-            or 0x30A0 <= code <= 0x30FF  # Katakana
-            or 0x4E00 <= code <= 0x9FFF  # Kanji
+def build_word_counter(language: str | None = None) -> Callable[[str], int]:
+    if language is None:
+        return lambda text: sum(
+            any(char.isalnum() for char in word) for word in text.split()
         )
-
-    def _normalize(self, morpheme) -> str:
-        surface = morpheme.surface().strip()
-
-        if not surface:
-            return ""
-
-        if surface.isnumeric():
-            return ""
-
-        if all(not c.isalnum() and not self._is_japanese(c) for c in surface):
-            return ""
-
-        normalized = morpheme.dictionary_form()
-
-        if normalized == "*":
-            normalized = surface
-
-        return normalized.lower()
-
-    def tokenize(self, text: str) -> set[str]:
-        return {
-            normalized
-            for morpheme in self._tokenizer.tokenize(
-                text or "",
-                self._split_mode,
-            )
-            if (normalized := self._normalize(morpheme))
-        }
-
-    def count_words(self, text: str) -> int:
-        return _count_units(
-            morpheme.surface()
-            for morpheme in self._tokenizer.tokenize(text or "", self._split_mode)
-        )
-
-
-class VietnameseTokenizer:
-    def __init__(self) -> None:
-        from underthesea import word_tokenize
-
-        self._segment = word_tokenize
-
-    def _normalize(self, token: str) -> str:
-        normalized = token.lower().strip()
-        if normalized.isnumeric():
-            return ""
-        return _WORD_EDGES.sub("", normalized)
-
-    def _words(self, text: str) -> list[str]:
-        return cast(str, self._segment(text or "", format="text")).split()
-
-    def tokenize(self, text: str) -> set[str]:
-        return {
-            normalized
-            for token in self._words(text)
-            if (normalized := self._normalize(token))
-        }
-
-    def count_words(self, text: str) -> int:
-        return _count_units(self._words(text))
+    return build_tokenizer(language).count_words

@@ -1,60 +1,67 @@
 # anki-insights
 
-Find missing vocabulary, compact sentence decks, and copy reversed notes in Anki.
-Supports English, Indonesian, Mandarin, French, Spanish, Japanese, and Vietnamese.
+Small Python library and CLI for Anki vocabulary, deduplication, and note utilities.
+Supports **English, Indonesian, and Mandarin**. Deck names and fields are configurable.
 
-For linked Mandarin, English, and Indonesian decks, the
-[DuckDB + dbt warehouse](docs/warehouse.md) loads text exports, creates queryable
-bronze/silver/gold models, and checks that every normalized hanzi phrase has exactly
-one note in each language, matching existing emoji tags and translation fields.
-Run `anki-insights warehouse-check` to refresh from Anki and flag each failing note
-with an issue-specific tag.
-The same check mirrors Mandarin's `token_duplicate` tag to its translations and
-clears it there when the Mandarin note is no longer marked.
+| Language | Tokenization |
+| --- | --- |
+| English (`en`) | Blank spaCy English tokenizer; no trained model |
+| Indonesian (`id`) | Whole words; no NLP dependency |
+| Mandarin (`zh`) | Jieba word segmentation |
+
+Matching ignores case and preserves word forms. It does not stem, merge grammatical
+forms, normalize Unicode, or convert simplified/traditional characters. Anki HTML,
+media references, cloze labels/hints, punctuation-only tokens, and numeric-only tokens
+are excluded. Internal Indonesian hyphens and apostrophes stay part of the word.
 
 ## Install
 
-Requires Python 3.11+. Live-deck commands also need Anki with AnkiConnect running
-at `http://localhost:8765`; the warehouse works offline from exported files.
+Python 3.11 or later:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 pip install -e '.[nlp]'
+anki-insights --help
 ```
 
-English lemma analysis also needs `python -m spacy download en_core_web_sm`.
-Indonesian needs no model download. Saved inventories can be compared offline.
+Use `pip install -e .` for Indonesian-only use. No language model download is needed.
+Live commands require Anki with AnkiConnect running at `http://localhost:8765`.
 
-## Use
-
-Language command guides: [Indonesian 🇮🇩](data/indonesian/README.md) ·
-[Mandarin 🇨🇳](data/mandarin/README.md) · [English 🇦🇺](data/english/README.md).
-
-Put a UTF-8 frequency list in `data/indonesian/sources/frequent_words.txt`, one word
-per line, most frequent first. Replace `🇮🇩` with your deck name.
+## Deduplicate
 
 ```bash
-anki-insights frequency-vocabulary data/indonesian/sources/frequent_words.txt --language id --normalization lemma
-anki-insights deck-vocabulary --deck "🇮🇩" --language id --normalization lemma
-anki-insights missing-words --language id --normalization lemma
-anki-insights frequency-dedup --deck "🇮🇩" --language id --dry-run
+anki-insights dedup --language zh --deck '🇨🇳' --no-tag-duplicates
+anki-insights dedup --language zh --deck '🇨🇳'
 ```
 
-Missing targets: `data/indonesian/vocabulary/id_missing_lemmas.txt`.
-Selection report: `data/indonesian/reports/frequency_selection.csv`.
+Each note is kept if it adds a word not covered by earlier notes. Other notes get
+`token_duplicate`; resolved flags are removed on rerun. Order matters. This selects
+vocabulary coverage, not sentence meaning, and does not delete notes. Reports go to
+`data/<language>/reports/` by default.
 
-Review the report, then omit `--dry-run` to refresh `frequency_duplicate` tags.
-Selection verifies that the same frequency entries remain covered before tagging.
-It never deletes notes. Review sentence meaning and grammar before archiving
-candidates outside the selected deck and its subdecks.
+## Vocabulary and frequency coverage
 
-After editing Anki, rerun `deck-vocabulary` and `missing-words`. Coverage measures
-words represented in the deck, not mastery or sentence quality.
+```bash
+anki-insights frequency-vocabulary data/indonesian/sources/frequent_words.txt --language id
+anki-insights deck-vocabulary --deck '🇮🇩' --language id
+anki-insights missing-words --language id
+anki-insights frequency-dedup --deck '🇮🇩' --language id --dry-run
+```
 
-After upgrading from an earlier normalization profile, regenerate both frequency
-and deck inventories with `--normalization lemma`. The corrected Indonesian rules
-reject conflicting suffix splits; old lemma evidence must be regenerated.
+These commands share the deduplication tokenizer. See [usage](docs/usage.md) for
+file formats, commands, and the Python API; [architecture](docs/architecture.md)
+explains the package boundary.
 
-Use `anki-insights COMMAND --help` for options.
-[Commands and files](docs/usage.md) · [Development](docs/architecture.md)
+## Three-deck warehouse
+
+The separate [warehouse application](warehouse/README.md) validates one Mandarin
+note against one English and one Indonesian translation, using normalized hanzi.
+It checks existing tags, flags issues, and mirrors Mandarin's `token_duplicate`.
+
+```bash
+pip install -e . -e ./warehouse
+anki-warehouse check --dry-run
+anki-warehouse check
+```
+
+The generic `anki-insights` wheel contains no warehouse code or dbt dependencies.
+The warehouse alone owns the three-deck schema, hanzi normalization, and medallion models.

@@ -1,10 +1,9 @@
 import json
 
 import pytest
-
-from anki_insights.warehouse import load_warehouse
-from anki_insights.warehouse.bronze import DECKS
-from anki_insights.warehouse.normalization import ISSUE_PREFIX
+from anki_warehouse import load_warehouse
+from anki_warehouse.bronze import DECKS
+from anki_warehouse.normalization import ISSUE_PREFIX
 
 from .conftest import dbt, triple, write_export
 

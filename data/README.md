@@ -1,15 +1,11 @@
-# Data layout
+# Data
 
-The three-language warehouse follows this lineage:
+Original Anki exports live in `bronze/anki/`. Original vocabulary sources live in
+`english/sources/`, `indonesian/sources/`, and `mandarin/sources/`.
 
-1. `bronze/anki/{mandarin,english,indonesian}.txt`: source exports with original tags.
-2. `warehouse/anki.duckdb`: raw bronze, normalized silver, and checked gold relations.
-3. `gold/quality_issues.csv` and `gold/flagged_decks/`: generated findings and tagged copies.
+Generated vocabulary, reports, backups, the DuckDB database, and gold outputs are
+excluded from Git. The default database is `warehouse/anki.duckdb` under this folder.
 
-Run `anki-insights warehouse-check` to refresh from Anki and apply issue tags.
-Run `warehouse-load` followed by `warehouse-check --offline` to audit the TXT files.
-See [warehouse documentation](../docs/warehouse.md) for schemas and normalization.
-
-The `english/`, `indonesian/`, and `mandarin/` folders contain the separate existing
-frequency/vocabulary workflows. They are not sources for translation matching.
-Generated databases, reports, and tagged copies are excluded from Git.
+Run `anki-warehouse check` from the repository root to audit live Anki and refresh
+issue tags. For TXT exports, run `anki-warehouse load` then `anki-warehouse check
+--offline`. See the [warehouse documentation](../warehouse/README.md).

@@ -6,7 +6,7 @@ import csv
 from dataclasses import astuple, dataclass
 from pathlib import Path
 
-from ..anki import AnkiClient, deck_query
+from anki_insights.anki import AnkiClient, deck_query
 
 FIELDS = {
     "mandarin": ("front", "pinyin", "back", "english"),
@@ -210,7 +210,7 @@ def replace_bronze(notes: list[ExportNote], database: Path) -> dict[str, int]:
         import duckdb
     except ImportError as exc:
         raise ValueError(
-            "Install warehouse dependencies: pip install -e '.[warehouse]'"
+            "Install warehouse dependencies: pip install -e . -e ./warehouse"
         ) from exc
     database.parent.mkdir(parents=True, exist_ok=True)
     try:

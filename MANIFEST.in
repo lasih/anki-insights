@@ -1,8 +1,5 @@
 recursive-include docs *.md
 recursive-include tests *.py
-recursive-include dbt *.sql *.yml *.py
-prune dbt/target
-prune dbt/logs
-prune dbt/dbt_packages
-exclude dbt/.user.yml
+prune tests/warehouse
+prune warehouse
 prune data

@@ -1,17 +1,14 @@
 from __future__ import annotations
 
-import json
 import logging
 from collections.abc import Iterable
 from dataclasses import dataclass
-from pathlib import Path
 from typing import TypedDict
 
 from .anki import AnkiClient, deck_query
-from .normalization import LexicalNormalizer
 from .notes import AnkiField, AnkiNote
-from .storage import atomic_text, save_csv
-from .tokenization import analyzed_notes, tokenized_notes
+from .storage import save_csv
+from .tokenization import tokenized_notes
 from .tokenizers import Tokenizer
 
 __all__ = [
@@ -20,14 +17,10 @@ __all__ = [
     "AnalysisResult",
     "DedupConfig",
     "Deduplicator",
-    "LemmaDedupResult",
-    "LemmaReportRow",
     "ReportRow",
     "dedup_texts",
-    "dedup_lemmas",
     "export_csv",
     "run_deduplication",
-    "run_lemma_deduplication",
 ]
 
 logger = logging.getLogger(__name__)
@@ -50,7 +43,6 @@ class DedupConfig:
     export_csv_path: str
     tag_duplicates: bool = True
     duplicate_tag: str = "token_duplicate"
-    token_cache_path: str | None = None
 
 
 @dataclass(frozen=True)
@@ -120,22 +112,14 @@ def run_deduplication(
     *,
     client: AnkiClient | None = None,
 ) -> AnalysisResult:
-    """Analyze the current deck from scratch and optionally save its token snapshot.
-
-    The cache path is an output only: previously observed tokens do not establish
-    coverage in the current deck, including on repeated runs or after note edits.
-    """
+    """Recompute coverage and refresh duplicate tags from the current deck."""
     client = client if client is not None else AnkiClient(config.anki_url)
-    cache = Path(config.token_cache_path) if config.token_cache_path else None
     notes = client.iter_notes(client.find_notes(deck_query(config.deck_name)))
     result = Deduplicator(tokenizer, config.front_field).analyze(notes)
     export_csv(result.rows, config.export_csv_path)
     if config.tag_duplicates:
         client.add_tags(result.duplicate_ids, config.duplicate_tag)
         client.remove_tags(result.keep_ids, config.duplicate_tag)
-    if cache:
-        with atomic_text(cache) as handle:
-            json.dump(sorted(result.seen_tokens), handle, ensure_ascii=False)
     logger.info(
         "Deck: %s Keep: %d Duplicate: %d CSV: %s",
         config.deck_name,
@@ -143,108 +127,4 @@ def run_deduplication(
         len(result.duplicate_ids),
         config.export_csv_path,
     )
-    return result
-
-
-class LemmaReportRow(TypedDict):
-    note_id: int
-    status: str
-    text: str
-    forms: str
-    normalization: str
-    new_lemmas: str
-    new_forms: str
-    new_grammar: str
-
-
-@dataclass(frozen=True)
-class LemmaDedupResult:
-    keep_ids: list[int]
-    review_ids: list[int]
-    duplicate_ids: list[int]
-    rows: list[LemmaReportRow]
-
-
-def dedup_lemmas(
-    notes: Iterable[AnkiNote], normalizer: LexicalNormalizer, field: str = "Front"
-) -> LemmaDedupResult:
-    """Keep new lemmas; separate new forms/grammar from redundant-vocabulary candidates.
-
-    Root-family similarity never makes a note redundant. REVIEW_FORM notes remain
-    represented in the running inventory because they are retained pending review.
-    """
-    if not field.strip():
-        raise ValueError("field must not be empty")
-    seen_lemmas: set[str] = set()
-    seen_forms: set[str] = set()
-    seen_grammar: set[str] = set()
-    keep: list[int] = []
-    review: list[int] = []
-    duplicates: list[int] = []
-    rows: list[LemmaReportRow] = []
-    for note_id, text, words in analyzed_notes(notes, normalizer, field):
-        lemmas = {word.lemma for word in words}
-        forms = {word.form for word in words}
-        grammar = {f"{word.lemma} [{word.grammar}]" for word in words if word.grammar}
-        new_lemmas = lemmas - seen_lemmas
-        new_forms = forms - seen_forms
-        new_grammar = grammar - seen_grammar
-        if new_lemmas:
-            status = "KEEP"
-            keep.append(note_id)
-        elif new_forms or new_grammar:
-            status = "REVIEW_FORM"
-            review.append(note_id)
-        else:
-            status = "DUPLICATE" if words else "EMPTY"
-            duplicates.append(note_id)
-        rows.append(
-            {
-                "note_id": note_id,
-                "status": status,
-                "text": text,
-                "forms": " | ".join(sorted(forms)),
-                "normalization": " | ".join(
-                    sorted({f"{word.form} → {word.lemma}" for word in words})
-                ),
-                "new_lemmas": " | ".join(sorted(new_lemmas)),
-                "new_forms": " | ".join(sorted(new_forms)),
-                "new_grammar": " | ".join(sorted(new_grammar)),
-            }
-        )
-        seen_lemmas.update(new_lemmas)
-        seen_forms.update(new_forms)
-        seen_grammar.update(new_grammar)
-    return LemmaDedupResult(keep, review, duplicates, rows)
-
-
-def run_lemma_deduplication(
-    config: DedupConfig,
-    normalizer: LexicalNormalizer,
-    *,
-    client: AnkiClient | None = None,
-) -> LemmaDedupResult:
-    """Export inspectable candidates and optionally refresh the two review tags."""
-    if config.token_cache_path:
-        raise ValueError(
-            "Lemma dedup requires a fresh analysis; --cache-path is not supported"
-        )
-    client = client if client is not None else AnkiClient(config.anki_url)
-    result = dedup_lemmas(
-        client.iter_notes(client.find_notes(deck_query(config.deck_name))),
-        normalizer,
-        config.front_field,
-    )
-    save_csv(result.rows, config.export_csv_path, list(LemmaReportRow.__annotations__))
-    with atomic_text(
-        Path(config.export_csv_path).with_suffix(".profile.json")
-    ) as handle:
-        json.dump(normalizer.profile, handle, ensure_ascii=False, indent=2)
-        handle.write("\n")
-    if config.tag_duplicates:
-        client.remove_tags(
-            [row["note_id"] for row in result.rows], "lemma_duplicate lemma_review"
-        )
-        client.add_tags(result.duplicate_ids, "lemma_duplicate")
-        client.add_tags(result.review_ids, "lemma_review")
     return result

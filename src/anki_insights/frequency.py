@@ -1,28 +1,28 @@
-"""Additive tags for sentences containing no eligible frequent vocabulary."""
+"""Case-insensitive whole-word frequency coverage and duplicate tagging."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TypedDict
 
 from .anki import AnkiClient, deck_query
-from .inventory import Inventory, compare_inventories, load_inventory
-from .normalization import Lexeme, LexicalNormalizer, word_form
-from .notes import AnkiNote, required_field_value
+from .notes import AnkiNote
 from .paths import ANKI_URL, output_directory
 from .prune import WordFlagResult
 from .storage import save_csv
-from .tokenization import analyzed_notes, tokenized_notes
+from .tokenization import surface_tokens, tokenized_notes
 from .tokenizers import Tokenizer, build_tokenizer, language_code
 from .vocabulary import load_words, vocabulary_path
 
-# Deliberately small: connectors, prepositions, demonstratives and particles.
-# Pronouns, negation, auxiliaries and content words remain learning targets.
-INDONESIAN_IGNORED_WORDS = frozenset(
-    "ke ya ini itu yang dan di untuk dari dengan pada dalam oleh atau "
-    "serta tetapi tapi karena sebagai bahwa pun lah kah dong sih deh kok nih tuh".split()
-)
+
+def _frequent_tokens(entries: Iterable[str], tokenizer: Tokenizer) -> set[str]:
+    words: set[str] = set()
+    for _, tokens in surface_tokens(entries, tokenizer):
+        words.update(tokens)
+    if not words:
+        raise ValueError("Frequency list contains no usable tokens")
+    return words
 
 
 def no_frequency_found(
@@ -30,49 +30,13 @@ def no_frequency_found(
     frequent_words: Iterable[str],
     tokenizer: Tokenizer,
     front_field: str = "Front",
-    *,
-    language: str,
-    ignore_words: Iterable[str] = (),
-    use_default_ignores: bool = True,
 ) -> list[int]:
-    """Select notes with zero matches, using the same tokenization as default dedup.
-
-    Frequency entries and ignores pass through the same tokenizer as sentences.
-    Each note is independent. Empty sentences match nothing; missing fields fail.
-    """
-    code = language_code(language)
-    if not front_field.strip():
-        raise ValueError("front_field must not be empty")
-
-    def tokens(entries: Iterable[str]) -> set[str]:
-        synthetic: Iterable[AnkiNote] = (
-            {"noteId": i, "fields": {"Front": {"value": entry}}}
-            for i, entry in enumerate(entries)
-        )
-        result: set[str] = set()
-        for _, _, words in tokenized_notes(synthetic, tokenizer):
-            result.update(words)
-        return result
-
-    frequent = tokens(frequent_words)
-    if not frequent:
-        raise ValueError("Frequency list contains no usable tokens")
-    ignored = tokens(ignore_words)
-    if code == "id" and use_default_ignores:
-        ignored.update(tokens(sorted(INDONESIAN_IGNORED_WORDS)))
-    eligible = frequent - ignored
-
-    def validated_notes() -> Iterable[AnkiNote]:
-        for note in notes:
-            required_field_value(note, front_field)
-            yield note
-
+    """Return notes containing none of the case-insensitive frequency words."""
+    frequent = _frequent_tokens(frequent_words, tokenizer)
     return [
         note_id
-        for note_id, _, words in tokenized_notes(
-            validated_notes(), tokenizer, front_field
-        )
-        if words.isdisjoint(eligible)
+        for note_id, _, words in tokenized_notes(notes, tokenizer, front_field)
+        if words.isdisjoint(frequent)
     ]
 
 
@@ -82,8 +46,6 @@ def run_frequency_flag(
     *,
     front_field: str = "Front",
     output_dir: str | Path | None = None,
-    ignore_words: Iterable[str] = (),
-    use_default_ignores: bool = True,
     anki_url: str = ANKI_URL,
     dry_run: bool = False,
     client: AnkiClient | None = None,
@@ -102,13 +64,14 @@ def run_frequency_flag(
         frequent,
         tokenizer,
         front_field,
-        language=language,
-        ignore_words=ignore_words,
-        use_default_ignores=use_default_ignores,
     )
     result = WordFlagResult("no_frequency_found", selected, len(ids))
-    if not dry_run and result.note_ids:
+    if not dry_run:
+        selected_ids = set(selected)
         client.add_tags(result.note_ids, result.tag)
+        client.remove_tags(
+            [note_id for note_id in ids if note_id not in selected_ids], result.tag
+        )
     return result
 
 
@@ -131,21 +94,13 @@ class FrequencySelection:
     rows: list[FrequencyReportRow]
 
 
-def _frequency_keepers(
-    matches: list[set[str]], eligible: set[str]
-) -> tuple[set[int], Counter[str]]:
+def _frequency_keepers(matches: list[set[str]]) -> tuple[set[int], Counter[str]]:
     kept: set[int] = set()
     covered: set[str] = set()
     for index, matched in enumerate(matches):
-        if (matched & eligible) - covered:
+        if matched - covered:
             kept.add(index)
             covered.update(matched)
-    # Ignored words get representatives if the preferred selection misses them.
-    for index, matched in enumerate(matches):
-        if not matched <= covered:
-            kept.add(index)
-            covered.update(matched)
-
     counts = Counter(word for index in kept for word in matches[index])
     # A later sentence can make an earlier keeper redundant.
     for index in sorted(kept, reverse=True):
@@ -157,47 +112,20 @@ def _frequency_keepers(
 
 def select_frequency_sentences(
     notes: Iterable[AnkiNote],
-    frequent: Inventory,
-    normalizer: LexicalNormalizer,
+    frequent: Iterable[str],
+    tokenizer: Tokenizer,
     *,
     front_field: str = "Front",
-    ignore_words: Iterable[str] = (),
-    use_default_ignores: bool = True,
 ) -> FrequencySelection:
-    """Select sentences using inventory exact/lemma rules, then remove redundancy.
+    """Keep a coverage-preserving subset of sentences using exact word forms.
 
-    Prioritize non-ignored entries, then preserve any remaining full-list coverage.
-    Every final keeper uniquely covers at least one frequency entry.
-    Preserves all covered entries, but does not promise a globally smallest
-    subset. Root-family similarity never counts as coverage.
+    Each final keeper supplies a frequency word absent from all other keepers.
+    This greedy selection does not promise a globally smallest subset.
     """
-    if frequent.profile != normalizer.profile:
-        raise ValueError(
-            "Normalization profiles differ; regenerate the frequency inventory"
-        )
-    if not front_field.strip():
-        raise ValueError("front_field must not be empty")
-    if not frequent.words:
-        raise ValueError("Frequency list is empty")
-    ignored = {word_form(word) for word in ignore_words}
-    if frequent.profile["language"] == "id" and use_default_ignores:
-        ignored.update(INDONESIAN_IGNORED_WORDS)
-    eligible = set(frequent.words) - ignored
-    lemma_targets: dict[str, set[str]] = defaultdict(set)
-    for word in frequent.lexemes:
-        lemma_targets[word.lemma].add(word.form)
-    sentences = [
-        (note_id, text, tuple(words))
-        for note_id, text, words in analyzed_notes(notes, normalizer, front_field)
-    ]
-    matches: list[set[str]] = []
-    all_targets = set(frequent.words)
-    for _, _, words in sentences:
-        matched = {word.form for word in words} & all_targets
-        for word in words:
-            matched.update(lemma_targets.get(word.lemma, ()))
-        matches.append(matched)
-    retained, counts = _frequency_keepers(matches, eligible)
+    all_targets = _frequent_tokens(frequent, tokenizer)
+    sentences = list(tokenized_notes(notes, tokenizer, front_field))
+    matches = [words & all_targets for _, _, words in sentences]
+    retained, counts = _frequency_keepers(matches)
 
     expected_coverage = set().union(*matches)
     covered_after: set[str] = set()
@@ -229,23 +157,10 @@ def select_frequency_sentences(
             }
         )
 
-    # Rebuild both inventories from sentence evidence and use the existing
-    # coverage implementation as an independent check of the selector's matches.
-    def inventory_coverage(indices: Iterable[int]) -> set[str]:
-        lexemes: set[Lexeme] = set()
-        for index in indices:
-            lexemes.update(sentences[index][2])
-        inventory = Inventory(
-            sorted({word.form for word in lexemes}), sorted(lexemes), normalizer.profile
-        )
-        return {
-            row.word
-            for row in compare_inventories(inventory, frequent).matches
-            if row.status in {"exact", "lemma"}
-        }
-
-    verified_before = inventory_coverage(range(len(rows)))
-    verified_after = inventory_coverage(sorted(retained))
+    verified_before = set().union(*(words for _, _, words in sentences)) & all_targets
+    verified_after = (
+        set().union(*(sentences[index][2] for index in retained)) & all_targets
+    )
     lost = verified_before - verified_after
     if lost:
         raise ValueError(
@@ -261,7 +176,7 @@ def select_frequency_sentences(
             "Frequency selection coverage verification failed; no tags were written"
         )
     return FrequencySelection(
-        keep, redundant, verified_after, verified_before, len(frequent.words), rows
+        keep, redundant, verified_after, verified_before, len(all_targets), rows
     )
 
 
@@ -272,31 +187,23 @@ def run_frequency_selection(
     front_field: str = "Front",
     output_dir: str | Path | None = None,
     report_path: str | Path | None = None,
-    ignore_words: Iterable[str] = (),
-    use_default_ignores: bool = True,
     anki_url: str = ANKI_URL,
     dry_run: bool = False,
     client: AnkiClient | None = None,
 ) -> FrequencySelection:
     """Report a coverage-preserving subset and refresh frequency_duplicate tags."""
     code = language_code(language)
-    frequent = load_inventory(vocabulary_path(output_dir, code, "frequent"), code)
-    normalizer = LexicalNormalizer(code)
-    if frequent.profile != normalizer.profile:
-        raise ValueError(
-            "Normalization profiles differ; regenerate the frequency inventory"
-        )
-    if not front_field.strip() or not frequent.words:
+    frequent = load_words(vocabulary_path(output_dir, code, "frequent"))
+    tokenizer = build_tokenizer(code)
+    if not front_field.strip() or not frequent:
         raise ValueError("Sentence field and frequency inventory must not be empty")
     client = client if client is not None else AnkiClient(anki_url)
     ids = client.find_notes(deck_query(deck))
     result = select_frequency_sentences(
         client.iter_notes(ids),
         frequent,
-        normalizer,
+        tokenizer,
         front_field=front_field,
-        ignore_words=ignore_words,
-        use_default_ignores=use_default_ignores,
     )
     report = (
         Path(report_path)
@@ -305,6 +212,6 @@ def run_frequency_selection(
     )
     save_csv(result.rows, report, list(FrequencyReportRow.__annotations__))
     if not dry_run:
-        client.remove_tags(ids, "frequency_duplicate")
+        client.remove_tags(result.keep_ids, "frequency_duplicate")
         client.add_tags(result.redundant_ids, "frequency_duplicate")
     return result

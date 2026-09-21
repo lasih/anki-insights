@@ -1,0 +1,5 @@
+recursive-include dbt *.sql *.yml *.py
+prune dbt/target
+prune dbt/logs
+prune dbt/dbt_packages
+exclude dbt/.user.yml

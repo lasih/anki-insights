@@ -1,26 +1,13 @@
 [project]
 name = "anki-insights"
-version = "1.0.0"
+version = "2.0.0"
 description = "Curate Anki decks and compare vocabulary against frequency lists"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["requests>=2.33.1", "typer>=0.19"]
 
 [project.optional-dependencies]
-warehouse = [
-    "duckdb>=1.4,<2",
-    "dbt-core>=1.10,<2",
-    "dbt-duckdb>=1.10,<2",
-]
-nlp = [
-    "spacy>=3.8.13",
-    "spacy-lookups-data>=1.0.5,<2",
-    "jieba>=0.42.1",
-    "opencc-python-reimplemented>=0.1.6",
-    "sudachipy>=0.6.10",
-    "sudachidict-core",
-    "underthesea>=9.5.0,<10",
-]
+nlp = ["spacy>=3.8.13", "jieba>=0.42.1"]
 testing = [
     "pytest>=8",
     "pytest-cov>=5",
@@ -43,7 +30,7 @@ namespaces = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "warehouse/src"]
 addopts = "-ra"
 
 [tool.ruff]

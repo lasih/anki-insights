@@ -1,32 +1,9 @@
 from __future__ import annotations
 
-import html
 import re
 from html.parser import HTMLParser
 
-from .notes import field_value as field_value
-from .notes import required_field_value as required_field_value
 from .tokenizers import build_word_counter
-
-
-class HTMLStripper(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__()
-        self._parts: list[str] = []
-
-    def handle_data(self, data: str) -> None:
-        self._parts.append(data)
-
-    def get_data(self) -> str:
-        return "".join(self._parts)
-
-
-def strip_html(text: str) -> str:
-    if not text or ("<" not in text and "&" not in text):
-        return text or ""
-    stripper = HTMLStripper()
-    stripper.feed(html.unescape(text or ""))
-    return stripper.get_data()
 
 
 def normalize_whitespace(text: str) -> str:
@@ -129,9 +106,5 @@ def cloze_text(text: str) -> str:
 
 
 def count_words(front: str, language: str | None = None) -> int:
-    """Count visible words, preserving repeats; use language-specific segmentation.
-
-    With no language, use whitespace. Mandarin uses Jieba, Japanese Sudachi,
-    Vietnamese Underthesea, and English/French/Spanish/Indonesian spaCy.
-    """
-    return build_word_counter(language)(visible_text(front))
+    """Count visible words, preserving repeats; optionally segment by language."""
+    return build_word_counter(language)(cloze_text(visible_text(front)))

@@ -11,17 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 from .anki import AnkiClient, deck_query
-from .inventory import (
-    LexicalCoverage,
-    analysis_path,
-    collect_inventory,
-    compare_inventories,
-    load_inventory,
-    save_coverage_report,
-    save_inventory,
-)
 from .iterables import unique, validate_limit
-from .normalization import LexicalNormalizer
 from .notes import AnkiNote, required_field_value
 from .paths import ANKI_URL, output_directory
 from .storage import load_words as load_words
@@ -29,12 +19,11 @@ from .storage import save_words as save_words
 from .tokenization import surface_tokens
 from .tokenizers import (
     Tokenizer,
-    build_vocabulary_tokenizer,
+    build_tokenizer,
     language_code,
 )
 
 VocabularyKind = Literal["deck", "frequent", "missing"]
-_LEMMA_REPORTS = ("coverage.csv", "related_words.txt", "missing_lemmas.txt")
 
 
 def vocabulary_path(
@@ -60,11 +49,7 @@ def _deck_texts(notes: Iterable[AnkiNote], field: str) -> Iterator[str]:
 
 def _invalidate_coverage(output_dir: str | Path | None, language: str) -> None:
     """Remove derived snapshots before committing a new inventory/comparison."""
-    code = language_code(language)
-    for suffix in (*_LEMMA_REPORTS, "missing_words.txt"):
-        (output_directory(code, "vocabulary", output_dir) / f"{code}_{suffix}").unlink(
-            missing_ok=True
-        )
+    vocabulary_path(output_dir, language, "missing").unlink(missing_ok=True)
 
 
 def deck_vocabulary(
@@ -91,19 +76,15 @@ def export_deck_vocabulary(
     output_dir: str | Path | None = None,
     anki_url: str = ANKI_URL,
     client: AnkiClient | None = None,
-    normalization: Literal["surface", "lemma"] = "surface",
 ) -> DeckVocabulary:
     """Refresh a language inventory from one or more decks without changing Anki."""
     if not field.strip():
         raise ValueError("field must not be empty")
-    if normalization not in {"surface", "lemma"}:
-        raise ValueError("normalization must be surface or lemma")
     names = [decks] if isinstance(decks, str) else list(decks)
     if not names or any(not name.strip() for name in names):
         raise ValueError("At least one non-empty deck name is required")
     path = vocabulary_path(output_dir, language, "deck")
-    normalizer = LexicalNormalizer(language) if normalization == "lemma" else None
-    tokenizer = build_vocabulary_tokenizer(language) if normalizer is None else None
+    tokenizer = build_tokenizer(language)
     client = client if client is not None else AnkiClient(anki_url)
     # Parent decks can overlap their children; each note is fetched only once.
     ids = list(
@@ -111,17 +92,8 @@ def export_deck_vocabulary(
             note_id for name in names for note_id in client.find_notes(deck_query(name))
         )
     )
-    if normalizer is not None:
-        inventory = collect_inventory(
-            _deck_texts(client.iter_notes(ids), field), normalizer
-        )
-        _invalidate_coverage(output_dir, language)
-        save_inventory(inventory, path, sort_words=True)
-        return DeckVocabulary(sorted(inventory.words), inventory.total, inventory.empty)
-    assert tokenizer is not None
     result = deck_vocabulary(client.iter_notes(ids), tokenizer, field)
     _invalidate_coverage(output_dir, language)
-    analysis_path(path).unlink(missing_ok=True)
     save_words(result.words, path)
     return result
 
@@ -181,12 +153,9 @@ def import_frequency_vocabulary(
     delimiter: str | None = None,
     skip_lines: int = 0,
     limit: int | None = None,
-    normalization: Literal["surface", "lemma"] = "surface",
 ) -> list[str]:
-    """Normalize a UTF-8 word list; optionally select a 1-based word column."""
+    """Tokenize a UTF-8 word list; optionally select a 1-based word column."""
     validate_limit(limit)
-    if normalization not in {"surface", "lemma"}:
-        raise ValueError("normalization must be surface or lemma")
     if word_column is not None and (type(word_column) is not int or word_column < 1):
         raise ValueError("word_column must be a positive integer")
     if type(skip_lines) is not int or skip_lines < 0:
@@ -201,27 +170,13 @@ def import_frequency_vocabulary(
         vocabulary_path(output_dir, code, kind)
         for kind in ("deck", "frequent", "missing")
     ]
-    outputs.extend(analysis_path(path) for path in outputs[:2])
-    outputs.extend(Path(output_dir) / f"{code}_{suffix}" for suffix in _LEMMA_REPORTS)
     if source.resolve() in {path.resolve() for path in outputs}:
         raise ValueError("Frequency source must differ from vocabulary outputs")
     with closing(
         _frequency_entries(source, word_column, delimiter, skip_lines)
     ) as entries:
-        if normalization == "lemma":
-            inventory = collect_inventory(
-                entries, LexicalNormalizer(language), limit=limit
-            )
-            _invalidate_coverage(output_dir, language)
-            save_inventory(inventory, vocabulary_path(output_dir, language, "frequent"))
-            return inventory.words
-        words = frequency_vocabulary(
-            entries, build_vocabulary_tokenizer(language), limit=limit
-        )
+        words = frequency_vocabulary(entries, build_tokenizer(language), limit=limit)
     _invalidate_coverage(output_dir, language)
-    analysis_path(vocabulary_path(output_dir, language, "frequent")).unlink(
-        missing_ok=True
-    )
     save_words(words, vocabulary_path(output_dir, language, "frequent"))
     return words
 
@@ -246,10 +201,10 @@ def find_missing_words(
     *,
     limit: int | None = None,
 ) -> VocabularyCoverage:
-    """Compare exact normalized tokens and retain frequency-list priority."""
+    """Compare case-insensitive word forms and retain frequency-list priority."""
     validate_limit(limit)
-    deck = set(deck_words)
-    frequent = list(islice(unique(frequent_words), limit))
+    deck = {word.lower() for word in deck_words}
+    frequent = list(islice(unique(word.lower() for word in frequent_words), limit))
     missing = [word for word in frequent if word not in deck]
     return VocabularyCoverage(
         len(deck), len(frequent), len(frequent) - len(missing), missing
@@ -267,24 +222,4 @@ def export_missing_words(
     )
     _invalidate_coverage(output_dir, language)
     save_words(result.missing_words, vocabulary_path(output_dir, language, "missing"))
-    return result
-
-
-def export_lemma_coverage(
-    language: str, *, output_dir: str | Path | None = None, limit: int | None = None
-) -> LexicalCoverage:
-    """Compare stored evidence; related roots remain in the missing/review list."""
-    validate_limit(limit)
-    code = language_code(language)
-    output_dir = output_directory(code, "vocabulary", output_dir)
-    result = compare_inventories(
-        load_inventory(vocabulary_path(output_dir, code, "deck"), code),
-        load_inventory(vocabulary_path(output_dir, code, "frequent"), code),
-        limit=limit,
-    )
-    _invalidate_coverage(output_dir, code)
-    save_coverage_report(result, Path(output_dir) / f"{code}_coverage.csv")
-    save_words(result.related_words, Path(output_dir) / f"{code}_related_words.txt")
-    save_words(result.missing_words, vocabulary_path(output_dir, code, "missing"))
-    save_words(result.missing_lemmas, Path(output_dir) / f"{code}_missing_lemmas.txt")
     return result

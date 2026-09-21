@@ -67,11 +67,11 @@ def test_invalid_threshold(select, n):
 @pytest.mark.parametrize("dry_run", [False, True])
 def test_flag_runner(client, mode, ids, tag, dry_run):
     client.notes = [note(1, "one"), note(2, "one two"), note(3, "one two three")]
-    result = run_word_flag("French::Phrases", 2, mode, client=client, dry_run=dry_run)
+    result = run_word_flag("English::Phrases", 2, mode, client=client, dry_run=dry_run)
     assert result.note_ids == ids
     assert result.total == 3
     assert result.tag == tag
-    assert client.queries == ['deck:"French::Phrases"']
+    assert client.queries == ['deck:"English::Phrases"']
     assert client.tags == ([] if dry_run else [(ids, tag)])
     assert client.created == []
 
@@ -92,12 +92,8 @@ def test_runner_validates_before_access(client, n, mode):
     ("language", "module", "front", "expected"),
     [
         ("zh", "jieba", "你好世界你好", 3),
-        ("ja", "sudachipy", "猫、猫", 2),
-        ("vi", "underthesea", "học sinh học sinh", 2),
         ("en", "spacy", "apple apple apple", 3),
-        ("fr", "spacy", "bonjour bonjour", 2),
-        ("es", "spacy", "hola hola", 2),
-        ("id", "spacy", "saya saya", 2),
+        ("id", "re", "saya saya", 2),
     ],
 )
 def test_language_word_count_preserves_repetitions(language, module, front, expected):

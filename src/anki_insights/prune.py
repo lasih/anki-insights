@@ -8,7 +8,7 @@ from typing import Literal
 from .anki import AnkiClient, deck_query
 from .notes import AnkiNote, field_value
 from .paths import ANKI_URL
-from .text import visible_text
+from .text import cloze_text, visible_text
 from .tokenizers import build_word_counter
 
 
@@ -27,7 +27,7 @@ def _select(
     compare = gt if over else lt
     selected = []
     for note in notes:
-        count = count_words(visible_text(field_value(note, field)))
+        count = count_words(cloze_text(visible_text(field_value(note, field))))
         if compare(count, n):
             selected.append(note["noteId"])
     return selected

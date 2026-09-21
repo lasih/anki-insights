@@ -1,4 +1,4 @@
-anki_insights:
+anki_warehouse:
   target: dev
   outputs:
     dev:

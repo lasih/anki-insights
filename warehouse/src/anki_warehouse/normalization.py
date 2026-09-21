@@ -2,7 +2,7 @@
 
 import unicodedata
 
-from ..text import normalize_whitespace, visible_text
+from anki_insights.text import normalize_whitespace, visible_text
 
 ISSUE_PREFIX = "anki_insights::quality::"
 DEDUP_TAG = "token_duplicate"

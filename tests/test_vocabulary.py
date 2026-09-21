@@ -3,7 +3,7 @@ from unittest.mock import Mock
 import pytest
 
 from anki_insights import (
-    build_vocabulary_tokenizer,
+    build_tokenizer,
     deck_vocabulary,
     export_deck_vocabulary,
     export_missing_words,
@@ -34,14 +34,14 @@ def test_deck_inventory_cleans_fields_and_ignores_back():
         ),
         DummyTokenizer(),
     )
-    assert result.words == ["apple", "banana", "café", "pear"]
+    assert result.words == ["apple", "banana", "cafe\u0301", "café", "pear"]
     assert result.total_notes == 4
     assert result.empty_notes == 1
 
 
 def test_refresh_combines_decks_without_mutating_anki(client, tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     client.notes = [note(1, "apple"), note(2, "banana")]
@@ -63,7 +63,7 @@ def test_refresh_combines_decks_without_mutating_anki(client, tmp_path, monkeypa
 
 def test_missing_field_preserves_previous_inventory(client, tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     client.notes = [note(1, "hello")]
@@ -114,7 +114,7 @@ def test_frequency_order_limits_and_exact_missing_words():
 )
 def test_frequency_file_formats(tmp_path, monkeypatch, contents, kwargs):
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     source = tmp_path / "download.txt"
@@ -126,7 +126,7 @@ def test_frequency_file_formats(tmp_path, monkeypatch, contents, kwargs):
 
 def test_malformed_column_preserves_previous_list(tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     source = tmp_path / "download.txt"
@@ -152,9 +152,7 @@ def test_saved_comparison_is_offline_and_language_isolated(tmp_path, monkeypatch
         raise AssertionError("Comparison must not connect to Anki or load NLP")
 
     monkeypatch.setattr("anki_insights.vocabulary.AnkiClient", forbidden)
-    monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer", forbidden
-    )
+    monkeypatch.setattr("anki_insights.vocabulary.build_tokenizer", forbidden)
     save_words(["saya", "makan"], tmp_path / "id_deck_words.txt")
     save_words(["saya", "dua", "makan", "nasi"], tmp_path / "id_frequent_words.txt")
     save_words(["untouched"], tmp_path / "en_missing_words.txt")
@@ -222,34 +220,17 @@ def test_spacy_coverage_keeps_number_words_and_surface_forms(
         raise AssertionError("Coverage must be independent of installed models")
 
     monkeypatch.setattr(spacy, "load", forbidden)
-    tokenizer = build_vocabulary_tokenizer(language)
+    tokenizer = build_tokenizer(language)
     deck = deck_vocabulary(
         [note(1, sentence + " 123 3.14 ! 😀 https://example.com hello@example.com")],
         tokenizer,
     )
     frequent = frequency_vocabulary(entries, tokenizer)
     assert find_missing_words(deck.words, frequent).missing_words == missing
-    assert not {"123", "3.14", "https://example.com", "hello@example.com"} & set(
-        deck.words
-    )
-
-
-def test_spacy_apostrophes_and_unicode_match():
-    pytest.importorskip("spacy")
-    tokenizer = build_vocabulary_tokenizer("en")
-    deck = deck_vocabulary([note(1, "I don’t like CAFE\u0301.")], tokenizer)
-    frequent = frequency_vocabulary(["don't", "café"], tokenizer)
-    assert find_missing_words(deck.words, frequent).missing_words == []
-
-
-def test_mandarin_segmentation_and_script_normalization():
-    pytest.importorskip("jieba")
-    pytest.importorskip("opencc")
-    tokenizer = build_vocabulary_tokenizer("mandarin")
-    deck = deck_vocabulary([note(1, "我喜歡學習中文。你好世界你好！123")], tokenizer)
-    frequent = frequency_vocabulary(["中文", "学习", "喜欢", "世界", "苹果"], tokenizer)
-    assert find_missing_words(deck.words, frequent).missing_words == ["苹果"]
-    assert "123" not in deck.words
+    assert not {
+        "123",
+        "3.14",
+    } & set(deck.words)
 
 
 def test_deck_vocabulary_uses_bounded_batches():
@@ -270,37 +251,6 @@ def test_deck_vocabulary_uses_bounded_batches():
     assert result.words == ["hello", "world"]
     assert result.total_notes == 300
     assert tokenizer.sizes == [256, 44]
-
-
-@pytest.mark.parametrize("batch", [False, True])
-def test_surface_dedup_and_inventory_share_canonical_tokens(batch):
-    from anki_insights import dedup_texts
-    from anki_insights.tokenization import SurfaceTokenizer
-
-    class CaseSensitiveTokenizer:
-        def tokenize(self, text):
-            return set(text.split())
-
-    class BatchTokenizer(CaseSensitiveTokenizer):
-        def tokenize_many(self, texts):
-            return (self.tokenize(text) for text in texts)
-
-    tokenizer = BatchTokenizer() if batch else CaseSensitiveTokenizer()
-    texts = [
-        "<b>APPLE</b><br>CAFE\u0301 don’t {{c1::pear::secret}}",
-        "apple café don't pear",
-        "&lt;pear&gt;",
-        "&amp;lt;pear&amp;gt;",
-    ]
-    vocabulary = deck_vocabulary(
-        (note(i, text) for i, text in enumerate(texts)), tokenizer
-    )
-    result = dedup_texts(texts, SurfaceTokenizer(tokenizer))
-    expected = {"apple", "café", "don't", "pear", "<pear>", "&lt;pear&gt;"}
-    assert set(vocabulary.words) == result.seen_tokens == expected
-    assert result.keep_ids == [1, 3, 4]
-    assert result.duplicate_ids == [2]
-    assert set(frequency_vocabulary(texts, tokenizer)) == expected
 
 
 @pytest.mark.parametrize("limit", [0, -1, True, 1.5])
@@ -355,7 +305,7 @@ def test_multiline_csv_records_do_not_leak_other_columns(
     tmp_path, monkeypatch, contents, expected
 ):
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     source = tmp_path / "download.csv"
@@ -371,7 +321,7 @@ def test_multiline_csv_records_do_not_leak_other_columns(
 @pytest.mark.parametrize("contents", ['"apple,30\nbanana,20\n', '"apple"invalid,30\n'])
 def test_malformed_csv_preserves_previous_inventory(tmp_path, monkeypatch, contents):
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     source = tmp_path / "download.csv"
@@ -401,7 +351,7 @@ def test_limits_do_not_consume_entries_beyond_requested_distinct_words():
 
 def test_frequency_limit_stops_before_malformed_rows(tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     source = tmp_path / "download.csv"
@@ -417,7 +367,7 @@ def test_live_export_unions_distinct_decks_with_only_read_requests(
     from anki_insights import AnkiClient
 
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     client = AnkiClient(batch_size=1)
@@ -454,7 +404,7 @@ def test_failed_fetch_cannot_replace_previous_inventory(tmp_path, monkeypatch):
     from anki_insights import AnkiClient, AnkiClientError
 
     monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer",
+        "anki_insights.vocabulary.build_tokenizer",
         lambda language: DummyTokenizer(),
     )
     client = AnkiClient(batch_size=1)
@@ -490,9 +440,7 @@ def test_export_rejects_empty_field_before_loading_nlp_or_contacting_anki(
             "Invalid input must fail before loading NLP or contacting Anki"
         )
 
-    monkeypatch.setattr(
-        "anki_insights.vocabulary.build_vocabulary_tokenizer", forbidden
-    )
+    monkeypatch.setattr("anki_insights.vocabulary.build_tokenizer", forbidden)
     monkeypatch.setattr("anki_insights.vocabulary.AnkiClient", forbidden)
     with pytest.raises(ValueError, match="field must not be empty"):
         export_deck_vocabulary("test", "en", output_dir=tmp_path, field=" ")

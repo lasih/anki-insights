@@ -1,163 +1,128 @@
+import subprocess
+import sys
+
 import pytest
 
-from anki_insights.tokenizers import (
-    IndonesianTokenizer,
-    JapaneseTokenizer,
-    MandarinTokenizer,
+from anki_insights import (
     build_tokenizer,
-    language_code,
+    deck_vocabulary,
+    dedup_texts,
+    frequency_vocabulary,
 )
+from anki_insights.languages import LANGUAGES, language_code
+from anki_insights.tokenizers import IndonesianTokenizer
+from tests.helpers import note
+
+
+def test_supported_languages_and_aliases():
+    assert set(LANGUAGES) == {"en", "id", "zh"}
+    for name, code in [
+        ("English", "en"),
+        ("indonesian", "id"),
+        ("Mandarin", "zh"),
+        ("cn", "zh"),
+    ]:
+        assert language_code(name) == code
+    with pytest.raises(ValueError, match="Unsupported language"):
+        build_tokenizer("unsupported")
+
+
+def test_indonesian_whole_words_ignore_only_case():
+    tokenizer = IndonesianTokenizer()
+    assert tokenizer.tokenize("BACA baca membaca dibaca bacaan buku-buku buku!") == {
+        "baca",
+        "membaca",
+        "dibaca",
+        "bacaan",
+        "buku-buku",
+        "buku",
+    }
+    assert tokenizer.tokenize("café CAFE\u0301 ｂａｃａ baca") == {
+        "café",
+        "cafe\u0301",
+        "ｂａｃａ",
+        "baca",
+    }
+    assert tokenizer.tokenize("don't don’t") == {"don't", "don’t"}
+    assert tokenizer.tokenize("... 😀 123") == set()
+
+
+def test_indonesian_needs_no_nlp_dependencies():
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys; from anki_insights import build_tokenizer; "
+            "assert build_tokenizer('id').tokenize('Membaca') == {'membaca'}; "
+            "assert 'spacy' not in sys.modules and 'jieba' not in sys.modules",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_english_uses_only_blank_spacy(monkeypatch):
+    spacy = pytest.importorskip("spacy")
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("No trained models should be loaded")
+
+    monkeypatch.setattr(spacy, "load", forbidden)
+    tokenizer = build_tokenizer("en")
+    assert tokenizer.tokenize("DOG dog dogs running ran run.") == {
+        "dog",
+        "dogs",
+        "running",
+        "ran",
+        "run",
+    }
+    assert tokenizer.tokenize("café CAFE\u0301") == {"café", "cafe\u0301"}
+    assert list(tokenizer.tokenize_many(["Dogs!", "RUNNING"])) == [
+        {"dogs"},
+        {"running"},
+    ]
+
+
+def test_mandarin_uses_jieba_without_script_conversion():
+    pytest.importorskip("jieba")
+    tokenizer = build_tokenizer("zh")
+    assert tokenizer.tokenize("你好世界你好！") == {"你好", "世界"}
+    assert "".join(sorted(tokenizer.tokenize("學習"))) != "".join(
+        sorted(tokenizer.tokenize("学习"))
+    )
+    assert tokenizer.tokenize("Apple APPLE") == {"apple"}
 
 
 @pytest.mark.parametrize(
-    ("code", "aliases"),
+    ("language", "dependency", "texts"),
     [
-        ("en", ("en", "english")),
-        ("fr", ("fr", "french")),
-        ("es", ("es", "spanish")),
-        ("id", ("id", "indonesian")),
-        ("zh", ("zh", "cn", "chinese", "mandarin")),
-        ("ja", ("ja", "jp", "japanese")),
-        ("vi", ("vi", "vietnamese")),
+        ("id", None, ["<b>BACA</b><br>buku-buku", "baca buku-buku", "membaca"]),
+        ("en", "spacy", ["<b>DOG</b> dogs", "dog dogs", "running"]),
+        ("zh", "jieba", ["<b>你好</b>世界", "你好世界", "学习"]),
     ],
 )
-def test_language_aliases_remain_compatible(code, aliases):
-    for alias in aliases:
-        assert language_code(f" \t{alias.upper()} ") == code
+def test_dedup_and_inventories_share_tokens(language, dependency, texts):
+    if dependency:
+        pytest.importorskip(dependency)
+    tokenizer = build_tokenizer(language)
+    result = dedup_texts(texts, tokenizer)
+    inventory = deck_vocabulary(
+        [note(i, text) for i, text in enumerate(texts)], tokenizer
+    )
+    assert (
+        result.seen_tokens
+        == set(inventory.words)
+        == set(frequency_vocabulary(texts, tokenizer))
+    )
+    assert result.keep_ids == [1, 3]
+    assert result.duplicate_ids == [2]
 
 
-def test_build_tokenizer_supports_french(monkeypatch):
-    class DummySpacyTokenizer:
-        def __init__(self, model_name: str) -> None:
-            self.model_name = model_name
-
-        def tokenize(self, text: str):
-            return {"bonjour"}
-
-    monkeypatch.setattr("anki_insights.tokenizers.SpacyTokenizer", DummySpacyTokenizer)
-    tokenizer = build_tokenizer("fr")
-    assert tokenizer.tokenize("Bonjour") == {"bonjour"}
-
-
-def test_build_tokenizer_rejects_unsupported_language():
-    with pytest.raises(ValueError, match="Unsupported language"):
-        build_tokenizer("pt")
-
-
-def test_indonesian_tokenizer():
-    pytest.importorskip("spacy")
+def test_markup_does_not_add_words_and_missing_fields_fail():
     tokenizer = IndonesianTokenizer()
-    tokens = tokenizer.tokenize("Saya makan nasi putih.")
-    assert "saya" in tokens
-    assert "makan" in tokens
-    assert "nasi" in tokens
-    assert "putih" in tokens
-
-
-def test_mandarin_tokenizer():
-    pytest.importorskip("jieba")
-    tokenizer = MandarinTokenizer(char_fallback=True)
-    tokens = tokenizer.tokenize("你好，世界")
-    assert "你好" in tokens or "你" in tokens
-    assert "世界" in tokens
-
-
-def test_mandarin_uses_an_independent_dictionary(monkeypatch):
-    jieba = pytest.importorskip("jieba")
-    monkeypatch.setattr(jieba, "lcut", lambda *args, **kwargs: ["错误"])
-    assert MandarinTokenizer().tokenize("学习中文") == {"学习", "中文"}
-
-
-def test_japanese_tokenizer():
-    pytest.importorskip("sudachipy")
-    pytest.importorskip("sudachidict_core")
-    tokenizer = JapaneseTokenizer()
-    tokens = tokenizer.tokenize("私は日本語を勉強しています")
-    assert "日本語" in tokens
-    assert "勉強" in tokens
-    assert "する" in tokens
-
-
-def test_spacy_falls_back_to_blank_without_model(monkeypatch):
-    spacy = pytest.importorskip("spacy")
-    from anki_insights.tokenizers import SpacyTokenizer
-
-    def missing_model(name, **kwargs):
-        raise OSError("model missing")
-
-    monkeypatch.setattr(spacy, "load", missing_model)
-    assert SpacyTokenizer("en_core_web_sm").tokenize("Apple apple, 123!") == {"apple"}
-    with pytest.raises(OSError, match="model missing"):
-        SpacyTokenizer("unknown_model")
-
-
-def test_vietnamese_tokenizer():
-    pytest.importorskip("underthesea")
-    from anki_insights.tokenizers import VietnameseTokenizer
-
-    tokens = VietnameseTokenizer().tokenize("học sinh học sinh")
-    assert tokens == {"học_sinh"}
-
-
-def test_word_counter_uses_language_rules_without_loading_a_model(monkeypatch):
-    from unittest.mock import Mock
-
-    from anki_insights.tokenizers import build_word_counter
-
-    spacy = pytest.importorskip("spacy")
-    load = Mock(side_effect=AssertionError("word counts should not load a model"))
-    monkeypatch.setattr(spacy, "load", load)
-    assert build_word_counter(" English ")("one one, 123") == 3
-    load.assert_not_called()
-
-
-def test_spacy_batch_tokenization_matches_individual_calls(monkeypatch):
-    from unittest.mock import Mock
-
-    from anki_insights.tokenizers import SpacyTokenizer
-
-    pytest.importorskip("spacy")
-    tokenizer = SpacyTokenizer("en_core_web_sm")
-    texts = ["", "   ", "The children were running.", "don't RUN!", "One one, 123."]
-    expected = [tokenizer.tokenize(text) for text in texts]
-    pipe = Mock(wraps=tokenizer._nlp.pipe)
-    monkeypatch.setattr(tokenizer._nlp, "pipe", pipe)
-    assert list(tokenizer.tokenize_many(iter(texts))) == expected
-    pipe.assert_called_once()
-
-
-def test_known_spacy_model_keeps_full_pipeline_token_results():
-    from anki_insights.tokenizers import SpacyTokenizer
-
-    spacy = pytest.importorskip("spacy")
-    pytest.importorskip("en_core_web_sm")
-    texts = [
-        "My younger sibling is getting married in April",
-        "They feel guilty for having sinned",
-        "They've signed up for dance classes despite never having danced",
-        "We're going fishing at the lake tomorrow",
-        "I'd gone home. He's eaten. He's a cook.",
-        "I saw two dogs running. He read what I read yesterday.",
-        "US us U.S. Apple apple",
-        "The better runners were here. What does that mean?",
-        "Don't RUN! 123 one two.",
-        "",
-        "   ",
-    ]
-    tokenizer = SpacyTokenizer("en_core_web_sm")
-    full_pipeline = spacy.load("en_core_web_sm")
-    expected = [tokenizer._tokens(doc) for doc in full_pipeline.pipe(texts)]
-    assert list(tokenizer.tokenize_many(texts)) == expected
-    assert "parser" in tokenizer._nlp.pipe_names
-    assert "ner" not in tokenizer._nlp.pipe_names
-
-
-def test_custom_spacy_models_keep_all_pipeline_components(tmp_path):
-    from anki_insights.tokenizers import SpacyTokenizer
-
-    spacy = pytest.importorskip("spacy")
-    nlp = spacy.blank("en")
-    ruler = nlp.add_pipe("attribute_ruler", name="ner")
-    ruler.add(patterns=[[{"LOWER": "ran"}]], attrs={"LEMMA": "custom"})
-    nlp.to_disk(tmp_path)
-    assert SpacyTokenizer(str(tmp_path)).tokenize("ran") == {"custom"}
+    assert dedup_texts(
+        ["<b>BACA</b>", "{{c1::baca::hint}}[sound:file.mp3]"], tokenizer
+    ).duplicate_ids == [2]
+    with pytest.raises(ValueError):
+        deck_vocabulary([{"noteId": 1, "fields": {}}], tokenizer)

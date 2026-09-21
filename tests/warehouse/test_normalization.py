@@ -1,6 +1,5 @@
 import pytest
-
-from anki_insights.warehouse.normalization import (
+from anki_warehouse.normalization import (
     ISSUE_PREFIX,
     business_tags,
     clean_text,

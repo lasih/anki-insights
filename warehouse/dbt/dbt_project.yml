@@ -1,14 +1,14 @@
-name: anki_insights
+name: anki_warehouse
 version: '1.0.0'
 config-version: 2
-profile: anki_insights
+profile: anki_warehouse
 model-paths: [models]
 test-paths: [tests]
 macro-paths: [macros]
 clean-targets: [target, dbt_packages]
 
 models:
-  anki_insights:
+  anki_warehouse:
     +materialized: view
     bronze:
       +schema: bronze
@@ -18,6 +18,6 @@ models:
       +schema: gold
 
 data_tests:
-  anki_insights:
+  anki_warehouse:
     +store_failures: true
     +schema: quality_tests

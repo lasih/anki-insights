@@ -11,9 +11,10 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from ..anki import AnkiClient, AnkiClientError
-from ..paths import ANKI_URL
-from ..storage import atomic_text
+from anki_insights.anki import AnkiClient, AnkiClientError
+from anki_insights.paths import ANKI_URL
+from anki_insights.storage import atomic_text
+
 from .bronze import FIELDS, ExportNote, fetch_live_notes, replace_bronze
 from .normalization import DEDUP_TAG, ISSUE_PREFIX
 
@@ -83,7 +84,7 @@ def sync_issue_tags(
     current = fetch_live_notes(client, decks)
     if _signature(current) != _signature(snapshot):
         raise ValueError(
-            "Anki changed during the audit; rerun warehouse-check before tagging"
+            "Anki changed during the audit; rerun anki-warehouse check before tagging"
         )
     additions: dict[str, list[int]] = defaultdict(list)
     removals: dict[str, list[int]] = defaultdict(list)
@@ -120,7 +121,7 @@ def sync_issue_tags(
         for note in after
     ):
         raise AnkiClientError(
-            "Anki changed or tag verification failed; rerun warehouse-check"
+            "Anki changed or tag verification failed; rerun anki-warehouse check"
         )
     return sum(map(len, additions.values())), sum(map(len, removals.values()))
 
@@ -130,7 +131,7 @@ def _dbt(database: Path, project: Path, command: str) -> int:
         import dbt.cli.main  # noqa: F401
     except ImportError as exc:
         raise ValueError(
-            "Install warehouse dependencies: pip install -e '.[warehouse]'"
+            "Install warehouse dependencies: pip install -e . -e ./warehouse"
         ) from exc
     if not (project / "dbt_project.yml").is_file():
         raise ValueError(f"No dbt project at {project}; pass --project-dir")
@@ -244,7 +245,7 @@ def run_quality_check(
         import duckdb
     except ImportError as exc:
         raise ValueError(
-            "Install warehouse dependencies: pip install -e '.[warehouse]'"
+            "Install warehouse dependencies: pip install -e . -e ./warehouse"
         ) from exc
     project = project.resolve()
     active_client = client or AnkiClient(anki_url)
@@ -257,7 +258,7 @@ def run_quality_check(
                 notes = [ExportNote(*row) for row in rows]
         except duckdb.Error as exc:
             raise ValueError(
-                "Load the TXT exports with warehouse-load before checking offline"
+                "Load the TXT exports with anki-warehouse load before checking offline"
             ) from exc
     else:
         notes = fetch_live_notes(active_client, decks)

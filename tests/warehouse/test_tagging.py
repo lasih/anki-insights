@@ -2,21 +2,21 @@ from copy import deepcopy
 from dataclasses import replace
 
 import pytest
-
-from anki_insights.anki import AnkiClient, deck_query
-from anki_insights.warehouse import load_warehouse
-from anki_insights.warehouse.bronze import (
+from anki_warehouse import load_warehouse
+from anki_warehouse.bronze import (
     DECKS,
     DeckExport,
     fetch_live_notes,
     read_export,
 )
-from anki_insights.warehouse.normalization import ISSUE_PREFIX
-from anki_insights.warehouse.quality import (
+from anki_warehouse.normalization import ISSUE_PREFIX
+from anki_warehouse.quality import (
     _write_flagged_exports,
     run_quality_check,
     sync_issue_tags,
 )
+
+from anki_insights.anki import AnkiClient, deck_query
 
 from .conftest import triple
 
@@ -203,7 +203,7 @@ def test_failed_dbt_checks_tag_live_notes_and_resolved_checks_remove_flags(
 def test_dbt_execution_errors_never_change_anki_tags(tmp_path, monkeypatch):
     pytest.importorskip("duckdb")
     client = LiveAnki()
-    monkeypatch.setattr("anki_insights.warehouse.quality._dbt", lambda *args: 2)
+    monkeypatch.setattr("anki_warehouse.quality._dbt", lambda *args: 2)
     with pytest.raises(ValueError, match="models failed"):
         run_quality_check(
             tmp_path / "anki.duckdb",
@@ -226,7 +226,7 @@ def test_offline_check_emits_tagged_copies_without_connecting_to_anki(
         pytest.fail("Offline checks must not access Anki")
 
     monkeypatch.setattr(
-        "anki_insights.warehouse.quality.fetch_live_notes", unexpected_connection
+        "anki_warehouse.quality.fetch_live_notes", unexpected_connection
     )
     result = run_quality_check(
         database, project, tmp_path / "gold", DECKS, offline=True
@@ -276,7 +276,7 @@ def test_output_collisions_abort_without_overwriting_files(
         path: path.read_bytes() for path in [database, *(item.path for item in exports)]
     }
     monkeypatch.setattr(
-        "anki_insights.warehouse.quality._dbt",
+        "anki_warehouse.quality._dbt",
         lambda *args: pytest.fail("Collision must abort before dbt"),
     )
     with pytest.raises(ValueError, match="must not overwrite"):

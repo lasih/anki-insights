@@ -1,5 +1,4 @@
 from anki_insights.anki import AnkiClient
-from anki_insights.normalization import Lexeme, learning_text
 
 
 def note(note_id, front="", back=""):
@@ -51,23 +50,3 @@ class MemoryAnki(AnkiClient):
 class DummyTokenizer:
     def tokenize(self, text: str):
         return set(text.lower().split())
-
-
-class ExampleNormalizer:
-    profile = {"strategy": "test", "language": "id"}
-    mapping = {
-        "menjual": Lexeme("menjual", "jual", "jual", "Voice=Act"),
-        "dijual": Lexeme("dijual", "jual", "jual", "Voice=Pass"),
-        "makanan": Lexeme("makanan", "makanan", "makan"),
-        "belajar": Lexeme("belajar", "belajar", "ajar"),
-        "pelajaran": Lexeme("pelajaran", "pelajaran", "ajar"),
-    }
-
-    def analyze_many(self, texts):
-        for text in texts:
-            yield sorted(
-                {
-                    self.mapping.get(form, Lexeme(form, form, form))
-                    for form in learning_text(text).lower().split()
-                }
-            )

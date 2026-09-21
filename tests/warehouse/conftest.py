@@ -6,10 +6,9 @@ import sys
 from pathlib import Path
 
 import pytest
+from anki_warehouse.bronze import DECKS, DeckExport
 
-from anki_insights.warehouse.bronze import DECKS, DeckExport
-
-PROJECT = Path(__file__).resolve().parents[2] / "dbt"
+PROJECT = Path(__file__).resolve().parents[2] / "warehouse" / "dbt"
 
 
 def write_export(path, language, rows, *, is_html=True):

@@ -1,0 +1,23 @@
+name: anki_insights
+version: '1.0.0'
+config-version: 2
+profile: anki_insights
+model-paths: [models]
+test-paths: [tests]
+macro-paths: [macros]
+clean-targets: [target, dbt_packages]
+
+models:
+  anki_insights:
+    +materialized: view
+    bronze:
+      +schema: bronze
+    silver:
+      +schema: silver
+    gold:
+      +schema: gold
+
+data_tests:
+  anki_insights:
+    +store_failures: true
+    +schema: quality_tests

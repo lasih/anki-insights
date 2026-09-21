@@ -132,6 +132,7 @@ def run_deduplication(
     export_csv(result.rows, config.export_csv_path)
     if config.tag_duplicates:
         client.add_tags(result.duplicate_ids, config.duplicate_tag)
+        client.remove_tags(result.keep_ids, config.duplicate_tag)
     if cache:
         with atomic_text(cache) as handle:
             json.dump(sorted(result.seen_tokens), handle, ensure_ascii=False)

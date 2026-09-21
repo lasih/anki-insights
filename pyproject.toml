@@ -7,6 +7,11 @@ requires-python = ">=3.11"
 dependencies = ["requests>=2.33.1", "typer>=0.19"]
 
 [project.optional-dependencies]
+warehouse = [
+    "duckdb>=1.4,<2",
+    "dbt-core>=1.10,<2",
+    "dbt-duckdb>=1.10,<2",
+]
 nlp = [
     "spacy>=3.8.13",
     "spacy-lookups-data>=1.0.5,<2",

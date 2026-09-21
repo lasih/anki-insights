@@ -3,9 +3,19 @@
 Find missing vocabulary, compact sentence decks, and copy reversed notes in Anki.
 Supports English, Indonesian, Mandarin, French, Spanish, Japanese, and Vietnamese.
 
+For linked Mandarin, English, and Indonesian decks, the
+[DuckDB + dbt warehouse](docs/warehouse.md) loads text exports, creates queryable
+bronze/silver/gold models, and checks that every normalized hanzi phrase has exactly
+one note in each language, matching existing emoji tags and translation fields.
+Run `anki-insights warehouse-check` to refresh from Anki and flag each failing note
+with an issue-specific tag.
+The same check mirrors Mandarin's `token_duplicate` tag to its translations and
+clears it there when the Mandarin note is no longer marked.
+
 ## Install
 
-Requires Python 3.11+ and Anki with AnkiConnect running at `http://localhost:8765`.
+Requires Python 3.11+. Live-deck commands also need Anki with AnkiConnect running
+at `http://localhost:8765`; the warehouse works offline from exported files.
 
 ```bash
 python -m venv .venv

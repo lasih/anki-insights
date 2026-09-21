@@ -35,3 +35,13 @@ htmlcov/
 /data/*/vocabulary/
 /data/*/reports/
 /data/shared/backups/
+
+# Local analytics database and dbt outputs
+/data/warehouse/
+/data/gold/
+*.duckdb
+*.duckdb.wal
+/dbt/target/
+/dbt/logs/
+/dbt/dbt_packages/
+/dbt/.user.yml

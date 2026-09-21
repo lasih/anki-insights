@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: gld_dedup_targets
+    description: >-
+      Mirror token_duplicate from the unique Mandarin note to every existing
+      English/Indonesian counterpart sharing normalized hanzi. No action for a
+      missing or ambiguous Mandarin parent. Mandarin tags are never changed here.
+    config:
+      alias: dedup_targets
+  - name: gld_phrase_coverage
+    description: All normalized hanzi keys, including orphans and duplicates; count before joining.
+    config:
+      alias: phrase_coverage
+  - name: gld_phrase_translations
+    description: Structurally complete 1:1:1 triples, retaining each language's text and existing tags.
+    config:
+      alias: phrase_translations
+  - name: gld_quality_issues
+    description: >-
+      Single source of truth for dbt tests and issue-specific Anki tagging. Missing
+      counterparts flag surviving notes; duplicates flag every duplicate note in
+      that language; tag mismatches flag the entire hanzi group; text mismatches
+      flag both notes in the disagreeing pair. Required fields flag only that note.
+    config:
+      alias: quality_issues
+  - name: gld_note_flags
+    description: Deduplicated note/tag actions derived from the same rows returned by failing tests.
+    config:
+      alias: note_flags
+  - name: gld_validated_translations
+    description: Complete triples with matching existing tags, required values, and consistent text.
+    config:
+      alias: validated_translations

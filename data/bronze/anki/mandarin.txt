@@ -1,0 +1,80 @@
+#separator:tab
+#html:false
+#notetype column:1
+#deck column:2
+#tags column:7
+中文	🇨🇳	请给我一杯咖啡	Qing3 gei3 wo3 yi4 bei1 ka1fei1	Tolong kasih aku secangkir kopi 	Please give me a cup of coffee	💎 🦈
+中文	🇨🇳	请给我一杯热咖啡	Qing3 gei3 wo3 yi4 bei1 re4 ka1fei1	Tolong kasih aku secangkir kopi panas	Please give me a cup of hot coffee	💎 🦈
+中文	🇨🇳	请给我一杯热茶	Qing3 gei3 wo3 yi4 bei1 re4 cha2	Tolong kasih aku secangkir teh panas	Please give me a cup of hot tea	💎 🦈
+中文	🇨🇳	请给我一杯冷茶	Qing3 gei3 wo3 yi4 bei1 leng3 cha2	Tolong kasih aku secangkir teh dingin	Please give me a cup of cold tea	💎 🦈
+中文	🇨🇳	我喝了冷水	Wo3 he1 le5 leng3 shui3	Aku minum air dingin	I drank cold water	💎 🦈
+中文	🇨🇳	我们是中国人	Wo3men5 shi4 zhong1guo2 ren2	Kita orang Tiongkok	We're Chinese	💎 🦈
+中文	🇨🇳	他们是美国人	Ta1men5 shi4 mei3guo2 ren2	Mereka orang Amerika	They're Americans	💎 🦈
+中文	🇨🇳	他不是美国人	Ta1 bu2 shi4 mei3guo2 ren2	Dia bukan orang Amerika	He's not American	💎 🦈
+中文	🇨🇳	中国人说汉语	Zhong1guo2 ren2 shuo1 han4yu3	Orang Tiongkok bicara bahasa Mandarin	Chinese people speak Chinese	💎 🦈
+中文	🇨🇳	美国人也说英语	Mei3guo2 ren2 ye3 shuo1 ying1yu3	Orang Amerika juga bicara bahasa Inggris	Americans also speak English	💎 🦈
+中文	🇨🇳	我们都在家说英语	Wo3men5 dou1 zai4 jia1 shuo1 ying1yu3	Kita semua bicara bahasa Inggris di rumah	We all speak English at home	💎 🦈
+中文	🇨🇳	我们也都写汉字	Wo3men5 ye3 dou1 xie3 han4zi4	Kita semua juga menulis huruf Mandarin	We all write Chinese characters too	💎 🦈
+中文	🇨🇳	我没吃那个红苹果	Wo3 mei2 chi1 na4ge5 hong2 ping2guo3	Aku gak makan apel merah itu	I didn't eat that red apple	💎 🦈
+中文	🇨🇳	他吃了红苹果和红西瓜	Ta1 chi1 le5 hong2 ping2guo3 he2 hong2 xi1gua1	Dia makan apel merah dan semangka merah	He ate a red apple and a red watermelon	💎 🦈
+中文	🇨🇳	我喜欢黄芒果	Wo3 xi3huan5 huang2 mang2guo3 	Aku suka mangga kuning	I like yellow mangoes	💎 🦈
+中文	🇨🇳	我吃了红苹果和黄菠萝	Wo3 chi1 le5 hong2 ping2guo3 he2 huang2 bo1luo2	Aku makan apel merah dan nanas kuning	I ate red apples and yellow pineapples	💎 🦈
+中文	🇨🇳	我想榨一杯果汁	Wo3 xiang3 zha4 yi4 bei1 guo3zhi1	Aku mau bikin segelas jus	I wanna make a glass of juice	💎 🦈
+中文	🇨🇳	他们每天也都买牛奶	Ta1men5 mei3tian1 ye3 dou1 mai3 niu2nai3	Mereka semua juga beli susu setiap hari	They all buy milk every day too	💎 🦈
+中文	🇨🇳	我要一瓶冰啤酒	Wo3 yao4 yi4 ping2 bing1 pi2jiu3	Aku mau sebotol bir dingin	I want a bottle of cold beer	💎 🦈
+中文	🇨🇳	我想买两瓶冰可乐	Wo3 xiang3 mai3 liang3 ping2 bing1 ke3le5	Aku mau beli dua botol kola dingin	I wanna buy two bottles of cold cola	💎 🦈
+中文	🇨🇳	这里的苹果一块钱一个	Zhe4li3 de5 ping2guo3 yi2 kuai4 qian2 yi2 ge5	Apel di sini satu yuan per buah	Apples here are one yuan each	💎 🦈
+中文	🇨🇳	这里的菠萝两块钱一个	Zhe4li3 de5 bo1luo2 liang3 kuai4 qian2 yi2 ge5	Nanas di sini dua yuan per buah	Pineapples here are two yuan each	💎 🦈
+中文	🇨🇳	这里的水三瓶三块钱	Zhe4li3 de5 shui3 san1 ping2 san1 kuai4 qian2	Tiga botol air di sini harganya tiga yuan	Three bottles of water here cost three yuan	💎 🦈
+中文	🇨🇳	这里的啤酒四瓶三块钱	Zhe4li3 de5 pi2jiu3 si4 ping2 san1 kuai4 qian2	Empat botol bir di sini harganya tiga yuan	Four bottles of beer here cost three yuan	💎 🦈
+中文	🇨🇳	我花五块钱买了一条面包	Wo3 hua1 wu3 kuai4 qian2 mai3 le5 yi4 tiao2 mian4bao1	Aku habis lima yuan buat beli satu roti	I spent five yuan on a loaf of bread	💎 🦈
+中文	🇨🇳	我去买瓶果汁，再见！	Wo3 qu4 mai3 ping2 guo3zhi1, zai4jian4!	Aku mau beli sebotol jus. Sampai jumpa!	I'm gonna buy a bottle of juice. See you!	💎 🦈
+中文	🇨🇳	早上好，我叫 Nathan	Zao3shang5 hao3, wo3 jiao4 Nathan	Selamat pagi, namaku Nathan	Good morning, my name's Nathan	💎 🦈
+中文	🇨🇳	早上好！我是巴西人	Zao3shang5 hao3! Wo3 shi4 Ba1xi1 ren2	Selamat pagi! Aku orang Brasil	Good morning! I'm Brazilian	💎 🦈
+中文	🇨🇳	我是学中文的学生	Wo3 shi4 xue2 zhong1wen2 de5 xue2sheng5	Aku pelajar yang lagi belajar bahasa Mandarin	I'm a student learning Chinese	💎 🦈
+中文	🇨🇳	你不是医生吗？	Ni3 bu2 shi4 yi1sheng1 ma5?	Kamu dokter, kan?	Aren't you a doctor?	💎 🦈
+中文	🇨🇳	那个人是我的同学	Na4ge5 ren2 shi4 wo3 de5 tong2xue2	Orang itu teman sekolahku	That person's my schoolmate	💎 🦈
+中文	🇨🇳	我想交新朋友	Wo3 xiang3 jiao1 xin1 peng2you5	Aku mau berteman sama orang baru	I wanna make new friends	💎 🦈
+中文	🇨🇳	她没有男朋友	Ta1 mei2you3 nan2peng2you5	Dia gak punya pacar	She doesn't have a boyfriend	💎 🦈
+中文	🇨🇳	我的女朋友是医生	Wo3 de5 nv3peng2you5 shi4 yi1sheng1	Pacarku dokter	My girlfriend's a doctor	💎 🦈
+中文	🇨🇳	这是你的同事吗？	Zhe4 shi4 ni3 de5 tong2shi4 ma5?	Ini rekan kerjamu?	Is this your coworker?	💎 🦈
+中文	🇨🇳	你的老板是你的朋友吗？	Ni3 de5 lao3ban3 shi4 ni3 de5 peng2you5 ma5?	Bosmu temanmu?	Is your boss your friend?	💎 🦈
+中文	🇨🇳	他们的邻居是医生吗？	Ta1men5 de5 lin2ju1 shi4 yi1sheng1 ma5?	Tetangga mereka dokter?	Is their neighbor a doctor?	💎 🦈
+中文	🇨🇳	这位医生是谁？	Zhe4 wei4 yi1sheng1 shi4 shei2?	Dokter ini siapa?	Who's this doctor?	💎 🦈
+中文	🇨🇳	她们的网友是谁？	Ta1men5 de5 wang3you3 shi4 shei2?	Teman online mereka siapa?	Who's their online friend?	💎 🦈
+中文	🇨🇳	他的室友是谁？	Ta1 de5 shi4you3 shi4 shei2?	Teman sekamarnya siapa?	Who's his roommate?	💎 🦈
+中文	🇨🇳	我的邻居买了六瓶可乐	Wo3 de5 lin2ju1 mai3 le5 liu4 ping2 ke3le4	Tetanggaku beli enam botol kola	My neighbor bought six bottles of cola	💎 🦈
+中文	🇨🇳	你的室友买了七瓶牛奶	Ni3 de5 shi4you3 mai3 le5 qi1 ping2 niu2nai3	Teman sekamarmu beli tujuh botol susu	Your roommate bought seven bottles of milk	💎 🦈
+中文	🇨🇳	我们吃了八个鸡蛋	Wo3men5 chi1 le5 ba1 ge5 ji1dan4	Kami makan delapan telur	We ate eight eggs	💎 🦈
+中文	🇨🇳	我们喝了九瓶果汁	Wo3men5 he1 le5 jiu3 ping2 guo3zhi1	Kami minum sembilan botol jus	We drank nine bottles of juice	💎 🦈
+中文	🇨🇳	我的邻居花十块钱买了四个芒果	Wo3 de5 lin2ju1 hua1 shi2 kuai4 qian2 mai3 le5 si4 ge5 mang2guo3	Tetanggaku beli empat mangga seharga sepuluh yuan	My neighbor bought four mangoes for ten yuan	💎 🦈
+中文	🇨🇳	九个西瓜多少钱？	Jiu3 ge5 xi1gua1 duo1shao5 qian2?	Sembilan semangka harganya berapa?	How much are nine watermelons?	💎 🦈
+中文	🇨🇳	我有二十块钱	Wo3 you3 er4 shi2 kuai4 qian2	Aku punya dua puluh yuan	I have twenty yuan	💎 🦈
+中文	🇨🇳	五瓶啤酒要一百块钱	Wu3 ping2 pi2jiu3 yao4 yi4 bai3 kuai4 qian2	Lima botol bir harganya seratus yuan	Five bottles of beer cost one hundred yuan	💎 🦈
+中文	🇨🇳	我很爱我妈妈	Wo3 hen3 ai4 wo3 ma1ma5	Aku sayang banget sama ibuku	I really love my mom	💎 🦈
+中文	🇨🇳	她们很爱她们爷爷	Ta1men5 hen3 ai4 ta1men5 ye2ye5	Mereka sayang banget sama kakek mereka	They really love their grandpa	💎 🦈
+中文	🇨🇳	他们很爱他们奶奶	Ta1men5 hen3 ai4 ta1men5 nai3nai5	Mereka sayang banget sama nenek mereka	They really love their grandma	💎 🦈
+中文	🇨🇳	我爸爸是她的邻居	Wo3 ba4ba5 shi4 ta1 de5 lin2ju1	Ayahku tetangganya	My dad's her neighbor	💎 🦈
+中文	🇨🇳	我哥哥是个好医生	Wo3 ge1ge5 shi4 ge5 hao3 yi1sheng1	Kakak laki-lakiku dokter yang bagus	My older brother's a good doctor	💎 🦈
+中文	🇨🇳	我姐姐是个好老师	Wo3 jie3jie5 shi4 ge5 hao3 lao3shi1	Kakak perempuanku guru yang bagus	My older sister's a good teacher	💎 🦈
+中文	🇨🇳	她有弟弟吗？	Ta1 you3 di4di5 ma5?	Dia punya adik cowok?	Does she have younger brothers?	💎 🦈
+中文	🇨🇳	你有妹妹吗？	Ni3 you3 mei2mei5 ma5?	Kamu punya adik cewek?	Do you have younger sisters?	💎 🦈
+中文	🇨🇳	我家有八口人	Wo3 jia1 you3 ba1 kou3 ren2	There are eight people in my family	Keluargaku ada delapan orang	💎 🦈
+中文	🇨🇳	你家有几口人？	Ni3 jia1 you3 ji3 kou3 ren2?	How many people are in your family?	Keluargamu ada berapa orang?	💎 🦈
+中文	🇨🇳	这不是我妹妹的猫	Zhe4 bu2 shi4 wo3 mei4mei5 de5 mao1	Ini bukan kucing adik perempuanku	This isn't my little sister's cat	💎 🦈
+中文	🇨🇳	你有几只狗？	Ni3 you3 ji3 zhi1 gou3?	Kamu punya berapa anjing?	How many dogs do you have?	💎 🦈
+中文	🇨🇳	今天星期一	Jin1tian1 xing1qi1yi1	Hari ini Senin	Today's monday	💎 🦈
+中文	🇨🇳	明天星期二	Ming2tian1 xing1qi1er4	Besok Selasa	Tomorrow's Tuesday	💎 🦈
+中文	🇨🇳	昨天星期三	Zuo2tian1 xing1qi1san1	Kemarin Rabu	Yesterday was Wednesday	💎 🦈
+中文	🇨🇳	昨天星期四	Zuo2tian1 xing1qi1si4	Kemarin Kamis	Yesterday was Thursday	💎 🦈
+中文	🇨🇳	明天星期五	Ming2tian1 xing1qi1wu3	Besok Jumat	Tomorrow's Friday	💎 🦈
+中文	🇨🇳	我最喜欢星期六	Wo3 zui4 xi3huan5 xing1qi1liu4 	Sabtu hari favoritku	Saturday's my favorite day	💎 🦈
+中文	🇨🇳	我最不喜欢星期天	Wo3 zui4 bu4 xi3huan5 xing1qi1tian1	Aku paling gak suka hari Minggu	Sunday's my least favorite day	💎 🦈
+中文	🇨🇳	今天星期几？	Jin1tian1 xing1qi1 ji3?	Hari ini hari apa?	What day's today?	💎 🦈
+中文	🇨🇳	昨天星期几？	Zuo2tian1 xing1qi1 ji3?	Kemarin hari apa?	What day was it yesterday?	💎 🦈
+中文	🇨🇳	明天星期几？	Ming2tian1 xing1qi1 ji3?	Besok hari apa?	What day's tomorrow?	💎 🦈
+中文	🇨🇳	今天九月二十一号	Jin1tian1 jiu3yue4 er4shi2yi1 hao4	Hari ini tanggal dua puluh satu September	Today's September twenty-first	💎 🦈
+中文	🇨🇳	明天一月二十号	Ming2tian1 yi1yue4 er4shi2 hao4	Besok tanggal dua puluh Januari	Tomorrow's January twentieth	💎 🦈
+中文	🇨🇳	昨天二月十七号	Zuo2tian1 er4yue4 shi2qi1 hao4	Kemarin tanggal tujuh belas Februari	Yesterday was February seventeenth	💎 🦈
+中文	🇨🇳	今天三月十八号	Jin1tian1 san1yue4 shi2ba1 hao4	Hari ini tanggal delapan belas Maret 	Today's March eighteenth	💎 🦈
+中文	🇨🇳	明天四月二十六号	Ming2tian1 si4yue4 er4shi2liu4 hao4	Besok tanggal dua puluh enam April	Tomorrow's April twenty-sixth	💎 🦈

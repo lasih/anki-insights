@@ -1,0 +1,83 @@
+#separator:tab
+#html:true
+#notetype column:1
+#deck column:2
+#tags column:6
+Lang	🇮🇩	Tolong kasih aku secangkir kopi	Please give me a cup of coffee	请给我一杯咖啡	💎 🦈
+Lang	🇮🇩	Tolong kasih aku secangkir kopi panas	Please give me a cup of hot coffee	请给我一杯热咖啡	💎 🦈
+Lang	🇮🇩	Tolong kasih aku secangkir teh panas	Please give me a cup of hot tea	请给我一杯热茶	💎 🦈
+Lang	🇮🇩	Tolong kasih aku secangkir teh dingin	Please give me a cup of cold tea	请给我一杯冷茶	💎 🦈
+Lang	🇮🇩	Aku minum air dingin	I drank cold water	我喝了冷水	💎 🦈
+Lang	🇮🇩	Kita orang Tiongkok	We're Chinese	我们是中国人	💎 🦈
+Lang	🇮🇩	Mereka orang Amerika	They're Americans	他们是美国人	💎 🦈
+Lang	🇮🇩	Dia bukan orang Amerika	He's not American	他不是美国人	💎 🦈
+Lang	🇮🇩	Orang Tiongkok bicara bahasa Mandarin	Chinese people speak Chinese	中国人说汉语	💎 🦈
+Lang	🇮🇩	Orang Amerika juga bicara bahasa Inggris	Americans also speak English	美国人也说英语	💎 🦈
+Lang	🇮🇩	Kita semua bicara bahasa Inggris di rumah	We all speak English at home	我们都在家说英语	💎 🦈
+Lang	🇮🇩	Kita semua juga menulis huruf Mandarin	We all write Chinese characters too	我们也都写汉字	💎 🦈
+Lang	🇮🇩	Aku gak makan apel merah itu	I didn't eat that red apple	我没吃那个红苹果	💎 🦈
+Lang	🇮🇩	Dia makan apel merah dan semangka merah	He ate a red apple and a red watermelon	他吃了红苹果和红西瓜	💎 🦈
+Lang	🇮🇩	Aku suka mangga kuning	I like yellow mangoes	我喜欢黄芒果	💎 🦈
+Lang	🇮🇩	Aku makan apel merah dan nanas kuning	I ate red apples and yellow pineapples	我吃了红苹果和黄菠萝	💎 🦈
+Lang	🇮🇩	Aku mau bikin segelas jus	I wanna make a glass of juice	我想榨一杯果汁	💎 🦈
+Lang	🇮🇩	Mereka semua juga beli susu setiap hari	They all buy milk every day too	他们每天也都买牛奶	💎 🦈
+Lang	🇮🇩	Aku mau sebotol bir dingin	I want a bottle of cold beer	我要一瓶冰啤酒	💎 🦈
+Lang	🇮🇩	Aku mau beli dua botol kola dingin	I wanna buy two bottles of cold cola	我想买两瓶冰可乐	💎 🦈
+Lang	🇮🇩	Apel di sini satu yuan per buah	Apples here are one yuan each	这里的苹果一块钱一个	💎 🦈
+Lang	🇮🇩	Nanas di sini dua yuan per buah	Pineapples here are two yuan each	这里的菠萝两块钱一个	💎 🦈
+Lang	🇮🇩	Tiga botol air di sini harganya tiga yuan	Three bottles of water here cost three yuan	这里的水三瓶三块钱	💎 🦈
+Lang	🇮🇩	Empat botol bir di sini harganya tiga yuan	Four bottles of beer here cost three yuan	这里的啤酒四瓶三块钱	💎 🦈
+Lang	🇮🇩	Aku habis lima yuan buat beli satu roti	I spent five yuan on a loaf of bread	我花五块钱买了一条面包	💎 🦈
+Lang	🇮🇩	Aku mau beli sebotol jus. Sampai jumpa!	I'm gonna buy a bottle of juice. See you!	我去买瓶果汁，再见！	💎 🦈
+Lang	🇮🇩	Selamat pagi, namaku Nathan	Good morning, my name's Nathan	早上好，我叫 Nathan	💎 🦈
+Lang	🇮🇩	Selamat pagi! Aku orang Brasil	Good morning! I'm Brazilian	早上好！我是巴西人	💎 🦈
+Lang	🇮🇩	"
+Aku pelajar yang belajar bahasa Mandarin"	I'm a student learning Chinese	我是学中文的学生	💎 🦈
+Lang	🇮🇩	"
+Kamu dokter, kan?"	Aren't you a doctor?	你不是医生吗？	💎 🦈
+Lang	🇮🇩	Orang itu teman sekolahku	That person's my schoolmate	那个人是我的同学	💎 🦈
+Lang	🇮🇩	"
+Aku mau berteman sama orang baru"	I wanna make new friends	我想交新朋友	💎 🦈
+Lang	🇮🇩	Dia gak punya pacar	She doesn't have a boyfriend	她没有男朋友	💎 🦈
+Lang	🇮🇩	Pacarku dokter	My girlfriend's a doctor	我的女朋友是医生	💎 🦈
+Lang	🇮🇩	Ini rekan kerjamu?	Is this your coworker?	这是你的同事吗？	💎 🦈
+Lang	🇮🇩	Bosmu temanmu?	Is your boss your friend?	你的老板是你的朋友吗？	💎 🦈
+Lang	🇮🇩	Tetangga mereka dokter?	Is their neighbor a doctor?	他们的邻居是医生吗？	💎 🦈
+Lang	🇮🇩	Dokter ini siapa?	Who's this doctor?	这位医生是谁？	💎 🦈
+Lang	🇮🇩	Teman online mereka siapa?	Who's their online friend?	她们的网友是谁？	💎 🦈
+Lang	🇮🇩	Teman sekamarnya siapa?	Who's his roommate?	他的室友是谁？	💎 🦈
+Lang	🇮🇩	Tetanggaku beli enam botol kola	My neighbor bought six bottles of cola	我的邻居买了六瓶可乐	💎 🦈
+Lang	🇮🇩	Teman sekamarmu beli tujuh botol susu	Your roommate bought seven bottles of milk	你的室友买了七瓶牛奶	💎 🦈
+Lang	🇮🇩	Kami makan delapan telur	We ate eight eggs	我们吃了八个鸡蛋	💎 🦈
+Lang	🇮🇩	Kami minum sembilan botol jus	We drank nine bottles of juice	我们喝了九瓶果汁	💎 🦈
+Lang	🇮🇩	Tetanggaku beli empat mangga seharga sepuluh yuan	My neighbor bought four mangoes for ten yuan	我的邻居花十块钱买了四个芒果	💎 🦈
+Lang	🇮🇩	Sembilan semangka harganya berapa?	How much are nine watermelons?	九个西瓜多少钱？	💎 🦈
+Lang	🇮🇩	Aku punya dua puluh yuan	I have twenty yuan	我有二十块钱	💎 🦈
+Lang	🇮🇩	Lima botol bir harganya seratus yuan	Five bottles of beer cost one hundred yuan	五瓶啤酒要一百块钱	💎 🦈
+Lang	🇮🇩	Aku sayang banget sama ibuku	I really love my mom	我很爱我妈妈	💎 🦈
+Lang	🇮🇩	Mereka sayang banget sama kakek mereka	They really love their grandpa	她们很爱她们爷爷	💎 🦈
+Lang	🇮🇩	Mereka sayang banget sama nenek mereka	They really love their grandma	他们很爱他们奶奶	💎 🦈
+Lang	🇮🇩	Ayahku tetangganya	My dad's her neighbor	我爸爸是她的邻居	💎 🦈
+Lang	🇮🇩	Kakak laki-lakiku dokter yang bagus	My older brother's a good doctor	我哥哥是个好医生	💎 🦈
+Lang	🇮🇩	Kakak perempuanku guru yang bagus	My older sister's a good teacher	我姐姐是个好老师	💎 🦈
+Lang	🇮🇩	Dia punya adik cowok?	Does she have younger brothers?	她有弟弟吗？	💎 🦈
+Lang	🇮🇩	Kamu punya adik cewek?	Do you have younger sisters?	你有妹妹吗？	💎 🦈
+Lang	🇮🇩	Keluargaku ada delapan orang	There are eight people in my family	我家有八口人	💎 🦈
+Lang	🇮🇩	Keluargamu ada berapa orang?	How many people are in your family?	你家有几口人？	💎 🦈
+Lang	🇮🇩	Ini bukan kucing adik perempuanku	This isn't my little sister's cat	这不是我妹妹的猫	💎 🦈
+Lang	🇮🇩	Kamu punya berapa anjing?	How many dogs do you have?	你有几只狗？	💎 🦈
+Lang	🇮🇩	Hari ini Senin	Today's monday	今天星期一	💎 🦈
+Lang	🇮🇩	Besok Selasa	Tomorrow's Tuesday	明天星期二	💎 🦈
+Lang	🇮🇩	Kemarin Rabu	Yesterday was Wednesday	昨天星期三	💎 🦈
+Lang	🇮🇩	Kemarin Kamis	Yesterday was Thursday	昨天星期四	💎 🦈
+Lang	🇮🇩	Besok Jumat	Tomorrow's Friday	明天星期五	💎 🦈
+Lang	🇮🇩	Sabtu hari favoritku	Saturday's my favorite day	我最喜欢星期六	💎 🦈
+Lang	🇮🇩	Aku paling gak suka hari Minggu	Sunday's my least favorite day	我最不喜欢星期天	💎 🦈
+Lang	🇮🇩	Hari ini hari apa?	What day's today?	今天星期几？	💎 🦈
+Lang	🇮🇩	Kemarin hari apa?	What day was it yesterday?	昨天星期几？	💎 🦈
+Lang	🇮🇩	Besok hari apa?	What day's tomorrow?	明天星期几？	💎 🦈
+Lang	🇮🇩	Hari ini tanggal dua puluh satu September	Today's September twenty-first	今天九月二十一号	💎 🦈
+Lang	🇮🇩	Besok tanggal dua puluh Januari	Tomorrow's January twentieth	明天一月二十号	💎 🦈
+Lang	🇮🇩	Kemarin tanggal tujuh belas Februari	Yesterday was February seventeenth	昨天二月十七号	💎 🦈
+Lang	🇮🇩	Hari ini tanggal delapan belas Maret	Today's March eighteenth	今天三月十八号	💎 🦈
+Lang	🇮🇩	Besok tanggal dua puluh enam April	Tomorrow's April twenty-sixth	明天四月二十六号	💎 🦈

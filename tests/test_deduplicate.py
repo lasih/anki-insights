@@ -206,6 +206,18 @@ def test_runner_can_disable_tagging(client, tmp_path):
         1
     ]
     assert client.tags == []
+    assert client.removed_tags == []
+
+
+def test_rerun_clears_resolved_duplicate_tags(client, tmp_path):
+    config = DedupConfig("unused", "test", "Front", str(tmp_path / "report.csv"))
+    client.notes = [note(1, "apple"), note(2, "apple")]
+    run_deduplication(config, DummyTokenizer(), client=client)
+    assert client.tags == [([2], "token_duplicate")]
+    client.notes = [note(1, "apple"), note(2, "pear")]
+    result = run_deduplication(config, DummyTokenizer(), client=client)
+    assert result.duplicate_ids == []
+    assert client.removed_tags[-1] == ([1, 2], "token_duplicate")
 
 
 def test_vocabulary_state_survives_fetch_boundaries(client, tmp_path):

@@ -35,7 +35,7 @@ field, append `--field "Sentence"` (using its actual name) to every
 ## 1. Import your frequency list
 
 ```bash
-anki-insights frequency-vocabulary data/mandarin/sources/frequent_words.txt --language zh --normalization lemma
+anki-insights frequency-vocabulary data/mandarin/sources/hsk_6.txt --language zh --normalization lemma
 ```
 
 ## 2. Export vocabulary from your deck

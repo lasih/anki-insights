@@ -11,7 +11,10 @@ python -m build
 ```
 
 Tests use fake Anki clients and temporary files. NLP integration tests run when
-the optional libraries/models are installed. CI tests base and NLP installations.
+the optional libraries/models are installed. CI tests base, NLP, and warehouse
+installations. Install `.[warehouse,testing]` to run the real DuckDB/dbt integration
+tests in `tests/warehouse/`; they create isolated synthetic exports and
+databases. See [the warehouse guide](warehouse.md) for the export contract and views.
 
 ## Boundaries
 
@@ -24,6 +27,7 @@ the optional libraries/models are installed. CI tests base and NLP installations
 | `inventory`, `vocabulary` | Lexical evidence, offline comparison, file/deck workflows |
 | `deduplicate`, `frequency`, `prune`, `invert` | Selection and note operations |
 | `storage`, `iterables` | Atomic files, word lists, bounded iteration |
+| `warehouse/bronze`, `warehouse/normalization`, `warehouse/quality`, `dbt/` | Medallion ingestion, normalized hanzi/tag matching, dbt checks, and verified Anki issue tags |
 
 The CLI calls the public operations. NLP imports occur only when needed; saved
 inventory comparisons need neither models nor Anki. Default dedup keeps its

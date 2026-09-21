@@ -1,0 +1,55 @@
+with notes as (
+    select * from {{ ref('slv_notes') }}
+), coverage as (
+    select * from {{ ref('gld_phrase_coverage') }}
+), translations as (
+    select * from {{ ref('gld_phrase_translations') }}
+), issues as (
+    {% for field in ['note_type', 'deck_name', 'front', 'back', 'hanzi_key', 'pinyin', 'english'] %}
+    select
+        n.*, 'missing_{{ 'hanzi' if field == 'hanzi_key' else 'english_field' if field == 'english' else field }}' as issue_code,
+        '{{ field }} must not be blank' as detail
+    from notes n
+    where {{ field }} is null
+    {% if field in ['pinyin', 'english'] %}and language = 'mandarin'{% endif %}
+    union all
+    {% endfor %}
+    {% for lang in ['mandarin', 'english', 'indonesian'] %}
+    select n.*, 'missing_{{ lang }}' as issue_code,
+        'No {{ lang }} note for this hanzi' as detail
+    from notes n inner join coverage c using (hanzi_key)
+    where c.{{ lang }}_count = 0
+    union all
+    select n.*, 'duplicate_{{ lang }}' as issue_code,
+        'Multiple {{ lang }} notes share this normalized hanzi' as detail
+    from notes n inner join coverage c using (hanzi_key)
+    where c.{{ lang }}_count > 1 and n.language = '{{ lang }}'
+    union all
+    {% endfor %}
+    select n.*, 'tag_mismatch' as issue_code,
+        'Existing tag sets disagree across the notes with this hanzi' as detail
+    from notes n inner join coverage c using (hanzi_key)
+    where not c.tags_match
+    union all
+    {% for expected, actual, language, code in [
+        ('mandarin_english', 'english_front', 'english', 'english_translation_mismatch'),
+        ('mandarin_english', 'indonesian_back', 'indonesian', 'english_translation_mismatch'),
+        ('mandarin_back', 'indonesian_front', 'indonesian', 'indonesian_translation_mismatch'),
+        ('mandarin_back', 'english_back', 'english', 'indonesian_translation_mismatch')
+    ] %}
+    select n.*, '{{ code }}' as issue_code,
+        '{{ expected }} <> {{ actual }}: ' || coalesce(p.{{ expected }}, '<blank>')
+        || ' <> ' || coalesce(p.{{ actual }}, '<blank>') as detail
+    from notes n inner join translations p using (hanzi_key)
+    where p.{{ expected }} is distinct from p.{{ actual }}
+        and n.language in ('mandarin', '{{ language }}')
+    union all
+    {% endfor %}
+    select n.*, 'invalid_language' as issue_code, 'Unexpected language' as detail
+    from notes n
+    where language is null or language not in ('mandarin', 'english', 'indonesian')
+)
+select
+    language, hanzi_key, deck_name, note_id, source_file, source_line,
+    issue_code, 'anki_insights::quality::' || issue_code as issue_tag, detail
+from issues

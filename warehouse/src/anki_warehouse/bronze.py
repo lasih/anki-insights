@@ -42,13 +42,6 @@ class ExportNote:
     note_id: int | None = None  # Anki writeback handle only; never a phrase key.
 
 
-def default_exports() -> list[DeckExport]:
-    return [
-        DeckExport(lang, EXPORT_DIR / f"{lang}.txt", deck)
-        for lang, deck in DECKS.items()
-    ]
-
-
 def read_export(export: DeckExport) -> list[ExportNote]:
     """Read the explicit note-type/deck/fields/tags TSV contract."""
     if export.language not in FIELDS or not export.deck_name.strip():

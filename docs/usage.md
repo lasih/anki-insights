@@ -19,7 +19,7 @@ command for options. Language codes/names: `en`/`english`, `id`/`indonesian`,
 | `invert --source-deck SOURCE --target-deck TARGET` | Back up and copy notes with front/back exchanged |
 | `version` | Print the installed package version |
 
-Preview `dedup` with `--no-tag-duplicates`. Preview frequency and word-count tagging
+`dedup` requires an explicit `--deck`. Preview it with `--no-tag-duplicates`. Preview frequency and word-count tagging
 with `--dry-run`. Vocabulary commands never change Anki. Word-count flags are
 additive; duplicate and no-frequency flags clear when resolved. `invert` creates
 notes and writes a backup first. All commands accept configurable deck/field paths;

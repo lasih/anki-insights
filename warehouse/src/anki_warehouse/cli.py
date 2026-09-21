@@ -7,18 +7,20 @@ import typer
 from anki_insights.anki import AnkiClientError
 from anki_insights.paths import ANKI_URL
 
+from .bronze import DATABASE, DECKS, EXPORT_DIR
+
 app = typer.Typer(name="anki-warehouse", add_completion=False, no_args_is_help=True)
 
 
 @app.command("load")
 def warehouse_load(
-    mandarin: Path = Path("data/bronze/anki/mandarin.txt"),
-    english: Path = Path("data/bronze/anki/english.txt"),
-    indonesian: Path = Path("data/bronze/anki/indonesian.txt"),
-    database: Path = Path("data/warehouse/anki.duckdb"),
-    mandarin_deck: str = "🇨🇳",
-    english_deck: str = "🇦🇺",
-    indonesian_deck: str = "🇮🇩",
+    mandarin: Path = EXPORT_DIR / "mandarin.txt",
+    english: Path = EXPORT_DIR / "english.txt",
+    indonesian: Path = EXPORT_DIR / "indonesian.txt",
+    database: Path = DATABASE,
+    mandarin_deck: str = DECKS["mandarin"],
+    english_deck: str = DECKS["english"],
+    indonesian_deck: str = DECKS["indonesian"],
 ) -> None:
     """Load three Anki text exports into DuckDB for the dbt views and audits."""
     from . import DeckExport, load_warehouse
@@ -37,13 +39,13 @@ def warehouse_load(
 
 @app.command("check")
 def warehouse_check(
-    database: Path = Path("data/warehouse/anki.duckdb"),
+    database: Path = DATABASE,
     project_dir: Path = Path("warehouse/dbt"),
     output_dir: Path = Path("data/gold"),
     anki_url: str = ANKI_URL,
-    mandarin_deck: str = "🇨🇳",
-    english_deck: str = "🇦🇺",
-    indonesian_deck: str = "🇮🇩",
+    mandarin_deck: str = DECKS["mandarin"],
+    english_deck: str = DECKS["english"],
+    indonesian_deck: str = DECKS["indonesian"],
     dry_run: bool = typer.Option(
         False, help="Audit live decks and preview tags without changing Anki."
     ),

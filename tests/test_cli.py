@@ -52,11 +52,10 @@ def test_invalid_cli_arguments(args):
     assert runner.invoke(app, args).exit_code == 2
 
 
-def test_dedup_offline_demo():
-    pytest.importorskip("spacy")
-    result = runner.invoke(app, ["dedup", "--language", "en"])
-    assert result.exit_code == 0, result.output
-    assert "kept=2 duplicates=1" in result.output
+def test_dedup_requires_a_deck():
+    result = runner.invoke(app, ["dedup", "--language", "id"])
+    assert result.exit_code == 2
+    assert "--deck" in result.output
 
 
 def test_dedup_live_adapter(monkeypatch, client, tmp_path):

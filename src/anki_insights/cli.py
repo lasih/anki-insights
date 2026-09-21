@@ -11,7 +11,6 @@ import typer
 from .anki import AnkiClientError
 from .deduplicate import (
     DedupConfig,
-    dedup_texts,
     run_deduplication,
 )
 from .frequency import run_frequency_flag, run_frequency_selection
@@ -50,39 +49,23 @@ def version() -> None:
 def dedup(
     language: str = "en",
     field: str = "Front",
-    deck: str = "",
+    deck: str = typer.Option(...),
     anki_url: str = ANKI_URL,
     tag_duplicates: bool = True,
     output_dir: str | None = typer.Option(
         None, help="Report folder; default: data/<language>/reports."
     ),
 ) -> None:
-    """Tag notes adding no new vocabulary, or run an offline demo without --deck."""
-    try:
-        tokenizer = build_tokenizer(language)
-    except ImportError as exc:
-        raise typer.BadParameter(
-            "Missing tokenizer dependency; install with pip install 'anki-insights[nlp]'"
-        ) from exc
-    except (OSError, ValueError) as exc:
-        raise typer.BadParameter(f"Unable to configure tokenizer: {exc}") from exc
-    if deck:
-        slug = _deck_slug(deck)
-        result = run_deduplication(
-            DedupConfig(
-                anki_url=anki_url,
-                deck_name=deck,
-                front_field=field,
-                export_csv_path=str(
-                    output_directory(language, "reports", output_dir)
-                    / f"dedup_{slug}_report.csv"
-                ),
-                tag_duplicates=tag_duplicates,
-            ),
-            tokenizer,
-        )
-    else:
-        result = dedup_texts(["apple banana", "banana apple", "apple pear"], tokenizer)
+    """Recompute vocabulary coverage and refresh duplicate tags in a deck."""
+    tokenizer = build_tokenizer(language)
+    report = (
+        output_directory(language, "reports", output_dir)
+        / f"dedup_{_deck_slug(deck)}_report.csv"
+    )
+    result = run_deduplication(
+        DedupConfig(anki_url, deck, field, str(report), tag_duplicates=tag_duplicates),
+        tokenizer,
+    )
     typer.echo(f"kept={len(result.keep_ids)} duplicates={len(result.duplicate_ids)}")
 
 

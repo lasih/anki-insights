@@ -444,3 +444,21 @@ def test_export_rejects_empty_field_before_loading_nlp_or_contacting_anki(
     monkeypatch.setattr("anki_insights.vocabulary.AnkiClient", forbidden)
     with pytest.raises(ValueError, match="field must not be empty"):
         export_deck_vocabulary("test", "en", output_dir=tmp_path, field=" ")
+
+
+def test_failed_missing_report_replacement_preserves_previous_report(
+    tmp_path, monkeypatch
+):
+    save_words(["baca"], tmp_path / "id_deck_words.txt")
+    save_words(["baca", "membaca"], tmp_path / "id_frequent_words.txt")
+    report = tmp_path / "id_missing_words.txt"
+    save_words(["previous"], report)
+
+    def interrupted_replace(self, target):
+        raise OSError("interrupted replacement")
+
+    monkeypatch.setattr("pathlib.Path.replace", interrupted_replace)
+    with pytest.raises(OSError, match="interrupted replacement"):
+        export_missing_words("id", output_dir=tmp_path)
+    assert load_words(report) == ["previous"]
+    assert not list(tmp_path.glob("*.tmp"))

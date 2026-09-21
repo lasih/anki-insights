@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import csv
-from collections.abc import Generator, Iterable, Iterator
+from collections.abc import Generator, Iterable
 from contextlib import closing
 from dataclasses import dataclass
 from itertools import chain, islice
@@ -12,15 +12,15 @@ from typing import Literal
 
 from .anki import AnkiClient, deck_query
 from .iterables import unique, validate_limit
-from .notes import AnkiNote, required_field_value
+from .languages import language_code
+from .notes import AnkiNote
 from .paths import ANKI_URL, output_directory
 from .storage import load_words as load_words
 from .storage import save_words as save_words
-from .tokenization import surface_tokens
+from .tokenization import surface_tokens, tokenized_notes
 from .tokenizers import (
     Tokenizer,
     build_tokenizer,
-    language_code,
 )
 
 VocabularyKind = Literal["deck", "frequent", "missing"]
@@ -42,11 +42,6 @@ class DeckVocabulary:
     empty_notes: int
 
 
-def _deck_texts(notes: Iterable[AnkiNote], field: str) -> Iterator[str]:
-    for note in notes:
-        yield required_field_value(note, field)
-
-
 def _invalidate_coverage(output_dir: str | Path | None, language: str) -> None:
     """Remove derived snapshots before committing a new inventory/comparison."""
     vocabulary_path(output_dir, language, "missing").unlink(missing_ok=True)
@@ -61,7 +56,7 @@ def deck_vocabulary(
 
     words: set[str] = set()
     total = empty = 0
-    for _, tokens in surface_tokens(_deck_texts(notes, field), tokenizer):
+    for _, _, tokens in tokenized_notes(notes, tokenizer, field):
         total += 1
         empty += not tokens
         words.update(tokens)
@@ -220,6 +215,5 @@ def export_missing_words(
         load_words(vocabulary_path(output_dir, language, "deck")),
         load_words(vocabulary_path(output_dir, language, "frequent"), limit=limit),
     )
-    _invalidate_coverage(output_dir, language)
     save_words(result.missing_words, vocabulary_path(output_dir, language, "missing"))
     return result

@@ -74,3 +74,94 @@ def test_cli_reimport_replaces_snapshot(exports, tmp_path):
         assert connection.sql("select count(*) from bronze.anki_notes").fetchone() == (
             3,
         )
+
+
+def test_column_batches_preserve_values_nulls_order_and_empty_snapshots(
+    exports, tmp_path
+):
+    from dataclasses import astuple, replace
+
+    from anki_warehouse.bronze import replace_bronze
+
+    source = [note for export in exports for note in read_export(export)]
+    notes = [
+        replace(source[index % 3], source_line=index, sequence=f"{index:06d}")
+        for index in range(2501)
+    ]
+    database = tmp_path / "notes.duckdb"
+    counts = replace_bronze(notes, database)
+    assert sum(counts.values()) == len(notes)
+    with duckdb.connect(str(database)) as connection:
+        assert connection.sql(
+            "select * exclude (loaded_at) from bronze.anki_notes order by source_line"
+        ).fetchall() == [astuple(note) for note in notes]
+        assert connection.sql(
+            "select count(distinct loaded_at) from bronze.anki_notes"
+        ).fetchone() == (1,)
+    assert not any(replace_bronze([], database).values())
+    with duckdb.connect(str(database)) as connection:
+        assert connection.sql("select count(*) from bronze.anki_notes").fetchone() == (
+            0,
+        )
+
+
+def test_failed_later_insert_batch_rolls_back_entire_bronze_replacement(
+    exports, tmp_path
+):
+    from dataclasses import replace
+
+    from anki_warehouse.bronze import replace_bronze
+
+    database = tmp_path / "notes.duckdb"
+    load_warehouse(exports, database)
+    with duckdb.connect(str(database)) as connection:
+        original = connection.sql("select * from bronze.anki_notes").fetchall()
+    note = read_export(exports[0])[0]
+    notes = [replace(note, source_line=index) for index in range(1000)]
+    notes.append(replace(note, source_line="invalid integer"))
+    with pytest.raises(ValueError, match="Unable to load warehouse"):
+        replace_bronze(notes, database)
+    with duckdb.connect(str(database)) as connection:
+        assert connection.sql("select * from bronze.anki_notes").fetchall() == original
+
+
+def test_streamed_snapshot_is_lossless_and_failed_iteration_preserves_previous_file(
+    exports, tmp_path
+):
+    import json
+    from dataclasses import asdict
+
+    from anki_warehouse.bronze import write_snapshot
+
+    notes = [note for export in exports for note in read_export(export)]
+    destination = tmp_path / "snapshot.json"
+    write_snapshot(iter(notes), destination)
+    assert json.loads(destination.read_text()) == [asdict(note) for note in notes]
+    original = destination.read_bytes()
+
+    def interrupted():
+        yield notes[0]
+        raise ValueError("source interrupted")
+
+    with pytest.raises(ValueError, match="source interrupted"):
+        write_snapshot(interrupted(), destination)
+    assert destination.read_bytes() == original
+    assert not list(tmp_path.glob("*.tmp"))
+    write_snapshot(iter([]), destination)
+    assert json.loads(destination.read_text()) == []
+
+
+@pytest.mark.parametrize(
+    "relative_path", ["bronze", "bronze/live.json", "bronze/live.json/anki.duckdb"]
+)
+def test_snapshot_database_path_overlap_is_rejected_before_loading(
+    tmp_path, relative_path
+):
+    from anki_warehouse.bronze import save_live_bronze
+
+    database = tmp_path / relative_path
+    database.parent.mkdir(parents=True, exist_ok=True)
+    database.write_bytes(b"existing database")
+    with pytest.raises(ValueError, match="must not contain each other"):
+        save_live_bronze([], database, tmp_path / "bronze")
+    assert database.read_bytes() == b"existing database"

@@ -21,6 +21,7 @@ models:
       counterparts flag surviving notes; duplicates flag every duplicate note in
       that language; tag mismatches flag the entire hanzi group; text mismatches
       flag both notes in the disagreeing pair. Required fields flag only that note.
+      Existing pronunciation-failure flags remain issues until sync verifies conversion.
     config:
       alias: quality_issues
   - name: gld_note_flags

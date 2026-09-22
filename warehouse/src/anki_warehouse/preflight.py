@@ -7,10 +7,9 @@ from anki_insights.deduplicate import AnalysisResult, Deduplicator
 from anki_insights.notes import AnkiNote
 from anki_insights.tokenizers import MandarinTokenizer, Tokenizer
 
-from .bronze import ExportNote
+from .bronze import MODELS, ExportNote
 from .normalization import DEDUP_TAG, ISSUE_PREFIX, clean_text, normalize_hanzi
 
-MODELS = {"mandarin": "中文", "indonesian": "Lang", "english": "Lang"}
 DIAGNOSTIC_CODES = {
     "missing_front",
     "missing_back",
@@ -87,6 +86,8 @@ def inspect_notes(notes: list[ExportNote]) -> list[NoteIssue]:
                     f"{label}: fill Front (Mandarin) or Hanzi (translation).",
                 )
             )
+        if note.note_type != MODELS[note.language]:
+            continue  # Its fields have a different meaning; diagnose the type first.
         required = [
             ("front", "Front", "missing_front"),
             (
@@ -153,7 +154,9 @@ def analyze_mandarin(
         (
             note
             for note in notes
-            if note.language == "mandarin" and note.note_id is not None
+            if note.language == "mandarin"
+            and note.note_type == "中文"
+            and note.note_id is not None
         ),
         key=lambda note: note.note_id or 0,
     )

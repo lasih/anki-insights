@@ -37,6 +37,7 @@ htmlcov/
 /data/bronze/anki/live.json
 *.duckdb
 *.duckdb.wal
+*.warehouse.lock
 /warehouse/dbt/target/
 /warehouse/dbt/logs/
 /warehouse/dbt/dbt_packages/

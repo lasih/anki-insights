@@ -282,3 +282,63 @@ def test_output_collisions_abort_without_overwriting_files(
     with pytest.raises(ValueError, match="must not overwrite"):
         run_quality_check(database, tmp_path / "dbt", output, DECKS, offline=True)
     assert all(path.read_bytes() == content for path, content in originals.items())
+
+
+def test_audit_retains_and_reports_unresolved_pinyin_failure(tmp_path, project):
+    import duckdb
+
+    client = LiveAnki()
+    client.notes[1]["tags"].append(ISSUE_PREFIX + "pinyin_error")
+    database, output = tmp_path / "anki.duckdb", tmp_path / "gold"
+    result = run_quality_check(database, project, output, DECKS, client=client)
+    assert not result.success
+    assert result.issue_count == result.flagged_notes == 1
+    assert result.added_tags == result.removed_tags == 0
+    assert ISSUE_PREFIX + "pinyin_error" in client.notes[1]["tags"]
+    assert "pinyin_error" in (output / "quality_issues.csv").read_text()
+    with duckdb.connect(str(database), read_only=True) as connection:
+        assert connection.sql(
+            "select count(*) from gold.validated_translations"
+        ).fetchone() == (0,)
+
+
+def test_pinyin_diagnostic_change_during_audit_invalidates_snapshot():
+    client = LiveAnki()
+    snapshot = fetch_live_notes(client, DECKS)
+    client.notes[1]["tags"].append(ISSUE_PREFIX + "pinyin_error")
+    with pytest.raises(ValueError, match="changed during"):
+        sync_issue_tags(client, snapshot, DECKS, {})
+    assert client.writes == []
+
+
+@pytest.mark.parametrize(
+    "contents",
+    [
+        "{",
+        "[]",
+        "{}",
+        '{"results": {}}',
+        '{"results": [null]}',
+        '{"results": [{}]}',
+        '{"results": [{"status": []}]}',
+    ],
+)
+def test_malformed_dbt_results_fail_clearly_without_tag_writes(
+    tmp_path, monkeypatch, contents
+):
+    client = LiveAnki()
+    project = tmp_path / "dbt"
+    target = project / "target"
+    target.mkdir(parents=True)
+
+    def fake_dbt(database, project, command):
+        if command == "test":
+            (target / "run_results.json").write_text(contents)
+        return 0
+
+    monkeypatch.setattr("anki_warehouse.quality._dbt", fake_dbt)
+    with pytest.raises(ValueError, match="dbt .*no Anki tags changed"):
+        run_quality_check(
+            tmp_path / "notes.duckdb", project, tmp_path / "gold", DECKS, client=client
+        )
+    assert client.writes == []

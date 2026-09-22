@@ -4,11 +4,17 @@ from __future__ import annotations
 
 import csv
 import json
+from collections.abc import Iterable
 from dataclasses import asdict, astuple, dataclass
 from pathlib import Path
 
 from anki_insights.anki import AnkiClient, deck_query
+from anki_insights.iterables import batches
 from anki_insights.storage import atomic_text
+
+from .locking import locked
+
+MODELS = {"mandarin": "中文", "indonesian": "Lang", "english": "Lang"}
 
 FIELDS = {
     "mandarin": ("front", "pinyin", "back", "english"),
@@ -55,21 +61,28 @@ def discover_decks(
     return result
 
 
-def write_snapshot(notes: list[ExportNote], path: Path) -> None:
+def write_snapshot(notes: Iterable[ExportNote], path: Path) -> None:
     """Atomic, lossless local snapshot, including live note IDs and tag strings."""
     with atomic_text(path) as handle:
-        json.dump(
-            [asdict(note) for note in notes], handle, ensure_ascii=False, indent=2
-        )
-        handle.write("\n")
+        handle.write("[")
+        for index, note in enumerate(notes):
+            handle.write(",\n" if index else "\n")
+            json.dump(asdict(note), handle, ensure_ascii=False, indent=2)
+        handle.write("\n]\n")
 
 
+@locked("database", "output")
 def save_live_bronze(
     notes: list[ExportNote], database: Path, output: Path = EXPORT_DIR
 ) -> dict[str, int]:
     snapshot = output / "live.json"
-    if snapshot.resolve() == database.resolve():
-        raise ValueError("Snapshot and database paths must be different")
+    snapshot_path, database_path = snapshot.resolve(), database.resolve()
+    if snapshot_path.is_relative_to(database_path) or database_path.is_relative_to(
+        snapshot_path
+    ):
+        raise ValueError(
+            "Snapshot and database paths must be different and must not contain each other"
+        )
     counts = replace_bronze(notes, database)
     write_snapshot(notes, snapshot)
     return counts
@@ -218,21 +231,36 @@ def fetch_live_notes(client: AnkiClient, decks: dict[str, str]) -> list[ExportNo
     seen_ids: set[int] = set()
     for language, deck in decks.items():
         ids = client.find_notes(deck_query(deck))
+        if len(set(ids)) != len(ids):
+            raise ValueError(
+                f"Anki returned duplicate note IDs for {deck!r}; reload from Anki"
+            )
         if seen_ids.intersection(ids):
             raise ValueError(
                 "A note belongs to multiple language decks; separate those notes first"
             )
         seen_ids.update(ids)
-        for note in client.get_notes(ids):
+        for note in client.iter_notes(ids):
+            raw_fields = note.get("fields")
+            if not isinstance(raw_fields, dict) or any(
+                not isinstance(name, str)
+                or not isinstance(field, dict)
+                or not isinstance(field.get("value"), str)
+                for name, field in raw_fields.items()
+            ):
+                raise ValueError(
+                    f"Note {note['noteId']}: invalid fields from AnkiConnect"
+                )
             fields = {
-                name.casefold(): field["value"]
-                for name, field in note["fields"].items()
+                name.casefold(): field["value"] for name, field in raw_fields.items()
             }
             if len(fields) != len(note["fields"]):
                 raise ValueError(
                     f"Note {note['noteId']}: ambiguous field capitalization"
                 )
-            if any(name not in fields for name in FIELDS[language]):
+            if note.get("modelName") == MODELS[language] and any(
+                name not in fields for name in FIELDS[language]
+            ):
                 raise ValueError(
                     f"Note {note['noteId']} in {deck}: expected fields {FIELDS[language]}"
                 )
@@ -251,9 +279,9 @@ def fetch_live_notes(client: AnkiClient, decks: dict[str, str]) -> list[ExportNo
                     language,
                     model,
                     deck,
-                    fields["front"],
-                    fields["back"],
-                    fields["front"] if language == "mandarin" else fields["hanzi"],
+                    fields.get("front", ""),
+                    fields.get("back", ""),
+                    fields.get("front" if model == "中文" else "hanzi", ""),
                     fields.get("pinyin"),
                     fields.get("english"),
                     " ".join(tags),
@@ -267,6 +295,7 @@ def fetch_live_notes(client: AnkiClient, decks: dict[str, str]) -> list[ExportNo
     return notes
 
 
+@locked("database")
 def replace_bronze(notes: list[ExportNote], database: Path) -> dict[str, int]:
     try:
         import duckdb
@@ -288,13 +317,25 @@ def replace_bronze(notes: list[ExportNote], database: Path) -> dict[str, int]:
                     loaded_at timestamp default current_timestamp
                 )
             """)
-            if notes:
-                connection.executemany(
-                    "insert into bronze.anki_notes values ("
-                    + ", ".join(["?"] * 14)
-                    + ", default)",
-                    [astuple(note) for note in notes],
-                )
+            # Bind bounded column arrays, avoiding one SQL execution per note.
+            # Explicit casts also support columns containing only NULL values.
+            types = [
+                column[1]
+                for column in connection.execute(
+                    "describe bronze.anki_notes"
+                ).fetchall()
+            ][:-1]  # loaded_at is generated by DuckDB.
+            insert = (
+                "insert into bronze.anki_notes select "
+                + ", ".join(f"unnest(?::{kind}[])" for kind in types)
+                + ", current_timestamp"
+            )
+            for batch in batches(notes, 1000):
+                columns = [
+                    list(column)
+                    for column in zip(*(astuple(note) for note in batch), strict=True)
+                ]
+                connection.execute(insert, columns)
             connection.execute("commit")
     except duckdb.Error as exc:
         raise ValueError(f"Unable to load warehouse {database}: {exc}") from exc
@@ -304,6 +345,7 @@ def replace_bronze(notes: list[ExportNote], database: Path) -> dict[str, int]:
     }
 
 
+@locked("database")
 def load_warehouse(exports: list[DeckExport], database: Path) -> dict[str, int]:
     if len(exports) != 3 or {item.language for item in exports} != set(FIELDS):
         raise ValueError("Provide exactly one Mandarin, English and Indonesian export")

@@ -8,11 +8,13 @@ from anki_insights.anki import AnkiClient, AnkiClientError
 from anki_insights.paths import ANKI_URL
 
 from .bronze import DATABASE, DECKS, EXPORT_DIR, discover_decks
+from .locking import locked
 
 app = typer.Typer(name="anki-warehouse", add_completion=False, no_args_is_help=True)
 
 
 @app.command("load")
+@locked("database", "bronze_dir")
 def warehouse_load(
     mandarin: Path | None = None,
     english: Path | None = None,
@@ -56,6 +58,7 @@ def warehouse_load(
 
 
 @app.command("sync")
+@locked("database", "bronze_dir", "project_dir", "output_dir")
 def warehouse_sync(
     database: Path = DATABASE,
     bronze_dir: Path = EXPORT_DIR,
@@ -72,9 +75,12 @@ def warehouse_sync(
 ) -> None:
     """Fill 中文 pinyin, synchronize Lang counterparts, and run the quality audit."""
     from .bronze import fetch_live_notes, save_live_bronze
-    from .quality import run_quality_check
+    from .quality import run_quality_check, validate_output_paths, validate_project
     from .sync import run_sync
 
+    if not dry_run:
+        validate_project(project_dir)
+        validate_output_paths([], database, output_dir)
     client = AnkiClient(anki_url)
     overrides = {
         "mandarin": mandarin_deck,
@@ -104,6 +110,7 @@ def warehouse_sync(
 
 
 @app.command("check")
+@locked("database", "project_dir", "output_dir")
 def warehouse_check(
     database: Path = DATABASE,
     project_dir: Path = Path("warehouse/dbt"),

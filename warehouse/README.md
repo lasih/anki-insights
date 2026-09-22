@@ -57,7 +57,15 @@ left for the quality audit to flag.
 A rerun reconciles partial writes without recreating counterparts that now exist.
 AnkiConnect does not provide a transaction: interrupted or concurrent external edits
 can leave a partial update, reported as failure. Avoid editing these decks during sync.
-The local process lock prevents concurrent sync runs against the same warehouse.
+Shared process locks cover the complete `sync`, `load`, and `check` commands,
+including sync's final audit. A competing command fails before accessing Anki if
+it shares the database, bronze output, dbt project, or report directory. Library
+entry points use the same locks. Identical tag changes and missing-note creations
+use AnkiConnect batches. Successful creation IDs are saved after each response,
+including successful notes in a partly refused batch. A rerun rescans Hanzi before
+creating anything else, even when a timeout prevented receipt of the response.
+Sync validates the dbt project/profile files and report/database path conflicts
+before connecting to Anki.
 
 ### Diagnostics and automatic deduplication
 
@@ -70,7 +78,9 @@ The computed state is inherited by counterparts with a unique Mandarin anchor.
 
 Before changing fields, sync checks all notes and attempts all readable Mandarin
 pronunciations. Blocking messages lead with normalized Hanzi, the language, and the
-specific field or problem. For example:
+specific field or problem. Wrong-type notes receive `wrong_note_type` even when
+their fields differ from the expected model; their fields are never repurposed.
+For example:
 
 ```text
 Cannot synchronize fields:
@@ -212,6 +222,7 @@ warehouse/src/anki_warehouse/
   bronze.py               flag discovery, live/optional TXT ingestion, raw snapshot
   sync.py                 strict 中文/Lang mapping, planning and verified writeback
   preflight.py            Hanzi diagnostics and shared vocabulary deduplication
+  locking.py              shared process locks for warehouse data and reports
   normalization.py        pure hanzi/text/tag normalization
   quality.py              build, test, reports, verified tag synchronization
 
@@ -243,7 +254,11 @@ flowchart LR
   DEDUP --> WRITE
 ```
 
-Bronze retains raw fields, raw tag strings, and source provenance. Silver performs
+Bronze retains raw fields, raw tag strings, and source provenance. Live notes are
+read in batches; database inserts use bounded column arrays inside one transaction.
+An insert failure rolls back the entire replacement, preserving the previous table.
+JSON snapshots and issue CSVs are written incrementally through atomic file replacement.
+Silver performs
 normalization once in a dbt Python table, using standard-library Unicode/HTML
 parsing. Other models are SQL views. Gold joins only on `hanzi_key` and never
 silently collapses duplicates. File/line provenance points back to exported notes;
@@ -297,6 +312,10 @@ Every tag below starts with `anki_insights::quality::`.
 | `pinyin_error` | Mandarin notes whose pronunciation conversion fails during sync |
 | `english_translation_mismatch` | Both notes in each pair with conflicting English text |
 | `indonesian_translation_mismatch` | Both notes in each pair with conflicting Indonesian text |
+
+The audit retains and reports an existing `pinyin_error`, even if Pinyin already
+contains text. Only a subsequent sync that successfully regenerates pronunciation
+clears this diagnostic; audit-only checks cannot validate pronunciation generation.
 
 Missing notes cannot themselves be tagged, so surviving counterparts carry the
 missing-language flag. If an entire deck is empty, the same flags apply to all

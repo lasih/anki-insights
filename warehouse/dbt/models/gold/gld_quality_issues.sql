@@ -51,6 +51,14 @@ with notes as (
     where p.sequence is distinct from p.english_sequence
         or p.sequence is distinct from p.indonesian_sequence
     union all
+    select n.*, 'pinyin_error' as issue_code,
+        'Pronunciation generation failed; rerun anki-warehouse sync to verify the fix' as detail
+    from notes n
+    where language = 'mandarin' and list_contains(
+        regexp_split_to_array(coalesce(raw_tags, ''), '\s+'),
+        'anki_insights::quality::pinyin_error'
+    )
+    union all
     select n.*, 'invalid_language' as issue_code, 'Unexpected language' as detail
     from notes n
     where language is null or language not in ('mandarin', 'english', 'indonesian')

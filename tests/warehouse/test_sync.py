@@ -234,10 +234,10 @@ def test_partial_creation_is_reconciled_on_rerun(tmp_path, monkeypatch):
     def fail_after_creation(notes):
         nonlocal calls
         calls += 1
-        ids = add(notes)
         if calls == 1:
+            add(notes[:1])
             raise AnkiClientError("Timeout after server committed")
-        return ids
+        return add(notes)
 
     monkeypatch.setattr(client, "add_notes", fail_after_creation)
     with pytest.raises(AnkiClientError, match="Timeout"):
@@ -317,7 +317,9 @@ def test_default_load_uses_live_anki_and_writes_bronze(tmp_path, monkeypatch):
     assert client.writes == []
 
 
-def test_sync_cli_runs_quality_check_and_refreshes_final_bronze(tmp_path, monkeypatch):
+def test_sync_cli_runs_quality_check_and_refreshes_final_bronze(
+    tmp_path, monkeypatch, project
+):
     import json
     from types import SimpleNamespace
 
@@ -334,7 +336,7 @@ def test_sync_cli_runs_quality_check_and_refreshes_final_bronze(tmp_path, monkey
         return SimpleNamespace(success=True, issue_count=0)
 
     monkeypatch.setattr("anki_warehouse.quality.run_quality_check", audit)
-    result = CliRunner().invoke(app, ["sync"])
+    result = CliRunner().invoke(app, ["sync", "--project-dir", str(project)])
     assert result.exit_code == 0, result.output
     snapshot = json.loads((tmp_path / "data/bronze/anki/live.json").read_text())
     assert ISSUE_PREFIX + "test" in snapshot[0]["tags"]
@@ -703,3 +705,170 @@ def test_no_mandarin_anchors_tags_surviving_translations(tmp_path):
         for note in client.notes.values()
     )
     assert all(write[0] in {"tags_add", "tags_remove"} for write in client.writes)
+
+
+@pytest.mark.parametrize("note_id", [1, 2, 3])
+def test_real_wrong_note_type_is_tagged_without_reinterpreting_its_fields(
+    tmp_path, note_id
+):
+    from anki_warehouse.preflight import SyncBlocked
+
+    client = SyncAnki()
+    source = client.notes[2 if note_id == 1 else 1]
+    client.notes[note_id]["modelName"] = source["modelName"]
+    client.notes[note_id]["fields"] = deepcopy(source["fields"])
+    original = {nid: deepcopy(note["fields"]) for nid, note in client.notes.items()}
+    with pytest.raises(SyncBlocked, match="Hanzi '你好'.*use note type"):
+        sync(client, tmp_path)
+    assert ISSUE_PREFIX + "wrong_note_type" in client.notes[note_id]["tags"]
+    assert {nid: note["fields"] for nid, note in client.notes.items()} == original
+    assert all(write[0] in {"tags_add", "tags_remove"} for write in client.writes)
+
+
+@pytest.mark.parametrize("problem", ["duplicate_ids", "missing_field", "invalid_value"])
+def test_malformed_live_data_aborts_before_writes(tmp_path, problem):
+    client = SyncAnki()
+    if problem == "duplicate_ids":
+        client.deck_ids[deck_query(DECKS["mandarin"])].append(1)
+    elif problem == "missing_field":
+        del client.notes[1]["fields"]["Back"]
+    else:
+        client.notes[1]["fields"]["Back"] = {"value": None}
+    with pytest.raises(ValueError):
+        sync(client, tmp_path)
+    assert client.writes == []
+
+
+def test_identical_tag_changes_are_batched_across_notes(tmp_path):
+    client = SyncAnki()
+    for note_id in (2, 3):
+        client.notes[note_id]["tags"] = ["old"]
+    result = sync(client, tmp_path)
+    assert result.updated == 2
+    tag_writes = [write for write in client.writes if write[0].startswith("tags_")]
+    assert len(tag_writes) == 2
+    assert all(set(write[1]) == {2, 3} for write in tag_writes)
+    assert all(set(note["tags"]) == {"💎", "🦈"} for note in client.notes.values())
+
+
+def test_sync_rejects_missing_audit_project_before_connecting_to_anki(
+    tmp_path, monkeypatch
+):
+    from anki_warehouse.cli import app
+    from typer.testing import CliRunner
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "anki_warehouse.cli.AnkiClient",
+        lambda *args: pytest.fail("Missing audit setup must fail before Anki access"),
+    )
+    result = CliRunner().invoke(app, ["sync"])
+    assert isinstance(result.exception, ValueError)
+    assert "No dbt project" in str(result.exception)
+
+
+@pytest.mark.parametrize(
+    "problem",
+    [
+        "report_database_collision",
+        "database_is_output",
+        "database_under_report",
+        "missing_profiles",
+    ],
+)
+def test_sync_rejects_invalid_audit_setup_before_anki_access(
+    tmp_path, monkeypatch, project, problem
+):
+    from anki_warehouse.cli import app
+    from typer.testing import CliRunner
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "anki_warehouse.cli.AnkiClient",
+        lambda *args: pytest.fail(
+            "Invalid output configuration must fail before Anki access"
+        ),
+    )
+    arguments = ["sync", "--project-dir", str(project)]
+    if problem != "missing_profiles":
+        arguments += [
+            "--database",
+            {
+                "report_database_collision": "data/gold/quality_issues.csv",
+                "database_is_output": "data/gold",
+                "database_under_report": "data/gold/quality_issues.csv/anki.duckdb",
+            }[problem],
+        ]
+        expected = "must not overwrite"
+    else:
+        (project / "profiles.yml").unlink()
+        expected = "profiles.yml"
+    result = CliRunner().invoke(app, arguments)
+    assert isinstance(result.exception, ValueError)
+    assert expected in str(result.exception)
+
+
+def test_creation_batches_preserve_receipts_and_rerun_without_duplicates(
+    tmp_path, monkeypatch
+):
+    import json
+
+    client = SyncAnki()
+    client.batch_size = 3
+    drop_language(client, "english")
+    drop_language(client, "indonesian")
+    for nid, hanzi in [(4, "再见"), (5, "谢谢")]:
+        client.notes[nid] = deepcopy(client.notes[1])
+        client.notes[nid]["noteId"] = nid
+        client.notes[nid]["fields"]["Front"]["value"] = hanzi
+        client.deck_ids[deck_query(DECKS["mandarin"])].append(nid)
+    add = client.add_notes
+    requests = []
+
+    def record_batch(notes):
+        requests.append(len(notes))
+        return add(notes)
+
+    monkeypatch.setattr(client, "add_notes", record_batch)
+    result = sync(client, tmp_path)
+    assert result.created == 6
+    assert requests == [3, 3]
+    receipts = json.loads((result.run_dir / "created.json").read_text())
+    assert len(receipts) == len(set(receipts)) == 6
+    assert all(nid in client.notes for nid in receipts)
+    requests.clear()
+    assert sync(client, tmp_path).created == 0
+    assert requests == []
+
+
+@pytest.mark.parametrize("refused_index", [0, 1])
+def test_partly_refused_batch_journals_successes_and_reruns_safely(
+    tmp_path, monkeypatch, refused_index
+):
+    import json
+
+    client = SyncAnki()
+    drop_language(client, "english")
+    drop_language(client, "indonesian")
+    add = client.add_notes
+    first = True
+
+    def partial_refusal(notes):
+        nonlocal first
+        if not first:
+            return add(notes)
+        first = False
+        return [
+            None if index == refused_index else add([note])[0]
+            for index, note in enumerate(notes)
+        ]
+
+    monkeypatch.setattr(client, "add_notes", partial_refusal)
+    with pytest.raises(AnkiClientError, match="refused"):
+        sync(client, tmp_path)
+    run = next((tmp_path / "backups").iterdir())
+    receipts = json.loads((run / "created.json").read_text())
+    assert receipts == [next(nid for nid in client.notes if nid != 1)]
+    assert json.loads((run / "error.json").read_text())["created_ids"] == receipts
+    assert sync(client, tmp_path).created == 1
+    assert len(client.notes) == 3

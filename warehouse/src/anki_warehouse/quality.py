@@ -16,6 +16,7 @@ from anki_insights.paths import ANKI_URL
 from anki_insights.storage import atomic_text
 
 from .bronze import FIELDS, ExportNote, fetch_live_notes, replace_bronze
+from .locking import locked
 from .normalization import DEDUP_TAG, ISSUE_PREFIX
 
 
@@ -31,7 +32,8 @@ class CheckResult:
 
 def _signature(notes: list[ExportNote]) -> set[ExportNote]:
     # Keep dedup state in the freshness check, even though it is excluded from
-    # cross-language tag matching. A Mandarin dedup edit invalidates the plan.
+    # cross-language tag matching. Pronunciation errors also remain significant:
+    # the audit cannot revalidate conversion or clear a newly reported failure.
     return {
         replace(
             note,
@@ -41,6 +43,7 @@ def _signature(notes: list[ExportNote]) -> set[ExportNote]:
                         tag
                         for tag in note.tags.split()
                         if not tag.startswith(ISSUE_PREFIX)
+                        or tag == ISSUE_PREFIX + "pinyin_error"
                     }
                 )
             ),
@@ -109,12 +112,14 @@ def sync_issue_tags(
         client.remove_tags(sorted(ids), tag)
     # Verify completed writes without changing any user-authored tags or fields.
     after = fetch_live_notes(client, decks)
-    expected_after = [
-        replace(note, tags=_mirrored_tags(note.tags, dedup_targets[note.note_id]))
-        if note.note_id in dedup_targets
-        else note
-        for note in snapshot
-    ]
+    expected_after = []
+    for note in snapshot:
+        tags = {tag for tag in note.tags.split() if not tag.startswith(ISSUE_PREFIX)}
+        tags.update(desired.get(note.note_id or 0, set()))
+        expected_tags = " ".join(sorted(tags))
+        if note.note_id in dedup_targets:
+            expected_tags = _mirrored_tags(expected_tags, dedup_targets[note.note_id])
+        expected_after.append(replace(note, tags=expected_tags))
     if _signature(after) != _signature(expected_after) or any(
         {tag for tag in note.tags.split() if tag.startswith(ISSUE_PREFIX)}
         != desired.get(note.note_id or 0, set())
@@ -126,15 +131,22 @@ def sync_issue_tags(
     return sum(map(len, additions.values())), sum(map(len, removals.values()))
 
 
-def _dbt(database: Path, project: Path, command: str) -> int:
+def validate_project(project: Path) -> None:
+    """Reject a missing audit setup before a sync can change Anki."""
+    if not (project / "dbt_project.yml").is_file():
+        raise ValueError(f"No dbt project at {project}; pass --project-dir")
+    if not (project / "profiles.yml").is_file():
+        raise ValueError(f"No dbt profiles.yml at {project}; pass --project-dir")
     try:
         import dbt.cli.main  # noqa: F401
     except ImportError as exc:
         raise ValueError(
             "Install warehouse dependencies: pip install -e . -e ./warehouse"
         ) from exc
-    if not (project / "dbt_project.yml").is_file():
-        raise ValueError(f"No dbt project at {project}; pass --project-dir")
+
+
+def _dbt(database: Path, project: Path, command: str) -> int:
+    validate_project(project)
     return subprocess.run(
         [
             sys.executable,
@@ -217,7 +229,7 @@ def _write_flagged_exports(
                 )
 
 
-def _validate_output_paths(
+def validate_output_paths(
     notes: list[ExportNote], database: Path, output: Path
 ) -> None:
     protected = {database.resolve()} | {
@@ -228,12 +240,17 @@ def _validate_output_paths(
     destinations = [output / "quality_issues.csv"] + [
         output / "flagged_decks" / f"{language}.txt" for language in FIELDS
     ]
-    if any(path.resolve() in protected for path in destinations):
+    if any(
+        path.resolve().is_relative_to(source) or source.is_relative_to(path.resolve())
+        for path in destinations
+        for source in protected
+    ):
         raise ValueError(
             "Report paths must not overwrite bronze inputs or the database"
         )
 
 
+@locked("database", "project", "output")
 def run_quality_check(
     database: Path,
     project: Path,
@@ -266,7 +283,7 @@ def run_quality_check(
             ) from exc
     else:
         notes = fetch_live_notes(active_client, decks)
-    _validate_output_paths(notes, database, output)
+    validate_output_paths(notes, database, output)
     # Replacing also upgrades an older offline snapshot with newly added columns.
     replace_bronze(notes, database)
     if _dbt(database, project, "run") != 0:
@@ -276,11 +293,20 @@ def run_quality_check(
     test_status = _dbt(database, project, "test")
     if not result_path.is_file():
         raise ValueError("dbt produced no test results; no Anki tags changed")
-    results = json.loads(result_path.read_text())["results"]
+    try:
+        results = json.loads(result_path.read_text())["results"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError(
+            "dbt returned invalid test results; no Anki tags changed"
+        ) from exc
     if (
         test_status not in (0, 1)
+        or not isinstance(results, list)
         or not results
-        or any(item["status"] not in {"pass", "fail"} for item in results)
+        or any(
+            not isinstance(item, dict) or item.get("status") not in ("pass", "fail")
+            for item in results
+        )
     ):
         raise ValueError("dbt tests could not complete; no Anki tags changed")
     flags: dict[tuple[str, int], set[str]] = defaultdict(set)
@@ -294,9 +320,10 @@ def run_quality_check(
         with atomic_text(output / "quality_issues.csv") as handle:
             writer = csv.writer(handle)
             writer.writerow(column[0] for column in issues.description)
-            rows = issues.fetchall()
-            writer.writerows(rows)
-        issue_count = len(rows)
+            issue_count = 0
+            while rows := issues.fetchmany(1000):
+                writer.writerows(rows)
+                issue_count += len(rows)
         for note_id, source_file, source_line, tag in connection.execute(
             "select note_id, source_file, source_line, issue_tag from gold.note_flags"
         ).fetchall():
@@ -328,5 +355,7 @@ def run_quality_check(
         len(flags),
         added,
         removed,
-        test_status == 0 and issue_count == 0,
+        test_status == 0
+        and all(item["status"] == "pass" for item in results)
+        and issue_count == 0,
     )

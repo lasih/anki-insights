@@ -34,9 +34,10 @@ def model(dbt, session):
         warehouse_hanzi(hanzi, is_html) as hanzi_key,
         warehouse_text(pinyin, is_html) as pinyin,
         warehouse_text(english, is_html) as english,
+        nullif(trim(sequence), '') as sequence,
         warehouse_tags(tags) as tags,
         warehouse_dedup(tags) as token_duplicate,
         front as raw_front, back as raw_back, hanzi as raw_hanzi,
-        pinyin as raw_pinyin, english as raw_english, tags as raw_tags,
+        pinyin as raw_pinyin, english as raw_english, tags as raw_tags, sequence as raw_sequence,
         source_file, source_line, is_html, note_id, loaded_at
     """)

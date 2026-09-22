@@ -134,3 +134,27 @@ class AnkiClient:
 
     def create_deck(self, deck_name: str) -> None:
         self._invoke("createDeck", deck=deck_name)
+
+    def _names(self, action: str, **params: Any) -> list[str]:
+        result = self._invoke(action, **params)
+        if not isinstance(result, list) or any(
+            not isinstance(name, str) or not name.strip() for name in result
+        ):
+            raise AnkiClientError(f"{action} returned invalid names")
+        return result
+
+    def deck_names(self) -> list[str]:
+        return self._names("deckNames")
+
+    def model_names(self) -> list[str]:
+        return self._names("modelNames")
+
+    def model_field_names(self, model: str) -> list[str]:
+        return self._names("modelFieldNames", modelName=model)
+
+    def add_model_field(self, model: str, field: str) -> None:
+        """Append a field without changing existing field order or templates."""
+        self._invoke("modelFieldAdd", modelName=model, fieldName=field)
+
+    def update_note_fields(self, note_id: int, fields: dict[str, str]) -> None:
+        self._invoke("updateNoteFields", note={"id": note_id, "fields": fields})

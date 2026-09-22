@@ -12,7 +12,7 @@ models:
     config:
       alias: phrase_coverage
   - name: gld_phrase_translations
-    description: Structurally complete 1:1:1 triples, retaining each language's text and existing tags.
+    description: Structurally complete 1:1:1 triples with text, tags, sequence and numeric sequence_number.
     config:
       alias: phrase_translations
   - name: gld_quality_issues

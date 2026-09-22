@@ -7,6 +7,148 @@ commands from the repository root; dbt models live in `warehouse/dbt/`.
 one English, and one Indonesian note, with matching existing tags. Multiple notes
 with the same normalized hanzi fail, even if their text is identical.
 
+## Automatic three-way sync
+
+With Anki and AnkiConnect running, use:
+
+```bash
+pip install -e . -e ./warehouse
+anki-warehouse sync --dry-run
+anki-warehouse sync
+```
+
+`sync` discovers the unique deck roots containing 🇨🇳, 🇮🇩 and 🇦🇺, including
+names such as `🇨🇳 Mandarin` and their subdecks. Explicit `--mandarin-deck`,
+`--indonesian-deck`, and `--english-deck` options resolve ambiguous roots.
+Missing or overlapping roots fail before writeback.
+
+The note-type contract is strict: **Mandarin uses `中文`; Indonesian and English
+use `Lang`**. Existing notes and model field names are validated before writing.
+Field names are matched case-insensitively, but the original Anki spelling is
+used in requests. Models, templates, decks, and review schedules are not replaced.
+
+| Deck / note type | Front | Pinyin | Back | English / Hanzi |
+| --- | --- | --- | --- | --- |
+| Mandarin / `中文` | Authoritative hanzi | Generated from Front | Authoritative Indonesian | Authoritative English |
+| Indonesian / `Lang` | Mandarin Back | — | Mandarin English | Hanzi = Mandarin Front |
+| English / `Lang` | Mandarin English | — | Mandarin Back | Hanzi = Mandarin Front |
+
+Every run saves the live snapshot to `data/bronze/anki/live.json` and
+`bronze.anki_notes` in DuckDB. It plans all changes, saves the original values and
+plan under `data/shared/backups/sync_<timestamp>_<id>/`, rechecks Anki, writes only
+changed values, and reads them back to verify the result. Successful writes refresh
+bronze, then run the existing dbt quality audit and issue-tag synchronization.
+No manual export or import is needed. `anki-warehouse load` refreshes bronze alone.
+
+Missing counterparts are created as `Lang`. Existing counterparts retain their
+note IDs and receive the exact Mandarin-derived field values and tag set, including
+`token_duplicate`. Translation-only user tags are removed to maintain equality.
+Quality diagnostic tags are excluded from inheritance and refreshed by the audit.
+Raw HTML is copied intact; normalization is used only to identify the hanzi anchor.
+Different hanzi may share a translated Front and still receive separate notes.
+
+Duplicate normalized hanzi, missing anchors, blank Mandarin translations, wrong
+note types, and pronunciation failures block field updates, model changes, and
+translation creation. Sync still refreshes note-level diagnostic and vocabulary
+duplicate tags, using the same snapshot/freshness/verification checks. No translations
+are invented. A dry run previews these tags without writing them.
+Translation notes without a Mandarin anchor have their sequence cleared and are
+left for the quality audit to flag.
+A rerun reconciles partial writes without recreating counterparts that now exist.
+AnkiConnect does not provide a transaction: interrupted or concurrent external edits
+can leave a partial update, reported as failure. Avoid editing these decks during sync.
+The local process lock prevents concurrent sync runs against the same warehouse.
+
+### Diagnostics and automatic deduplication
+
+Each sync runs the library's `Deduplicator` with Jieba on Mandarin Front values,
+oldest note first, using the same creation order as Sequence. Notes adding no new
+vocabulary receive `token_duplicate`; that tag is removed when they add vocabulary
+again. A vocabulary duplicate is not necessarily a duplicate sentence or Hanzi key.
+The computed state is inherited by counterparts with a unique Mandarin anchor.
+`dedup.csv` in the run's backup directory records words and newly covered words.
+
+Before changing fields, sync checks all notes and attempts all readable Mandarin
+pronunciations. Blocking messages lead with normalized Hanzi, the language, and the
+specific field or problem. For example:
+
+```text
+Cannot synchronize fields:
+- Hanzi '我妈妈' (Mandarin, 中文): missing Back (Indonesian); this field must be filled.
+- Hanzi '我妈妈' (Mandarin, 中文): missing English; this field must be filled.
+Hanzi '我妈妈' (Mandarin, 中文): vocabulary duplicate (token_duplicate); all words are already covered.
+```
+
+These notes receive issue-specific tags under `anki_insights::quality::`, such as
+`missing_back`, `missing_english_field`, `missing_pinyin`, `missing_hanzi`,
+`duplicate_mandarin`, `wrong_note_type`, and `pinyin_error`. Sync clears resolved
+note-level flags on rerun, even when another note still blocks field synchronization.
+Other user tags are preserved during this diagnostic-only pass. Fix the highlighted
+fields and rerun; the command keeps exit code 1 while field synchronization is blocked.
+
+Connection errors, an invalid model schema, or a changed snapshot stop writes when
+the notes cannot safely be inspected or targeted. Those are run-level errors, not
+content flags assigned to an arbitrary card.
+
+### Shared sequence number
+
+Every sync ranks the Mandarin notes by Anki creation order (ascending note ID),
+then assigns `Sequence` values `000001`, `000002`, … . The corresponding Indonesian
+and English notes receive the same value. Hanzi remains the business key: sequence
+values are never used to match notes or decide whether a counterpart exists.
+The zero padding makes text sorting follow numeric order; the minimum width is six
+digits, and it expands if needed.
+
+The first sync appends `Sequence` to both `中文` and `Lang` automatically after
+validating and backing up the plan. A dry run only previews these field additions.
+Existing field order, templates, review history, and due dates are preserved.
+A note-type field is shared by every note using that type, but only notes in the
+three selected decks receive values from this sync.
+
+Deleting a Mandarin note closes the gap on the next sync. Its remaining translations
+have `Sequence` cleared and are flagged as missing their Mandarin parent. Deleting
+only a translation recreates it with its parent's number. These are regenerable
+reference numbers, not permanent IDs; Anki's internal IDs stay unchanged.
+
+Search Anki's browser for `Sequence:000042` to find the matching notes. To sort
+all three decks by this field in the browser, choose **Fields → Sequence → Sort by
+this field in the browser** for `中文` and `Lang`, then sort the **Sort Field** column
+ascending ([Anki field settings](https://docs.ankiweb.net/editing#customizing-fields)).
+Numbering is automatic; this browser display preference is independent of review scheduling.
+
+The raw string is retained in bronze and silver. Gold exposes `sequence` and its
+numeric form `sequence_number`, so reports can use `order by sequence_number`.
+The quality audit flags `sequence_mismatch` when corresponding notes disagree.
+Old offline snapshots without this field remain supported.
+
+### Numbered pinyin
+
+Pinyin uses the **same ordered Jieba segmentation** as the Mandarin vocabulary
+parser, then [pypinyin](https://pypinyin.readthedocs.io/zh-cn/master/api.html) with
+`TONE3`, spoken tone changes enabled, and the companion
+[expanded phrase dictionary](https://github.com/mozillazg/pypinyin-dict).
+It reads visible Front text, strips media/HTML and cloze hints, and preserves
+character order and repetitions. Existing Pinyin is regenerated when output differs.
+Output is lowercase with spaced numbered syllables: `ni2 hao3`, `yi4 bei1`,
+`bu2 shi4`; neutral tones use `5`, and ü is written as `v`.
+Punctuation and non-Chinese text are retained.
+
+Word-level tone changes are followed by adjacent third-tone and 一/不 rules across
+Jieba boundaries; punctuation and whitespace break the sequence. Ordinals and
+number sequences retain 一 as `yi1`; A一A and A不A use a neutral middle tone.
+Spoken-tone handling still depends on word boundaries and phrase readings. Names,
+polyphonic characters, and sentence prosody can still require review: deterministic
+text conversion cannot guarantee every pronunciation. Review the saved plan when
+introducing unfamiliar phrases. The generic `dedup` command also remains available for standalone vocabulary
+analysis; warehouse sync now invokes the same analysis automatically.
+
+`--dry-run` saves bronze, the original values, and the plan without changing Anki.
+Backups include `before.json`, `plan.json`, acknowledged `created.json` IDs when
+applicable, and `after.json` on success; a write failure produces `error.json`.
+The JSON snapshots preserve field values and note IDs for recovery but are not a
+full Anki collection backup. Override paths with `--bronze-dir`, `--backup-dir`,
+`--database`, `--project-dir`, and `--output-dir`.
+
 ## Run the checks and flag notes in Anki
 
 From the repository root, with Anki and AnkiConnect running:
@@ -21,19 +163,20 @@ This command reads all three live decks, replaces the bronze snapshot, builds
 silver/gold, runs every dbt test, and applies the issue tags from `gold.note_flags`.
 Anki tags belong to notes, so all cards generated by a flagged note show its tags.
 It verifies live content and deck membership again before writing, then verifies
-the result. A note ID is used only as AnkiConnect's required writeback handle; it
-never participates in translation matching or business-key tests.
+the result. A note ID supplies AnkiConnect's writeback handle and creation order
+for sequence numbering; it never participates in translation matching or
+business-key tests.
 
-Mandarin is authoritative for `token_duplicate`. After deduplicating Mandarin,
-run `anki-warehouse check`: it copies that tag to every English/Indonesian note with
+Mandarin is authoritative for `token_duplicate`. `sync` recomputes it automatically.
+The audit-only `anki-warehouse check` command copies that tag to every English/Indonesian note with
 the same normalized hanzi and removes the copied tag when Mandarin no longer has
 it. It never changes Mandarin's dedup tag. The `dedup` command also clears resolved
 duplicate tags on notes it now keeps. Preview the synchronization with `--dry-run`.
 This works without deleting, suspending, or excluding any notes from the audit.
 
 `--dry-run` performs the live audit and writes local reports without changing Anki.
-`--mandarin-deck`, `--english-deck`, and `--indonesian-deck` override the default
-`🇨🇳`, `🇦🇺`, and `🇮🇩` roots. Subdecks are included. A note shared between language
+`--mandarin-deck`, `--english-deck`, and `--indonesian-deck` override automatically
+discovered `🇨🇳`, `🇦🇺`, and `🇮🇩` roots. Subdecks are included. A note shared between language
 decks is rejected because its tags cannot be managed independently.
 
 Exit code **1** means unresolved data-quality failures, even if their flags were
@@ -46,10 +189,12 @@ AnkiConnect batches and are not one transaction; an interrupted run is safe to r
 
 ```text
 data/
-  bronze/anki/             source TXT exports
+  bronze/anki/             automatic live snapshot and optional offline exports
+    live.json               latest live fields, tags and note IDs (ignored by Git)
     mandarin.txt
     english.txt
     indonesian.txt
+  shared/backups/sync_*/   original values, plan, write receipts and verification
   warehouse/anki.duckdb    database containing bronze, silver, gold schemas
   gold/                   generated outputs, excluded from Git
     quality_issues.csv
@@ -64,7 +209,9 @@ warehouse/dbt/
   macros/                 schema naming
 
 warehouse/src/anki_warehouse/
-  bronze.py               TXT/Anki ingestion, raw snapshot
+  bronze.py               flag discovery, live/optional TXT ingestion, raw snapshot
+  sync.py                 strict 中文/Lang mapping, planning and verified writeback
+  preflight.py            Hanzi diagnostics and shared vocabulary deduplication
   normalization.py        pure hanzi/text/tag normalization
   quality.py              build, test, reports, verified tag synchronization
 
@@ -74,7 +221,9 @@ tests/warehouse/           ingestion, normalization, dbt, and writeback tests
 ```mermaid
 flowchart LR
   TXT[Bronze TXT exports] --> RAW[bronze.anki_notes]
-  ANKI[Live Anki decks] --> RAW
+  ANKI[Live Anki decks] --> SYNC[Hanzi-anchored sync and pinyin]
+  SYNC --> ANKI
+  SYNC --> RAW
   RAW --> BRZ[bronze.notes]
   BRZ --> SLV[silver.notes]
   SLV --> LANG[Silver language views]
@@ -118,6 +267,7 @@ normalization is not applied to emoji tags or translation text.
 mismatches. `token_duplicate` is also excluded from this equality check because
 it is synchronized from Mandarin separately. Every other original tag, including
 emoji, must still match and is never added, removed, or copied by the checker.
+The separate `sync` command makes these tags match Mandarin before the audit.
 
 `gold.dedup_targets` records the desired `token_duplicate` state of each
 translation. A missing or duplicate Mandarin parent blocks dedup synchronization
@@ -142,6 +292,9 @@ Every tag below starts with `anki_insights::quality::`.
 | `missing_front`, `missing_back`, `missing_pinyin`, `missing_english_field` | The note with that missing field |
 | `missing_note_type`, `missing_deck_name`, `invalid_language` | The malformed note |
 | `tag_mismatch` | All notes sharing a hanzi whose existing tag sets differ |
+| `sequence_mismatch` | All notes in a complete group whose sequence values differ |
+| `wrong_note_type` | Notes using a type other than 中文 for Mandarin or Lang for translations |
+| `pinyin_error` | Mandarin notes whose pronunciation conversion fails during sync |
 | `english_translation_mismatch` | Both notes in each pair with conflicting English text |
 | `indonesian_translation_mismatch` | Both notes in each pair with conflicting Indonesian text |
 
@@ -160,7 +313,8 @@ tag:anki_insights::quality::english_translation_mismatch
 ## Offline TXT workflow
 
 The existing tag column is **required**. Export note type, deck name, fields, and
-tags in this order; additional identifier columns are unsupported. Keep the Anki
+tags in this order. Optional sequence values are identified by a
+`#sequence column:N` header; other identifier columns are unsupported. Keep the Anki
 `#separator:tab`, `#html`, `#notetype column`, `#deck column`, and `#tags column`
 headers. Quoted tabs, quotes, and multiline fields are supported.
 
@@ -171,7 +325,7 @@ headers. Quoted tabs, quotes, and multiline fields are supported.
 | `data/bronze/anki/indonesian.txt` | front (Indonesian), back (English), hanzi |
 
 ```bash
-anki-warehouse load
+anki-warehouse load --offline
 anki-warehouse check --offline
 ```
 
@@ -203,8 +357,8 @@ Build downstream models on `{{ ref('gld_validated_translations') }}`. In SQL:
 select * from gold.phrase_coverage where not is_complete or not tags_match;
 select * from gold.quality_issues;
 select * from gold.note_flags;
-select hanzi_key, pinyin, english_front, indonesian_front
-from gold.validated_translations;
+select sequence, hanzi_key, pinyin, english_front, indonesian_front
+from gold.validated_translations order by sequence_number;
 ```
 
 References: [dbt DuckDB adapter](https://github.com/duckdb/dbt-duckdb),

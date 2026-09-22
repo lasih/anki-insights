@@ -1,5 +1,9 @@
 select
     c.hanzi_key,
+    m.sequence,
+    try_cast(m.sequence as bigint) as sequence_number,
+    e.sequence as english_sequence,
+    i.sequence as indonesian_sequence,
     m.front as mandarin_front,
     m.back as mandarin_back,
     m.pinyin,

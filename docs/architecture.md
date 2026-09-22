@@ -6,7 +6,7 @@ Two independent Python distributions share this repository:
 src/anki_insights/           generic Anki library and CLI
 warehouse/
   pyproject.toml            warehouse dependencies and CLI
-  src/anki_warehouse/       ingestion, quality checks, tag synchronization
+  src/anki_warehouse/       ingestion, Hanzi-anchored sync, quality checks
   dbt/
     models/bronze/          raw notes
     models/silver/          normalized notes and language views
@@ -26,6 +26,7 @@ commands currently run from this repository with `warehouse/dbt` as the project 
 | --- | --- |
 | `anki`, `notes` | AnkiConnect transport and typed fields |
 | `languages`, `tokenizers` | Three language adapters with case-insensitive word forms |
+| `pinyin` | Optional numbered pronunciation from the shared Jieba segments |
 | `text`, `tokenization` | Anki markup extraction and bounded ordered batches |
 | `deduplicate` | Greedy vocabulary coverage and duplicate-tag refresh |
 | `vocabulary`, `frequency` | Plain word lists, missing words, frequency selection |
@@ -35,7 +36,10 @@ commands currently run from this repository with `warehouse/dbt` as the project 
 
 Optional NLP imports occur when their tokenizers are constructed. Indonesian works
 with the base installation; English needs spaCy and Mandarin needs Jieba. No trained
-models, lookup tables, stemming, or script-conversion packages are used.
+models, stemming, or script-conversion packages are used for vocabulary matching.
+The optional `pinyin` extra adds pypinyin and its phrase dictionary; the warehouse
+installs it automatically. Strict `中文`/`Lang` schemas and three-way writeback remain
+warehouse responsibilities.
 
 Library word matching ignores case but preserves word forms and Unicode spelling.
 Warehouse hanzi normalization serves a separate purpose: matching translations despite

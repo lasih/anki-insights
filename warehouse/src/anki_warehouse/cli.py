@@ -4,37 +4,103 @@ from pathlib import Path
 
 import typer
 
-from anki_insights.anki import AnkiClientError
+from anki_insights.anki import AnkiClient, AnkiClientError
 from anki_insights.paths import ANKI_URL
 
-from .bronze import DATABASE, DECKS, EXPORT_DIR
+from .bronze import DATABASE, DECKS, EXPORT_DIR, discover_decks
 
 app = typer.Typer(name="anki-warehouse", add_completion=False, no_args_is_help=True)
 
 
 @app.command("load")
 def warehouse_load(
-    mandarin: Path = EXPORT_DIR / "mandarin.txt",
-    english: Path = EXPORT_DIR / "english.txt",
-    indonesian: Path = EXPORT_DIR / "indonesian.txt",
+    mandarin: Path | None = None,
+    english: Path | None = None,
+    indonesian: Path | None = None,
     database: Path = DATABASE,
-    mandarin_deck: str = DECKS["mandarin"],
-    english_deck: str = DECKS["english"],
-    indonesian_deck: str = DECKS["indonesian"],
+    mandarin_deck: str | None = None,
+    english_deck: str | None = None,
+    indonesian_deck: str | None = None,
+    anki_url: str = ANKI_URL,
+    bronze_dir: Path = EXPORT_DIR,
+    offline: bool = False,
 ) -> None:
-    """Load three Anki text exports into DuckDB for the dbt views and audits."""
+    """Discover flag decks and load live Anki into bronze; TXT input is optional."""
     from . import DeckExport, load_warehouse
+    from .bronze import fetch_live_notes, save_live_bronze
 
-    counts = load_warehouse(
-        [
-            DeckExport("mandarin", mandarin, mandarin_deck),
-            DeckExport("english", english, english_deck),
-            DeckExport("indonesian", indonesian, indonesian_deck),
-        ],
-        database,
-    )
+    overrides = {
+        "mandarin": mandarin_deck,
+        "english": english_deck,
+        "indonesian": indonesian_deck,
+    }
+    paths = {"mandarin": mandarin, "english": english, "indonesian": indonesian}
+    if offline or any(path is not None for path in paths.values()):
+        counts = load_warehouse(
+            [
+                DeckExport(
+                    language,
+                    path or EXPORT_DIR / f"{language}.txt",
+                    overrides[language] or DECKS[language],
+                )
+                for language, path in paths.items()
+            ],
+            database,
+        )
+    else:
+        client = AnkiClient(anki_url)
+        decks = discover_decks(client, overrides)
+        counts = save_live_bronze(fetch_live_notes(client, decks), database, bronze_dir)
     typer.echo(" ".join(f"{language}={count}" for language, count in counts.items()))
     typer.echo(f"database={database.resolve()}")
+
+
+@app.command("sync")
+def warehouse_sync(
+    database: Path = DATABASE,
+    bronze_dir: Path = EXPORT_DIR,
+    backup_dir: Path = Path("data/shared/backups"),
+    project_dir: Path = Path("warehouse/dbt"),
+    output_dir: Path = Path("data/gold"),
+    anki_url: str = ANKI_URL,
+    mandarin_deck: str | None = None,
+    english_deck: str | None = None,
+    indonesian_deck: str | None = None,
+    dry_run: bool = typer.Option(
+        False, help="Save snapshot and change plan without writing to Anki."
+    ),
+) -> None:
+    """Fill 中文 pinyin, synchronize Lang counterparts, and run the quality audit."""
+    from .bronze import fetch_live_notes, save_live_bronze
+    from .quality import run_quality_check
+    from .sync import run_sync
+
+    client = AnkiClient(anki_url)
+    overrides = {
+        "mandarin": mandarin_deck,
+        "english": english_deck,
+        "indonesian": indonesian_deck,
+    }
+    result = run_sync(
+        client,
+        database,
+        decks=overrides,
+        bronze_dir=bronze_dir,
+        backup_dir=backup_dir,
+        dry_run=dry_run,
+    )
+    typer.echo(
+        f"updated={result.updated} created={result.created} duplicates={result.duplicates} dry_run={dry_run} run={result.run_dir.resolve()}"
+    )
+    if not dry_run:
+        decks = discover_decks(client, overrides)
+        checked = run_quality_check(
+            database, project_dir, output_dir, decks, client=client
+        )
+        save_live_bronze(fetch_live_notes(client, decks), database, bronze_dir)
+        typer.echo(f"issues={checked.issue_count} reports={output_dir.resolve()}")
+        if not checked.success:
+            raise typer.Exit(1)
 
 
 @app.command("check")
@@ -43,9 +109,9 @@ def warehouse_check(
     project_dir: Path = Path("warehouse/dbt"),
     output_dir: Path = Path("data/gold"),
     anki_url: str = ANKI_URL,
-    mandarin_deck: str = DECKS["mandarin"],
-    english_deck: str = DECKS["english"],
-    indonesian_deck: str = DECKS["indonesian"],
+    mandarin_deck: str | None = None,
+    english_deck: str | None = None,
+    indonesian_deck: str | None = None,
     dry_run: bool = typer.Option(
         False, help="Audit live decks and preview tags without changing Anki."
     ),
@@ -57,15 +123,21 @@ def warehouse_check(
     """Build medallion models, test, and refresh issue-specific tags in Anki."""
     from .quality import run_quality_check
 
+    overrides = {
+        "mandarin": mandarin_deck,
+        "english": english_deck,
+        "indonesian": indonesian_deck,
+    }
+    decks = (
+        {language: value or DECKS[language] for language, value in overrides.items()}
+        if offline
+        else discover_decks(AnkiClient(anki_url), overrides)
+    )
     result = run_quality_check(
         database,
         project_dir,
         output_dir,
-        {
-            "mandarin": mandarin_deck,
-            "english": english_deck,
-            "indonesian": indonesian_deck,
-        },
+        decks,
         anki_url=anki_url,
         dry_run=dry_run,
         offline=offline,

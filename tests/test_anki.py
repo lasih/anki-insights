@@ -220,3 +220,45 @@ def test_invalid_batch_stops_before_the_next_request(
     with pytest.raises(AnkiClientError):
         getattr(client, method)(items)
     invoke.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    ("method", "args", "action", "params"),
+    [
+        ("deck_names", (), "deckNames", {}),
+        ("model_names", (), "modelNames", {}),
+        ("model_field_names", ("中文",), "modelFieldNames", {"modelName": "中文"}),
+    ],
+)
+def test_model_and_deck_discovery_validates_response(
+    monkeypatch, method, args, action, params
+):
+    client = AnkiClient()
+    invoke = Mock(return_value=["Front", "Pinyin"])
+    monkeypatch.setattr(client, "_invoke", invoke)
+    assert getattr(client, method)(*args) == ["Front", "Pinyin"]
+    invoke.assert_called_once_with(action, **params)
+    for invalid in [None, {}, [1], [""]]:
+        invoke.return_value = invalid
+        with pytest.raises(AnkiClientError, match="invalid names"):
+            getattr(client, method)(*args)
+
+
+def test_field_update_preserves_exact_model_field_names(monkeypatch):
+    client = AnkiClient()
+    invoke = Mock()
+    monkeypatch.setattr(client, "_invoke", invoke)
+    client.update_note_fields(123, {"Pinyin": "ni2 hao3"})
+    invoke.assert_called_once_with(
+        "updateNoteFields", note={"id": 123, "fields": {"Pinyin": "ni2 hao3"}}
+    )
+
+
+def test_sequence_field_is_appended_without_reordering_existing_fields(monkeypatch):
+    client = AnkiClient()
+    invoke = Mock()
+    monkeypatch.setattr(client, "_invoke", invoke)
+    client.add_model_field("中文", "Sequence")
+    invoke.assert_called_once_with(
+        "modelFieldAdd", modelName="中文", fieldName="Sequence"
+    )

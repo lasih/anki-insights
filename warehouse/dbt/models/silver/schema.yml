@@ -7,7 +7,8 @@ models:
       Simplified/traditional distinctions are retained. Tags are sorted sets of all
       original user tags, excluding the generated quality-tag prefix and
       token_duplicate, which is retained separately and mirrored from Mandarin.
-      note_id is an optional live Anki writeback handle, never a matching key.
+      note_id supplies the optional live Anki handle and Mandarin creation order.
+      sequence is a regenerable display/order number; neither is a matching key.
     config:
       alias: notes
   - name: slv_mandarin_notes

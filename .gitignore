@@ -34,6 +34,7 @@ htmlcov/
 # Local analytics database and dbt outputs
 /data/warehouse/
 /data/gold/
+/data/bronze/anki/live.json
 *.duckdb
 *.duckdb.wal
 /warehouse/dbt/target/

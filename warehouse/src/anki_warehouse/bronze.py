@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import csv
-from dataclasses import astuple, dataclass
+import json
+from dataclasses import asdict, astuple, dataclass
 from pathlib import Path
 
 from anki_insights.anki import AnkiClient, deck_query
+from anki_insights.storage import atomic_text
 
 FIELDS = {
     "mandarin": ("front", "pinyin", "back", "english"),
@@ -16,6 +18,61 @@ FIELDS = {
 DECKS = {"mandarin": "🇨🇳", "english": "🇦🇺", "indonesian": "🇮🇩"}
 EXPORT_DIR = Path("data/bronze/anki")
 DATABASE = Path("data/warehouse/anki.duckdb")
+
+
+def discover_decks(
+    client: AnkiClient, overrides: dict[str, str | None] | None = None
+) -> dict[str, str]:
+    """Resolve a unique flag-bearing root per language, including named roots."""
+    names = client.deck_names()
+    overrides = overrides or {}
+    result = {}
+    for language, flag in DECKS.items():
+        explicit = overrides.get(language)
+        candidates = [name for name in names if flag in name]
+        roots = [
+            name
+            for name in candidates
+            if not any(name.startswith(parent + "::") for parent in candidates)
+        ]
+        if explicit:
+            if explicit not in names:
+                raise ValueError(f"Deck {explicit!r} does not exist")
+            result[language] = explicit
+        elif len(roots) == 1:
+            result[language] = roots[0]
+        else:
+            raise ValueError(
+                f"Expected one {flag} deck root, found {roots}; pass --{language}-deck"
+            )
+    values = list(result.values())
+    if any(
+        left == right or left.startswith(right + "::") or right.startswith(left + "::")
+        for index, left in enumerate(values)
+        for right in values[index + 1 :]
+    ):
+        raise ValueError("Language deck roots must not overlap")
+    return result
+
+
+def write_snapshot(notes: list[ExportNote], path: Path) -> None:
+    """Atomic, lossless local snapshot, including live note IDs and tag strings."""
+    with atomic_text(path) as handle:
+        json.dump(
+            [asdict(note) for note in notes], handle, ensure_ascii=False, indent=2
+        )
+        handle.write("\n")
+
+
+def save_live_bronze(
+    notes: list[ExportNote], database: Path, output: Path = EXPORT_DIR
+) -> dict[str, int]:
+    snapshot = output / "live.json"
+    if snapshot.resolve() == database.resolve():
+        raise ValueError("Snapshot and database paths must be different")
+    counts = replace_bronze(notes, database)
+    write_snapshot(notes, snapshot)
+    return counts
 
 
 @dataclass(frozen=True)
@@ -39,7 +96,8 @@ class ExportNote:
     source_file: str
     source_line: int
     is_html: bool
-    note_id: int | None = None  # Anki writeback handle only; never a phrase key.
+    note_id: int | None = None  # Writeback handle and creation order; not a phrase key.
+    sequence: str = ""  # Regenerated display/order number; never a matching key.
 
 
 def read_export(export: DeckExport) -> list[ExportNote]:
@@ -69,7 +127,10 @@ def read_export(export: DeckExport) -> list[ExportNote]:
                 f"{export.path}: expected #separator:tab and #html:true/false"
             )
         metadata = {}
-        for name in ("notetype", "deck", "tags"):
+        metadata_names = ["notetype", "deck", "tags"]
+        if "sequence column" in headers:
+            metadata_names.append("sequence")
+        for name in metadata_names:
             try:
                 metadata[name] = int(headers[f"{name} column"]) - 1
             except (KeyError, ValueError) as exc:
@@ -135,6 +196,9 @@ def read_export(export: DeckExport) -> list[ExportNote]:
                         str(export.path.resolve()),
                         source_line,
                         headers["html"] == "true",
+                        sequence=row[metadata["sequence"]]
+                        if "sequence" in metadata
+                        else "",
                     )
                 )
         except csv.Error as exc:
@@ -164,6 +228,10 @@ def fetch_live_notes(client: AnkiClient, decks: dict[str, str]) -> list[ExportNo
                 name.casefold(): field["value"]
                 for name, field in note["fields"].items()
             }
+            if len(fields) != len(note["fields"]):
+                raise ValueError(
+                    f"Note {note['noteId']}: ambiguous field capitalization"
+                )
             if any(name not in fields for name in FIELDS[language]):
                 raise ValueError(
                     f"Note {note['noteId']} in {deck}: expected fields {FIELDS[language]}"
@@ -193,6 +261,7 @@ def fetch_live_notes(client: AnkiClient, decks: dict[str, str]) -> list[ExportNo
                     note["noteId"],
                     True,
                     note["noteId"],
+                    fields.get("sequence", ""),
                 )
             )
     return notes
@@ -215,14 +284,14 @@ def replace_bronze(notes: list[ExportNote], database: Path) -> dict[str, int]:
                     language varchar, note_type varchar, deck_name varchar,
                     front varchar, back varchar, hanzi varchar, pinyin varchar,
                     english varchar, tags varchar, source_file varchar,
-                    source_line bigint, is_html boolean, note_id bigint,
+                    source_line bigint, is_html boolean, note_id bigint, sequence varchar,
                     loaded_at timestamp default current_timestamp
                 )
             """)
             if notes:
                 connection.executemany(
                     "insert into bronze.anki_notes values ("
-                    + ", ".join(["?"] * 13)
+                    + ", ".join(["?"] * 14)
                     + ", default)",
                     [astuple(note) for note in notes],
                 )

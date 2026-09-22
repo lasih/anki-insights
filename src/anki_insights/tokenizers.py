@@ -94,12 +94,14 @@ class MandarinTokenizer:
         self._tokenizer = jieba.Tokenizer()
 
     def tokenize(self, text: str) -> set[str]:
-        return _words(self._tokenizer.lcut(text))
+        return _words(self.segment(text))
+
+    def segment(self, text: str) -> list[str]:
+        """Keep Jieba's ordered words for pronunciation and vocabulary consumers."""
+        return self._tokenizer.lcut(text)
 
     def count_words(self, text: str) -> int:
-        return sum(
-            any(char.isalnum() for char in word) for word in self._tokenizer.lcut(text)
-        )
+        return sum(any(char.isalnum() for char in word) for word in self.segment(text))
 
 
 def build_tokenizer(language: str) -> LanguageTokenizer:

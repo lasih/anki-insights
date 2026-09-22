@@ -182,11 +182,14 @@ def _write_flagged_exports(
         modes = {note.is_html for note in selected}
         if len(modes) != 1:
             raise ValueError("Cannot export mixed HTML modes within a language")
+        include_sequence = any(note.sequence for note in selected)
         with atomic_text(destination) as handle:
             handle.write(
                 f"#separator:tab\n#html:{str(selected[0].is_html).lower()}\n"
-                f"#notetype column:1\n#deck column:2\n#tags column:{len(fields) + 3}\n"
+                f"#notetype column:1\n#deck column:2\n#tags column:{len(fields) + 3 + include_sequence}\n"
             )
+            if include_sequence:
+                handle.write(f"#sequence column:{len(fields) + 3}\n")
             writer = csv.writer(handle, delimiter="\t")
             for note in selected:
                 provenance = (note.source_file, note.source_line)
@@ -208,6 +211,7 @@ def _write_flagged_exports(
                         note.note_type,
                         note.deck_name,
                         *(getattr(note, field) for field in fields),
+                        *([note.sequence] if include_sequence else []),
                         " ".join(tags),
                     ]
                 )
@@ -263,8 +267,8 @@ def run_quality_check(
     else:
         notes = fetch_live_notes(active_client, decks)
     _validate_output_paths(notes, database, output)
-    if not offline:
-        replace_bronze(notes, database)
+    # Replacing also upgrades an older offline snapshot with newly added columns.
+    replace_bronze(notes, database)
     if _dbt(database, project, "run") != 0:
         raise ValueError("dbt models failed; no Anki tags changed")
     result_path = project / "target" / "run_results.json"

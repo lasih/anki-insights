@@ -53,15 +53,23 @@ explains the package boundary.
 
 ## Three-deck warehouse
 
-The separate [warehouse application](warehouse/README.md) validates one Mandarin
-note against one English and one Indonesian translation, using normalized hanzi.
-It checks existing tags, flags issues, and mirrors Mandarin's `token_duplicate`.
+The separate [warehouse application](warehouse/README.md) discovers flag-named
+Anki decks and synchronizes three languages around normalized hanzi. Mandarin uses
+`中文`; English and Indonesian use `Lang`. It regenerates numbered spoken-tone pinyin,
+creates missing counterparts, and keeps their fields and tags aligned with Mandarin.
+A shared `Sequence` number follows Mandarin creation order and is regenerated on sync.
+Sync also recomputes vocabulary duplicates and tags notes with missing fields,
+even when those problems block translation creation. Errors identify the Hanzi.
 
 ```bash
 pip install -e . -e ./warehouse
-anki-warehouse check --dry-run
-anki-warehouse check
+anki-warehouse sync --dry-run
+anki-warehouse sync
 ```
+
+Live snapshots go to `data/bronze/anki/live.json`; originals and change plans go to
+`data/shared/backups/`. Manual exports/imports are optional. `anki-warehouse load`
+only refreshes bronze; `anki-warehouse check` only audits and refreshes issue tags.
 
 The generic `anki-insights` wheel contains no warehouse code or dbt dependencies.
 The warehouse alone owns the three-deck schema, hanzi normalization, and medallion models.

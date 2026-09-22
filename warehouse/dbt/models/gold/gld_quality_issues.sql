@@ -45,9 +45,20 @@ with notes as (
         and n.language in ('mandarin', '{{ language }}')
     union all
     {% endfor %}
+    select n.*, 'sequence_mismatch' as issue_code,
+        'Sequence must agree across all three notes for this hanzi' as detail
+    from notes n inner join translations p using (hanzi_key)
+    where p.sequence is distinct from p.english_sequence
+        or p.sequence is distinct from p.indonesian_sequence
+    union all
     select n.*, 'invalid_language' as issue_code, 'Unexpected language' as detail
     from notes n
     where language is null or language not in ('mandarin', 'english', 'indonesian')
+    union all
+    select n.*, 'wrong_note_type' as issue_code, 'Mandarin requires 中文; English and Indonesian require Lang' as detail
+    from notes n
+    where (language = 'mandarin' and note_type <> '中文')
+        or (language in ('english', 'indonesian') and note_type <> 'Lang')
 )
 select
     language, hanzi_key, deck_name, note_id, source_file, source_line,

@@ -49,7 +49,7 @@ HTML, punctuation, whitespace, and invisible characters. See the
 ## Development checks
 
 ```bash
-pip install -e '.[nlp,testing]' -e ./warehouse
+pip install -e '.[nlp,testing,integration]' -e ./warehouse
 ruff check .
 ruff format --check .
 mypy src/anki_insights warehouse/src/anki_warehouse
@@ -60,3 +60,10 @@ python -m build ./warehouse
 
 For base-package checks without NLP or dbt, run `pytest --ignore=tests/warehouse`;
 optional tokenizer integration tests skip when dependencies are absent.
+
+The optional `integration` extra pins Anki 25.9.2 for tests against temporary
+collections. These tests verify literal deck searches and preservation of card
+IDs, due dates, intervals, review history, and stored FSRS/custom data when the
+client updates fields/tags or appends Sequence. CI runs them in the warehouse job.
+They do not open or modify the user's live Anki collection, and Anki is not a
+runtime dependency of either CLI.

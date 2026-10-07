@@ -171,6 +171,15 @@ def _dbt(database: Path, project: Path, command: str) -> int:
     ).returncode
 
 
+def _source_paths(notes: list[ExportNote]) -> set[Path]:
+    # Resolve each distinct local input once; Anki provenance is not a file path.
+    return {
+        Path(source).resolve()
+        for source in {note.source_file for note in notes}
+        if not source.startswith("anki://")
+    }
+
+
 def _write_flagged_exports(
     notes: list[ExportNote],
     flags: dict[tuple[str, int], set[str]],
@@ -178,7 +187,7 @@ def _write_flagged_exports(
     dedup_targets: dict[tuple[str, int], bool] | None = None,
 ) -> None:
     dedup_targets = dedup_targets or {}
-    source_paths = {Path(note.source_file).resolve() for note in notes}
+    source_paths = _source_paths(notes)
     if any(
         (output / "flagged_decks" / f"{lang}.txt").resolve() in source_paths
         for lang in FIELDS
@@ -232,17 +241,13 @@ def _write_flagged_exports(
 def validate_output_paths(
     notes: list[ExportNote], database: Path, output: Path
 ) -> None:
-    protected = {database.resolve()} | {
-        Path(note.source_file).resolve()
-        for note in notes
-        if not note.source_file.startswith("anki://")
-    }
+    protected = {database.resolve()} | _source_paths(notes)
     destinations = [output / "quality_issues.csv"] + [
         output / "flagged_decks" / f"{language}.txt" for language in FIELDS
     ]
     if any(
-        path.resolve().is_relative_to(source) or source.is_relative_to(path.resolve())
-        for path in destinations
+        path.is_relative_to(source) or source.is_relative_to(path)
+        for path in map(Path.resolve, destinations)
         for source in protected
     ):
         raise ValueError(

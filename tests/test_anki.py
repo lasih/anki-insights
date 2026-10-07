@@ -87,7 +87,9 @@ def test_transport_errors(monkeypatch, error):
     monkeypatch.setattr(
         "anki_insights.anki.requests.post", Mock(side_effect=error("failed"))
     )
-    with pytest.raises(AnkiClientError, match="request failed"):
+    with pytest.raises(
+        AnkiClientError, match=f"request failed during findNotes \\({error.__name__}\\)"
+    ):
         AnkiClient().find_notes("x")
 
 
@@ -262,3 +264,89 @@ def test_sequence_field_is_appended_without_reordering_existing_fields(monkeypat
     invoke.assert_called_once_with(
         "modelFieldAdd", modelName="中文", fieldName="Sequence"
     )
+
+
+@pytest.mark.parametrize(
+    ("model_name", "values", "updates"),
+    [
+        (
+            "中文",
+            {"Front": "你好", "Pinyin": "old", "Back": "Halo", "English": "Hello"},
+            {"Pinyin": "ni2 hao3", "Sequence": "000001"},
+        ),
+        (
+            "Lang",
+            {"Front": "old", "Back": "old", "Hanzi": "你好"},
+            {"Front": "Hello", "Back": "Halo", "Hanzi": "你好", "Sequence": "000001"},
+        ),
+    ],
+)
+def test_native_note_edits_and_sequence_migration_preserve_review_state(
+    tmp_path, monkeypatch, model_name, values, updates
+):
+    """Exercise the backend operations used by AnkiConnect on a reviewed card."""
+    collection_module = pytest.importorskip("anki.collection")
+    cards_module = pytest.importorskip("anki.cards")
+    collection = collection_module.Collection(str(tmp_path / "collection.anki2"))
+    try:
+        model = collection.models.new(model_name)
+        for name in values:
+            collection.models.add_field(model, collection.models.new_field(name))
+        template = collection.models.new_template("Card")
+        template.update(qfmt="{{Front}}", afmt="{{Back}}")
+        collection.models.add_template(model, template)
+        model_id = collection.models.add_dict(model).id
+        model = collection.models.get(model_id)
+        note = collection.new_note(model)
+        for name, value in values.items():
+            note[name] = value
+        note.tags = ["keep", "old"]
+        deck_id = collection.decks.id("Scheduling test")
+        collection.add_note(note, deck_id)
+        collection.decks.select(deck_id)
+        card = collection.sched.getCard()
+        assert card is not None
+        collection.sched.answerCard(card, 4)
+        card = collection.get_card(card.id)
+        assert card.reps == 1 and card.ivl > 0
+        card.memory_state = cards_module.FSRSMemoryState(stability=12.0, difficulty=4.5)
+        card.custom_data = '{"preserve":"custom scheduling data"}'
+        collection.update_card(card)
+        # Compare all scheduling data, including FSRS storage, and the real review log.
+        scheduling_query = "select id, nid, did, ord, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data from cards order by id"
+        before = collection.db.all(scheduling_query)
+        reviews = collection.db.all("select * from revlog order by id")
+        assert reviews
+
+        def native_action(action, **params):
+            if action == "modelFieldAdd":
+                target = collection.models.by_name(params["modelName"])
+                collection.models.add_field(
+                    target, collection.models.new_field(params["fieldName"])
+                )
+                collection.models.update_dict(target)
+            elif action == "updateNoteFields":
+                target = collection.get_note(params["note"]["id"])
+                for name, value in params["note"]["fields"].items():
+                    target[name] = value
+                collection.update_note(target, skip_undo_entry=True)
+            elif action == "addTags":
+                collection.tags.bulk_add(params["notes"], params["tags"])
+            elif action == "removeTags":
+                collection.tags.bulk_remove(params["notes"], params["tags"])
+            else:
+                pytest.fail(f"Unexpected Anki operation: {action}")
+
+        client = AnkiClient()
+        monkeypatch.setattr(client, "_invoke", native_action)
+        client.add_model_field(model_name, "Sequence")
+        client.update_note_fields(note.id, updates)
+        client.add_tags([note.id], "token_duplicate")
+        client.remove_tags([note.id], "old")
+        updated = collection.get_note(note.id)
+        assert all(updated[name] == value for name, value in updates.items())
+        assert set(updated.tags) == {"keep", "token_duplicate"}
+        assert collection.db.all(scheduling_query) == before
+        assert collection.db.all("select * from revlog order by id") == reviews
+    finally:
+        collection.close()

@@ -64,7 +64,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -e '.[testing]' -e ./warehouse
+      - run: python -m pip install -e '.[testing,integration]' -e ./warehouse
       - run: mypy warehouse/src/anki_warehouse
-      - run: pytest tests/warehouse tests/test_pinyin.py -q
+      - run: pytest tests/warehouse tests/test_pinyin.py tests/test_anki.py -q
       - run: python -m build ./warehouse

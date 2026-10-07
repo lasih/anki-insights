@@ -60,7 +60,9 @@ class AnkiClient:
             )
             response.raise_for_status()
         except requests.RequestException as exc:
-            raise AnkiClientError("AnkiConnect request failed") from exc
+            raise AnkiClientError(
+                f"AnkiConnect request failed during {action} ({type(exc).__name__})"
+            ) from exc
 
         try:
             data = response.json()

@@ -51,6 +51,9 @@ These commands share the deduplication tokenizer. See [usage](docs/usage.md) for
 file formats, commands, and the Python API; [architecture](docs/architecture.md)
 explains the package boundary.
 
+The [project vision](docs/vision.md) describes the proposed product direction:
+user-defined worlds, reusable workflows, and optional analytics for multiple users.
+
 ## Three-deck warehouse
 
 The separate [warehouse application](warehouse/README.md) discovers flag-named

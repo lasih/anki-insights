@@ -1,5 +1,8 @@
 # Architecture
 
+This document describes the current implementation. The [project vision](vision.md)
+sets out the proposed design for user-defined worlds and reusable workflows.
+
 Two independent Python distributions share this repository:
 
 ```text

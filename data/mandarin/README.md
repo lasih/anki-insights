@@ -4,10 +4,10 @@ Run from the repository root:
 
 ```bash
 anki-insights frequency-vocabulary data/mandarin/sources/hsk_6.txt --language zh
-anki-insights deck-vocabulary --deck '🇨🇳' --language zh
+anki-insights deck-vocabulary --deck '🇨🇳::🇨🇳' --language zh
 anki-insights missing-words --language zh
-anki-insights dedup --deck '🇨🇳' --language zh --no-tag-duplicates
-anki-insights dedup --deck '🇨🇳' --language zh
+anki-insights dedup --deck '🇨🇳::🇨🇳' --language zh --no-tag-duplicates
+anki-insights dedup --deck '🇨🇳::🇨🇳' --language zh
 ```
 
 Word lists go to `data/mandarin/vocabulary/`; CSVs go to `data/mandarin/reports/`.

@@ -17,10 +17,23 @@ anki-warehouse sync --dry-run
 anki-warehouse sync
 ```
 
-`sync` discovers the unique deck roots containing 🇨🇳, 🇮🇩 and 🇦🇺, including
-names such as `🇨🇳 Mandarin` and their subdecks. Explicit `--mandarin-deck`,
-`--indonesian-deck`, and `--english-deck` options resolve ambiguous roots.
-Missing or overlapping roots fail before writeback.
+`sync`, `load`, and `check` discover the language subdecks under the Chinese
+superdeck:
+
+```text
+🇨🇳
+  🇨🇳::🇦🇺    English / Lang
+  🇨🇳::🇨🇳    Mandarin / 中文
+  🇨🇳::🇮🇩    Indonesian / Lang
+```
+
+Each language includes its own further subdecks. The Chinese parent is a container;
+Mandarin notes are read from `🇨🇳::🇨🇳`. This hierarchy takes precedence over old
+standalone `🇦🇺` and `🇮🇩` roots. Named decks such as
+`Learning::🇨🇳 Chinese::🇨🇳 Mandarin` are also supported, as is the legacy layout
+with three separate flag roots. Explicit `--mandarin-deck`, `--indonesian-deck`,
+and `--english-deck` options resolve ambiguous roots. Missing or overlapping
+language roots fail before writeback.
 
 The note-type contract is strict: **Mandarin uses `中文`; Indonesian and English
 use `Lang`**. Existing notes and model field names are validated before writing.
@@ -186,7 +199,7 @@ This works without deleting, suspending, or excluding any notes from the audit.
 
 `--dry-run` performs the live audit and writes local reports without changing Anki.
 `--mandarin-deck`, `--english-deck`, and `--indonesian-deck` override automatically
-discovered `🇨🇳`, `🇦🇺`, and `🇮🇩` roots. Subdecks are included. A note shared between language
+discovered `🇨🇳::🇨🇳`, `🇨🇳::🇦🇺`, and `🇨🇳::🇮🇩` roots. Further subdecks are included. A note shared between language
 decks is rejected because its tags cannot be managed independently.
 
 Exit code **1** means unresolved data-quality failures, even if their flags were
@@ -354,6 +367,8 @@ cards. Export copies are review artifacts, not an automatic import/update mechan
 Copies for decks that become empty are removed on the next check. Report paths
 are checked before building so they cannot overwrite the database or source exports.
 The loader accepts `--mandarin`, `--english`, `--indonesian`, and `--database` paths.
+Offline deck defaults are `🇨🇳::🇨🇳`, `🇨🇳::🇦🇺`, and `🇨🇳::🇮🇩`; use the deck
+override options when loading exports from the legacy layout or named decks.
 Malformed or empty exports fail before replacing the prior bronze snapshot.
 
 For direct dbt work, use the same absolute database path:

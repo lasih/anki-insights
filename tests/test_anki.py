@@ -24,7 +24,11 @@ def test_deck_names_escape_wildcards(name, query):
 
 @pytest.mark.parametrize(
     ("name", "unrelated"),
-    [("English_1", "EnglishA1"), ("English*", "EnglishExtra")],
+    [
+        ("English_1", "EnglishA1"),
+        ("English*", "EnglishExtra"),
+        ("🇨🇳::🇨🇳", "🇨🇳::🇦🇺"),
+    ],
 )
 def test_literal_deck_query_in_anki_collection(tmp_path, name, unrelated):
     collection_module = pytest.importorskip("anki.collection")

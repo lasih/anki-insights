@@ -145,7 +145,7 @@ def test_pipeline_copies_and_removes_mandarin_dedup_tags(tmp_path, project):
         for note in client.notes.values()
     )
     english = read_export(
-        DeckExport("english", output / "flagged_decks/english.txt", "🇦🇺")
+        DeckExport("english", output / "flagged_decks/english.txt", DECKS["english"])
     )
     assert set(english[0].tags.split()) == {"token_duplicate", "💎", "🦈"}
     client.notes[1]["tags"].remove("token_duplicate")
@@ -234,7 +234,9 @@ def test_offline_check_emits_tagged_copies_without_connecting_to_anki(
     assert result.success
     assert result.added_tags == result.removed_tags == 0
     output = read_export(
-        DeckExport("mandarin", tmp_path / "gold/flagged_decks/mandarin.txt", "🇨🇳")
+        DeckExport(
+            "mandarin", tmp_path / "gold/flagged_decks/mandarin.txt", DECKS["mandarin"]
+        )
     )
     assert output[0].tags == "💎 🦈"
 

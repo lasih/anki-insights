@@ -21,7 +21,8 @@ FIELDS = {
     "english": ("front", "back", "hanzi"),
     "indonesian": ("front", "back", "hanzi"),
 }
-DECKS = {"mandarin": "🇨🇳", "english": "🇦🇺", "indonesian": "🇮🇩"}
+FLAGS = {"mandarin": "🇨🇳", "english": "🇦🇺", "indonesian": "🇮🇩"}
+DECKS = {language: f"🇨🇳::{flag}" for language, flag in FLAGS.items()}
 EXPORT_DIR = Path("data/bronze/anki")
 DATABASE = Path("data/warehouse/anki.duckdb")
 
@@ -29,13 +30,38 @@ DATABASE = Path("data/warehouse/anki.duckdb")
 def discover_decks(
     client: AnkiClient, overrides: dict[str, str | None] | None = None
 ) -> dict[str, str]:
-    """Resolve a unique flag-bearing root per language, including named roots."""
+    """Prefer language subdecks under a Chinese parent; accept legacy roots."""
     names = client.deck_names()
     overrides = overrides or {}
+    # Match flags on the deck's own name: a Chinese ancestor does not make its
+    # Australian and Indonesian descendants Mandarin decks.
+    mandarin_names = [
+        name for name in names if FLAGS["mandarin"] in name.rsplit("::", 1)[-1]
+    ]
+    parents = [
+        name
+        for name in mandarin_names
+        if any(child.rpartition("::")[0] == name for child in mandarin_names)
+    ]
+    explicit_mandarin = overrides.get("mandarin")
+    if explicit_mandarin:
+        parents = [
+            parent for parent in parents if explicit_mandarin.startswith(parent + "::")
+        ]
+    if len(parents) > 1 and not all(overrides.get(language) for language in FLAGS):
+        raise ValueError(
+            f"Expected one 🇨🇳 parent deck, found {parents}; pass --mandarin-deck"
+        )
+    parent = parents[0] if len(parents) == 1 else None
     result = {}
-    for language, flag in DECKS.items():
+    for language, flag in FLAGS.items():
         explicit = overrides.get(language)
-        candidates = [name for name in names if flag in name]
+        candidates = [
+            name
+            for name in names
+            if flag in name.rsplit("::", 1)[-1]
+            and (parent is None or name.startswith(parent + "::"))
+        ]
         roots = [
             name
             for name in candidates

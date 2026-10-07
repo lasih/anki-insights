@@ -29,8 +29,8 @@ Live commands require Anki with AnkiConnect running at `http://localhost:8765`.
 ## Deduplicate
 
 ```bash
-anki-insights dedup --language zh --deck '🇨🇳' --no-tag-duplicates
-anki-insights dedup --language zh --deck '🇨🇳'
+anki-insights dedup --language zh --deck '🇨🇳::🇨🇳' --no-tag-duplicates
+anki-insights dedup --language zh --deck '🇨🇳::🇨🇳'
 ```
 
 Each note is kept if it adds a word not covered by earlier notes. Other notes get
@@ -42,9 +42,9 @@ vocabulary coverage, not sentence meaning, and does not delete notes. Reports go
 
 ```bash
 anki-insights frequency-vocabulary data/indonesian/sources/frequent_words.txt --language id
-anki-insights deck-vocabulary --deck '🇮🇩' --language id
+anki-insights deck-vocabulary --deck '🇨🇳::🇮🇩' --language id
 anki-insights missing-words --language id
-anki-insights frequency-dedup --deck '🇮🇩' --language id --dry-run
+anki-insights frequency-dedup --deck '🇨🇳::🇮🇩' --language id --dry-run
 ```
 
 These commands share the deduplication tokenizer. See [usage](docs/usage.md) for
@@ -54,7 +54,8 @@ explains the package boundary.
 ## Three-deck warehouse
 
 The separate [warehouse application](warehouse/README.md) discovers flag-named
-Anki decks and synchronizes three languages around normalized hanzi. Mandarin uses
+Anki subdecks under the Chinese superdeck (`🇨🇳::🇨🇳`, `🇨🇳::🇦🇺`, and
+`🇨🇳::🇮🇩`) and synchronizes three languages around normalized hanzi. Mandarin uses
 `中文`; English and Indonesian use `Lang`. It regenerates numbered spoken-tone pinyin,
 creates missing counterparts, and keeps their fields and tags aligned with Mandarin.
 A shared `Sequence` number follows Mandarin creation order and is regenerated on sync.

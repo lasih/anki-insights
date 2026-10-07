@@ -4,6 +4,12 @@ Run from the repository root for the default `data/` layout. Use `--help` on any
 command for options. Language codes/names: `en`/`english`, `id`/`indonesian`,
 `zh`/`mandarin` (also `cn`/`chinese`).
 
+For the Chinese superdeck layout, pass the full language subdeck path:
+`--deck '🇨🇳::🇨🇳'` for Mandarin, `--deck '🇨🇳::🇦🇺'` for English, and
+`--deck '🇨🇳::🇮🇩'` for Indonesian. Each search includes further subdecks.
+Searching `--deck '🇨🇳'` includes all three languages; use a language subdeck for
+language-specific commands. Warehouse commands discover these paths automatically.
+
 ## Commands
 
 | Command | Behavior |

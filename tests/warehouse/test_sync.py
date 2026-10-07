@@ -13,7 +13,7 @@ from anki_insights.anki import AnkiClient, AnkiClientError, deck_query
 class SyncAnki(AnkiClient):
     def __init__(self, *, sequence=True):
         super().__init__()
-        self.names = list(DECKS.values())
+        self.names = ["🇨🇳", *DECKS.values()]
         self.models = {
             "中文": ["Front", "Pinyin", "Back", "English"],
             "Lang": ["Front", "Back", "Hanzi"],
@@ -298,6 +298,74 @@ def test_flag_discovery_handles_names_subdecks_ambiguity_and_explicit_overrides(
         discover_decks(client, {"mandarin": "Absent"})
     with pytest.raises(ValueError, match="overlap"):
         discover_decks(client, {"mandarin": "Other 🇨🇳", "english": "Other 🇨🇳"})
+
+
+@pytest.mark.parametrize("parent", ["🇨🇳", "Learning::🇨🇳 Chinese"])
+def test_flag_discovery_prefers_language_subdecks_over_parent_and_old_roots(parent):
+    client = SyncAnki()
+    expected = {
+        "mandarin": f"{parent}::🇨🇳 Mandarin",
+        "english": f"{parent}::🇦🇺 English",
+        "indonesian": f"{parent}::🇮🇩 Indonesian",
+    }
+    client.names = [
+        parent,
+        *expected.values(),
+        f"{expected['mandarin']}::HSK",
+        f"{expected['english']}::Phrases",
+        "🇦🇺",
+        "🇮🇩",
+    ]
+    assert discover_decks(client) == expected
+    assert discover_decks(client, {"mandarin": expected["mandarin"]}) == expected
+    with pytest.raises(ValueError, match="overlap"):
+        discover_decks(client, {**expected, "mandarin": parent})
+
+
+def test_flag_discovery_still_supports_separate_language_roots():
+    client = SyncAnki()
+    expected = {"mandarin": "🇨🇳", "english": "🇦🇺", "indonesian": "🇮🇩"}
+    client.names = list(expected.values())
+    assert discover_decks(client) == expected
+
+
+def test_multiple_chinese_parents_require_an_explicit_mandarin_deck():
+    client = SyncAnki()
+    other = {language: f"Other::{deck}" for language, deck in DECKS.items()}
+    client.names += ["Other::🇨🇳", *other.values()]
+    with pytest.raises(ValueError, match="one 🇨🇳 parent deck"):
+        discover_decks(client)
+    assert discover_decks(client, {"mandarin": other["mandarin"]}) == other
+    assert discover_decks(client, DECKS) == DECKS
+
+
+def test_missing_language_subdeck_does_not_fall_back_to_old_root():
+    client = SyncAnki()
+    client.names.remove(DECKS["english"])
+    client.names.append("🇦🇺")
+    with pytest.raises(ValueError, match="one 🇦🇺"):
+        discover_decks(client)
+
+
+def test_live_load_reads_each_language_subdeck_once_and_ignores_old_roots(
+    tmp_path, monkeypatch
+):
+    from anki_warehouse.cli import app
+    from typer.testing import CliRunner
+
+    client = SyncAnki()
+    client.names += ["🇦🇺", "🇮🇩"]
+    # Anki searches include descendants, so reading the parent would read all
+    # three languages. Old roots are empty and must not replace the translations.
+    client.deck_ids[deck_query("🇨🇳")] = [1, 2, 3]
+    client.deck_ids[deck_query("🇦🇺")] = []
+    client.deck_ids[deck_query("🇮🇩")] = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("anki_warehouse.cli.AnkiClient", lambda url: client)
+    result = CliRunner().invoke(app, ["load"])
+    assert result.exit_code == 0, result.output
+    assert "mandarin=1 english=1 indonesian=1" in result.output
+    assert client.writes == []
 
 
 def test_default_load_uses_live_anki_and_writes_bronze(tmp_path, monkeypatch):

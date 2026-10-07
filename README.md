@@ -72,5 +72,44 @@ Live snapshots go to `data/bronze/anki/live.json`; originals and change plans go
 `data/shared/backups/`. Manual exports/imports are optional. `anki-warehouse load`
 only refreshes bronze; `anki-warehouse check` only audits and refreshes issue tags.
 
+## Learn Indonesian from English
+
+The Indonesian superdeck supports a separate workflow:
+
+```text
+🇮🇩              Indonesian source notes / Lang::Indonesian
+  🇮🇩::🇦🇺        English inversions / Lang::Indonesian
+```
+
+Create notes directly in `🇮🇩` with Indonesian `Front`, English `Back`, and
+`Sequence`. Both text fields must contain readable text. Then run:
+
+```bash
+anki-warehouse sync-indonesian --dry-run
+anki-warehouse sync-indonesian
+```
+
+This command refreshes Indonesian vocabulary duplicate tags, numbers sources with
+the expected type and fields in creation order, and synchronizes English notes
+with Front and Back exchanged.
+It excludes all children when reading the Indonesian parent. **Sequence is the
+business key**: existing numbers match the source and English notes before both
+are renumbered. Edits update the same English note, and deletions close gaps without
+reassigning another card's review history. Sequence is machine-maintained; leave it
+for sync to generate. Initial notes without a number can be adopted through a
+unique reversed field pair. Existing source-link tags are removed on sync.
+Notes needing correction receive visible quality tags in Anki. Missing translations,
+wrong note types, and ambiguous matches skip only the affected inversions while
+other notes continue to synchronize. Fix the tagged notes and rerun to clear
+resolved flags. Search `tag:anki_insights::indonesian::quality::*` in Anki's browser
+to find them.
+
+This workflow uses `Lang::Indonesian` with exactly `Front`, `Back`, and `Sequence`.
+It operates independently of the Chinese workflow's Indonesian deck `🇨🇳::🇮🇩`
+and saves its own plans and snapshots under `data/shared/backups/indonesian_sync_*/`.
+See the [workflow details](warehouse/README.md#indonesian-to-english-sync) for
+validation, custom deck paths, and recovery behavior.
+
 The generic `anki-insights` wheel contains no warehouse code or dbt dependencies.
-The warehouse alone owns the three-deck schema, hanzi normalization, and medallion models.
+The warehouse owns both synchronization workflows, the three-deck schema, hanzi
+normalization, and medallion models.

@@ -3,9 +3,11 @@
 This repository application depends on the separate `anki-insights` library. Run
 commands from the repository root; dbt models live in `warehouse/dbt/`.
 
-**Normalized hanzi is the sole phrase key.** Every phrase must have one Mandarin,
-one English, and one Indonesian note, with matching existing tags. Multiple notes
-with the same normalized hanzi fail, even if their text is identical.
+In the Chinese three-deck workflow, **normalized hanzi is the sole phrase key**.
+Every phrase must have one Mandarin, one English, and one Indonesian note, with
+matching existing tags. Multiple notes with the same normalized hanzi fail, even
+if their text is identical. The separate [Indonesian-to-English workflow](#indonesian-to-english-sync)
+matches Indonesian sources and English inversions by their shared Sequence.
 
 ## Automatic three-way sync
 
@@ -171,6 +173,145 @@ applicable, and `after.json` on success; a write failure produces `error.json`.
 The JSON snapshots preserve field values and note IDs for recovery but are not a
 full Anki collection backup. Override paths with `--bronze-dir`, `--backup-dir`,
 `--database`, `--project-dir`, and `--output-dir`.
+
+## Indonesian-to-English sync
+
+Use `sync-indonesian` to learn Indonesian from English in a separate superdeck:
+
+```text
+🇮🇩              Indonesian source notes / Lang::Indonesian
+  🇮🇩::🇦🇺        English inversions / Lang::Indonesian
+```
+
+Both decks use the existing note type `Lang::Indonesian`, with exactly the fields
+`Front`, `Back`, and `Sequence`. Create source notes directly in the Indonesian
+parent: Front contains Indonesian and Back contains its English translation.
+Front and Back must contain readable text; markup, whitespace, or a media reference
+alone does not count. The command diagnoses unsupported note types or fields with
+visible quality tags and does not add fields or replace note types.
+
+```bash
+anki-warehouse sync-indonesian --dry-run
+anki-warehouse sync-indonesian
+```
+
+The command performs these steps in one planned run:
+
+1. Recompute Indonesian vocabulary coverage from source Front values with the
+   expected type and fields, oldest note first. Refresh `token_duplicate` without
+   deleting notes; a vocabulary duplicate alone remains eligible for inversion.
+2. Match existing source/English notes by their shared Sequence, then regenerate
+   `000001`, `000002`, … in source creation order and move each pair together.
+   Sequence is machine-maintained; leave it for sync to generate. Duplicate or
+   ambiguous keys retain their numbers for review, and other groups avoid those
+   occupied values. The minimum width is six digits.
+3. Synchronize each safe English counterpart with Front = source Back,
+   Back = source Front, and the same Sequence. Preserve original HTML and existing
+   English note IDs. Missing text tags the source and keeps its counterpart's
+   Front/Back while still allowing their shared number to move together.
+
+| Note | Front | Back | Sequence |
+| --- | --- | --- | --- |
+| Source in `🇮🇩` | Saya membaca buku. | I read a book. | `000001` |
+| English in `🇮🇩::🇦🇺` | I read a book. | Saya membaca buku. | `000001` |
+
+The source search matches **only the exact parent deck** and excludes every
+descendant. The English search includes `🇮🇩::🇦🇺` and its descendants. This
+prevents English inversions from entering Indonesian deduplication. The Indonesian
+deck under Chinese, `🇨🇳::🇮🇩`, continues to belong to the Hanzi workflow and uses
+`Lang`; it is independent of this new `🇮🇩` parent.
+
+**Sequence is the business key.** Sync binds the existing numbers before
+renumbering either side. Editing source Front/Back updates its English counterpart
+in place. Deleting a source clears its English note's Sequence and closes gaps in
+surviving pairs, preserving their note IDs and review history. Deleting an English
+counterpart recreates only that missing inverse. Identical Front/Back text can
+belong to separate records when their Sequence keys differ.
+
+When a side has no usable number, an existing English note can be adopted through
+a unique reversed Front/Back pair. Comparison extracts visible HTML text,
+normalizes Unicode to NFC, and collapses whitespace while retaining case and
+punctuation. Two populated, different Sequence values are different records.
+Ambiguous initialization matches and duplicate numbers flag the affected group
+while other sources synchronize. Numbers use positive ASCII digits; padding is
+normalized, so `1` and `000001` identify the same key.
+
+English notes carry user and quality tags. No source-note link tag is created;
+sync removes legacy `anki_insights::indonesian::source::*` tags and their resolved
+link diagnostics. Existing notes preserve user tags and review history, and
+`token_duplicate` is mirrored from their matched source. An English counterpart
+whose source has missing text receives
+`anki_insights::indonesian::quality::invalid_source` and keeps Front/Back. An orphan
+keeps its content, has Sequence cleared when its schema permits, and receives
+`anki_insights::indonesian::quality::missing_source`. Wrong-type or wrong-schema
+notes receive tags only.
+
+All source text, model schemas, and Sequence keys are inspected before writes. Content
+issues and orphans are reported with **exit code 0**, while safe inversions still
+progress. An empty source deck is valid. A dry run writes local artifacts and
+previews field and tag changes without changing Anki. Connection errors, malformed
+responses, overlapping source/target note IDs, invalid deck configuration, a changed
+snapshot, or failed write verification remain fatal errors. Plans are checked
+against a fresh live snapshot before application, and writes are verified afterwards.
+
+### Visible Indonesian quality tags
+
+Search Anki's browser for `tag:anki_insights::indonesian::quality::*` to review
+the notes needing attention. All tags below use the prefix
+`anki_insights::indonesian::quality::`:
+
+| Suffix | What needs correction |
+| --- | --- |
+| `wrong_note_type` | Use `Lang::Indonesian`; the existing type and fields are preserved. |
+| `wrong_schema` | The note/model must have exactly Front, Back, and Sequence. |
+| `missing_front`, `missing_back` | Fill the readable field; source Front is Indonesian and source Back is English. |
+| `duplicate_sequence` | Multiple notes in one deck share a Sequence key; the ambiguous group is preserved. |
+| `sequence_conflict` | An interrupted numbering move conflicts with the current fields, deck, or number. |
+| `ambiguous_counterpart` | Multiple or conflicting English candidates prevent a unique match. |
+| `invalid_source` | This English note's existing source needs correction before field sync. |
+| `invalid_counterpart` | This source's existing English counterpart cannot safely synchronize. |
+| `missing_source` | The English note has no live matching source. |
+
+For example, search `tag:anki_insights::indonesian::quality::missing_back` to find
+Indonesian notes needing an English translation. Fix the note and rerun the same
+command: known issue tags are recomputed and resolved tags are removed. User tags
+and unknown quality tags are preserved. `token_duplicate` describes vocabulary
+coverage and alone does not prevent inversion.
+
+The summary distinguishes the total `sources` from `skipped` source inversions.
+`issues` counts note-ID/issue-code pairs; `flagged` counts distinct notes with
+issues. A note can therefore contribute several issues while being flagged once.
+`orphans` counts English notes without a live source. Review the saved plan for
+the affected note IDs and proposed changes.
+
+Each inspected run writes its snapshot and plan under
+`data/shared/backups/indonesian_sync_<timestamp>_<id>/` as `before.json` and
+`plan.json`, alongside the vocabulary report `dedup.csv` and issue report `issues.csv`.
+Applied runs journal acknowledged creation IDs in `created.json` and save
+`after.json` on success; a write failure produces `error.json`.
+Before content updates or creation, sync establishes a shared working Sequence.
+A temporary `.indonesian_sequence_<workflow-id>.json` journal in the backup
+directory records numbering moves. A retry finishes pending moves before matching
+keys again, including after source edits or deletions. Use the same `--backup-dir`
+when recovering; the journal is removed after verified completion. Dry runs
+preview pending recovery without changing Anki or the journal. AnkiConnect writes
+are not transactional, so a reported failure may leave a partial update.
+The snapshots preserve note values and IDs but are not full collection backups.
+
+Custom paths and server address are explicit:
+
+```bash
+anki-warehouse sync-indonesian \
+  --source-deck 'Learning::🇮🇩' \
+  --english-deck 'Learning::🇮🇩::🇦🇺' \
+  --backup-dir data/shared/backups \
+  --anki-url http://localhost:8765 \
+  --dry-run
+```
+
+This command operates directly through AnkiConnect and its own backup files.
+It does not write the Chinese warehouse database, replace bronze snapshots, or
+run the Chinese dbt audit.
 
 ## Run the checks and flag notes in Anki
 

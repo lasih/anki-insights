@@ -13,6 +13,37 @@ from .locking import locked
 app = typer.Typer(name="anki-warehouse", add_completion=False, no_args_is_help=True)
 
 
+@app.command("sync-indonesian")
+def warehouse_sync_indonesian(
+    source_deck: str = "🇮🇩",
+    english_deck: str = "🇮🇩::🇦🇺",
+    backup_dir: Path = Path("data/shared/backups"),
+    anki_url: str = ANKI_URL,
+    dry_run: bool = typer.Option(
+        False, help="Save the dedup report and inversion plan without changing Anki."
+    ),
+) -> None:
+    """Deduplicate Indonesian, regenerate Sequence, and reconcile English inverses."""
+    from .indonesian import ISSUE_PREFIX, run_indonesian_sync
+
+    result = run_indonesian_sync(
+        AnkiClient(anki_url),
+        source_deck=source_deck,
+        target_deck=english_deck,
+        backup_dir=backup_dir,
+        dry_run=dry_run,
+    )
+    typer.echo(
+        f"sources={result.sources} matched={result.matched} updated={result.updated} "
+        f"created={result.created} duplicates={result.duplicates} orphans={result.orphans} "
+        f"issues={result.issues} flagged={result.flagged} skipped={result.skipped} "
+        f"dry_run={dry_run} run={result.run_dir.resolve()}"
+    )
+    if result.flagged:
+        label = "Issue tag preview" if dry_run else "Review in Anki"
+        typer.echo(f"{label}: tag:{ISSUE_PREFIX}*")
+
+
 @app.command("load")
 @locked("database", "bronze_dir")
 def warehouse_load(

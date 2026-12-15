@@ -1,6 +1,8 @@
+import gzip
 import re
 import unicodedata
 from functools import lru_cache
+from importlib.resources import files
 
 import jieba
 
@@ -22,6 +24,22 @@ class MandarinTokenizer:
 def _written_words(text: str) -> set[str]:
     text = unicodedata.normalize("NFC", text).casefold()
     return set(re.findall(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*", text, re.UNICODE))
+
+
+@lru_cache(maxsize=1)
+def _indonesian_lemmas():
+    resource = files("anki_insights").joinpath("data/indonesian_lemmas.tsv.gz")
+    with (
+        resource.open("rb") as compressed,
+        gzip.open(compressed, "rt", encoding="utf-8") as source,
+    ):
+        return dict(line.rstrip("\n").split("\t") for line in source)
+
+
+def indonesian_lemmas_many(texts):
+    lemmas = _indonesian_lemmas()
+    for text in texts:
+        yield {lemmas.get(word, word) for word in _written_words(text)}
 
 
 @lru_cache(maxsize=1)

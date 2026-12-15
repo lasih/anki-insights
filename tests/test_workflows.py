@@ -120,6 +120,121 @@ def test_english_comparison_uses_context_and_expands_contractions(
     assert result["missing"] == 0
 
 
+def test_indonesian_comparison_uses_lemmas_without_changing_written_words(
+    tmp_path, monkeypatch
+):
+    notes = [
+        note(1, "Aku membaca buku"),
+        note(2, "Aku baca buku"),
+        note(3, "Anak-anak makan makanan"),
+    ]
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: notes)
+    calls = []
+    monkeypatch.setattr(
+        workflows.anki, "call", lambda action, **params: calls.append((action, params))
+    )
+    source = tmp_path / "source.txt"
+    source.write_text("dibaca\nanak\nmakan\nmakanan\nkebijakan\n", encoding="utf-8")
+    result = workflows.process("Indonesian", "id", tmp_path, compare_file=source)
+    assert result["missing"] == 1
+    assert (tmp_path / "id_missing.txt").read_text() == "kebijakan\n"
+    assert {"membaca", "baca", "anak-anak"} <= set(
+        (tmp_path / "id_words.txt").read_text().splitlines()
+    )
+    assert not calls
+
+
+def test_indonesian_lemmas_preserve_distinct_words_and_lexicalized_repetition():
+    from anki_insights.tokenizers import indonesian_lemmas_many
+
+    examples = {
+        "memakan": "makan",
+        "dimakan": "makan",
+        "makanannya": "makanan",
+        "membaca": "baca",
+        "dibaca": "baca",
+        "anak-anak": "anak",
+        "orang-orang": "orang",
+        "buku-buku": "buku",
+        "mata-mata": "mata-mata",
+        "kupu-kupu": "kupu-kupu",
+        "masing-masing": "masing-masing",
+        "menarik": "menarik",
+        "tarik": "tarik",
+        "kebijakan": "kebijakan",
+        "bijak": "bijak",
+        "pekerjaan": "pekerjaan",
+        "kerja": "kerja",
+        "tujuannya": "tujuan",
+        "rumahnya": "rumah",
+        "pohon": "pohon",
+        "makkah": "makkah",
+        "membuat": "membuat",
+        "dibuat": "membuat",
+        "mengaku": "mengaku",
+        "aku": "aku",
+        "mengalami": "mengalami",
+        "alami": "alami",
+        "seputar": "seputar",
+        "menentang": "menentang",
+        "ditentang": "menentang",
+        "memengaruhi": "memengaruhi",
+        "mempengaruhi": "memengaruhi",
+        "dipengaruhi": "memengaruhi",
+        "jalan-jalan": "jalan-jalan",
+        "kaki-kaki": "kaki-kaki",
+        "bisa-bisa": "bisa-bisa",
+        "biasa-biasa": "biasa-biasa",
+        "nggak": "enggak",
+        "ngak": "enggak",
+        "tapi": "tetapi",
+        "kecil-kecil": "kecil",
+        "menetapi": "menetapi",
+    }
+    assert [next(iter(result)) for result in indonesian_lemmas_many(examples)] == list(
+        examples.values()
+    )
+
+
+def test_indonesian_source_contains_unique_bare_tokens():
+    source = (
+        Path(__file__).resolve().parents[1]
+        / "data/indonesian/sources/frequent_words.txt"
+    )
+    entries = source.read_text(encoding="utf-8").splitlines()
+    assert len(entries) == len(set(entries))
+    assert all(workflows.tokens(entry, "id") == {entry} for entry in entries)
+    assert workflows.compare(source, "id") == entries
+    assert "masing-masing" in entries and "masing" not in entries
+    assert {"mengaku", "aku", "makanan", "makan", "enggak"} <= set(entries)
+    assert not {"anak-anak", "buku-buku", "nggak", "ngak"} & set(entries)
+
+
+def test_indonesian_missing_report_follows_source_order(tmp_path, monkeypatch):
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: [note(1, "buku")])
+    source = tmp_path / "source.txt"
+    source.write_text("zaitun\nbuku\nanak-anak\n", encoding="utf-8")
+    workflows.process("Indonesian", "id", tmp_path, compare_file=source)
+    assert (tmp_path / "id_missing.txt").read_text().splitlines() == ["zaitun", "anak"]
+
+
+def test_indonesian_comparison_distinguishes_ambiguous_words_and_spelling_variants(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(
+        workflows.anki,
+        "notes_in_deck",
+        lambda deck: [note(1, "Aku nggak suka makanan")],
+    )
+    source = tmp_path / "source.txt"
+    source.write_text("aku\nmengaku\nenggak\nmakan\nmakanan\n", encoding="utf-8")
+    workflows.process("Indonesian", "id", tmp_path, compare_file=source)
+    assert (tmp_path / "id_missing.txt").read_text().splitlines() == [
+        "mengaku",
+        "makan",
+    ]
+
+
 def test_repeated_front_is_tagged(tmp_path, monkeypatch):
     front = "They joked about getting down and dirty"
     monkeypatch.setattr(

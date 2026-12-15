@@ -5,7 +5,7 @@ from pathlib import Path
 from . import anki
 from .pinyin import PinyinConverter
 from .text import cloze_text, visible_text
-from .tokenizers import english_lemmas_many, words, words_many
+from .tokenizers import english_lemmas_many, indonesian_lemmas_many, words, words_many
 
 TAG = "!DUPLICATED"
 LANGUAGES = ("en", "id", "zh")
@@ -30,6 +30,13 @@ def compare(path, language):
         for lemmas in english_lemmas_many(lines, source=True):
             result.update(lemmas)
         return result
+    if language == "id":
+        lines = (cloze_text(visible_text(line)) for line in text.splitlines())
+        result = {}
+        for lemmas in indonesian_lemmas_many(lines):
+            for lemma in sorted(lemmas):
+                result[lemma] = None
+        return list(result)
     if language == "zh":
         result = {}
         for line in text.splitlines():
@@ -80,20 +87,19 @@ def process(deck, language, output, dry_run=False, compare_file=None):
     missing = set(source_words) if source_words is not None else None
     converter = PinyinConverter() if language == "zh" else None
     seen, add, remove, updates, problems = set(), [], [], [], []
-    comparison_seen = (
-        set() if language in {"en", "zh"} and missing is not None else None
-    )
+    comparison_seen = set() if missing is not None else None
     pinyin_ready = 0
     notes.sort(key=lambda n: n["noteId"])
     fronts = [
         cloze_text(visible_text(note["fields"]["Front"]["value"])) for note in notes
     ]
     if comparison_seen is not None:
-        comparison_words = (
-            english_lemmas_many(fronts)
-            if language == "en"
-            else words_many(fronts, "zh", missing)
-        )
+        if language == "en":
+            comparison_words = english_lemmas_many(fronts)
+        elif language == "id":
+            comparison_words = indonesian_lemmas_many(fronts)
+        else:
+            comparison_words = words_many(fronts, "zh", missing)
         for current in comparison_words:
             comparison_seen.update(current)
     for note, current in zip(notes, words_many(fronts, language), strict=True):
@@ -137,12 +143,12 @@ def process(deck, language, output, dry_run=False, compare_file=None):
             )
         write_words(output / f"{language}_words.txt", seen)
         if missing_words is not None:
-            if language == "zh":
+            if language in {"id", "zh"}:
                 missing_words = [word for word in source_words if word in missing_words]
             write_words(
                 output / f"{language}_missing.txt",
                 missing_words,
-                preserve_order=language == "zh",
+                preserve_order=language in {"id", "zh"},
             )
     return {
         "notes": len(notes),

@@ -29,11 +29,15 @@ Word matching ignores case and normalizes Unicode. For duplicate tags and vocabu
 
 English comparisons use base forms on both sides: `allowed` matches `allow`, and `actions` matches `action`. The source file contains one base form per line. The lemmatizer uses sentence context where available, but can misread ambiguous words. This does not change duplicate tags or the written-word export.
 
+Indonesian comparisons also use base forms on both sides: `membaca` matches `baca`, and `anak-anak` matches `anak`. Related words with different meanings, such as `makan` and `makanan`, remain separate. The lookup uses MALINDO Morph and documented spelling variants: `nggak` matches `enggak`. Unknown and ambiguous forms can be missed, and dictionary errors or words with multiple meanings can still produce incorrect matches. For example, `sampingnya` does not currently match `samping`. Duplicate tags and the written-word export continue to use the written forms.
+
 For Mandarin comparisons, the source words also help Jieba segment the card fronts. This affects the missing-word report only; duplicate tags and the exported deck words use the standard segmentation. Segmentation remains context-dependent and can still be wrong: for example, Jieba may treat `不是` as one word and overlook `不` and `是` in that card.
 
 The included Mandarin source contains the distinct written forms from levels 1–6 of the [2025 HSK syllabus](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf), in syllabus order. Entries with the same spelling but different senses are combined. The Mandarin missing-word report follows the source order; it cannot tell which meanings you know. HSK levels 7–9 and vocabulary outside the syllabus are not included.
 
 The English source is a cleaned learner word list reduced to base forms. It is alphabetic, not frequency-ranked, and is not an exhaustive or specifically Australian vocabulary. Sources and data credits are in [data/english/sources/NOTICE.md](data/english/sources/NOTICE.md).
+
+The Indonesian source combines a reviewed learner list with verified entries from the original project list. Its order approximately follows the learner list's frequency ranking, with less frequent beginner words and older entries added after the most common words. The Indonesian missing-word report follows that order. The list is not exhaustive; source credits, license terms and lookup build instructions are in [data/indonesian/sources/NOTICE.md](data/indonesian/sources/NOTICE.md).
 
 Mandarin pinyin is generated using phrase readings and common spoken tone changes, including third-tone, 一 and 不 sandhi. Neutral tones use `5`; `v` represents `ü`. Pinyin is regenerated on every run. If it cannot be generated, the old pinyin is cleared and the note is reported. Automatic readings and tone changes can be wrong, especially for names, ambiguous characters, and long phrases: review them against a reliable pronunciation source before learning them. The program cannot guarantee pronunciation correctness.
 

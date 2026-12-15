@@ -58,14 +58,66 @@ def test_english_phrases_use_individual_written_words(tmp_path, monkeypatch):
     workflows.process("English", "en", tmp_path)
     assert calls == [("addTags", {"notes": [3, 4], "tags": "!DUPLICATED"})]
     assert set((tmp_path / "en_words.txt").read_text().splitlines()) == {
-        "get", "go", "out", "ready"
+        "get",
+        "go",
+        "out",
+        "ready",
     }
-    assert workflows.tokens("Come came get out", "en") == {
-        "come", "came", "get", "out"
-    }
+    assert workflows.tokens("Come came get out", "en") == {"come", "came", "get", "out"}
     source = tmp_path / "words.txt"
     source.write_text("get out\ncome\ncame\n", encoding="utf-8")
-    assert workflows.compare(source, "en") == {"get", "out", "come", "came"}
+    assert workflows.compare(source, "en") == {"get", "out", "come"}
+
+
+def test_english_source_contains_bare_words():
+    source = (
+        Path(__file__).resolve().parents[1] / "data/english/sources/frequent_words.txt"
+    )
+    entries = source.read_text(encoding="utf-8").splitlines()
+    assert entries == sorted(set(entries))
+    assert all(workflows.tokens(entry, "en") == {entry} for entry in entries)
+    assert workflows.compare(source, "en") == set(entries)
+    assert {"allow", "action", "come", "be", "person", "australian", "wound"} <= set(
+        entries
+    )
+    assert not {"allowed", "actions", "came", "was", "went", "people"} & set(entries)
+
+
+def test_english_comparison_lemmatizes_without_changing_duplicates(
+    tmp_path, monkeypatch
+):
+    notes = [
+        note(1, "They allowed many actions"),
+        note(2, "They allow one action"),
+        note(3, "People are paying taxes"),
+    ]
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: notes)
+    calls = []
+    monkeypatch.setattr(
+        workflows.anki, "call", lambda action, **params: calls.append((action, params))
+    )
+    source = tmp_path / "source.txt"
+    source.write_text("allowed\nactions\npeople\nbe\ntax\nbooks\n", encoding="utf-8")
+    result = workflows.process("English", "en", tmp_path, compare_file=source)
+    assert result["missing"] == 1
+    assert (tmp_path / "en_missing.txt").read_text() == "book\n"
+    assert {"allow", "allowed", "action", "actions"} <= set(
+        (tmp_path / "en_words.txt").read_text().splitlines()
+    )
+    assert not calls
+
+
+def test_english_comparison_uses_context_and_expands_contractions(
+    tmp_path, monkeypatch
+):
+    notes = [note(1, "I'm ashamed I can't see the saw")]
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: notes)
+    source = tmp_path / "source.txt"
+    source.write_text("be\nashamed\ncan\nnot\nsee\nsaw\n", encoding="utf-8")
+    result = workflows.process(
+        "English", "en", tmp_path, dry_run=True, compare_file=source
+    )
+    assert result["missing"] == 0
 
 
 def test_repeated_front_is_tagged(tmp_path, monkeypatch):
@@ -134,6 +186,34 @@ def test_three_independent_decks_update_and_repeat_idempotently(tmp_path, monkey
             deck, language, tmp_path, compare_file=tmp_path / f"{language}.txt"
         )
     assert not calls
+
+
+def test_mandarin_comparison_preserves_source_words(tmp_path, monkeypatch):
+    notes = [note(1, "我不客气了"), note(2, "大学生"), note(3, "我不客气了")]
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: notes)
+    calls = []
+    monkeypatch.setattr(
+        workflows.anki, "call", lambda action, **params: calls.append((action, params))
+    )
+    source = tmp_path / "source.txt"
+    source.write_text("不客气\n后年\n本1\n学生\n后年\n本2\n", encoding="utf-8")
+    result = workflows.process("Mandarin", "zh", tmp_path, compare_file=source)
+    assert result["missing"] == 3
+    assert (tmp_path / "zh_missing.txt").read_text().splitlines() == [
+        "后年",
+        "本",
+        "学生",
+    ]
+    assert "不客气" not in (tmp_path / "zh_words.txt").read_text().splitlines()
+    assert ("addTags", {"notes": [3], "tags": "!DUPLICATED"}) in calls
+
+
+def test_mandarin_comparison_requires_one_word_per_line(tmp_path, monkeypatch):
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: [note(1, "你好")])
+    source = tmp_path / "source.txt"
+    source.write_text("你好 谢谢\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="one word per line"):
+        workflows.process("Mandarin", "zh", tmp_path, compare_file=source)
 
 
 def test_pinyin_preview_and_regeneration(tmp_path, monkeypatch):

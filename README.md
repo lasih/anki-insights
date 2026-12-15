@@ -15,7 +15,7 @@ anki-insights
 
 For later runs, activate the environment again or run `.venv/bin/anki-insights` from the project directory.
 
-Choose **Run all decks** to update duplicate tags, regenerate Mandarin pinyin fields, and export each deck's vocabulary. Choose **Preview** to see counts without changing Anki or writing files. Choose **Compare** to run all decks and compare them with the lists in `word-lists.json`. Edit that file to change a path; relative paths start from the file's directory. Each list may contain one word per line or ordinary text; it is tokenized with the same rules as the deck.
+Choose **Run all decks** to update duplicate tags, regenerate Mandarin pinyin fields, and export each deck's vocabulary. Choose **Preview** to see counts without changing Anki or writing files. Choose **Compare** to run all decks and compare them with the lists in `word-lists.json`. Edit that file to change a path; relative paths start from the file's directory. English and Indonesian lists may contain one word per line or ordinary text. Mandarin lists must contain one complete word per line; trailing numbers such as the sense numbers in the included HSK list are ignored.
 
 By default, the decks are 🇦🇺 (English), 🇮🇩 (Indonesian), and 🇨🇳 (Mandarin). Notes need `Front` and `Back`; Mandarin also needs `Pinyin`. Only cards in the exact deck are processed. Notes with cards in other decks must be moved into a single deck first, because Anki shares fields and tags across a note's cards.
 
@@ -25,7 +25,15 @@ The `vocabulary/` directory receives `en_words.txt`, `id_words.txt`, and `zh_wor
 
 Each deck is analyzed separately, oldest note first. A note is tagged `!DUPLICATED` when all its front words already appeared in earlier notes; the tag is removed if that is no longer true. Empty fronts are reported and their tags left unchanged. Notes are never deleted. This identifies vocabulary coverage, not whether two sentences have the same meaning. The choice of order affects which notes get tagged.
 
-Word matching ignores case and normalizes Unicode. English and Indonesian use written words (including internal apostrophes and hyphens); Mandarin uses Jieba word segmentation. English phrases are split into individual words: `get out` contributes `get` and `out`. Inflected forms such as `come` and `came`, spelling variants, and simplified/traditional forms remain distinct. HTML and Anki sound markers are ignored. Different meanings and expressions using familiar words are not distinguished. Chinese segmentation can miss context or split an unfamiliar word differently, so review the results.
+Word matching ignores case and normalizes Unicode. For duplicate tags and vocabulary exports, English and Indonesian use written words (including internal apostrophes and hyphens); Mandarin uses Jieba word segmentation. English phrases are split into individual words: `get out` contributes `get` and `out`. Written forms such as `come` and `came` remain distinct for duplicate tags. HTML and Anki sound markers are ignored. Different meanings and expressions using familiar words are not distinguished.
+
+English comparisons use base forms on both sides: `allowed` matches `allow`, and `actions` matches `action`. The source file contains one base form per line. The lemmatizer uses sentence context where available, but can misread ambiguous words. This does not change duplicate tags or the written-word export.
+
+For Mandarin comparisons, the source words also help Jieba segment the card fronts. This affects the missing-word report only; duplicate tags and the exported deck words use the standard segmentation. Segmentation remains context-dependent and can still be wrong: for example, Jieba may treat `不是` as one word and overlook `不` and `是` in that card.
+
+The included Mandarin source contains the distinct written forms from levels 1–6 of the [2025 HSK syllabus](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf), in syllabus order. Entries with the same spelling but different senses are combined. The Mandarin missing-word report follows the source order; it cannot tell which meanings you know. HSK levels 7–9 and vocabulary outside the syllabus are not included.
+
+The English source is a cleaned learner word list reduced to base forms. It is alphabetic, not frequency-ranked, and is not an exhaustive or specifically Australian vocabulary. Sources and data credits are in [data/english/sources/NOTICE.md](data/english/sources/NOTICE.md).
 
 Mandarin pinyin is generated using phrase readings and common spoken tone changes, including third-tone, 一 and 不 sandhi. Neutral tones use `5`; `v` represents `ü`. Pinyin is regenerated on every run. If it cannot be generated, the old pinyin is cleared and the note is reported. Automatic readings and tone changes can be wrong, especially for names, ambiguous characters, and long phrases: review them against a reliable pronunciation source before learning them. The program cannot guarantee pronunciation correctness.
 

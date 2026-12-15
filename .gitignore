@@ -1,4 +1,3 @@
-# Python environments and local configuration
 .venv/
 venv/
 env/
@@ -6,39 +5,13 @@ env/
 .env.*
 .envrc
 .pypirc
-
-# Bytecode and package builds
 __pycache__/
 *.py[cod]
-*.so
 *.egg-info/
 build/
 dist/
-
-# Development caches and reports
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-.hypothesis/
-.tox/
-.nox/
 .coverage*
-coverage.xml
-htmlcov/
-*.log
-
-/data/*/vocabulary/
-/data/*/reports/
-/data/shared/backups/
-
-# Local analytics database and dbt outputs
-/data/warehouse/
-/data/gold/
-/data/bronze/anki/live.json
-*.duckdb
-*.duckdb.wal
-*.warehouse.lock
-/warehouse/dbt/target/
-/warehouse/dbt/logs/
-/warehouse/dbt/dbt_packages/
-/warehouse/dbt/.user.yml
+/vocabulary/

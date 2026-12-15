@@ -1,118 +1,44 @@
-# anki-insights
+# Anki Insights
 
-Small Python library and CLI for Anki vocabulary, deduplication, and note utilities.
-Supports **English, Indonesian, and Mandarin**. Deck names and fields are configurable.
+Maintain three independent Anki vocabulary decks from a small terminal interface.
 
-| Language | Tokenization |
-| --- | --- |
-| English (`en`) | Blank spaCy English tokenizer; no trained model |
-| Indonesian (`id`) | Whole words; no NLP dependency |
-| Mandarin (`zh`) | Jieba word segmentation |
+## Setup
 
-Matching ignores case and preserves word forms. It does not stem, merge grammatical
-forms, normalize Unicode, or convert simplified/traditional characters. Anki HTML,
-media references, cloze labels/hints, punctuation-only tokens, and numeric-only tokens
-are excluded. Internal Indonesian hyphens and apostrophes stay part of the word.
-
-## Install
-
-Python 3.11 or later:
+Install Python 3.10 or later, open Anki with AnkiConnect, then run:
 
 ```bash
-pip install -e '.[nlp]'
-anki-insights --help
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -e .
+anki-insights
 ```
 
-Use `pip install -e .` for Indonesian-only use. No language model download is needed.
-Live commands require Anki with AnkiConnect running at `http://localhost:8765`.
+For later runs, activate the environment again or run `.venv/bin/anki-insights` from the project directory.
 
-## Deduplicate
+Choose **Run all decks** to update duplicate tags, regenerate Mandarin pinyin fields, and export each deck's vocabulary. Choose **Preview** to see counts without changing Anki or writing files. Choose **Compare** to run all decks and compare them with the lists in `word-lists.json`. Edit that file to change a path; relative paths start from the file's directory. Each list may contain one word per line or ordinary text; it is tokenized with the same rules as the deck.
+
+By default, the decks are 🇦🇺 (English), 🇮🇩 (Indonesian), and 🇨🇳 (Mandarin). Notes need `Front` and `Back`; Mandarin also needs `Pinyin`. Only cards in the exact deck are processed. Notes with cards in other decks must be moved into a single deck first, because Anki shares fields and tags across a note's cards.
+
+The `vocabulary/` directory receives `en_words.txt`, `id_words.txt`, and `zh_words.txt`, with one unique word per line. A comparison also writes the corresponding `*_missing.txt`. These paths are relative to the directory where you run the command. Source lists already in `data/` are available for comparison.
+
+## How it works
+
+Each deck is analyzed separately, oldest note first. A note is tagged `!DUPLICATED` when all its front words already appeared in earlier notes; the tag is removed if that is no longer true. Empty fronts are reported and left unchanged. Notes are never deleted. This identifies vocabulary coverage, not whether two sentences have the same meaning. The choice of order affects which notes get tagged.
+
+Word matching ignores case and normalizes Unicode. English and Indonesian use written words (including internal apostrophes and hyphens); Mandarin uses Jieba word segmentation. Inflections, spelling variants, and simplified/traditional forms remain distinct. HTML and Anki sound markers are ignored. Segmentation can miss context or split an unfamiliar Chinese word differently, so review the results.
+
+Mandarin pinyin is generated using phrase readings and common spoken tone changes, including third-tone, 一 and 不 sandhi. Neutral tones use `5`; `v` represents `ü`. Pinyin is regenerated on every run. If it cannot be generated, the old pinyin is cleared and the note is reported. Automatic readings and tone changes can be wrong, especially for names, ambiguous characters, and long phrases: review them against a reliable pronunciation source before learning them. The program cannot guarantee pronunciation correctness.
+
+## Command line
 
 ```bash
-anki-insights dedup --language zh --deck '🇨🇳::🇨🇳' --no-tag-duplicates
-anki-insights dedup --language zh --deck '🇨🇳::🇨🇳'
+anki-insights --dry-run
+anki-insights --deck zh
+anki-insights --compare
+anki-insights --compare-en data/english/sources/frequent_words.txt --compare-zh data/mandarin/sources/hsk_6.txt
+anki-insights --output /path/to/words
 ```
 
-Each note is kept if it adds a word not covered by earlier notes. Other notes get
-`token_duplicate`; resolved flags are removed on rerun. Order matters. This selects
-vocabulary coverage, not sentence meaning, and does not delete notes. Reports go to
-`data/<language>/reports/` by default.
+Run `anki-insights --help` for all options. To change deck names, pass `--config decks.json`, where the file is a JSON object such as `{"en": "English", "id": "Indonesian", "zh": "Mandarin"}`. Omitted entries keep their defaults.
 
-## Vocabulary and frequency coverage
-
-```bash
-anki-insights frequency-vocabulary data/indonesian/sources/frequent_words.txt --language id
-anki-insights deck-vocabulary --deck '🇨🇳::🇮🇩' --language id
-anki-insights missing-words --language id
-anki-insights frequency-dedup --deck '🇨🇳::🇮🇩' --language id --dry-run
-```
-
-These commands share the deduplication tokenizer. See [usage](docs/usage.md) for
-file formats, commands, and the Python API; [architecture](docs/architecture.md)
-explains the package boundary.
-
-The [project vision](docs/vision.md) describes the proposed product direction:
-user-defined worlds, reusable workflows, and optional analytics for multiple users.
-
-## Three-deck warehouse
-
-The separate [warehouse application](warehouse/README.md) discovers flag-named
-Anki subdecks under the Chinese superdeck (`🇨🇳::🇨🇳`, `🇨🇳::🇦🇺`, and
-`🇨🇳::🇮🇩`) and synchronizes three languages around normalized hanzi. Mandarin uses
-`中文`; English and Indonesian use `Lang`. It regenerates numbered spoken-tone pinyin,
-creates missing counterparts, and keeps their fields and tags aligned with Mandarin.
-A shared `Sequence` number follows Mandarin creation order and is regenerated on sync.
-Sync also recomputes vocabulary duplicates and tags notes with missing fields,
-even when those problems block translation creation. Errors identify the Hanzi.
-
-```bash
-pip install -e . -e ./warehouse
-anki-warehouse sync --dry-run
-anki-warehouse sync
-```
-
-Live snapshots go to `data/bronze/anki/live.json`; originals and change plans go to
-`data/shared/backups/`. Manual exports/imports are optional. `anki-warehouse load`
-only refreshes bronze; `anki-warehouse check` only audits and refreshes issue tags.
-
-## Learn Indonesian from English
-
-The Indonesian superdeck supports a separate workflow:
-
-```text
-🇮🇩              Indonesian source notes / Lang::Indonesian
-  🇮🇩::🇦🇺        English inversions / Lang::Indonesian
-```
-
-Create notes directly in `🇮🇩` with Indonesian `Front`, English `Back`, and
-`Sequence`. Both text fields must contain readable text. Then run:
-
-```bash
-anki-warehouse sync-indonesian --dry-run
-anki-warehouse sync-indonesian
-```
-
-This command refreshes Indonesian vocabulary duplicate tags, numbers sources with
-the expected type and fields in creation order, and synchronizes English notes
-with Front and Back exchanged.
-It excludes all children when reading the Indonesian parent. **Sequence is the
-business key**: existing numbers match the source and English notes before both
-are renumbered. Edits update the same English note, and deletions close gaps without
-reassigning another card's review history. Sequence is machine-maintained; leave it
-for sync to generate. Initial notes without a number can be adopted through a
-unique reversed field pair. Existing source-link tags are removed on sync.
-Notes needing correction receive visible quality tags in Anki. Missing translations,
-wrong note types, and ambiguous matches skip only the affected inversions while
-other notes continue to synchronize. Fix the tagged notes and rerun to clear
-resolved flags. Search `tag:anki_insights::indonesian::quality::*` in Anki's browser
-to find them.
-
-This workflow uses `Lang::Indonesian` with exactly `Front`, `Back`, and `Sequence`.
-It operates independently of the Chinese workflow's Indonesian deck `🇨🇳::🇮🇩`
-and saves its own plans and snapshots under `data/shared/backups/indonesian_sync_*/`.
-See the [workflow details](warehouse/README.md#indonesian-to-english-sync) for
-validation, custom deck paths, and recovery behavior.
-
-The generic `anki-insights` wheel contains no warehouse code or dbt dependencies.
-The warehouse owns both synchronization workflows, the three-deck schema, hanzi
-normalization, and medallion models.
+Processing is independent per deck. A failed deck is reported and the others continue. Anki changes happen as they are sent; if an error interrupts a run, fix it and rerun. No automatic backup or card deletion is performed.

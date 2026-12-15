@@ -1,312 +1,127 @@
-"""Small CLI adapters for the public Python operations."""
-
-import hashlib
-from importlib.metadata import PackageNotFoundError
-from importlib.metadata import version as package_version
+import argparse
+import json
+import sys
 from pathlib import Path
-from typing import Literal
 
-import typer
+from .anki import AnkiError
+from .workflows import process
 
-from .anki import AnkiClientError
-from .deduplicate import (
-    DedupConfig,
-    run_deduplication,
-)
-from .frequency import run_frequency_flag, run_frequency_selection
-from .invert import InvertConfig, Inverter
-from .paths import ANKI_URL, BACKUPS_DIR, output_directory
-from .prune import run_word_flag
-from .tokenizers import build_tokenizer
-from .vocabulary import (
-    export_deck_vocabulary,
-    export_missing_words,
-    import_frequency_vocabulary,
-    vocabulary_path,
-)
-
-app = typer.Typer(name="anki-insights", add_completion=False, no_args_is_help=True)
+DEFAULTS = {"en": "🇦🇺", "id": "🇮🇩", "zh": "🇨🇳"}
+NAMES = {"en": "English", "id": "Indonesian", "zh": "Mandarin"}
 
 
-def _deck_slug(deck: str) -> str:
-    lowered = deck.lower()
-    slug = "".join(c if c.isalnum() or c in "-_" else "_" for c in lowered)
-    if slug != lowered:
-        slug = f"{slug.strip('_') or 'deck'}_{hashlib.sha256(deck.encode()).hexdigest()[:10]}"
-    return slug
-
-
-@app.command()
-def version() -> None:
-    """Print package version."""
+def run(args):
     try:
-        typer.echo(package_version("anki-insights"))
-    except PackageNotFoundError:
-        typer.echo("unknown (not installed)")
-
-
-@app.command()
-def dedup(
-    language: str = "en",
-    field: str = "Front",
-    deck: str = typer.Option(...),
-    anki_url: str = ANKI_URL,
-    tag_duplicates: bool = True,
-    output_dir: str | None = typer.Option(
-        None, help="Report folder; default: data/<language>/reports."
-    ),
-) -> None:
-    """Recompute vocabulary coverage and refresh duplicate tags in a deck."""
-    tokenizer = build_tokenizer(language)
-    report = (
-        output_directory(language, "reports", output_dir)
-        / f"dedup_{_deck_slug(deck)}_report.csv"
-    )
-    result = run_deduplication(
-        DedupConfig(anki_url, deck, field, str(report), tag_duplicates=tag_duplicates),
-        tokenizer,
-    )
-    typer.echo(f"kept={len(result.keep_ids)} duplicates={len(result.duplicate_ids)}")
-
-
-@app.command()
-def invert(
-    source_deck: str = typer.Option(...),
-    target_deck: str = typer.Option(...),
-    anki_url: str = ANKI_URL,
-    front_field: str = "Front",
-    back_field: str = "Back",
-    model_name: str = "Basic",
-    source_tag: str = "copied_source",
-    target_tag: str = "copied_inverted",
-    backup_root: str = str(BACKUPS_DIR),
-) -> None:
-    """Back up and copy notes to a target deck with front/back swapped."""
-    result = Inverter(
-        InvertConfig(
-            anki_url=anki_url,
-            source_deck=source_deck,
-            target_deck=target_deck,
-            front_field=front_field,
-            back_field=back_field,
-            model_name=model_name,
-            source_tag=source_tag,
-            target_tag=target_tag,
-            backup_root=backup_root,
+        configured = (
+            json.loads(Path(args.config).read_text(encoding="utf-8"))
+            if args.config
+            else {}
         )
-    ).run()
-    typer.echo(
-        f"found={result['found']} created={result['created']} backup={result['backup']}"
+        if not isinstance(configured, dict) or set(configured) - set(DEFAULTS):
+            raise ValueError("Config must contain only en, id, and zh deck names")
+        decks = DEFAULTS | configured
+        if not all(isinstance(name, str) and name.strip() for name in decks.values()):
+            raise ValueError("Deck names must be nonempty strings")
+        if len(set(decks.values())) != len(decks):
+            raise ValueError("Each language must use a different deck")
+        lists = {}
+        if args.compare:
+            lists_file = Path(args.word_lists).expanduser().resolve()
+            lists = json.loads(lists_file.read_text(encoding="utf-8"))
+            if not isinstance(lists, dict) or set(lists) != set(DEFAULTS):
+                raise ValueError("Word-list config must contain en, id, and zh paths")
+            if not all(
+                isinstance(path, str) and path.strip() for path in lists.values()
+            ):
+                raise ValueError("Word-list paths must be nonempty strings")
+            lists = {
+                lang: lists_file.parent / Path(path).expanduser()
+                for lang, path in lists.items()
+            }
+    except (OSError, ValueError) as exc:
+        print(f"Config error: {exc}", file=sys.stderr)
+        return 1
+    failed = False
+    for lang in DEFAULTS if args.deck == "all" else [args.deck]:
+        print(f"\n{NAMES[lang]} ({decks[lang]})", flush=True)
+        try:
+            source = getattr(args, f"compare_{lang}") or lists.get(lang)
+            result = process(decks[lang], lang, args.output, args.dry_run, source)
+            print(f"  {result['notes']} notes, {result['words']} unique words")
+            if args.dry_run:
+                print(
+                    f"  Duplicate notes after changes: {result['duplicates']} "
+                    f"({result['tagged']} to tag, {result['untagged']} to untag)"
+                )
+                if lang == "zh":
+                    print(
+                        f"  Pinyin after changes: {result['pinyin_ready']}/{result['notes']} notes "
+                        f"({result['pinyin']} to update)"
+                    )
+            else:
+                print(
+                    f"  Duplicate notes: {result['duplicates']} "
+                    f"({result['tagged']} tagged, {result['untagged']} untagged this run)"
+                )
+                if lang == "zh":
+                    print(
+                        f"  Pinyin: {result['pinyin_ready']}/{result['notes']} notes "
+                        f"({result['pinyin']} updated this run)"
+                    )
+            if result["missing"] is not None:
+                print(f"  {result['missing']} missing words")
+            for problem in result["problems"]:
+                print(f"  Review: {problem}")
+        except (AnkiError, OSError, ValueError) as exc:
+            print(f"  Error: {exc}", file=sys.stderr)
+            failed = True
+    return int(failed)
+
+
+def parser():
+    p = argparse.ArgumentParser(
+        description="Maintain independent Anki vocabulary decks."
     )
-
-
-@app.command("deck-vocabulary")
-def deck_vocabulary(
-    deck: list[str] = typer.Option(..., help="Repeat for all decks in this language."),
-    language: str = typer.Option(...),
-    field: str = "Front",
-    output_dir: Path | None = typer.Option(
-        None, help="Inventory folder; default: data/<language>/vocabulary."
-    ),
-    anki_url: str = ANKI_URL,
-) -> None:
-    """Save distinct target-language words from Anki without changing notes."""
-    result = export_deck_vocabulary(
-        deck,
-        language,
-        field=field,
-        output_dir=output_dir,
-        anki_url=anki_url,
+    p.add_argument("--deck", choices=["all", *DEFAULTS], default="all")
+    p.add_argument(
+        "--dry-run", action="store_true", help="Preview changes without writing"
     )
-    typer.echo(
-        f"notes={result.total_notes} empty={result.empty_notes} "
-        f"words={len(result.words)} "
-        f"output={vocabulary_path(output_dir, language, 'deck')}"
+    p.add_argument(
+        "--output", default="vocabulary", help="Output directory (default: vocabulary)"
     )
-
-
-@app.command("frequency-vocabulary")
-def frequency_vocabulary(
-    source: Path = typer.Argument(..., exists=True, dir_okay=False, readable=True),
-    language: str = typer.Option(...),
-    output_dir: Path | None = typer.Option(
-        None, help="Inventory folder; default: data/<language>/vocabulary."
-    ),
-    word_column: int | None = typer.Option(
-        None, min=1, help="1-based word column; default tokenizes each whole line."
-    ),
-    delimiter: str | None = typer.Option(
-        None, help="Column separator (e.g. tab or comma); default is whitespace."
-    ),
-    skip_lines: int = typer.Option(0, min=0, help="Skip header lines."),
-    limit: int | None = typer.Option(
-        None, min=1, help="Keep only the first N distinct words."
-    ),
-) -> None:
-    """Tokenize your UTF-8 frequency file into the same format as deck words."""
-    separator = (
-        {"tab": "\t", "comma": ",", "space": " "}.get(delimiter, delimiter)
-        if delimiter is not None
-        else None
+    p.add_argument(
+        "--config", help="JSON object mapping en, id, zh to exact deck names"
     )
-    words = import_frequency_vocabulary(
-        source,
-        language,
-        output_dir=output_dir,
-        word_column=word_column,
-        delimiter=separator,
-        skip_lines=skip_lines,
-        limit=limit,
+    p.add_argument(
+        "--compare", action="store_true", help="Compare all configured word lists"
     )
-    typer.echo(
-        f"words={len(words)} output={vocabulary_path(output_dir, language, 'frequent')}"
+    p.add_argument(
+        "--word-lists",
+        default="word-lists.json",
+        metavar="FILE",
+        help="Word-list configuration (default: word-lists.json)",
     )
-
-
-@app.command("missing-words")
-def missing_words(
-    language: str = typer.Option(...),
-    output_dir: Path | None = typer.Option(
-        None, help="Inventory folder; default: data/<language>/vocabulary."
-    ),
-    limit: int | None = typer.Option(
-        None, min=1, help="Compare only the first N distinct frequent words."
-    ),
-) -> None:
-    """Compare saved lists offline and save missing words in frequency order."""
-    result = export_missing_words(language, output_dir=output_dir, limit=limit)
-    coverage = (
-        f"{result.coverage_percent:.1f}%"
-        if result.coverage_percent is not None
-        else "n/a"
-    )
-    typer.echo(
-        f"deck_words={result.deck_words} frequent_words={result.frequent_words} "
-        f"covered={result.covered_words} missing={len(result.missing_words)} "
-        f"coverage={coverage} "
-        f"output={vocabulary_path(output_dir, language, 'missing')}"
-    )
-
-
-def _flag(
-    n: int,
-    deck: str,
-    field: str,
-    anki_url: str,
-    dry_run: bool,
-    mode: Literal["less_than", "over"],
-    language: str | None,
-) -> None:
-    result = run_word_flag(
-        deck,
-        n,
-        mode,
-        front_field=field,
-        language=language,
-        anki_url=anki_url,
-        dry_run=dry_run,
-    )
-    action = "matched" if dry_run else "tagged"
-    typer.echo(f"total={result.total} {action}={len(result.note_ids)} tag={result.tag}")
-
-
-@app.command("less-than-words")
-def less_than_words(
-    n: int = typer.Argument(..., min=0),
-    deck: str = typer.Option(...),
-    field: str = "Front",
-    anki_url: str = ANKI_URL,
-    dry_run: bool = False,
-    language: str | None = None,
-) -> None:
-    """Tag fronts with fewer than N words as less_than_N_words."""
-    _flag(n, deck, field, anki_url, dry_run, "less_than", language)
-
-
-@app.command("over-words")
-def over_words(
-    n: int = typer.Argument(..., min=0),
-    deck: str = typer.Option(...),
-    field: str = "Front",
-    anki_url: str = ANKI_URL,
-    dry_run: bool = False,
-    language: str | None = None,
-) -> None:
-    """Tag fronts with more than N words as over_N_words."""
-    _flag(n, deck, field, anki_url, dry_run, "over", language)
-
-
-@app.command("no-frequency-found")
-def no_frequency_found(
-    deck: str = typer.Option(...),
-    language: str = typer.Option(...),
-    field: str = "Front",
-    output_dir: Path | None = typer.Option(
-        None, help="Inventory folder; default: data/<language>/vocabulary."
-    ),
-    anki_url: str = ANKI_URL,
-    dry_run: bool = False,
-) -> None:
-    """Tag sentences with no eligible frequent words as no_frequency_found."""
-    result = run_frequency_flag(
-        deck,
-        language,
-        front_field=field,
-        output_dir=output_dir,
-        anki_url=anki_url,
-        dry_run=dry_run,
-    )
-    action = "matched" if dry_run else "tagged"
-    typer.echo(f"total={result.total} {action}={len(result.note_ids)} tag={result.tag}")
-
-
-@app.command("frequency-dedup")
-def frequency_dedup(
-    deck: str = typer.Option(...),
-    language: str = typer.Option(...),
-    field: str = "Front",
-    output_dir: Path | None = typer.Option(None, help="Frequency inventory folder."),
-    report_path: Path | None = typer.Option(
-        None, help="CSV path; default: data/<language>/reports/frequency_selection.csv."
-    ),
-    anki_url: str = ANKI_URL,
-    dry_run: bool = False,
-) -> None:
-    """Keep sentences adding frequent vocabulary using case-insensitive whole-word coverage."""
-    result = run_frequency_selection(
-        deck,
-        language,
-        front_field=field,
-        output_dir=output_dir,
-        report_path=report_path,
-        anki_url=anki_url,
-        dry_run=dry_run,
-    )
-    action = "matched" if dry_run else "tagged"
-    report = (
-        report_path or output_directory(language, "reports") / "frequency_selection.csv"
-    )
-    typer.echo(
-        f"total={len(result.rows)} kept={len(result.keep_ids)} "
-        f"{action}={len(result.redundant_ids)} tag=frequency_duplicate "
-        f"covered_before={len(result.covered_words_before)} covered_after={len(result.covered_words)} "
-        f"frequent_words={result.total_frequent_words} coverage_verified=true report={report}"
-    )
-
-
-def main(argv: list[str] | None = None) -> None:
-    try:
-        app(args=argv)
-    except ImportError as exc:
-        typer.echo(
-            "Error: install tokenizer dependencies with pip install 'anki-insights[nlp]'",
-            err=True,
+    for lang in DEFAULTS:
+        p.add_argument(
+            f"--compare-{lang}",
+            metavar="FILE",
+            help=f"Compare a word list with {NAMES[lang]}",
         )
-        raise SystemExit(1) from exc
-    except (AnkiClientError, OSError, ValueError) as exc:
-        typer.echo(f"Error: {exc}", err=True)
-        raise SystemExit(1) from exc
+    return p
 
 
-if __name__ == "__main__":
-    main()
+def main():
+    p = parser()
+    args = p.parse_args()
+    if len(sys.argv) == 1:
+        print(
+            "Anki Insights\n1. Run all decks\n2. Preview all decks\n3. Compare word lists and run all decks\n4. Quit"
+        )
+        choice = input("Choose [1-4]: ").strip()
+        if choice == "4":
+            return
+        if choice not in {"1", "2", "3"}:
+            p.error("Choose 1, 2, 3 or 4")
+        args.dry_run = choice == "2"
+        args.compare = choice == "3"
+    raise SystemExit(run(args))

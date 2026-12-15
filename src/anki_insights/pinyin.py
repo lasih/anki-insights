@@ -46,6 +46,11 @@ def _spoken_boundaries(text: str, syllables: list[str]) -> list[str]:
                     syllables[index] = "yi2"
                 elif following[-1] in "123":
                     syllables[index] = "yi4"
+    for index in range(len(text) - 1):
+        if text[index : index + 2] in {"关系", "關係"}:
+            syllables[index + 1] = "xi5"
+        if text[index : index + 3] in {"对不起", "對不起"}:
+            syllables[index + 1] = "bu5"
     # Use the result after lexical sandhi, so established word groups stay intact.
     for index in range(len(syllables) - 1):
         if (
@@ -68,13 +73,20 @@ class PinyinConverter:
             self._tokenizer = MandarinTokenizer()
         except ImportError as exc:
             raise ValueError(
-                "Install pinyin dependencies: pip install -e '.[pinyin]'"
+                "Install the project dependencies: pip install -e ."
             ) from exc
         self._convert = lazy_pinyin
         self._style = Style.TONE3
 
     def convert(self, front: str) -> str:
         text = normalize_whitespace(cloze_text(visible_text(front)))
+        if text and not any(
+            unicodedata.name(char, "").startswith(
+                ("CJK UNIFIED IDEOGRAPH", "CJK COMPATIBILITY IDEOGRAPH")
+            )
+            for char in text
+        ):
+            raise ValueError("Front contains no Chinese characters")
         words = self._tokenizer.segment(text)
         syllables = self._convert(
             words,

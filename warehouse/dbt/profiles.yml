@@ -1,8 +1,0 @@
-anki_warehouse:
-  target: dev
-  outputs:
-    dev:
-      type: duckdb
-      path: "{{ env_var('ANKI_DUCKDB_PATH') }}"
-      schema: main
-      threads: 1

@@ -3,9 +3,10 @@ from pathlib import Path
 from . import anki
 from .pinyin import PinyinConverter
 from .text import cloze_text, visible_text
-from .tokenizers import words
+from .tokenizers import words, words_many
 
 TAG = "!DUPLICATED"
+LANGUAGES = ("en", "id", "zh")
 
 
 def tokens(text, language):
@@ -23,7 +24,28 @@ def compare(path, language):
     return tokens(text, language)
 
 
+def check_input_paths(sources, output):
+    output = Path(output).expanduser().resolve()
+    destinations = {
+        (output / f"{language}_{kind}.txt").resolve()
+        for language in LANGUAGES
+        for kind in ("words", "missing")
+    }
+    for source in sources:
+        if not source:
+            continue
+        source = Path(source).expanduser().resolve()
+        if source in destinations or (
+            source.exists()
+            and any(dest.exists() and source.samefile(dest) for dest in destinations)
+        ):
+            raise ValueError(
+                f"Word list would be overwritten by an output file: {source}"
+            )
+
+
 def process(deck, language, output, dry_run=False, compare_file=None):
+    check_input_paths([compare_file], output)
     notes = anki.notes_in_deck(deck)
     if not notes:
         raise ValueError(f"No notes found in deck {deck!r}.")
@@ -37,10 +59,13 @@ def process(deck, language, output, dry_run=False, compare_file=None):
     converter = PinyinConverter() if language == "zh" else None
     seen, add, remove, updates, problems = set(), [], [], [], []
     pinyin_ready = 0
-    for note in sorted(notes, key=lambda n: n["noteId"]):
+    notes.sort(key=lambda n: n["noteId"])
+    fronts = (
+        cloze_text(visible_text(note["fields"]["Front"]["value"])) for note in notes
+    )
+    for note, current in zip(notes, words_many(fronts, language), strict=True):
         note_id = note["noteId"]
         front = note["fields"]["Front"]["value"]
-        current = tokens(front, language)
         if not current:
             problems.append(
                 f"{note_id}: Front has no words; duplicate tag left unchanged"

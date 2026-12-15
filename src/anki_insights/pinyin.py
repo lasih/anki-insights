@@ -23,6 +23,8 @@ def _spoken_boundaries(text: str, syllables: list[str]) -> list[str]:
         if not _SYLLABLE.fullmatch(syllable):
             continue
         if char in "一不":
+            if char == "不" and syllable.endswith("5"):
+                continue
             if (
                 previous_char
                 and previous_char == next_char
@@ -33,6 +35,14 @@ def _spoken_boundaries(text: str, syllables: list[str]) -> list[str]:
                 syllables[index] = syllable[:-1] + "5"  # 看一看 / 好不好
             elif char == "一" and (
                 previous_char == "第"
+                or next_char in {"月", "楼", "樓"}
+                or text[index + 1 : index + 3] in {"年级", "年級"}
+                or next_char == "班"
+                and text[max(0, index - 2) : index] in {"年级", "年級"}
+                or next_char in {"号", "號"}
+                and previous_char not in {"大", "小"}
+                or previous_char == "月"
+                and next_char == "日"
                 or previous_char in "零〇一二三四五六七八九十百千万亿"
                 and bool(previous_char)
                 or next_char in "零〇一二三四五六七八九十百千万亿"
@@ -51,6 +61,10 @@ def _spoken_boundaries(text: str, syllables: list[str]) -> list[str]:
             syllables[index + 1] = "xi5"
         if text[index : index + 3] in {"对不起", "對不起"}:
             syllables[index + 1] = "bu5"
+        if text[index : index + 3] in {"睡不着", "睡不著", "睡得着", "睡得著"}:
+            if text[index + 1] == "得":
+                syllables[index + 1] = "de5"
+            syllables[index + 2] = "zhao2"
     # Use the result after lexical sandhi, so established word groups stay intact.
     for index in range(len(syllables) - 1):
         if (
@@ -66,10 +80,11 @@ def _spoken_boundaries(text: str, syllables: list[str]) -> list[str]:
 class PinyinConverter:
     def __init__(self) -> None:
         try:
-            from pypinyin import Style, lazy_pinyin
+            from pypinyin import Style, lazy_pinyin, load_phrases_dict
             from pypinyin_dict.phrase_pinyin_data import large_pinyin
 
             large_pinyin.load()
+            load_phrases_dict({"认识": [["rèn"], ["shi"]], "認識": [["rèn"], ["shi"]]})
             self._tokenizer = MandarinTokenizer()
         except ImportError as exc:
             raise ValueError(

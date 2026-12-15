@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from .anki import AnkiError
-from .workflows import process
+from .workflows import check_input_paths, process
 
 DEFAULTS = {"en": "🇦🇺", "id": "🇮🇩", "zh": "🇨🇳"}
 NAMES = {"en": "English", "id": "Indonesian", "zh": "Mandarin"}
@@ -38,16 +38,24 @@ def run(args):
                 lang: lists_file.parent / Path(path).expanduser()
                 for lang, path in lists.items()
             }
+        languages = DEFAULTS if args.deck == "all" else [args.deck]
+        sources = {
+            lang: getattr(args, f"compare_{lang}") or lists.get(lang)
+            for lang in languages
+        }
+        check_input_paths(sources.values(), args.output)
     except (OSError, ValueError) as exc:
         print(f"Config error: {exc}", file=sys.stderr)
         return 1
     failed = False
-    for lang in DEFAULTS if args.deck == "all" else [args.deck]:
+    for lang in languages:
         print(f"\n{NAMES[lang]} ({decks[lang]})", flush=True)
         try:
-            source = getattr(args, f"compare_{lang}") or lists.get(lang)
+            source = sources[lang]
             result = process(decks[lang], lang, args.output, args.dry_run, source)
-            print(f"  {result['notes']} notes, {result['words']} unique words")
+            print(
+                f"  {result['notes']} notes, {result['words']} unique vocabulary items"
+            )
             if args.dry_run:
                 print(
                     f"  Duplicate notes after changes: {result['duplicates']} "

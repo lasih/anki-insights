@@ -43,6 +43,99 @@ def test_coverage_tags_and_exports_are_recomputed(tmp_path, monkeypatch):
     assert result["duplicates"] == 1
 
 
+def test_english_phrases_use_individual_written_words(tmp_path, monkeypatch):
+    notes = [
+        note(1, "Get ready"),
+        note(2, "Go out"),
+        note(3, "Get out"),
+        note(4, "Get out"),
+    ]
+    calls = []
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: notes)
+    monkeypatch.setattr(
+        workflows.anki, "call", lambda action, **params: calls.append((action, params))
+    )
+    workflows.process("English", "en", tmp_path)
+    assert calls == [("addTags", {"notes": [3, 4], "tags": "!DUPLICATED"})]
+    assert set((tmp_path / "en_words.txt").read_text().splitlines()) == {
+        "get", "go", "out", "ready"
+    }
+    assert workflows.tokens("Come came get out", "en") == {
+        "come", "came", "get", "out"
+    }
+    source = tmp_path / "words.txt"
+    source.write_text("get out\ncome\ncame\n", encoding="utf-8")
+    assert workflows.compare(source, "en") == {"get", "out", "come", "came"}
+
+
+def test_repeated_front_is_tagged(tmp_path, monkeypatch):
+    front = "They joked about getting down and dirty"
+    monkeypatch.setattr(
+        workflows.anki, "notes_in_deck", lambda deck: [note(1, front), note(2, front)]
+    )
+    calls = []
+    monkeypatch.setattr(
+        workflows.anki, "call", lambda action, **params: calls.append((action, params))
+    )
+    result = workflows.process("English", "en", tmp_path)
+    assert calls == [("addTags", {"notes": [2], "tags": "!DUPLICATED"})]
+    assert not result["problems"]
+
+
+def test_three_independent_decks_update_and_repeat_idempotently(tmp_path, monkeypatch):
+    import copy
+
+    decks = {
+        "English": [note(1, "Coffee"), note(2, "coffee")],
+        "Indonesian": [note(3, "Coffee"), note(4, "coffee")],
+        "Mandarin": [note(5, "你好"), note(6, "你好")],
+    }
+    originals = {n["noteId"]: n for notes in decks.values() for n in notes}
+    calls = []
+
+    def call(action, **params):
+        calls.append((action, params))
+        if action in {"addTags", "removeTags"}:
+            for note_id in params["notes"]:
+                tags = originals[note_id]["tags"]
+                if action == "addTags":
+                    tags.append(params["tags"])
+                else:
+                    tags.remove(params["tags"])
+        elif action == "updateNoteFields":
+            update = params["note"]
+            for field, value in update["fields"].items():
+                originals[update["id"]]["fields"][field]["value"] = value
+
+    monkeypatch.setattr(
+        workflows.anki, "notes_in_deck", lambda deck: copy.deepcopy(decks[deck])
+    )
+    monkeypatch.setattr(workflows.anki, "call", call)
+    sources = {"en": "coffee\ntea\n", "id": "coffee\ntea\n", "zh": "你好\n谢谢\n"}
+    for language, text in sources.items():
+        (tmp_path / f"{language}.txt").write_text(text, encoding="utf-8")
+    for deck, language in [("English", "en"), ("Indonesian", "id"), ("Mandarin", "zh")]:
+        result = workflows.process(
+            deck, language, tmp_path, compare_file=tmp_path / f"{language}.txt"
+        )
+        assert result["duplicates"] == 1 and result["missing"] == 1
+    assert [n["noteId"] for n in originals.values() if "!DUPLICATED" in n["tags"]] == [
+        2,
+        4,
+        6,
+    ]
+    assert originals[5]["fields"]["Pinyin"]["value"] == "ni2 hao3"
+    assert (tmp_path / "en_missing.txt").read_text(encoding="utf-8") == "tea\n"
+    assert (tmp_path / "id_missing.txt").read_text(encoding="utf-8") == "tea\n"
+    assert (tmp_path / "zh_missing.txt").read_text(encoding="utf-8") == "谢谢\n"
+    calls.clear()
+    for deck, language in [("English", "en"), ("Indonesian", "id"), ("Mandarin", "zh")]:
+        workflows.process(
+            deck, language, tmp_path, compare_file=tmp_path / f"{language}.txt"
+        )
+    assert not calls
+
+
 def test_pinyin_preview_and_regeneration(tmp_path, monkeypatch):
     monkeypatch.setattr(
         workflows.anki,
@@ -72,10 +165,23 @@ def test_pinyin_preview_and_regeneration(tmp_path, monkeypatch):
         ("一个", "yi2 ge4"),
         ("看一看", "kan4 yi5 kan4"),
         ("第一", "di4 yi1"),
+        ("一月", "yi1 yue4"),
+        ("一楼", "yi1 lou2"),
+        ("一年级一班", "yi1 nian2 ji2 yi1 ban1"),
+        ("一月一日", "yi1 yue4 yi1 ri4"),
+        ("一号", "yi1 hao4"),
+        ("大一号", "da4 yi2 hao4"),
+        ("一日三餐", "yi2 ri4 san1 can1"),
         ("银行", "yin2 hang2"),
         ("没关系", "mei2 guan1 xi5"),
         ("对不起", "dui4 bu5 qi3"),
         ("你，好", "ni3 ， hao3"),
+        ("睡不着", "shui4 bu4 zhao2"),
+        ("睡得着", "shui4 de5 zhao2"),
+        ("听不见", "ting1 bu5 jian4"),
+        ("看不懂", "kan4 bu5 dong3"),
+        ("不认识", "bu2 ren4 shi5"),
+        ("认识论", "ren4 shi2 lun4"),
     ],
 )
 def test_spoken_pinyin(front, expected):
@@ -93,6 +199,45 @@ def test_shared_note_is_rejected(monkeypatch):
     monkeypatch.setattr(anki, "call", lambda action, **params: responses[action])
     with pytest.raises(anki.AnkiError, match="cards outside"):
         anki.notes_in_deck("A")
+
+
+def test_missing_source_does_not_change_anki(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        workflows.anki, "notes_in_deck", lambda deck: [note(1, "Coffee")]
+    )
+    calls = []
+    monkeypatch.setattr(
+        workflows.anki, "call", lambda action, **params: calls.append((action, params))
+    )
+    with pytest.raises(FileNotFoundError):
+        workflows.process("English", "en", tmp_path, compare_file=tmp_path / "missing")
+    assert not calls and not (tmp_path / "en_words.txt").exists()
+
+
+def test_failed_deck_does_not_stop_the_other_decks(monkeypatch):
+    from anki_insights import cli
+
+    calls = []
+
+    def process(deck, *args):
+        calls.append(deck)
+        if deck == "🇦🇺":
+            raise ValueError("bad English deck")
+        return {
+            "notes": 1,
+            "words": 1,
+            "duplicates": 0,
+            "tagged": 0,
+            "untagged": 0,
+            "pinyin": 0,
+            "pinyin_ready": 1,
+            "missing": None,
+            "problems": [],
+        }
+
+    monkeypatch.setattr(cli, "process", process)
+    assert cli.run(cli.parser().parse_args(["--dry-run"])) == 1
+    assert calls == ["🇦🇺", "🇮🇩", "🇨🇳"]
 
 
 def test_stale_pinyin_is_cleared_if_front_cannot_be_read(tmp_path, monkeypatch):
@@ -168,3 +313,26 @@ def test_compare_menu_uses_configured_paths_without_more_prompts(tmp_path, monke
     assert exc.value.code == 0
     assert prompts == ["Choose [1-4]: "]
     assert [args[4] for args in calls] == [tmp_path / paths[lang] for lang in paths]
+
+
+@pytest.mark.parametrize("link", ["symbolic", "hard"])
+def test_comparison_input_cannot_be_overwritten_by_any_deck(
+    tmp_path, monkeypatch, link
+):
+    from anki_insights import cli
+
+    source = tmp_path / "id_words.txt"
+    source.write_text("original\n", encoding="utf-8")
+    alias = tmp_path / "source.txt"
+    if link == "symbolic":
+        alias.symlink_to(source)
+    else:
+        alias.hardlink_to(source)
+    calls = []
+    monkeypatch.setattr(cli, "process", lambda *args: calls.append(args))
+    args = cli.parser().parse_args(
+        ["--compare-en", str(alias), "--output", str(tmp_path)]
+    )
+    assert cli.run(args) == 1
+    assert not calls
+    assert source.read_text(encoding="utf-8") == "original\n"

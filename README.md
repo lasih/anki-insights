@@ -1,53 +1,48 @@
-# anki-insights
+# Anki Insights
 
-Deduplicate, invert, and prune Anki decks through [AnkiConnect](https://git.sr.ht/~foosoft/anki-connect).
+Maintain Anki vocabulary decks, create missing reverse cards and check vocabulary coverage. [First setup](#first-setup) · [Edit workflows](docs/workflows.md) · [Maintain the code](docs/extending.md)
 
-| Command | Purpose |
-|---|---|
-| `dedup` | Flag notes that introduce **no new vocabulary** (token-level, language-aware). |
-| `invert` | Create **reversed copies** of notes (front ↔ back) with durable snapshots. |
-| `prune`  | Remove notes whose fields exceed a **word-count limit** (snapshot first). |
+## Daily use
 
-## Install
+Open Anki with AnkiConnect enabled. From the project directory, run `.venv/bin/anki-insights`.
 
-```bash
-python -m venv .venv
-.venv/bin/pip install -e .        # or add [languages] for japanese/vietnamese support
-.venv/bin/anki-insights --help
-```
+| Menu | Action |
+| --- | --- |
+| **1 · Run** | Flip configured pairs, then maintain each deck. |
+| **2 · Preview** | Show proposed changes without changing Anki or reports. |
+| **3 · Compare** | Run maintenance and write [missing-word reports](docs/workflows.md#word-lists). |
+| **4 · Flip** | Review and confirm a one-way flip. |
 
-Requires Python 3.11+ and Anki with AnkiConnect enabled (`http://localhost:8765` by default).
-
-## Usage
-
-> 📄 Concise, copy-paste command reference for every purpose: **[USAGE.md](USAGE.md)**
-
-Quick start:
+**Preview first.** CLI maintenance and flips apply immediately when you remove `--dry-run`. Use your deck codes and activate the environment once per terminal.
 
 ```bash
-anki-insights dedup --deck "MyDeck" --language en            # flag no-new-vocab notes
-anki-insights invert --source-deck "MyDeck" --target-deck "MyDeck::Rev" --apply   # reversed copies
-anki-insights prune --deck "MyDeck" --max-words 15 --apply   # delete over-long notes
+source .venv/bin/activate
+anki-insights --compare --dry-run           # Full run with word lists
+anki-insights --deck ru --compare --dry-run # Russian only, no flips
+anki-insights --flip en es --dry-run        # English → Spanish only
 ```
 
-Preview-first: **`dedup`/`prune`/`invert` write nothing destructive unless `--tag-duplicates`/`--apply` is given.**
+`!DUPLICATED` means every front word appeared earlier in that deck. Tags and `vocabulary/CODE_words.txt` use written forms. Only comparisons use lemmas and write `CODE_missing.txt`.
 
-## Library
+## First setup
 
-```python
-from anki_insights import Deduplicator, Inverter, InvertConfig
-from anki_insights.tokenizers import build_tokenizer
+Use Python 3.10+ and notes with `Front` and `Back`. Mandarin field generation also needs `Pinyin`.
 
-result = Deduplicator(build_tokenizer("en"), "Front").analyze(notes)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+anki-insights --init
 ```
 
-## Layout
+Choose decks and profiles, then press Enter to save `workflow.json`. Automatic flipping starts off. Skip `--init` if already configured.
 
-- `anki_insights.cli` — typer commands (`dedup`, `invert`, `prune`)
-- `anki_insights.core` — transport-agnostic domain logic (deduplicate / invert / prune)
-- `anki_insights.anki` — validated AnkiConnect client and capability protocols
-- `anki_insights.tokenizers` — language tokenizers + bounded batching/cache
+Install [optional language tools](docs/languages.md) before previewing. For all five bundled profiles, run `python -m pip install -e '.[en,es,ru,zh]'`.
 
-## License
+## Routine maintenance
 
-MIT
+1. Edit [decks, pairs or steps](docs/workflows.md) in `workflow.json`. Keep a backup of this local file.
+2. After dependency changes, repeat the install command with your chosen extras.
+3. Check `anki-insights --help`, then `anki-insights --dry-run`. Add `--compare` to check lists too.
+
+The [five-deck example](docs/workflows.md#five-deck-example) runs only when selected.

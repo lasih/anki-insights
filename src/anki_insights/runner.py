@@ -1,0 +1,145 @@
+"""Validate a workflow, sync its pairs, then maintain each selected deck."""
+
+import sys
+from pathlib import Path
+
+from . import anki
+from .config import Workflow, check_input_paths, resolve_lists
+from .flip import sync_pair
+from .workflows import compare, process
+
+
+def needs_maintenance(workflow, deck, comparisons):
+    return (
+        deck.code in comparisons
+        or bool(workflow.steps & {"duplicates", "export"})
+        or ("fields" in workflow.steps and deck.rules.generated_field is not None)
+    )
+
+
+def prepare(workflow, selected, compare_all, word_lists, overrides, output):
+    if not workflow.decks:
+        raise ValueError(
+            "No workflow selected. Use --init to create workflow.json or --config FILE to select one."
+        )
+    codes = list(workflow.decks) if selected in (None, "all") else [selected]
+    if selected not in (None, "all") and selected not in workflow.decks:
+        raise ValueError(f"Unknown deck code: {selected}")
+    selected_codes = set(codes)
+    for code in overrides:
+        if code not in selected_codes:
+            raise ValueError(f"--compare-{code} cannot be used with --deck {selected}")
+
+    sources, inputs = resolve_lists(workflow, codes, overrides, compare_all, word_lists)
+    exports = codes if "export" in workflow.steps else ()
+    check_input_paths(inputs, output, exports, sources)
+    for path in sources.values():
+        if not Path(path).expanduser().is_file():
+            raise ValueError(f"Word list not found: {path}")
+    for code in codes:
+        deck = workflow.decks[code]
+        if needs_maintenance(workflow, deck, sources):
+            deck.rules.check_dependencies(
+                deck.language,
+                compare=code in sources,
+                fields="fields" in workflow.steps,
+            )
+    # Parse all requested sources before a flip can change either deck.
+    return codes, {
+        code: compare(path, workflow.decks[code].language)
+        for code, path in sources.items()
+    }
+
+
+def sync_decks(workflow, codes, dry_run):
+    synced, skipped = {}, set()
+    codes = set(codes)
+    for a, b in workflow.flip_pairs:
+        if a not in codes or b not in codes:
+            continue
+        left, right = workflow.decks[a], workflow.decks[b]
+        first, second = left.name, right.name
+        try:
+            notes, counts = sync_pair(
+                first,
+                second,
+                dry_run,
+                profiles={first: left.rules, second: right.rules},
+                generate_fields="fields" in workflow.steps,
+            )
+            synced.update(notes)
+            action = "to create" if dry_run else "created"
+            print(f"Flip {first} → {second}: {counts[second]} {action}")
+            print(f"Flip {second} → {first}: {counts[first]} {action}")
+        except (anki.AnkiError, ValueError) as exc:
+            print(
+                f"Flip failed, skipping {left.label} and {right.label} maintenance: {exc}",
+                file=sys.stderr,
+            )
+            skipped.update((a, b))
+    return synced, skipped
+
+
+def print_summary(result, dry_run, generated):
+    print(f"  {result['notes']} notes, {result['words']} unique vocabulary items")
+    suffix = " after changes" if dry_run else ""
+    if result["duplicates"] is not None:
+        changes = (
+            f"{result['tagged']} to tag, {result['untagged']} to untag"
+            if dry_run
+            else f"{result['tagged']} tagged, {result['untagged']} untagged this run"
+        )
+        print(f"  Duplicate notes{suffix}: {result['duplicates']} ({changes})")
+    if generated:
+        action = "to update" if dry_run else "updated this run"
+        print(
+            f"  {generated.name}{suffix}: {result['field_ready']}/{result['notes']} notes "
+            f"({result['field_updates']} {action})"
+        )
+    if result["missing"] is not None:
+        print(f"  {result['missing']} missing words")
+    for problem in result["problems"]:
+        print(f"  Review: {problem}")
+
+
+def run_workflow(
+    workflow: Workflow,
+    *,
+    selected=None,
+    compare_all=False,
+    word_lists=None,
+    overrides=None,
+    output="vocabulary",
+    dry_run=True,
+):
+    """Run a complete workflow. Input errors raise before any changes to Anki."""
+    codes, comparisons = prepare(
+        workflow, selected, compare_all, word_lists, overrides or {}, output
+    )
+    synced, skipped = sync_decks(workflow, codes, dry_run)
+    failed = bool(skipped)
+    for code in codes:
+        deck = workflow.decks[code]
+        if code in skipped or not needs_maintenance(workflow, deck, comparisons):
+            continue
+        print(f"\n{deck.label} ({deck.name})", flush=True)
+        try:
+            result = process(
+                deck.name,
+                deck.language,
+                output,
+                dry_run,
+                notes=synced.pop(deck.name, None),
+                export_code=code,
+                steps=workflow.steps,
+                source_words=comparisons.get(code),
+            )
+            print_summary(
+                result,
+                dry_run,
+                deck.rules.generated_field if "fields" in workflow.steps else None,
+            )
+        except (anki.AnkiError, OSError, ValueError) as exc:
+            print(f"  Error: {exc}", file=sys.stderr)
+            failed = True
+    return int(failed)

@@ -1,0 +1,6 @@
+include word-lists.json
+include examples/*.json
+include docs/*.md
+include scripts/build_*.py
+include tests/*.py
+recursive-include data frequent_words.txt hsk_6.txt

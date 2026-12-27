@@ -1,0 +1,27 @@
+import pytest
+
+from anki_insights import anki
+
+
+@pytest.fixture(autouse=True)
+def block_live_anki(monkeypatch):
+    def unexpected_call(action, **params):
+        pytest.fail(f"Unexpected AnkiConnect call: {action}")
+
+    monkeypatch.setattr(anki, "call", unexpected_call)
+
+
+@pytest.fixture
+def five_decks(monkeypatch, tmp_path, tmp_path_factory):
+    """Use a versioned example, independent of the developer's local files."""
+    import json
+    from pathlib import Path
+
+    from anki_insights import config
+
+    path = Path(__file__).resolve().parents[1] / "examples/five-decks.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["word_lists"] = str(tmp_path / "word-lists.json")
+    local = tmp_path_factory.mktemp("local") / "workflow.json"
+    local.write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(config, "LOCAL_CONFIG", local)

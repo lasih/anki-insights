@@ -1,65 +1,42 @@
 [project]
 name = "anki-insights"
-version = "2.0.0"
-description = "Deduplicate, invert, and prune Anki decks through AnkiConnect."
+version = "3.0.0"
+description = "Maintain Anki vocabulary decks and add missing reverse cards"
 readme = "README.md"
-requires-python = ">=3.11"
-license = { text = "MIT" }
-authors = [
-    { name = "lasih" },
-]
-keywords = ["anki", "deduplication", "inversion", "pruning", "tokenizer"]
-classifiers = [
-    "Development Status :: 4 - Beta",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Topic :: Education",
-]
-dependencies = [
-    "requests>=2.33.1",
-    "spacy>=3.8.13",
-    "jieba>=0.42.1",
-    "opencc-python-reimplemented>=0.1.6",
-    "typer>=0.12",
-]
+requires-python = ">=3.10"
+license-files = ["data/*/sources/NOTICE.md"]
 
 [project.optional-dependencies]
-japanese = ["sudachipy>=0.6.10", "sudachidict-core"]
-vietnamese = ["underthesea>=9.5.0,<10"]
-languages = ["sudachipy>=0.6.10", "sudachidict-core", "underthesea>=9.5.0,<10"]
-
-[project.urls]
-Homepage = "https://github.com/lasih/anki-insights"
-Repository = "https://github.com/lasih/anki-insights"
-Issues = "https://github.com/lasih/anki-insights/issues"
+en = [
+    "spacy>=3.8,<3.9",
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "lemminflect>=0.2.3,<0.3",
+]
+es = [
+    "spacy>=3.8,<3.9",
+    "es-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl",
+]
+ru = [
+    "spacy>=3.8,<3.9",
+    "ru-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl",
+    "pymorphy3>=2.0.6,<3",
+    "pymorphy3-dicts-ru==2.4.417150.4580142",
+]
+zh = [
+    "jieba>=0.42.1,<1",
+    "pypinyin>=0.55,<1",
+    "pypinyin-dict>=0.9,<1",
+]
 
 [project.scripts]
 anki-insights = "anki_insights.cli:main"
 
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-anki_insights = ["py.typed"]
-
-[tool.ruff]
-target-version = "py311"
-line-length = 88
-src = ["src", "tests"]
-
-[tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
-# B008: typer.Option(...) in argument defaults is idiomatic for Typer commands.
-# TRY004: ValueError is caught by the CLI error handler (_errors); TypeError
-#         would surface as a raw traceback to end users.
-ignore = ["B008", "TRY004"]
-
-[tool.ruff.lint.isort]
-known-first-party = ["anki_insights"]
+anki_insights = ["data/*.gz"]

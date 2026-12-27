@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install build pytest
+      - run: python -m build
+      - name: Test the minimal installation and packaged example
+        run: |
+          python -m pip install dist/*.whl
+          mkdir unpacked
+          tar -xzf dist/*.tar.gz -C unpacked --strip-components=1
+          cd unpacked
+          test -f tests/conftest.py
+          test ! -e workflow.json
+          python -m pytest -q tests/test_config.py
+      - name: Test all language profiles
+        run: |
+          wheel=(dist/*.whl)
+          python -m pip install "${wheel[0]}[en,es,ru,zh]"
+          python -m pip check
+          cd unpacked
+          python -m pytest -q

@@ -2,8 +2,11 @@ from pathlib import Path
 
 import pytest
 
-from anki_insights import workflows
-from anki_insights.pinyin import PinyinConverter
+from anki_insights import runner, workflows
+from anki_insights.languages.english import english_lemmas_many
+from anki_insights.languages.mandarin import PinyinConverter
+
+pytestmark = pytest.mark.usefixtures("five_decks")
 
 
 def note(id, front, tags=(), pinyin=""):
@@ -77,6 +80,10 @@ def test_english_source_contains_bare_words():
     assert entries == sorted(set(entries))
     assert all(workflows.tokens(entry, "en") == {entry} for entry in entries)
     assert workflows.compare(source, "en") == set(entries)
+    assert all(
+        word in matches
+        for word, matches in zip(entries, english_lemmas_many(entries), strict=True)
+    )
     assert {"allow", "action", "come", "be", "person", "australian", "wound"} <= set(
         entries
     )
@@ -145,7 +152,7 @@ def test_indonesian_comparison_uses_lemmas_without_changing_written_words(
 
 
 def test_indonesian_lemmas_preserve_distinct_words_and_lexicalized_repetition():
-    from anki_insights.tokenizers import indonesian_lemmas_many
+    from anki_insights.languages.indonesian import indonesian_lemmas_many
 
     examples = {
         "memakan": "makan",
@@ -342,8 +349,12 @@ def test_pinyin_preview_and_regeneration(tmp_path, monkeypatch):
         workflows.anki, "call", lambda action, **params: calls.append((action, params))
     )
     result = workflows.process("Mandarin", "zh", tmp_path, dry_run=True)
-    assert result["pinyin"] == 2 and not calls and not list(Path(tmp_path).iterdir())
-    assert result["pinyin_ready"] == 2
+    assert (
+        result["field_updates"] == 2
+        and not calls
+        and not list(Path(tmp_path).iterdir())
+    )
+    assert result["field_ready"] == 2
     workflows.process("Mandarin", "zh", tmp_path)
     assert [
         (action, params["note"]["fields"]["Pinyin"])
@@ -388,7 +399,8 @@ def test_shared_note_is_rejected(monkeypatch):
 
     responses = {
         "findCards": [10],
-        "cardsInfo": [{"cardId": 10, "note": 1, "deckName": "A"}],
+        "getDecks": {"A": [10]},
+        "cardsToNotes": [1],
         "notesInfo": [{"noteId": 1, "cards": [10, 11]}],
     }
     monkeypatch.setattr(anki, "call", lambda action, **params: responses[action])
@@ -409,12 +421,20 @@ def test_missing_source_does_not_change_anki(tmp_path, monkeypatch):
     assert not calls and not (tmp_path / "en_words.txt").exists()
 
 
-def test_failed_deck_does_not_stop_the_other_decks(monkeypatch):
+@pytest.fixture
+def no_new_flips(monkeypatch):
+
+    monkeypatch.setattr(
+        runner, "sync_pair", lambda en, es, dry_run, **kwargs: ({}, {en: 0, es: 0})
+    )
+
+
+def test_failed_deck_does_not_stop_the_other_decks(monkeypatch, no_new_flips):
     from anki_insights import cli
 
     calls = []
 
-    def process(deck, *args):
+    def process(deck, *args, **kwargs):
         calls.append(deck)
         if deck == "🇦🇺":
             raise ValueError("bad English deck")
@@ -424,15 +444,15 @@ def test_failed_deck_does_not_stop_the_other_decks(monkeypatch):
             "duplicates": 0,
             "tagged": 0,
             "untagged": 0,
-            "pinyin": 0,
-            "pinyin_ready": 1,
+            "field_updates": 0,
+            "field_ready": 1,
             "missing": None,
             "problems": [],
         }
 
-    monkeypatch.setattr(cli, "process", process)
+    monkeypatch.setattr(runner, "process", process)
     assert cli.run(cli.parser().parse_args(["--dry-run"])) == 1
-    assert calls == ["🇦🇺", "🇮🇩", "🇨🇳"]
+    assert calls == ["🇦🇺", "🇪🇸", "🇮🇩", "🇨🇳", "🇷🇺"]
 
 
 def test_stale_pinyin_is_cleared_if_front_cannot_be_read(tmp_path, monkeypatch):
@@ -450,10 +470,12 @@ def test_stale_pinyin_is_cleared_if_front_cannot_be_read(tmp_path, monkeypatch):
     ] == ["", ""]
     assert any("no pinyin generated" in problem for problem in result["problems"])
     assert any("no Chinese characters" in problem for problem in result["problems"])
-    assert result["pinyin_ready"] == 0
+    assert result["field_ready"] == 0
 
 
-def test_summary_distinguishes_totals_and_preview_changes(monkeypatch, capsys):
+def test_summary_distinguishes_totals_and_preview_changes(
+    monkeypatch, capsys, no_new_flips
+):
     from anki_insights import cli
 
     result = {
@@ -462,25 +484,35 @@ def test_summary_distinguishes_totals_and_preview_changes(monkeypatch, capsys):
         "duplicates": 2,
         "tagged": 1,
         "untagged": 0,
-        "pinyin": 1,
-        "pinyin_ready": 3,
+        "field_updates": 1,
+        "field_ready": 3,
         "missing": None,
         "problems": [],
     }
-    monkeypatch.setattr(cli, "process", lambda *args: result)
+    monkeypatch.setattr(runner, "process", lambda *args, **kwargs: result)
     assert cli.run(cli.parser().parse_args(["--dry-run"])) == 0
     output = capsys.readouterr().out
     assert "Duplicate notes after changes: 2 (1 to tag, 0 to untag)" in output
     assert output.count("Pinyin after changes: 3/3 notes (1 to update)") == 1
 
 
-def test_compare_menu_uses_configured_paths_without_more_prompts(tmp_path, monkeypatch):
+def test_compare_menu_uses_configured_paths_without_more_prompts(
+    tmp_path, monkeypatch, no_new_flips
+):
     import json
     import sys
 
     from anki_insights import cli
 
-    paths = {"en": "english.txt", "id": "indonesian.txt", "zh": "mandarin.txt"}
+    paths = {
+        "en": "english.txt",
+        "es": "spanish.txt",
+        "id": "indonesian.txt",
+        "zh": "mandarin.txt",
+        "ru": "russian.txt",
+    }
+    for path in paths.values():
+        (tmp_path / path).touch()
     (tmp_path / "word-lists.json").write_text(json.dumps(paths), encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(sys, "argv", ["anki-insights"])
@@ -488,26 +520,32 @@ def test_compare_menu_uses_configured_paths_without_more_prompts(tmp_path, monke
     monkeypatch.setattr("builtins.input", lambda prompt: prompts.append(prompt) or "3")
     calls = []
 
-    def process(*args):
-        calls.append(args)
+    def read_list(path, language):
+        calls.append((language, path))
+        return [language]
+
+    monkeypatch.setattr(runner, "compare", read_list)
+
+    def process(deck, language, *args, **kwargs):
+        assert kwargs["source_words"] == [language]
         return {
             "notes": 1,
             "words": 1,
             "duplicates": 0,
             "tagged": 0,
             "untagged": 0,
-            "pinyin": 0,
-            "pinyin_ready": 1,
+            "field_updates": 0,
+            "field_ready": 1,
             "missing": 1,
             "problems": [],
         }
 
-    monkeypatch.setattr(cli, "process", process)
+    monkeypatch.setattr(runner, "process", process)
     with pytest.raises(SystemExit) as exc:
         cli.main()
     assert exc.value.code == 0
-    assert prompts == ["Choose [1-4]: "]
-    assert [args[4] for args in calls] == [tmp_path / paths[lang] for lang in paths]
+    assert prompts == ["Choose [1-5]: "]
+    assert calls == [(lang, tmp_path / paths[lang]) for lang in paths]
 
 
 @pytest.mark.parametrize("link", ["symbolic", "hard"])
@@ -524,10 +562,189 @@ def test_comparison_input_cannot_be_overwritten_by_any_deck(
     else:
         alias.hardlink_to(source)
     calls = []
-    monkeypatch.setattr(cli, "process", lambda *args: calls.append(args))
+    monkeypatch.setattr(runner, "process", lambda *args: calls.append(args))
     args = cli.parser().parse_args(
         ["--compare-en", str(alias), "--output", str(tmp_path)]
     )
     assert cli.run(args) == 1
     assert not calls
     assert source.read_text(encoding="utf-8") == "original\n"
+
+
+def test_spanish_single_deck_uses_written_forms_and_compares_headwords(
+    tmp_path, monkeypatch
+):
+    from anki_insights import cli
+
+    notes = [
+        note(1, "¿Tengo dos perros negros?"),
+        note(2, "Perro negro"),
+        note(3, "Sí, mañana es un año"),
+        note(4, "Si, manana es un ano"),
+        note(5, "MAN\u0303ANA <b>perro</b> [sound:uno.mp3]"),
+    ]
+    calls = []
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", {"🇪🇸": notes}.__getitem__)
+    monkeypatch.setattr(
+        workflows.anki, "call", lambda action, **params: calls.append((action, params))
+    )
+    source = tmp_path / "source.txt"
+    source.write_text("zorro\ntener\nperro\nnegro\nárbol\nmañana\nzorro\n")
+    args = cli.parser().parse_args(
+        ["--deck", "es", "--compare-es", str(source), "--output", str(tmp_path)]
+    )
+    assert cli.run(args) == 0
+    assert calls == [("addTags", {"notes": [5], "tags": "!DUPLICATED"})]
+    written = set((tmp_path / "es_words.txt").read_text().splitlines())
+    assert {
+        "perro",
+        "perros",
+        "tengo",
+        "sí",
+        "si",
+        "año",
+        "ano",
+        "mañana",
+        "manana",
+    } <= written
+    assert "tener" not in written
+    assert (tmp_path / "es_missing.txt").read_text().splitlines() == ["zorro", "árbol"]
+
+
+def test_curated_spanish_headwords_preserve_source_order():
+    import unicodedata
+
+    path = (
+        Path(__file__).resolve().parents[1] / "data/spanish/sources/frequent_words.txt"
+    )
+    entries = path.read_text(encoding="utf-8").splitlines()
+    assert workflows.compare(path, "es") == entries
+    assert all(
+        word.isalpha() and word == unicodedata.normalize("NFC", word.casefold())
+        for word in entries
+    )
+    words = set(entries)
+    assert {"hola", "gracias", "adiós", "lunes", "miércoles", "diciembre"} <= words
+    assert {"sí", "si", "él", "el", "aún", "aun", "qué", "que", "ir", "irse"} <= words
+    assert {"guion", "criar", "escalofrío", "desmayarse", "rendir", "tener"} <= words
+    assert words.isdisjoint(
+        {"guión", "críar", "escalofío", "desmayal", "rindir", "solir"}
+    )
+    assert words.isdisjoint(
+        {"catherine", "judith", "lograrlo", "ocuparme", "tenía", "tuviera"}
+    )
+
+
+def test_spanish_comparison_preserves_distinct_words_and_matches_variants(
+    tmp_path, monkeypatch
+):
+    notes = [
+        note(1, "Ella me dio las gracias."),
+        note(2, "Quiero irme."),
+        note(3, "Veo vídeos de chóferes."),
+        note(4, "Compré una camisa."),
+        note(5, "Tú juegas al futbol."),
+    ]
+    monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: notes)
+    source = tmp_path / "source.txt"
+    source.write_text(
+        "ella me dar las gracias ir video chofer comprar una camisa tú fútbol\n"
+        "él yo el gracia uno tu\n",
+        encoding="utf-8",
+    )
+    workflows.process("Spanish", "es", tmp_path, compare_file=source)
+    assert (tmp_path / "es_missing.txt").read_text().splitlines() == [
+        "él",
+        "yo",
+        "el",
+        "gracia",
+        "uno",
+        "tu",
+    ]
+    written = set((tmp_path / "es_words.txt").read_text().splitlines())
+    assert {"ella", "vídeos", "chóferes", "futbol"} <= written
+    assert not {"video", "chofer", "fútbol", "él", "yo"} & written
+
+
+def test_spanish_verb_lookup_has_only_distinct_listed_targets():
+    from anki_insights.languages.base import lemma_lookup
+
+    path = (
+        Path(__file__).resolve().parents[1] / "data/spanish/sources/frequent_words.txt"
+    )
+    headwords = set(path.read_text(encoding="utf-8").splitlines())
+    lookup = lemma_lookup("spanish_verbs.tsv.gz")
+    assert set(lookup.values()) <= headwords
+    assert headwords.isdisjoint(lookup)
+    assert {"fui", "fuimos", "cobras", "casa", "vino"}.isdisjoint(lookup)
+    assert lookup["deberíamos"] == "deber"
+    assert lookup["irnos"] == "ir"
+    assert lookup["olvides"] == "olvidar"
+    assert lookup["tenía"] == lookup["tuviera"] == "tener"
+    assert lookup["comen"] == "comer"
+
+
+def test_duplicate_tags_respect_anki_case_insensitivity(tmp_path, monkeypatch):
+    notes = [
+        note(1, "Hello", ["!duplicated"]),
+        note(2, "Hello", ["!Duplicated"]),
+        note(3, "", ["!duplicated"]),
+        note(4, "World", ["!DUPLICATED::child"]),
+    ]
+    calls = []
+    monkeypatch.setattr(
+        workflows.anki, "call", lambda action, **params: calls.append((action, params))
+    )
+    result = workflows.process("English", "en", tmp_path, notes=notes)
+    assert calls == [("removeTags", {"notes": [1], "tags": "!DUPLICATED"})]
+    assert result["duplicates"] == 2
+
+
+def test_block_html_and_nested_clozes_preserve_visible_word_boundaries():
+    from anki_insights.flip import phrase_key
+
+    front = "<h1>Hola</h1>{{c1::el\n{{c2::mundo::inner}}::outer}}<hr>de<b>l</b> día"
+    assert phrase_key(front) == "hola el mundo del día"
+    assert workflows.tokens(front, "es") == {"hola", "el", "mundo", "del", "día"}
+
+
+def test_english_comparison_handles_curly_apostrophes_and_ambiguous_words():
+    forms = english_lemmas_many(
+        ["saw", "I saw a film", "She's here", "She’s here", "I’m happy"]
+    )
+    alone, verb, straight, curly, happy = forms
+    assert alone == {"saw", "see"}
+    assert "see" in verb and "saw" not in verb
+    assert straight == curly == {"she", "be", "here"}
+    assert happy == {"i", "be", "happy"}
+    assert workflows.tokens("She’s here", "en") == {"she’s", "here"}
+
+
+@pytest.mark.parametrize(
+    "bad_args",
+    [
+        ["--deck", "en", "--compare-es", "wordlist.txt"],
+        ["--compare-zh", "wordlist.txt"],
+        ["--output", "wordlist.txt"],
+        ["--output", ".", "--config", "es_words.txt"],
+    ],
+)
+def test_bad_inputs_stop_before_sync_or_writes(tmp_path, monkeypatch, bad_args):
+    from anki_insights import cli
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "wordlist.txt").write_text("two words\n")
+    (tmp_path / "es_words.txt").write_text("{}")
+    assert cli.run(cli.parser().parse_args(bad_args)) == 1
+    assert (tmp_path / "es_words.txt").read_text() == "{}"
+    assert not (tmp_path / "vocabulary").exists()
+
+
+def test_mandarin_source_matches_itself_without_modifying_standard_segmentation():
+    path = Path(__file__).resolve().parents[1] / "data/mandarin/sources/hsk_6.txt"
+    entries = path.read_text(encoding="utf-8").splitlines()
+    assert workflows.compare(path, "zh") == entries
+    before = workflows.tokens("不是很好", "zh")
+    groups = workflows.words_many(entries, "zh", set(entries))
+    assert all(word in group for word, group in zip(entries, groups, strict=True))
+    assert workflows.tokens("不是很好", "zh") == before

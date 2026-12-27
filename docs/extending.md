@@ -1,0 +1,64 @@
+# Maintain the code
+
+For new decks or workflow combinations, [edit JSON](workflows.md). Change Python when you need new language rules or processing steps.
+
+## Add a language profile
+
+1. Create `src/anki_insights/languages/example.py`. Inherit the [written-word defaults](../src/anki_insights/languages/base.py) and override only what changes.
+2. Import the class in [languages/__init__.py](../src/anki_insights/languages/__init__.py) and add `"example": Example(),` to `PROFILES`.
+3. Set a deck entry to `{"name":"Practice","profile":"example"}` and preview it.
+
+```python
+from .base import Language, written_words
+
+
+class Example(Language):
+    name = "Example"
+
+    def split(self, text):
+        return written_words(text.replace("’", "'"))
+```
+
+| Hook | Return or set |
+| --- | --- |
+| `split(text)` | Written words in reading order. |
+| `words_many(texts, vocabulary=None)` | Yield one set per front for batch segmentation. |
+| `review_fronts(fronts)` | Review messages for cleaned fronts. |
+| `read_source(text)` | Unique targets as an ordered list or a set for sorted output. |
+| `comparison_forms(fronts, written, targets)` | Covered forms for comparisons only. |
+| `generated_field` | A `GeneratedField` with a field name and converter factory. Empty results or `ValueError` clear the field and flag the note. |
+| `default_model` | Fallback note type for flipped cards. |
+
+Load optional libraries inside the methods that use them. Add a profile extra to [pyproject.toml](../pyproject.toml), declare import names in `word_modules`, `comparison_modules` or `field_modules` and update the extras in `.github/workflows/ci.yml`.
+
+To retire a profile, remove workflow references, its registry entry and import, then its module and exclusive dependencies.
+
+## Find the right file
+
+| Change | Location |
+| --- | --- |
+| Commands and setup | [cli.py](../src/anki_insights/cli.py), [setup.py](../src/anki_insights/setup.py) |
+| Options and step selection | [config.py](../src/anki_insights/config.py), [runner.py](../src/anki_insights/runner.py) |
+| Reverse notes and AnkiConnect | [flip.py](../src/anki_insights/flip.py), [anki.py](../src/anki_insights/anki.py) |
+| Per-deck analysis, writes and reports | [workflows.py](../src/anki_insights/workflows.py) |
+| Packaged lists and examples | [MANIFEST.in](../MANIFEST.in), [data sources](languages.md) |
+
+Keep preview and apply on the same analysis path. To preview from Python, use the same runner as the CLI.
+
+```python
+from anki_insights.config import load_workflow
+from anki_insights.runner import run_workflow
+
+status = run_workflow(load_workflow("study.json"), dry_run=True)
+```
+
+The runner returns zero on success or one for deck failures. Invalid inputs raise before sync.
+
+## Verify changes
+
+```bash
+python -m pip install -e '.[en,es,ru,zh]' pytest
+python -m pytest -q
+```
+
+Tests block live AnkiConnect calls. Cover written forms, comparison forms, report ordering, preview and a second run with no new changes. CI also tests the packaged example with the base installation.

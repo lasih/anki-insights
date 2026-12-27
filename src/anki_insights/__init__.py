@@ -1,1 +1,1 @@
-"""Independent vocabulary workflows for Anki decks."""
+"""Anki vocabulary maintenance and reverse-card workflows."""

@@ -1,0 +1,12 @@
+{
+  "decks": {
+    "en": "🇦🇺",
+    "es": "🇪🇸",
+    "id": "🇮🇩",
+    "zh": "🇨🇳",
+    "ru": "🇷🇺"
+  },
+  "word_lists": "../word-lists.json",
+  "steps": ["duplicates", "fields", "export"],
+  "flip_pairs": [["en", "es"]]
+}

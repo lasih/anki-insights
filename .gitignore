@@ -15,3 +15,9 @@ dist/
 .mypy_cache/
 .coverage*
 /vocabulary/
+
+# Local Russian export contains examples and translations.
+/data/russian/sources/original_anki.tsv
+
+# Local deck selection and automatic flips belong to this workspace.
+/workflow.json

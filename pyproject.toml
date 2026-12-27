@@ -1,23 +1,38 @@
 [project]
 name = "anki-insights"
 version = "3.0.0"
-description = "Independent Anki vocabulary decks"
+description = "Maintain Anki vocabulary decks and add missing reverse cards"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "jieba>=0.42.1,<1",
-    "pypinyin>=0.55,<1",
-    "pypinyin-dict>=0.9,<1",
+license-files = ["data/*/sources/NOTICE.md"]
+
+[project.optional-dependencies]
+en = [
     "spacy>=3.8,<3.9",
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
     "lemminflect>=0.2.3,<0.3",
+]
+es = [
+    "spacy>=3.8,<3.9",
+    "es-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl",
+]
+ru = [
+    "spacy>=3.8,<3.9",
+    "ru-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl",
+    "pymorphy3>=2.0.6,<3",
+    "pymorphy3-dicts-ru==2.4.417150.4580142",
+]
+zh = [
+    "jieba>=0.42.1,<1",
+    "pypinyin>=0.55,<1",
+    "pypinyin-dict>=0.9,<1",
 ]
 
 [project.scripts]
 anki-insights = "anki_insights.cli:main"
 
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]

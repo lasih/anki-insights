@@ -1,10 +1,10 @@
-"""Numbered spoken-tone pinyin using the vocabulary parser's Jieba words."""
+"""Mandarin word segmentation, list comparison and spoken-tone pinyin."""
 
 import re
 import unicodedata
 
-from .text import cloze_text, normalize_whitespace, visible_text
-from .tokenizers import MandarinTokenizer
+from ..text import front_text, normalize_whitespace
+from .base import GeneratedField, Language
 
 _SYLLABLE = re.compile(r"[a-züê]+[1-5]", re.IGNORECASE)
 
@@ -77,6 +77,21 @@ def _spoken_boundaries(text: str, syllables: list[str]) -> list[str]:
     return syllables
 
 
+class MandarinTokenizer:
+    def __init__(self, vocabulary=None):
+        import jieba
+
+        jieba.setLogLevel("ERROR")
+        self._tokenizer = jieba
+        if vocabulary is not None:
+            self._tokenizer = jieba.Tokenizer()
+            for word in sorted(vocabulary):
+                self._tokenizer.add_word(word)
+
+    def segment(self, text: str) -> list[str]:
+        return self._tokenizer.lcut(text)
+
+
 class PinyinConverter:
     def __init__(self) -> None:
         try:
@@ -88,13 +103,13 @@ class PinyinConverter:
             self._tokenizer = MandarinTokenizer()
         except ImportError as exc:
             raise ValueError(
-                "Install the project dependencies: pip install -e ."
+                "Install the project dependencies: pip install -e '.[zh]'"
             ) from exc
         self._convert = lazy_pinyin
         self._style = Style.TONE3
 
     def convert(self, front: str) -> str:
-        text = normalize_whitespace(cloze_text(visible_text(front)))
+        text = normalize_whitespace(front_text(front))
         if text and not any(
             unicodedata.name(char, "").startswith(
                 ("CJK UNIFIED IDEOGRAPH", "CJK COMPATIBILITY IDEOGRAPH")
@@ -134,3 +149,37 @@ class PinyinConverter:
         if literal:
             output.append(literal)
         return normalize_whitespace(" ".join(output))
+
+
+class Mandarin(Language):
+    name = "Mandarin"
+    word_modules = ("jieba",)
+    field_modules = ("pypinyin", "pypinyin_dict")
+    default_model = "Lang::Mandarin"
+    generated_field = GeneratedField("Pinyin", lambda: PinyinConverter().convert)
+
+    def words_many(self, texts, vocabulary=None):
+        tokenizer = MandarinTokenizer(vocabulary)
+        for text in texts:
+            text = unicodedata.normalize("NFC", text).casefold()
+            yield {
+                part.strip()
+                for part in tokenizer.segment(text)
+                if any(c.isalpha() for c in part)
+            }
+
+    def read_source(self, text):
+        result = {}
+        for line in text.splitlines():
+            entry = unicodedata.normalize("NFC", line).strip().casefold()
+            if not entry:
+                continue
+            if any(char.isspace() for char in entry):
+                raise ValueError("Mandarin word lists must contain one word per line")
+            entry = re.sub(r"\d+$", "", entry)
+            if entry:
+                result[entry] = None
+        return list(result)
+
+    def comparison_forms(self, fronts, written, targets):
+        return {word for group in self.words_many(fronts, targets) for word in group}

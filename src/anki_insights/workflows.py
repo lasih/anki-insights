@@ -1,165 +1,156 @@
-import re
-import unicodedata
+"""Plan one deck's maintenance from its original and newly flipped notes."""
+
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import anki
-from .pinyin import PinyinConverter
-from .text import cloze_text, visible_text
-from .tokenizers import english_lemmas_many, indonesian_lemmas_many, words, words_many
+from .config import STEPS, check_input_paths, validate_code
+from .languages import profile
+from .text import front_text
+from .tokenizers import words, words_many
 
 TAG = "!DUPLICATED"
-LANGUAGES = ("en", "id", "zh")
 
 
 def tokens(text, language):
-    return words(cloze_text(visible_text(text)), language)
+    return words(front_text(text), language)
 
 
-def write_words(path, values, preserve_order=False):
-    path = Path(path).expanduser()
+def write_words(path, values):
     path.parent.mkdir(parents=True, exist_ok=True)
-    words = values if preserve_order else sorted(values)
-    path.write_text("".join(f"{word}\n" for word in words), encoding="utf-8")
+    path.write_text("".join(f"{word}\n" for word in values), encoding="utf-8")
 
 
 def compare(path, language):
     text = Path(path).expanduser().read_text(encoding="utf-8-sig")
-    if language == "en":
-        lines = (cloze_text(visible_text(line)) for line in text.splitlines())
-        result = set()
-        for lemmas in english_lemmas_many(lines, source=True):
-            result.update(lemmas)
-        return result
-    if language == "id":
-        lines = (cloze_text(visible_text(line)) for line in text.splitlines())
-        result = {}
-        for lemmas in indonesian_lemmas_many(lines):
-            for lemma in sorted(lemmas):
-                result[lemma] = None
-        return list(result)
-    if language == "zh":
-        result = {}
-        for line in text.splitlines():
-            entry = unicodedata.normalize("NFC", line).strip().casefold()
-            if not entry:
-                continue
-            if any(char.isspace() for char in entry):
-                raise ValueError("Mandarin word lists must contain one word per line")
-            entry = re.sub(r"\d+$", "", entry)
-            if entry:
-                result[entry] = None
-        return list(result)
-    return tokens(text, language)
+    return profile(language).read_source(text)
 
 
-def check_input_paths(sources, output):
-    output = Path(output).expanduser().resolve()
-    destinations = {
-        (output / f"{language}_{kind}.txt").resolve()
-        for language in LANGUAGES
-        for kind in ("words", "missing")
-    }
-    for source in sources:
-        if not source:
-            continue
-        source = Path(source).expanduser().resolve()
-        if source in destinations or (
-            source.exists()
-            and any(dest.exists() and source.samefile(dest) for dest in destinations)
-        ):
-            raise ValueError(
-                f"Word list would be overwritten by an output file: {source}"
+@dataclass
+class Maintenance:
+    words: set[str] = field(default_factory=set)
+    add: list[int] = field(default_factory=list)
+    remove: list[int] = field(default_factory=list)
+    updates: list[dict] = field(default_factory=list)
+    problems: list[str] = field(default_factory=list)
+    duplicates: int = 0
+    ready: int = 0
+
+    def check_duplicate(self, note, current):
+        nid = note["noteId"]
+        # Anki preserves the first spelling of a tag, but matches it without case.
+        tagged = any(tag.casefold() == TAG.casefold() for tag in note["tags"])
+        if not current:
+            self.problems.append(
+                f"{nid}: Front has no words; duplicate tag left unchanged"
             )
+            self.duplicates += tagged
+            return
+        duplicate = current <= self.words
+        self.duplicates += duplicate
+        if duplicate != tagged:
+            (self.add if duplicate else self.remove).append(nid)
+        self.words.update(current)
+
+    def generate(self, note, name, convert):
+        nid = note["noteId"]
+        try:
+            value = convert(note["fields"]["Front"]["value"])
+            if not value:
+                self.problems.append(f"{nid}: no {name.lower()} generated")
+        except ValueError as exc:
+            self.problems.append(f"{nid}: {exc}")
+            value = ""
+        self.ready += bool(value)
+        if value != note["fields"][name]["value"]:
+            self.updates.append({"id": nid, "fields": {name: value}})
+
+    def apply(self):
+        for action, ids in (("addTags", self.add), ("removeTags", self.remove)):
+            for group in anki.batches(ids):
+                anki.call(action, notes=group, tags=TAG)
+        for update in self.updates:
+            anki.call("updateNoteFields", note=update)
 
 
-def process(deck, language, output, dry_run=False, compare_file=None):
-    check_input_paths([compare_file], output)
-    notes = anki.notes_in_deck(deck)
+def process(
+    deck,
+    language,
+    output,
+    dry_run=False,
+    compare_file=None,
+    notes=None,
+    *,
+    source_words=None,
+    steps=STEPS,
+    export_code=None,
+):
+    code = export_code or language
+    validate_code(code)
+    output = Path(output).expanduser()
+    check_input_paths(
+        [compare_file],
+        output,
+        [code] if "export" in steps else (),
+        [code] if compare_file or source_words is not None else (),
+    )
+    if notes is None:
+        notes = anki.notes_in_deck(deck)
     if not notes:
         raise ValueError(f"No notes found in deck {deck!r}.")
+    rules = profile(language)
+    generated = rules.generated_field if "fields" in steps else None
+    if compare_file and source_words is None:
+        source_words = compare(compare_file, language)
+
+    plan = Maintenance()
+    convert = generated.make_converter() if generated else None
+    notes = sorted(notes, key=lambda n: n["noteId"])
+    fronts = []
     for note in notes:
-        needed = {"Front", "Back"} | ({"Pinyin"} if language == "zh" else set())
-        if not needed <= note["fields"].keys():
-            raise ValueError(
-                f"Note {note['noteId']} in {deck} is missing fields: {', '.join(sorted(needed - note['fields'].keys()))}"
-            )
-    source_words = compare(compare_file, language) if compare_file else None
-    missing = set(source_words) if source_words is not None else None
-    converter = PinyinConverter() if language == "zh" else None
-    seen, add, remove, updates, problems = set(), [], [], [], []
-    comparison_seen = set() if missing is not None else None
-    pinyin_ready = 0
-    notes.sort(key=lambda n: n["noteId"])
-    fronts = [
-        cloze_text(visible_text(note["fields"]["Front"]["value"])) for note in notes
-    ]
-    if comparison_seen is not None:
-        if language == "en":
-            comparison_words = english_lemmas_many(fronts)
-        elif language == "id":
-            comparison_words = indonesian_lemmas_many(fronts)
-        else:
-            comparison_words = words_many(fronts, "zh", missing)
-        for current in comparison_words:
-            comparison_seen.update(current)
+        fronts.append(front_text(anki.field_value(note, "Front")))
+        anki.field_value(note, "Back")
+        if generated:
+            anki.field_value(note, generated.name)
+        if "duplicates" in steps and (
+            not isinstance(note.get("tags"), (list, tuple))
+            or not all(isinstance(tag, str) for tag in note["tags"])
+        ):
+            raise anki.AnkiError(f"Invalid tags on note {note['noteId']} in {deck}")
+    plan.problems.extend(rules.review_fronts(fronts))
     for note, current in zip(notes, words_many(fronts, language), strict=True):
-        note_id = note["noteId"]
-        front = note["fields"]["Front"]["value"]
-        if not current:
-            problems.append(
-                f"{note_id}: Front has no words; duplicate tag left unchanged"
-            )
+        if "duplicates" in steps:
+            plan.check_duplicate(note, current)
         else:
-            duplicate = not bool(current - seen)
-            tagged = TAG in note["tags"]
-            if duplicate and not tagged:
-                add.append(note_id)
-            elif tagged and not duplicate:
-                remove.append(note_id)
-            seen.update(current)
-        if converter:
-            try:
-                value = converter.convert(front)
-                if not value:
-                    problems.append(f"{note_id}: no pinyin generated")
-            except ValueError as exc:
-                problems.append(f"{note_id}: {exc}")
-                value = ""
-            pinyin_ready += bool(value)
-            if value != note["fields"]["Pinyin"]["value"]:
-                updates.append((note_id, value))
-    output = Path(output).expanduser()
-    if comparison_seen is None:
-        comparison_seen = seen
-    missing_words = missing - comparison_seen if missing is not None else None
+            plan.words.update(current)
+        if generated:
+            plan.generate(note, generated.name, convert)
+
+    missing = None
+    if source_words is not None:
+        covered = rules.comparison_forms(
+            fronts, frozenset(plan.words), set(source_words)
+        )
+        ordered = (
+            source_words if isinstance(source_words, list) else sorted(source_words)
+        )
+        missing = [word for word in ordered if word not in covered]
     if not dry_run:
-        for group in anki.batches(add):
-            anki.call("addTags", notes=group, tags=TAG)
-        for group in anki.batches(remove):
-            anki.call("removeTags", notes=group, tags=TAG)
-        for note_id, value in updates:
-            anki.call(
-                "updateNoteFields", note={"id": note_id, "fields": {"Pinyin": value}}
-            )
-        write_words(output / f"{language}_words.txt", seen)
-        if missing_words is not None:
-            if language in {"id", "zh"}:
-                missing_words = [word for word in source_words if word in missing_words]
-            write_words(
-                output / f"{language}_missing.txt",
-                missing_words,
-                preserve_order=language in {"id", "zh"},
-            )
-    return {
+        plan.apply()
+        if "export" in steps:
+            write_words(output / f"{code}_words.txt", sorted(plan.words))
+        if missing is not None:
+            write_words(output / f"{code}_missing.txt", missing)
+    result = {
         "notes": len(notes),
-        "words": len(seen),
-        "duplicates": sum(TAG in note["tags"] for note in notes)
-        + len(add)
-        - len(remove),
-        "tagged": len(add),
-        "untagged": len(remove),
-        "pinyin": len(updates),
-        "pinyin_ready": pinyin_ready,
-        "missing": len(missing_words) if missing_words is not None else None,
-        "problems": problems,
+        "words": len(plan.words),
+        "duplicates": plan.duplicates if "duplicates" in steps else None,
+        "tagged": len(plan.add),
+        "untagged": len(plan.remove),
+        "missing": len(missing) if missing is not None else None,
+        "problems": plan.problems,
     }
+    if generated:
+        result["field_updates"] = len(plan.updates)
+        result["field_ready"] = plan.ready
+    return result

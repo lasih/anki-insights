@@ -6,6 +6,7 @@ from pathlib import Path
 from . import anki
 from .config import (
     EXPORT_VOCABULARY,
+    MINIMIZE,
     REGENERATE_NOTE_FIELDS,
     UPDATE_DUPLICATE_TAGS,
     Workflow,
@@ -43,7 +44,9 @@ def prepare(workflow, selected, compare_all, word_lists, overrides, output):
 
     sources, inputs = resolve_lists(workflow, codes, overrides, compare_all, word_lists)
     exports = codes if EXPORT_VOCABULARY in workflow.steps else ()
-    check_input_paths(inputs, output, exports, sources)
+    check_input_paths(
+        inputs, output, exports, sources, codes if MINIMIZE in workflow.steps else ()
+    )
     for path in sources.values():
         if not Path(path).expanduser().is_file():
             raise ValueError(f"Word list not found: {path}")
@@ -56,10 +59,15 @@ def prepare(workflow, selected, compare_all, word_lists, overrides, output):
                 fields=REGENERATE_NOTE_FIELDS in workflow.steps,
             )
     # Parse all requested sources before a flip can change either deck.
-    return codes, {
+    comparisons = {
         code: compare(path, workflow.decks[code].language)
         for code, path in sources.items()
     }
+    if MINIMIZE in workflow.steps:
+        for code in codes:
+            if not comparisons.get(code):
+                raise ValueError(f"Empty frequent-word list for {code}")
+    return codes, comparisons
 
 
 def sync_decks(workflow, codes, dry_run):
@@ -107,6 +115,25 @@ def print_summary(result, dry_run, generated):
             f"  {generated.name}{suffix}: {result['field_ready']}/{result['notes']} notes "
             f"({result['field_updates']} {action})"
         )
+    if freq := result.get("frequency"):
+        method = "exact" if freq["exact"] else "greedy"
+        print(
+            f"  Frequent words: {freq['covered']}/{freq['targets']} covered "
+            f"({freq['covered'] / freq['targets']:.1%})"
+        )
+        if freq["shortfalls"]:
+            print(
+                f"  {len(freq['shortfalls'])} words occur on fewer than "
+                f"{freq['minimum_coverage']} notes"
+            )
+        print(
+            f"  Selected {freq['selected']}/{result['notes']} notes ({method}), "
+            f"{freq['mandatory']} mandatory, {freq['protected']} protected"
+        )
+        print(
+            f"  Overflow: {freq['overflow']} ({freq['overflow'] / result['notes']:.1%}), review: {freq['review']}, "
+            f"tag changes: {freq['tag_changes']}"
+        )
     if result["missing"] is not None:
         print(f"  {result['missing']} missing words")
     for problem in result["problems"]:
@@ -143,6 +170,7 @@ def run_workflow(
                 notes=synced.pop(deck.name, None),
                 export_code=code,
                 steps=workflow.steps,
+                frequency_selection=workflow.frequency_selection,
                 source_words=comparisons.get(code),
             )
             print_summary(

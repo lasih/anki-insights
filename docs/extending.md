@@ -25,7 +25,8 @@ class Example(Language):
 | `words_many(texts, vocabulary=None)` | Yield one set per front for batch segmentation. |
 | `review_fronts(fronts)` | Review messages for cleaned fronts. |
 | `read_source(text)` | Unique targets as an ordered list or a set for sorted output. |
-| `comparison_forms(fronts, written, targets)` | Covered forms for comparisons only. |
+| `comparison_matcher(targets)` | Return a function that takes a batch of cleaned fronts and yields a set of forms for each front, including empty sets. [Frequent-word selection](frequent-words.md) uses this matcher by default. |
+| `frequency_matcher(targets, ignored_spellings)` | Override when a profile needs to skip individual spellings before finding lemmas. Preserve the rest of each front for context. |
 | `generated_field` | A `GeneratedField` with a field name and converter factory. Empty results or `ValueError` clear the field and flag the note. |
 | `default_model` | Fallback note type for flipped cards. |
 
@@ -41,6 +42,8 @@ To retire a profile, remove workflow references, its registry entry and import, 
 | Options and step selection | [config.py](../src/anki_insights/config.py), [runner.py](../src/anki_insights/runner.py) |
 | Reverse notes and AnkiConnect | [flip.py](../src/anki_insights/flip.py), [anki.py](../src/anki_insights/anki.py) |
 | Per-deck analysis, writes and reports | [workflows.py](../src/anki_insights/workflows.py) |
+| Frequent-word selection | [selection.py](../src/anki_insights/frequency/selection.py) takes candidates with distinct targets, a cost tuple and a protected flag. It needs no language or Anki libraries. |
+| Selection preferences and reports | [quality.py](../src/anki_insights/frequency/quality.py) supplies spelling rules and ranks matching notes. [plan.py](../src/anki_insights/frequency/plan.py) computes tag changes and report rows. |
 | Packaged lists and examples | [MANIFEST.in](../MANIFEST.in), [data sources](languages.md) |
 
 Keep preview and apply on the same analysis path. To preview from Python, use the same runner as the CLI.

@@ -29,11 +29,11 @@ def _russian_base(word):
     return parses[0].normal_form
 
 
-def russian_comparison_forms(texts, written):
-    forms = set(written)
+def russian_forms_many(texts):
     # Keep кто-то and по-русски together, as in the written-word export.
     nlp = spacy_model("ru_core_news_sm", token_match=r"[а-яё]+(?:-[а-яё]+)+")
     for doc in nlp.pipe(map(russian_text, texts), batch_size=128):
+        forms = set(written_words(doc.text))
         for token in doc:
             word = token.text.casefold()
             if not re.fullmatch(r"[а-яё]+(?:-[а-яё]+)*", word):
@@ -50,7 +50,13 @@ def russian_comparison_forms(texts, written):
                 forms.add("занятый")
             # OpenCorpora uses the historical singular for modern деньги.
             forms.add("деньги" if lemma == "деньга" else lemma)
-    return forms
+        yield forms
+
+
+def russian_comparison_forms(texts, written):
+    return set(written) | {
+        word for group in russian_forms_many(texts) for word in group
+    }
 
 
 class Russian(Language):
@@ -76,5 +82,5 @@ class Russian(Language):
         )
         return [message]
 
-    def comparison_forms(self, fronts, written, targets):
-        return russian_comparison_forms(fronts, written)
+    def comparison_matcher(self, targets):
+        return russian_forms_many

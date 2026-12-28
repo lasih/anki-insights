@@ -76,7 +76,7 @@ def test_setup_uses_only_chosen_decks_and_never_overwrites(monkeypatch):
 def test_example_loads_from_any_directory():
     example = config.load_workflow(ROOT / "examples/five-decks.json")
     assert list(example.decks) == ["en", "es", "id", "zh", "ru"]
-    assert example.flip_pairs == (("en", "es"),)
+    assert not example.flip_pairs
     assert example.steps == config.STEPS
     sources = config.word_list_paths(example.word_lists)
     assert all(path.is_file() for path in sources.values())
@@ -130,7 +130,7 @@ def test_first_run_can_import_an_existing_file_or_cancel(monkeypatch):
     assert command(monkeypatch) == 0
     workflow = config.load_workflow()
     assert workflow.decks == config.load_workflow(example).decks
-    assert workflow.flip_pairs == (("en", "es"),)
+    assert not workflow.flip_pairs
     assert workflow.word_lists.resolve() == ROOT / "word-lists.json"
 
 
@@ -141,6 +141,24 @@ def test_save_default_never_overwrites_or_runs(monkeypatch, capsys):
     assert command(monkeypatch, "--config", "new.json", "--save-default") == 1
     assert "already exists" in capsys.readouterr().err
     assert Path("workflow.json").read_bytes() == original
+
+
+def test_menu_identifies_active_file_after_source_changes(monkeypatch, capsys):
+    source = Path("study.json")
+    decks = {"en": "English", "es": "Spanish"}
+    save({"decks": decks, "flip_pairs": [["en", "es"]]}, source)
+    assert command(monkeypatch, "--config", str(source), "--save-default") == 0
+    assert "independent copy" in capsys.readouterr().out
+    save({"decks": decks}, source)
+    monkeypatch.setattr("builtins.input", lambda _: "5")
+    assert command(monkeypatch, "--menu") == 0
+    local = capsys.readouterr().out
+    assert str(Path("workflow.json").resolve()) in local
+    assert "English ↔ Spanish" in local
+    assert command(monkeypatch, "--config", str(source), "--menu") == 0
+    selected = capsys.readouterr().out
+    assert str(source.resolve()) in selected
+    assert "Automatic flipping is off" in selected
 
 
 @pytest.mark.parametrize(
@@ -515,3 +533,18 @@ def test_unavailable_optional_list_map_does_not_block_export(monkeypatch):
     monkeypatch.setattr(anki, "notes_in_deck", lambda _: [note(1, "Bonjour")])
     assert command(monkeypatch, "--deck", "fr") == 0
     assert Path("vocabulary/fr_words.txt").read_text() == "bonjour\n"
+
+
+def test_frequency_example_import_preserves_preferences_and_list_paths(monkeypatch):
+    example = ROOT / "examples/frequent-words.json"
+    assert command(monkeypatch, "--config", str(example), "--save-default") == 0
+    workflow = config.load_workflow()
+    assert workflow.steps == {config.MINIMIZE}
+    assert not workflow.flip_pairs
+    assert workflow.frequency_selection.language_variants == {
+        "en": "en-AU",
+        "es": "es-MX",
+    }
+    sources, _ = config.resolve_lists(workflow, list(workflow.decks), {}, False, None)
+    assert set(sources) == {"en", "es", "zh", "ru", "id"}
+    assert all(path.is_file() for path in sources.values())

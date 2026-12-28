@@ -1,0 +1,18 @@
+{
+  "decks": {
+    "en": "🇦🇺",
+    "es": "🇪🇸",
+    "id": "🇮🇩",
+    "zh": "🇨🇳",
+    "ru": "🇷🇺"
+  },
+  "word_lists": "../word-lists.json",
+  "steps": ["minimize_frequent_word_deck"],
+  "frequency_selection": {
+    "minimum_coverage": 1,
+    "prefer_short_sentences": true,
+    "prefer_reviewed_cards": true,
+    "language_variants": {"en": "en-AU", "es": "es-MX"}
+  },
+  "flip_pairs": []
+}

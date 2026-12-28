@@ -1,11 +1,13 @@
 """Plan one deck's maintenance from its original and newly flipped notes."""
 
 from dataclasses import dataclass, field
+from itertools import islice
 from pathlib import Path
 
 from . import anki
 from .config import (
     EXPORT_VOCABULARY,
+    MINIMIZE,
     REGENERATE_NOTE_FIELDS,
     STEPS,
     UPDATE_DUPLICATE_TAGS,
@@ -13,6 +15,8 @@ from .config import (
     check_input_paths,
     validate_code,
 )
+from .frequency.plan import FrequencyPlan
+from .frequency.quality import Preferences
 from .languages import profile
 from .text import front_text
 from .tokenizers import words, words_many
@@ -73,12 +77,47 @@ class Maintenance:
         if value != note["fields"][name]["value"]:
             self.updates.append({"id": nid, "fields": {name: value}})
 
-    def apply(self):
+    def apply(self, frequency=None):
+        if frequency:
+            for action, tag, ids in frequency.tag_changes():
+                for group in anki.batches(ids):
+                    anki.call(action, notes=group, tags=tag)
         for action, ids in (("addTags", self.add), ("removeTags", self.remove)):
             for group in anki.batches(ids):
                 anki.call(action, notes=group, tags=TAG)
         for update in self.updates:
             anki.call("updateNoteFields", note=update)
+
+
+def _note_groups(deck, notes, minimize):
+    """Regular comparisons need all fronts. Selection uses per-note batches."""
+    if notes is None and minimize:
+        stream = anki.iter_notes_in_deck(deck)
+        while group := list(islice(stream, 500)):
+            yield group
+        return
+    if notes is None:
+        notes = anki.notes_in_deck(deck)
+    ordered = sorted(notes, key=lambda n: n["noteId"])
+    if minimize:
+        yield from anki.batches(ordered)
+    elif ordered:
+        yield ordered
+
+
+def _validated_fronts(deck, group, generated, check_tags):
+    fronts = []
+    for note in group:
+        fronts.append(front_text(anki.field_value(note, "Front")))
+        anki.field_value(note, "Back")
+        if generated:
+            anki.field_value(note, generated.name)
+        if check_tags and (
+            not isinstance(note.get("tags"), (list, tuple))
+            or not all(isinstance(tag, str) for tag in note["tags"])
+        ):
+            raise anki.AnkiError(f"Invalid tags on note {note['noteId']} in {deck}")
+    return fronts
 
 
 def process(
@@ -92,66 +131,84 @@ def process(
     source_words=None,
     steps=STEPS,
     export_code=None,
+    frequency_selection=None,
 ):
     code = export_code or language
     validate_code(code)
     steps = canonical_step_names(steps)
+    minimizing = MINIMIZE in steps
+    if minimizing and UPDATE_DUPLICATE_TAGS in steps:
+        raise ValueError("Choose one tagging strategy per workflow")
     output = Path(output).expanduser()
     check_input_paths(
         [compare_file],
         output,
         [code] if EXPORT_VOCABULARY in steps else (),
         [code] if compare_file or source_words is not None else (),
+        [code] if minimizing else (),
     )
-    if notes is None:
-        notes = anki.notes_in_deck(deck)
-    if not notes:
-        raise ValueError(f"No notes found in deck {deck!r}.")
     rules = profile(language)
     generated = rules.generated_field if REGENERATE_NOTE_FIELDS in steps else None
     if compare_file and source_words is None:
         source_words = compare(compare_file, language)
+    prefs = frequency_selection or Preferences()
+    frequency = (
+        FrequencyPlan(language, rules, source_words, prefs) if minimizing else None
+    )
 
     plan = Maintenance()
     convert = generated.make_converter() if generated else None
-    notes = sorted(notes, key=lambda n: n["noteId"])
-    fronts = []
-    for note in notes:
-        fronts.append(front_text(anki.field_value(note, "Front")))
-        anki.field_value(note, "Back")
-        if generated:
-            anki.field_value(note, generated.name)
-        if UPDATE_DUPLICATE_TAGS in steps and (
-            not isinstance(note.get("tags"), (list, tuple))
-            or not all(isinstance(tag, str) for tag in note["tags"])
-        ):
-            raise anki.AnkiError(f"Invalid tags on note {note['noteId']} in {deck}")
-    plan.problems.extend(rules.review_fronts(fronts))
-    for note, current in zip(notes, words_many(fronts, language), strict=True):
-        if UPDATE_DUPLICATE_TAGS in steps:
-            plan.check_duplicate(note, current)
-        else:
-            plan.words.update(current)
-        if generated:
-            plan.generate(note, generated.name, convert)
+    reviewed = None
+    total = 0
+    check_tags = minimizing or UPDATE_DUPLICATE_TAGS in steps
+    for group in _note_groups(deck, notes, minimizing):
+        total += len(group)
+        fronts = _validated_fronts(deck, group, generated, check_tags)
+        plan.problems.extend(rules.review_fronts(fronts))
+        written = words_many(fronts, language)
+        if frequency:
+            written = list(written)
+            if (
+                reviewed is None
+                and prefs.prefer_reviewed_cards
+                and any(n.get("cards") for n in group)
+            ):
+                reviewed = anki.reviewed_cards(deck)
+            frequency.collect(group, fronts, written, reviewed or set())
+        for note, current in zip(group, written, strict=True):
+            if UPDATE_DUPLICATE_TAGS in steps:
+                plan.check_duplicate(note, current)
+            else:
+                plan.words.update(current)
+            if generated:
+                plan.generate(note, generated.name, convert)
+    if not total:
+        raise ValueError(f"No notes found in deck {deck!r}.")
 
     missing = None
     if source_words is not None:
-        covered = rules.comparison_forms(
-            fronts, frozenset(plan.words), set(source_words)
-        )
+        if frequency:
+            covered = frequency.finish()
+            plan.problems.extend(frequency.review_examples())
+        else:
+            covered = rules.comparison_forms(
+                fronts, frozenset(plan.words), set(source_words)
+            )
         ordered = (
             source_words if isinstance(source_words, list) else sorted(source_words)
         )
         missing = [word for word in ordered if word not in covered]
     if not dry_run:
-        plan.apply()
+        if frequency:
+            output.mkdir(parents=True, exist_ok=True)
+            frequency.write(output / f"{code}_frequency.jsonl")
+        plan.apply(frequency)
         if EXPORT_VOCABULARY in steps:
             write_words(output / f"{code}_words.txt", sorted(plan.words))
         if missing is not None:
             write_words(output / f"{code}_missing.txt", missing)
     result = {
-        "notes": len(notes),
+        "notes": total,
         "words": len(plan.words),
         "duplicates": plan.duplicates if UPDATE_DUPLICATE_TAGS in steps else None,
         "tagged": len(plan.add),
@@ -162,4 +219,6 @@ def process(
     if generated:
         result["field_updates"] = len(plan.updates)
         result["field_ready"] = plan.ready
+    if frequency:
+        result["frequency"] = frequency.summary
     return result

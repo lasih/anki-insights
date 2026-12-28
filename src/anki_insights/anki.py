@@ -101,3 +101,10 @@ def iter_notes_in_deck(deck):
 
 def notes_in_deck(deck):
     return list(iter_notes_in_deck(deck))
+
+
+def reviewed_cards(deck):
+    """Use one search instead of downloading card rendering and review logs."""
+    escaped = deck.replace("\\", "\\\\").replace('"', '\\"')
+    ids = call("findCards", query=f'deck:"{escaped}" prop:reps>0')
+    return set(_ids(ids, "findCards"))

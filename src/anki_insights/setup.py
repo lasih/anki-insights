@@ -37,6 +37,10 @@ def write_workflow(path, data, *, source=None):
     if path != LOCAL_CONFIG:
         preview.extend(["--config", str(path)])
     print(f"Created {path}. {workflow.description()}")
+    if source:
+        print(
+            "Import created an independent copy. Edit workflow.json for future default runs."
+        )
     print(shlex.join([*preview, "--dry-run"]))
 
 

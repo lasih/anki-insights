@@ -1,10 +1,11 @@
 import unicodedata
+from functools import partial
 
 from ..text import front_text
 from .base import Language, spacy_model, written_words
 
 
-def english_lemmas_many(texts, source=False):
+def english_lemmas_many(texts, source=False, *, ignored_spellings=()):
     try:
         from lemminflect import getAllLemmas, getLemma
     except ImportError as exc:
@@ -21,6 +22,10 @@ def english_lemmas_many(texts, source=False):
                 yield lemmas
                 continue
         for token in doc:
+            # Keep the full sentence for context. Skip only the US spelling
+            # before lemmatisation can merge forms like traveled and travelled.
+            if token.lower_ in ignored_spellings:
+                continue
             candidates = (
                 getLemma(token.text, token.pos_, lemmatize_oov=False)
                 if token.pos_ in {"NOUN", "VERB", "ADJ", "ADV"}
@@ -58,5 +63,8 @@ class English(Language):
             word for group in english_lemmas_many(lines, source=True) for word in group
         }
 
-    def comparison_forms(self, fronts, written, targets):
-        return {word for group in english_lemmas_many(fronts) for word in group}
+    def comparison_matcher(self, targets):
+        return english_lemmas_many
+
+    def frequency_matcher(self, targets, ignored_spellings):
+        return partial(english_lemmas_many, ignored_spellings=ignored_spellings)

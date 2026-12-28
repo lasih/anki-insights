@@ -10,6 +10,7 @@ Open Anki with AnkiConnect enabled. From the project directory, run `.venv/bin/a
 
 ```bash
 source .venv/bin/activate
+anki-insights --minimize --dry-run          # Preview frequent-word selection only
 anki-insights --compare --dry-run           # Full run with word lists
 anki-insights --deck ru --compare --dry-run # Russian only, no flips
 anki-insights --flip en es --dry-run        # English → Spanish only
@@ -17,13 +18,14 @@ anki-insights --flip en es --dry-run        # English → Spanish only
 
 ## All features
 
-The first three rows describe the [maintenance steps in workflow.json](docs/workflows.md#maintenance-steps). Omit `steps` to enable all three or use `"steps": []` to disable them. Reverse notes and word-list comparisons have separate controls.
+The first three rows describe the [default maintenance steps in workflow.json](docs/workflows.md#maintenance-steps). Omit `steps` to enable all three or use `"steps": []` to disable them. Reverse notes and word-list comparisons have separate controls.
 
 | Feature | How to use it | What happens |
 | --- | --- | --- |
 | Update duplicate tags | `update_duplicate_tags` | Adds `!DUPLICATED` when every word on the front appeared earlier in that deck. Removes it when a word is new. |
 | Regenerate note fields | `regenerate_note_fields` | Rebuilds Mandarin `Pinyin` from `Front`. This can replace manual edits or clear a value if generation fails. Other bundled profiles skip this step. |
 | Export vocabulary | `export_vocabulary` | Writes unique words from note fronts to `CODE_words.txt`, one per line. |
+| [Minimize a frequent-word deck](docs/frequent-words.md) | `--minimize` or `minimize_frequent_word_deck` | Matches individual words against the list and tags unnecessary notes `freq_word_overflow`. The CLI flag skips flips and all other steps. |
 | Pair decks | `"flip_pairs": [["en", "es"]]` | Creates missing reverse notes in both directions before maintenance on all-deck runs. |
 | Run the workflow | Menu **1** or `--deck all` | Applies configured pairs and maintenance to all decks. |
 | Preview changes | Menu **2** or `--dry-run` | Shows planned changes without writing notes, tags or reports. Combine the flag with comparisons or a one-way flip. |
@@ -32,7 +34,7 @@ The first three rows describe the [maintenance steps in workflow.json](docs/work
 | Compare one list | `--compare-CODE FILE` | Compares that deck with a text file. Add `--deck CODE` to skip other decks and automatic flips. |
 | Create reverse notes one way | Menu **4** or `--flip SOURCE TARGET` | Copies missing reversed notes without running maintenance. Use deck codes, `aliases` or exact names. Only the menu asks for confirmation. |
 | Run one deck | `--deck CODE` | Limits maintenance and comparisons to one deck and skips automatic flips. |
-| Choose a report folder | `--output DIR` | Writes vocabulary and missing-word reports under `DIR`. The default is `vocabulary/`. |
+| Choose a report folder | `--output DIR` | Writes vocabulary, selection and missing-word reports under `DIR`. The default is `vocabulary/`. |
 | Set deck names and rules | `decks`, `name`, `profile` | Maps codes to Anki decks and selects [language profiles](docs/languages.md) for segmentation, comparisons and field generation. |
 | Create a workflow from Anki | `--init` | Prompts for decks and profiles. Add `--config FILE` to choose a new destination. |
 | Import an existing workflow | Menu **6** or `--config FILE --save-default` | Creates a local `workflow.json` without changing Anki. Menu **6** appears when a config is selected and no local workflow exists. |

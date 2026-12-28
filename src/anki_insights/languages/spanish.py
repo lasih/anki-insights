@@ -14,10 +14,10 @@ _SPANISH_VARIANTS = (
 )
 
 
-def spanish_comparison_forms(texts, written):
-    forms = set(written)
+def spanish_forms_many(texts):
     verbs = lemma_lookup("spanish_verbs.tsv.gz")
     for doc in spacy_model("es_core_news_sm").pipe(texts, batch_size=128):
+        forms = set(written_words(doc.text))
         for token in doc:
             spelling = unicodedata.normalize("NFC", token.text).casefold()
             if spelling in verbs:
@@ -37,15 +37,15 @@ def spanish_comparison_forms(texts, written):
             # Attached pronouns can produce extra lemmas, e.g. irme → ir yo.
             lemma = token.lemma_.partition(" ")[0]
             forms.update(written_words(lemma))
-    for variants in _SPANISH_VARIANTS:
-        if forms & variants:
-            forms.update(variants)
-    return forms
+        for variants in _SPANISH_VARIANTS:
+            if forms & variants:
+                forms.update(variants)
+        yield forms
 
 
 class Spanish(Language):
     name = "Spanish"
     comparison_modules = ("spacy", "es_core_news_sm")
 
-    def comparison_forms(self, fronts, written, targets):
-        return spanish_comparison_forms(fronts, written)
+    def comparison_matcher(self, targets):
+        return spanish_forms_many

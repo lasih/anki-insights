@@ -18,5 +18,5 @@ class Indonesian(Language):
         )
         return list(dict.fromkeys(words))
 
-    def comparison_forms(self, fronts, written, targets):
-        return {word for group in indonesian_lemmas_many(fronts) for word in group}
+    def comparison_matcher(self, targets):
+        return indonesian_lemmas_many

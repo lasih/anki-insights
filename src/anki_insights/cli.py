@@ -1,10 +1,12 @@
 import argparse
 import sys
+from dataclasses import replace
 
 from . import anki
 from .config import (
     EXPORT_VOCABULARY,
     LOCAL_CONFIG,
+    MINIMIZE,
     REGENERATE_NOTE_FIELDS,
     UPDATE_DUPLICATE_TAGS,
     load_workflow,
@@ -67,6 +69,10 @@ def run(args, interactive_flip=False, *, workflow=None):
     }
     try:
         workflow = workflow or load_workflow(args.config)
+        if args.minimize:
+            if args.flip or interactive_flip:
+                raise ValueError("Use --minimize separately from --flip")
+            workflow = replace(workflow, steps=frozenset({MINIMIZE}), flip_pairs=())
         if args.flip or interactive_flip:
             if args.deck or args.compare or args.word_lists is not None or overrides:
                 raise ValueError("Run --flip separately from --deck and comparisons")
@@ -110,18 +116,28 @@ def setup_parser():
     return p
 
 
+def workflow_source(workflow):
+    if not workflow.inputs:
+        return ""
+    source = f"Workflow file: {workflow.inputs[-1].resolve()}"
+    if len(workflow.inputs) > 1:
+        source += f"\nDeck name overrides: {workflow.inputs[0].resolve()}"
+    return source
+
+
 def parser(workflow=None):
     workflow = workflow or load_workflow()
     p = argparse.ArgumentParser(
         parents=[setup_parser()],
-        description=workflow.description(),
+        description=f"{workflow_source(workflow)}\n{workflow.description()}".strip(),
         allow_abbrev=False,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
-            "Maintenance steps in workflow.json (omit steps for all, [] for none)\n"
+            "Default maintenance steps (use [] for none)\n"
             f"  {UPDATE_DUPLICATE_TAGS:<24} Add or remove !DUPLICATED tags\n"
             f"  {REGENERATE_NOTE_FIELDS:<24} Rebuild fields from Front (Mandarin Pinyin)\n"
             f"  {EXPORT_VOCABULARY:<24} Write unique words to CODE_words.txt\n"
+            f"Optional step: {MINIMIZE} replaces duplicate tagging.\n"
             "Use flip_pairs for automatic reverse notes and --compare for missing words."
         ),
     )
@@ -146,6 +162,11 @@ def parser(workflow=None):
         "--menu", action="store_true", help="Open the menu with the selected workflow"
     )
     p.add_argument(
+        "--minimize",
+        action="store_true",
+        help="Select notes covering frequent words and tag overflow, skipping other steps and flips",
+    )
+    p.add_argument(
         "--compare",
         action="store_true",
         help="Also write CODE_missing.txt for each selected deck",
@@ -153,7 +174,7 @@ def parser(workflow=None):
     p.add_argument(
         "--word-lists",
         metavar="FILE",
-        help="Override the list configuration for --compare",
+        help="Override the list configuration for --compare or --minimize",
     )
     for lang in workflow.decks:
         p.add_argument(
@@ -190,6 +211,7 @@ def run_selected(workflow):
     if args.menu and (
         args.deck
         or args.dry_run
+        or args.minimize
         or args.compare
         or args.flip
         or any(getattr(args, f"compare_{code}") for code in workflow.decks)
@@ -205,6 +227,8 @@ def run_selected(workflow):
         if source:
             save_default(source)
         return
+    if source := workflow_source(workflow):
+        print(source, flush=True)
     if (len(sys.argv) == 1 or args.menu) and workflow.decks:
         can_save = args.config and not LOCAL_CONFIG.exists()
         print(

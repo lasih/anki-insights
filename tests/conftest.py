@@ -13,7 +13,7 @@ def block_live_anki(monkeypatch):
 
 @pytest.fixture
 def five_decks(monkeypatch, tmp_path, tmp_path_factory):
-    """Use a versioned example, independent of the developer's local files."""
+    """Exercise a paired workflow independently of the example's flip settings."""
     import json
     from pathlib import Path
 
@@ -21,6 +21,7 @@ def five_decks(monkeypatch, tmp_path, tmp_path_factory):
 
     path = Path(__file__).resolve().parents[1] / "examples/five-decks.json"
     data = json.loads(path.read_text(encoding="utf-8"))
+    data["flip_pairs"] = [["en", "es"]]
     data["word_lists"] = str(tmp_path / "word-lists.json")
     local = tmp_path_factory.mktemp("local") / "workflow.json"
     local.write_text(json.dumps(data), encoding="utf-8")

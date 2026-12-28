@@ -100,5 +100,15 @@ class Language:
     def read_source(self, text):
         return list(dict.fromkeys(self.split(front_text(text))))
 
+    def comparison_matcher(self, targets):
+        """Return a batch function yielding one set of forms per front."""
+        return self.words_many
+
+    def frequency_matcher(self, targets, ignored_spellings):
+        """Use ordinary comparisons unless a profile filters individual tokens."""
+        return self.comparison_matcher(targets)
+
     def comparison_forms(self, fronts, written, targets):
-        return written
+        return {
+            word for group in self.comparison_matcher(targets)(fronts) for word in group
+        }

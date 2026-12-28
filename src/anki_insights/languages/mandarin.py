@@ -159,7 +159,10 @@ class Mandarin(Language):
     generated_field = GeneratedField("Pinyin", lambda: PinyinConverter().convert)
 
     def words_many(self, texts, vocabulary=None):
-        tokenizer = MandarinTokenizer(vocabulary)
+        return self._segment(texts, MandarinTokenizer(vocabulary))
+
+    @staticmethod
+    def _segment(texts, tokenizer):
         for text in texts:
             text = unicodedata.normalize("NFC", text).casefold()
             yield {
@@ -181,5 +184,6 @@ class Mandarin(Language):
                 result[entry] = None
         return list(result)
 
-    def comparison_forms(self, fronts, written, targets):
-        return {word for group in self.words_many(fronts, targets) for word in group}
+    def comparison_matcher(self, targets):
+        tokenizer = MandarinTokenizer(targets)
+        return lambda fronts: self._segment(fronts, tokenizer)

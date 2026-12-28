@@ -2,18 +2,28 @@
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 
+from .frequency.quality import VARIANTS, Preferences
 from .languages import PROFILES, profile
 
 LOCAL_CONFIG = Path("workflow.json")
-SETTINGS = {"decks", "aliases", "flip_pairs", "steps", "word_lists"}
+SETTINGS = {
+    "decks",
+    "aliases",
+    "flip_pairs",
+    "steps",
+    "word_lists",
+    "frequency_selection",
+}
 UPDATE_DUPLICATE_TAGS = "update_duplicate_tags"
 REGENERATE_NOTE_FIELDS = "regenerate_note_fields"
 EXPORT_VOCABULARY = "export_vocabulary"
+MINIMIZE = "minimize_frequent_word_deck"
 DEFAULT_STEPS = (UPDATE_DUPLICATE_TAGS, REGENERATE_NOTE_FIELDS, EXPORT_VOCABULARY)
 STEPS = frozenset(DEFAULT_STEPS)
+AVAILABLE_STEPS = (*DEFAULT_STEPS, MINIMIZE)
 LEGACY_STEPS = {
     "duplicates": UPDATE_DUPLICATE_TAGS,
     "fields": REGENERATE_NOTE_FIELDS,
@@ -88,6 +98,7 @@ class Workflow:
     steps: frozenset[str]
     inputs: tuple[Path, ...]
     word_lists: Path | None = None
+    frequency_selection: Preferences = field(default_factory=Preferences)
 
     def description(self):
         pairs = ", ".join(
@@ -101,6 +112,8 @@ class Workflow:
         if not self.decks:
             return flips
         actions = []
+        if MINIMIZE in self.steps:
+            actions.append("minimize frequent-word deck and tag overflow notes")
         if UPDATE_DUPLICATE_TAGS in self.steps:
             actions.append("update duplicate tags")
         if REGENERATE_NOTE_FIELDS in self.steps:
@@ -140,13 +153,36 @@ def parse_steps(steps):
         raise ConfigError("steps must be an array of maintenance step names")
     names = canonical_step_names(steps)
     for name in names:
-        if name not in STEPS:
+        if name not in AVAILABLE_STEPS:
             raise ConfigError(
-                f"Unknown step {name!r}. Choose from {', '.join(DEFAULT_STEPS)}"
+                f"Unknown step {name!r}. Choose from {', '.join(AVAILABLE_STEPS)}"
             )
     if len(names) != len(set(names)):
         raise ConfigError("Duplicate maintenance step")
+    if MINIMIZE in names and UPDATE_DUPLICATE_TAGS in names:
+        raise ConfigError(f"Choose either {MINIMIZE} or {UPDATE_DUPLICATE_TAGS}")
     return names
+
+
+def parse_frequency_selection(data):
+    keys = {item.name for item in fields(Preferences)}
+    if not isinstance(data, dict) or data.keys() - keys:
+        raise ConfigError(f"frequency_selection accepts {', '.join(sorted(keys))}")
+    prefs = Preferences(**data)
+    if type(prefs.minimum_coverage) is not int or prefs.minimum_coverage < 1:
+        raise ConfigError("minimum_coverage must be a positive integer")
+    for key in ("prefer_short_sentences", "prefer_reviewed_cards"):
+        if type(getattr(prefs, key)) is not bool:
+            raise ConfigError(f"{key} must be a boolean")
+    variants = prefs.language_variants
+    if not isinstance(variants, dict) or any(
+        not isinstance(locale, str)
+        or locale not in VARIANTS
+        or locale.split("-")[0] != language
+        for language, locale in variants.items()
+    ):
+        raise ConfigError('Use language_variants such as {"en":"en-AU","es":"es-MX"}')
+    return prefs
 
 
 def parse_workflow(data, inputs=()):
@@ -177,7 +213,15 @@ def parse_workflow(data, inputs=()):
             raise ConfigError("word_lists needs a path to a JSON file")
         base = inputs[-1].resolve().parent if inputs else Path.cwd()
         word_lists = base / Path(path).expanduser()
-    return Workflow(decks, pairs, aliases, frozenset(steps), inputs, word_lists)
+    return Workflow(
+        decks,
+        pairs,
+        aliases,
+        frozenset(steps),
+        inputs,
+        word_lists,
+        parse_frequency_selection(data.get("frequency_selection", {})),
+    )
 
 
 def is_deck_map(data):
@@ -231,8 +275,9 @@ def word_list_paths(file):
 
 def resolve_lists(workflow, codes, overrides, compare_all, word_lists):
     """Select comparisons and protect configured inputs even on export-only runs."""
+    compare_all = compare_all or MINIMIZE in workflow.steps
     if word_lists is not None and (not compare_all or not str(word_lists).strip()):
-        raise ConfigError("Use --word-lists FILE with --compare")
+        raise ConfigError("Use --word-lists FILE with --compare or minimization")
     selected = word_lists or workflow.word_lists
     needed = set(codes) - overrides.keys() if compare_all else set()
     if needed and not selected:
@@ -266,9 +311,9 @@ def resolve_lists(workflow, codes, overrides, compare_all, word_lists):
     return sources, inputs
 
 
-def check_input_paths(sources, output, exports, comparisons):
+def check_input_paths(sources, output, exports, comparisons, selections=()):
     """Check only planned writes, including symbolic links and hard links."""
-    if not exports and not comparisons:
+    if not exports and not comparisons and not selections:
         return
     output = Path(output).expanduser().resolve()
     if output.exists() and not output.is_dir():
@@ -284,9 +329,13 @@ def check_input_paths(sources, output, exports, comparisons):
 
     inputs = {identity(Path(path).expanduser()) for path in sources if path}
     destinations = set()
-    for kind, codes in (("words", exports), ("missing", comparisons)):
+    for kind, codes in (
+        ("words.txt", exports),
+        ("missing.txt", comparisons),
+        ("frequency.jsonl", selections),
+    ):
         for code in codes:
-            path = output / f"{code}_{kind}.txt"
+            path = output / f"{code}_{kind}"
             key = identity(path)
             if key in inputs:
                 raise ConfigError(f"An output file would overwrite an input: {path}")

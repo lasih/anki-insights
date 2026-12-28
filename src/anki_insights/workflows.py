@@ -4,7 +4,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import anki
-from .config import STEPS, check_input_paths, validate_code
+from .config import (
+    EXPORT_VOCABULARY,
+    REGENERATE_NOTE_FIELDS,
+    STEPS,
+    UPDATE_DUPLICATE_TAGS,
+    canonical_step_names,
+    check_input_paths,
+    validate_code,
+)
 from .languages import profile
 from .text import front_text
 from .tokenizers import words, words_many
@@ -87,11 +95,12 @@ def process(
 ):
     code = export_code or language
     validate_code(code)
+    steps = canonical_step_names(steps)
     output = Path(output).expanduser()
     check_input_paths(
         [compare_file],
         output,
-        [code] if "export" in steps else (),
+        [code] if EXPORT_VOCABULARY in steps else (),
         [code] if compare_file or source_words is not None else (),
     )
     if notes is None:
@@ -99,7 +108,7 @@ def process(
     if not notes:
         raise ValueError(f"No notes found in deck {deck!r}.")
     rules = profile(language)
-    generated = rules.generated_field if "fields" in steps else None
+    generated = rules.generated_field if REGENERATE_NOTE_FIELDS in steps else None
     if compare_file and source_words is None:
         source_words = compare(compare_file, language)
 
@@ -112,14 +121,14 @@ def process(
         anki.field_value(note, "Back")
         if generated:
             anki.field_value(note, generated.name)
-        if "duplicates" in steps and (
+        if UPDATE_DUPLICATE_TAGS in steps and (
             not isinstance(note.get("tags"), (list, tuple))
             or not all(isinstance(tag, str) for tag in note["tags"])
         ):
             raise anki.AnkiError(f"Invalid tags on note {note['noteId']} in {deck}")
     plan.problems.extend(rules.review_fronts(fronts))
     for note, current in zip(notes, words_many(fronts, language), strict=True):
-        if "duplicates" in steps:
+        if UPDATE_DUPLICATE_TAGS in steps:
             plan.check_duplicate(note, current)
         else:
             plan.words.update(current)
@@ -137,14 +146,14 @@ def process(
         missing = [word for word in ordered if word not in covered]
     if not dry_run:
         plan.apply()
-        if "export" in steps:
+        if EXPORT_VOCABULARY in steps:
             write_words(output / f"{code}_words.txt", sorted(plan.words))
         if missing is not None:
             write_words(output / f"{code}_missing.txt", missing)
     result = {
         "notes": len(notes),
         "words": len(plan.words),
-        "duplicates": plan.duplicates if "duplicates" in steps else None,
+        "duplicates": plan.duplicates if UPDATE_DUPLICATE_TAGS in steps else None,
         "tagged": len(plan.add),
         "untagged": len(plan.remove),
         "missing": len(missing) if missing is not None else None,

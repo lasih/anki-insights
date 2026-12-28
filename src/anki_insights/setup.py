@@ -1,12 +1,56 @@
 """Create a local workflow without changing Anki or replacing user files."""
 
 import json
+import os
 import shlex
 from pathlib import Path
 
 from . import anki
-from .config import LOCAL_CONFIG, parse_workflow, validate_code
+from .config import (
+    DEFAULT_STEPS,
+    LOCAL_CONFIG,
+    canonical_step_names,
+    is_deck_map,
+    parse_workflow,
+    read_mapping,
+    validate_code,
+)
 from .languages import PROFILES
+
+
+def write_workflow(path, data, *, source=None):
+    workflow = parse_workflow(data, (source or path,))
+    if (
+        source
+        and workflow.word_lists
+        and not Path(data["word_lists"]).expanduser().is_absolute()
+    ):
+        # Only the workflow moves. Keep pointing to the same list map.
+        data["word_lists"] = os.path.relpath(workflow.word_lists, path.parent)
+    if "steps" in data:
+        data["steps"] = canonical_step_names(data["steps"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    preview = ["anki-insights"]
+    if path != LOCAL_CONFIG:
+        preview.extend(["--config", str(path)])
+    print(f"Created {path}. {workflow.description()}")
+    print(shlex.join([*preview, "--dry-run"]))
+
+
+def save_default(config):
+    """Create the local workflow from an existing config without contacting Anki."""
+    if config is None or not str(config).strip():
+        raise ValueError("--save-default requires --config FILE")
+    if LOCAL_CONFIG.exists():
+        raise ValueError(f"{LOCAL_CONFIG} already exists. No changes made.")
+    source = Path(config).expanduser()
+    data = read_mapping(source)
+    if is_deck_map(data):
+        data = {"decks": data}
+    write_workflow(LOCAL_CONFIG, data, source=source)
 
 
 def init_workflow(config):
@@ -54,14 +98,5 @@ def init_workflow(config):
     if not decks:
         print("No decks selected. No file created.")
         return
-    data = {"decks": decks, "flip_pairs": []}
-    parse_workflow(data)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("x", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
-        file.write("\n")
-    preview = ["anki-insights"]
-    if config:
-        preview.extend(["--config", str(path)])
-    print(f"Created {path}. Automatic flipping is off.")
-    print(shlex.join([*preview, "--dry-run"]))
+    data = {"decks": decks, "steps": list(DEFAULT_STEPS), "flip_pairs": []}
+    write_workflow(path, data)

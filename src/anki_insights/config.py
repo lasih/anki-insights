@@ -9,7 +9,16 @@ from .languages import PROFILES, profile
 
 LOCAL_CONFIG = Path("workflow.json")
 SETTINGS = {"decks", "aliases", "flip_pairs", "steps", "word_lists"}
-STEPS = frozenset({"duplicates", "fields", "export"})
+UPDATE_DUPLICATE_TAGS = "update_duplicate_tags"
+REGENERATE_NOTE_FIELDS = "regenerate_note_fields"
+EXPORT_VOCABULARY = "export_vocabulary"
+DEFAULT_STEPS = (UPDATE_DUPLICATE_TAGS, REGENERATE_NOTE_FIELDS, EXPORT_VOCABULARY)
+STEPS = frozenset(DEFAULT_STEPS)
+LEGACY_STEPS = {
+    "duplicates": UPDATE_DUPLICATE_TAGS,
+    "fields": REGENERATE_NOTE_FIELDS,
+    "export": EXPORT_VOCABULARY,
+}
 
 
 class ConfigError(ValueError):
@@ -84,9 +93,26 @@ class Workflow:
         pairs = ", ".join(
             f"{self.decks[a].label} ↔ {self.decks[b].label}" for a, b in self.flip_pairs
         )
-        if pairs:
-            return f"All-deck runs flip {pairs} before maintenance."
-        return "Automatic flipping is off."
+        flips = (
+            f"Automatic reverse notes for all-deck runs: {pairs}."
+            if pairs
+            else "Automatic flipping is off."
+        )
+        if not self.decks:
+            return flips
+        actions = []
+        if UPDATE_DUPLICATE_TAGS in self.steps:
+            actions.append("update duplicate tags")
+        if REGENERATE_NOTE_FIELDS in self.steps:
+            for deck in self.decks.values():
+                field = deck.rules.generated_field
+                if field:
+                    actions.append(f"regenerate {deck.label} {field.name} from Front")
+        if EXPORT_VOCABULARY in self.steps:
+            actions.append("export vocabulary")
+        if not actions:
+            return flips + "\nMaintenance: off."
+        return flips + "\nMaintenance\n  - " + "\n  - ".join(dict.fromkeys(actions))
 
 
 def parse_pairs(pairs, decks):
@@ -103,6 +129,24 @@ def parse_pairs(pairs, decks):
                 raise ConfigError(f"Each deck can have only one flip partner: {code}")
             paired.add(code)
     return tuple(map(tuple, pairs))
+
+
+def canonical_step_names(steps):
+    return [LEGACY_STEPS.get(step, step) for step in steps]
+
+
+def parse_steps(steps):
+    if not isinstance(steps, list) or not all(isinstance(s, str) for s in steps):
+        raise ConfigError("steps must be an array of maintenance step names")
+    names = canonical_step_names(steps)
+    for name in names:
+        if name not in STEPS:
+            raise ConfigError(
+                f"Unknown step {name!r}. Choose from {', '.join(DEFAULT_STEPS)}"
+            )
+    if len(names) != len(set(names)):
+        raise ConfigError("Duplicate maintenance step")
+    return names
 
 
 def parse_workflow(data, inputs=()):
@@ -125,13 +169,7 @@ def parse_workflow(data, inputs=()):
     if len(set(names)) != len(names):
         raise ConfigError("Each code must use a different deck")
     pairs = parse_pairs(data.get("flip_pairs", []), decks)
-    steps = data.get("steps", sorted(STEPS))
-    if not isinstance(steps, list) or not all(
-        isinstance(step, str) and step in STEPS for step in steps
-    ):
-        raise ConfigError(f"Choose steps from {', '.join(sorted(STEPS))}")
-    if len(steps) != len(set(steps)):
-        raise ConfigError("Duplicate maintenance step")
+    steps = parse_steps(data["steps"]) if "steps" in data else DEFAULT_STEPS
     word_lists = None
     if "word_lists" in data:
         path = data["word_lists"]
@@ -140,6 +178,15 @@ def parse_workflow(data, inputs=()):
         base = inputs[-1].resolve().parent if inputs else Path.cwd()
         word_lists = base / Path(path).expanduser()
     return Workflow(decks, pairs, aliases, frozenset(steps), inputs, word_lists)
+
+
+def is_deck_map(data):
+    """Recognize legacy files mapping deck codes directly to names."""
+    return (
+        bool(data)
+        and not data.keys() & SETTINGS
+        and all(isinstance(value, str) for value in data.values())
+    )
 
 
 def load_workflow(config=None):
@@ -152,12 +199,7 @@ def load_workflow(config=None):
     inputs = (path,)
     # Legacy flat --config files rename local decks and add flip-only aliases.
     # A structured workflow always stands alone.
-    if (
-        config
-        and data
-        and not data.keys() & SETTINGS
-        and all(isinstance(v, str) for v in data.values())
-    ):
+    if config and is_deck_map(data):
         if LOCAL_CONFIG.exists() and not path.samefile(LOCAL_CONFIG):
             overrides = data
             data = read_mapping(LOCAL_CONFIG)
@@ -203,7 +245,7 @@ def resolve_lists(workflow, codes, overrides, compare_all, word_lists):
             continue
         inputs.append(file)
         required = file == selected and bool(needed)
-        if not needed and not sources and "export" not in workflow.steps:
+        if not needed and not sources and EXPORT_VOCABULARY not in workflow.steps:
             continue
         try:
             paths = word_list_paths(file)

@@ -63,6 +63,7 @@ def test_setup_uses_only_chosen_decks_and_never_overwrites(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
     assert command(monkeypatch, "--init") == 0
     original = Path("workflow.json").read_bytes()
+    assert json.loads(original)["steps"] == list(config.DEFAULT_STEPS)
     workflow = config.load_workflow()
     assert list(workflow.decks) == ["it", "fr"]
     assert workflow.decks["it"].name == "Italian"
@@ -79,6 +80,110 @@ def test_example_loads_from_any_directory():
     assert example.steps == config.STEPS
     sources = config.word_list_paths(example.word_lists)
     assert all(path.is_file() for path in sources.values())
+
+
+def test_save_default_preserves_settings_and_rebases_word_lists(monkeypatch, capsys):
+    source = Path("my configs/study.json")
+    source.parent.mkdir()
+    data = {
+        "decks": {"travel": {"name": "Viajes", "profile": "es"}, "fr": "Français"},
+        "aliases": {"old": "Archive"},
+        "steps": ["export", "duplicates"],
+        "flip_pairs": [["fr", "travel"]],
+        "word_lists": "../lists.json",
+    }
+    save(data, source)
+    original = source.read_bytes()
+    assert command(monkeypatch, "--config", str(source), "--save-default") == 0
+    assert source.read_bytes() == original
+    assert json.loads(Path("workflow.json").read_text()) == dict(
+        data,
+        word_lists="lists.json",
+        steps=["export_vocabulary", "update_duplicate_tags"],
+    )
+    workflow = config.load_workflow()
+    assert list(workflow.decks) == ["travel", "fr"]
+    assert workflow.word_lists == Path.cwd() / "lists.json"
+    output = capsys.readouterr().out
+    assert workflow.description() in output
+    assert output.splitlines()[-1] == "anki-insights --dry-run"
+    assert not Path("vocabulary").exists()
+
+
+def test_selected_config_menu_can_save_a_flat_map(monkeypatch, capsys):
+    save({"fr": "French", "it": "Italian"}, "names.json")
+    monkeypatch.setattr("builtins.input", lambda _: "6")
+    assert command(monkeypatch, "--config", "names.json", "--menu") == 0
+    assert "Save selected config" in capsys.readouterr().out
+    workflow = config.load_workflow()
+    assert list(workflow.decks) == ["fr", "it"]
+    assert not workflow.flip_pairs
+
+
+def test_first_run_can_import_an_existing_file_or_cancel(monkeypatch):
+    example = ROOT / "examples/five-decks.json"
+    answers = iter(["", str(example)])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+    assert command(monkeypatch) == 0
+    assert not Path("workflow.json").exists()
+    assert command(monkeypatch) == 0
+    workflow = config.load_workflow()
+    assert workflow.decks == config.load_workflow(example).decks
+    assert workflow.flip_pairs == (("en", "es"),)
+    assert workflow.word_lists.resolve() == ROOT / "word-lists.json"
+
+
+def test_save_default_never_overwrites_or_runs(monkeypatch, capsys):
+    save({"decks": {"old": "Other"}})
+    original = Path("workflow.json").read_bytes()
+    save({"decks": {"fr": "French"}}, "new.json")
+    assert command(monkeypatch, "--config", "new.json", "--save-default") == 1
+    assert "already exists" in capsys.readouterr().err
+    assert Path("workflow.json").read_bytes() == original
+
+
+@pytest.mark.parametrize(
+    "old, current",
+    [
+        ("duplicates", "update_duplicate_tags"),
+        ("fields", "regenerate_note_fields"),
+        ("export", "export_vocabulary"),
+    ],
+)
+def test_legacy_and_current_steps_select_the_same_action(old, current):
+    data = {"decks": {"zh": "Mandarin"}}
+    for name in (old, current):
+        assert config.parse_workflow(dict(data, steps=[name])).steps == {current}
+    with pytest.raises(config.ConfigError, match="Duplicate maintenance step"):
+        config.parse_workflow(dict(data, steps=[old, current]))
+
+
+def test_menu_shows_active_actions_and_help_lists_all_steps(monkeypatch, capsys):
+    save({"decks": {"zh": "Chinese"}, "steps": ["regenerate_note_fields"]})
+    monkeypatch.setattr("builtins.input", lambda _: "5")
+    assert command(monkeypatch) == 0
+    menu = capsys.readouterr().out
+    assert "regenerate Mandarin Pinyin from Front" in menu
+    assert "update duplicate tags" not in menu and "export vocabulary" not in menu
+    assert command(monkeypatch, "--help") == 0
+    help_text = capsys.readouterr().out
+    assert all(step in help_text for step in config.STEPS)
+    save({"decks": {"fr": "French"}, "steps": ["regenerate_note_fields"]})
+    assert command(monkeypatch) == 0
+    assert "Maintenance: off" in capsys.readouterr().out
+
+
+def test_save_default_requires_valid_source_and_no_run_options(monkeypatch):
+    assert command(monkeypatch, "--save-default") == 1
+    args = ("--config", "study.json", "--save-default")
+    assert command(monkeypatch, *args) == 1
+    save({"decks": {"fr": "French"}, "flip_pairs": [["fr", "es"]]}, "study.json")
+    assert command(monkeypatch, *args) == 1
+    save({"decks": {"fr": "French"}}, "study.json")
+    assert command(monkeypatch, *args, "--dry-run") == 2
+    assert command(monkeypatch, *args, "--init") == 2
+    assert not Path("workflow.json").exists()
 
 
 def test_setup_preview_command_reopens_the_new_workflow(monkeypatch, capsys):

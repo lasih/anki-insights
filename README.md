@@ -1,19 +1,12 @@
 # Anki Insights
 
-Maintain Anki vocabulary decks, create missing reverse cards and check vocabulary coverage. [First setup](#first-setup) · [Edit workflows](docs/workflows.md) · [Maintain the code](docs/extending.md)
+Maintain Anki vocabulary decks, create missing reverse cards and check vocabulary coverage. [First setup](#first-setup) · [All features](#all-features) · [Edit workflows](docs/workflows.md) · [Maintain the code](docs/extending.md)
 
 ## Daily use
 
 Open Anki with AnkiConnect enabled. From the project directory, run `.venv/bin/anki-insights`.
 
-| Menu | Action |
-| --- | --- |
-| **1 · Run** | Flip configured pairs, then maintain each deck. |
-| **2 · Preview** | Show proposed changes without changing Anki or reports. |
-| **3 · Compare** | Run maintenance and write [missing-word reports](docs/workflows.md#word-lists). |
-| **4 · Flip** | Review and confirm a one-way flip. |
-
-**Preview first.** CLI maintenance and flips apply immediately when you remove `--dry-run`. Use your deck codes and activate the environment once per terminal.
+**Preview first.** Choose **2** to preview or **1** to apply your workflow. CLI maintenance and flips apply immediately when you remove `--dry-run`. Use your deck codes and activate the environment once per terminal.
 
 ```bash
 source .venv/bin/activate
@@ -22,7 +15,29 @@ anki-insights --deck ru --compare --dry-run # Russian only, no flips
 anki-insights --flip en es --dry-run        # English → Spanish only
 ```
 
-`!DUPLICATED` means every front word appeared earlier in that deck. Tags and `vocabulary/CODE_words.txt` use written forms. Only comparisons use lemmas and write `CODE_missing.txt`.
+## All features
+
+The first three rows describe the [maintenance steps in workflow.json](docs/workflows.md#maintenance-steps). Omit `steps` to enable all three or use `"steps": []` to disable them. Reverse notes and word-list comparisons have separate controls.
+
+| Feature | How to use it | What happens |
+| --- | --- | --- |
+| Update duplicate tags | `update_duplicate_tags` | Adds `!DUPLICATED` when every word on the front appeared earlier in that deck. Removes it when a word is new. |
+| Regenerate note fields | `regenerate_note_fields` | Rebuilds Mandarin `Pinyin` from `Front`. This can replace manual edits or clear a value if generation fails. Other bundled profiles skip this step. |
+| Export vocabulary | `export_vocabulary` | Writes unique words from note fronts to `CODE_words.txt`, one per line. |
+| Pair decks | `"flip_pairs": [["en", "es"]]` | Creates missing reverse notes in both directions before maintenance on all-deck runs. |
+| Run the workflow | Menu **1** or `--deck all` | Applies configured pairs and maintenance to all decks. |
+| Preview changes | Menu **2** or `--dry-run` | Shows planned changes without writing notes, tags or reports. Combine the flag with comparisons or a one-way flip. |
+| Find missing words | Menu **3** or `--compare` | Runs the workflow and writes `CODE_missing.txt` for each selected deck using [language-specific matching](docs/languages.md). |
+| Choose word lists | `word_lists` or `--compare --word-lists FILE` | Uses a JSON map of deck codes to [word lists](docs/workflows.md#word-lists). The CLI file overrides the configured map for one run. |
+| Compare one list | `--compare-CODE FILE` | Compares that deck with a text file. Add `--deck CODE` to skip other decks and automatic flips. |
+| Create reverse notes one way | Menu **4** or `--flip SOURCE TARGET` | Copies missing reversed notes without running maintenance. Use deck codes, `aliases` or exact names. Only the menu asks for confirmation. |
+| Run one deck | `--deck CODE` | Limits maintenance and comparisons to one deck and skips automatic flips. |
+| Choose a report folder | `--output DIR` | Writes vocabulary and missing-word reports under `DIR`. The default is `vocabulary/`. |
+| Set deck names and rules | `decks`, `name`, `profile` | Maps codes to Anki decks and selects [language profiles](docs/languages.md) for segmentation, comparisons and field generation. |
+| Create a workflow from Anki | `--init` | Prompts for decks and profiles. Add `--config FILE` to choose a new destination. |
+| Import an existing workflow | Menu **6** or `--config FILE --save-default` | Creates a local `workflow.json` without changing Anki. Menu **6** appears when a config is selected and no local workflow exists. |
+| Use another workflow | `--config FILE` | Selects a file for this invocation. Add `--menu` to open the menu or `--dry-run` to preview. |
+| Inspect available options | `--help` | Shows the configured actions, deck codes, comparison flags and supported maintenance steps. |
 
 ## First setup
 
@@ -32,10 +47,17 @@ Use Python 3.10+ and notes with `Front` and `Back`. Mandarin field generation al
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-anki-insights --init
 ```
 
-Choose decks and profiles, then press Enter to save `workflow.json`. Automatic flipping starts off. Skip `--init` if already configured.
+**Already have a config?** Run `anki-insights` in a terminal and enter its path when prompted. You can also [import it](docs/workflows.md#import-an-existing-config) in one command.
+
+```bash
+anki-insights --config path/to/study.json --save-default
+```
+
+This creates `workflow.json` in the current directory and preserves any configured flips. It leaves Anki and existing files untouched. Skip setup if you already have `workflow.json`.
+
+**Starting from scratch?** Run `anki-insights --init`, choose decks and profiles, then press Enter to save. Automatic flipping starts off.
 
 Install [optional language tools](docs/languages.md) before previewing. For all five bundled profiles, run `python -m pip install -e '.[en,es,ru,zh]'`.
 
@@ -45,4 +67,4 @@ Install [optional language tools](docs/languages.md) before previewing. For all 
 2. After dependency changes, repeat the install command with your chosen extras.
 3. Check `anki-insights --help`, then `anki-insights --dry-run`. Add `--compare` to check lists too.
 
-The [five-deck example](docs/workflows.md#five-deck-example) runs only when selected.
+The [five-deck example](docs/workflows.md#five-deck-example) is available to preview or import.

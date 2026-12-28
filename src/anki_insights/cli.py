@@ -2,11 +2,17 @@ import argparse
 import sys
 
 from . import anki
-from .config import load_workflow
+from .config import (
+    EXPORT_VOCABULARY,
+    LOCAL_CONFIG,
+    REGENERATE_NOTE_FIELDS,
+    UPDATE_DUPLICATE_TAGS,
+    load_workflow,
+)
 from .flip import plan_flip
 from .languages import PLAIN
 from .runner import run_workflow
-from .setup import init_workflow
+from .setup import init_workflow, save_default
 
 
 def run_flip(workflow, pair, dry_run, interactive):
@@ -84,9 +90,41 @@ def run(args, interactive_flip=False, *, workflow=None):
         return 1
 
 
+def setup_parser():
+    p = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    p.add_argument(
+        "--config",
+        help="Workflow JSON or deck-name overrides (default: local workflow.json)",
+    )
+    setup = p.add_mutually_exclusive_group()
+    setup.add_argument(
+        "--init",
+        action="store_true",
+        help="Choose decks and create a new workflow file",
+    )
+    setup.add_argument(
+        "--save-default",
+        action="store_true",
+        help="Create workflow.json from --config FILE without running Anki",
+    )
+    return p
+
+
 def parser(workflow=None):
     workflow = workflow or load_workflow()
-    p = argparse.ArgumentParser(description=workflow.description(), allow_abbrev=False)
+    p = argparse.ArgumentParser(
+        parents=[setup_parser()],
+        description=workflow.description(),
+        allow_abbrev=False,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Maintenance steps in workflow.json (omit steps for all, [] for none)\n"
+            f"  {UPDATE_DUPLICATE_TAGS:<24} Add or remove !DUPLICATED tags\n"
+            f"  {REGENERATE_NOTE_FIELDS:<24} Rebuild fields from Front (Mandarin Pinyin)\n"
+            f"  {EXPORT_VOCABULARY:<24} Write unique words to CODE_words.txt\n"
+            "Use flip_pairs for automatic reverse notes and --compare for missing words."
+        ),
+    )
     p.add_argument(
         "--deck",
         choices=["all", *workflow.decks],
@@ -96,7 +134,7 @@ def parser(workflow=None):
         "--flip",
         nargs=2,
         metavar=("SOURCE", "TARGET"),
-        help="Add missing reversed phrases using aliases or exact deck names",
+        help="Create missing reverse notes in one direction, skipping maintenance",
     )
     p.add_argument(
         "--dry-run", action="store_true", help="Preview changes without writing"
@@ -105,19 +143,12 @@ def parser(workflow=None):
         "--output", default="vocabulary", help="Output directory (default: vocabulary)"
     )
     p.add_argument(
-        "--config",
-        help="Workflow JSON or deck-name overrides (default: local workflow.json)",
-    )
-    p.add_argument(
-        "--init",
-        action="store_true",
-        help="Choose decks and create a new workflow file",
-    )
-    p.add_argument(
         "--menu", action="store_true", help="Open the menu with the selected workflow"
     )
     p.add_argument(
-        "--compare", action="store_true", help="Compare all configured word lists"
+        "--compare",
+        action="store_true",
+        help="Also write CODE_missing.txt for each selected deck",
     )
     p.add_argument(
         "--word-lists",
@@ -135,20 +166,25 @@ def parser(workflow=None):
 
 def main():
     # The selected workflow defines --deck choices and --compare-CODE flags.
-    bootstrap = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
-    bootstrap.add_argument("--config")
-    bootstrap.add_argument("--init", action="store_true")
+    bootstrap = setup_parser()
     config, remaining = bootstrap.parse_known_args()
     try:
-        if config.init:
+        if config.init or config.save_default:
             if remaining:
-                bootstrap.error("--init accepts only --config FILE")
-            init_workflow(config.config)
+                option = "--init" if config.init else "--save-default"
+                bootstrap.error(f"{option} accepts only --config FILE")
+            if config.init:
+                init_workflow(config.config)
+            else:
+                save_default(config.config)
             return
-        workflow = load_workflow(config.config)
+        run_selected(load_workflow(config.config))
     except (OSError, ValueError, anki.AnkiError) as exc:
         print(f"Config error: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc
+
+
+def run_selected(workflow):
     p = parser(workflow)
     args = p.parse_args()
     if args.menu and (
@@ -159,16 +195,32 @@ def main():
         or any(getattr(args, f"compare_{code}") for code in workflow.decks)
     ):
         p.error("Use --menu separately from run options.")
+    if not workflow.decks and (
+        args.menu or (len(sys.argv) == 1 and sys.stdin.isatty())
+    ):
+        print(
+            "Create workflow.json from an existing config, or use --init to choose decks."
+        )
+        source = input("Config file (Enter to quit): ").strip()
+        if source:
+            save_default(source)
+        return
     if (len(sys.argv) == 1 or args.menu) and workflow.decks:
+        can_save = args.config and not LOCAL_CONFIG.exists()
         print(
             f"Anki Insights\n{workflow.description()}\n"
-            "1. Run all decks\n"
-            "2. Preview all decks\n"
-            "3. Compare word lists and run all decks\n"
-            "4. Flip cards between decks\n"
+            "1. Run workflow on all decks\n"
+            "2. Preview workflow without saving changes\n"
+            "3. Run workflow and write missing-word reports\n"
+            "4. Create reverse notes in one direction\n"
             "5. Quit"
         )
-        choice = input("Choose [1-5]: ").strip()
+        if can_save:
+            print("6. Save selected config as workflow.json")
+        choice = input("Choose [1-6]: " if can_save else "Choose [1-5]: ").strip()
+        if can_save and choice == "6":
+            save_default(args.config)
+            return
         if choice != "3":
             args.word_lists = None
         if choice == "5":
@@ -176,7 +228,7 @@ def main():
         if choice == "4":
             raise SystemExit(run(args, interactive_flip=True, workflow=workflow))
         if choice not in {"1", "2", "3"}:
-            p.error("Choose 1, 2, 3, 4 or 5")
+            p.error("Choose one of the listed numbers")
         args.dry_run = choice == "2"
         args.compare = choice == "3"
     raise SystemExit(run(args, workflow=workflow))

@@ -4,7 +4,14 @@ import sys
 from pathlib import Path
 
 from . import anki
-from .config import Workflow, check_input_paths, resolve_lists
+from .config import (
+    EXPORT_VOCABULARY,
+    REGENERATE_NOTE_FIELDS,
+    UPDATE_DUPLICATE_TAGS,
+    Workflow,
+    check_input_paths,
+    resolve_lists,
+)
 from .flip import sync_pair
 from .workflows import compare, process
 
@@ -12,15 +19,19 @@ from .workflows import compare, process
 def needs_maintenance(workflow, deck, comparisons):
     return (
         deck.code in comparisons
-        or bool(workflow.steps & {"duplicates", "export"})
-        or ("fields" in workflow.steps and deck.rules.generated_field is not None)
+        or bool(workflow.steps & {UPDATE_DUPLICATE_TAGS, EXPORT_VOCABULARY})
+        or (
+            REGENERATE_NOTE_FIELDS in workflow.steps
+            and deck.rules.generated_field is not None
+        )
     )
 
 
 def prepare(workflow, selected, compare_all, word_lists, overrides, output):
     if not workflow.decks:
         raise ValueError(
-            "No workflow selected. Use --init to create workflow.json or --config FILE to select one."
+            "No workflow selected. Use --config FILE --save-default to import one, "
+            "--init to choose decks or --config FILE to run once."
         )
     codes = list(workflow.decks) if selected in (None, "all") else [selected]
     if selected not in (None, "all") and selected not in workflow.decks:
@@ -31,7 +42,7 @@ def prepare(workflow, selected, compare_all, word_lists, overrides, output):
             raise ValueError(f"--compare-{code} cannot be used with --deck {selected}")
 
     sources, inputs = resolve_lists(workflow, codes, overrides, compare_all, word_lists)
-    exports = codes if "export" in workflow.steps else ()
+    exports = codes if EXPORT_VOCABULARY in workflow.steps else ()
     check_input_paths(inputs, output, exports, sources)
     for path in sources.values():
         if not Path(path).expanduser().is_file():
@@ -42,7 +53,7 @@ def prepare(workflow, selected, compare_all, word_lists, overrides, output):
             deck.rules.check_dependencies(
                 deck.language,
                 compare=code in sources,
-                fields="fields" in workflow.steps,
+                fields=REGENERATE_NOTE_FIELDS in workflow.steps,
             )
     # Parse all requested sources before a flip can change either deck.
     return codes, {
@@ -65,7 +76,7 @@ def sync_decks(workflow, codes, dry_run):
                 second,
                 dry_run,
                 profiles={first: left.rules, second: right.rules},
-                generate_fields="fields" in workflow.steps,
+                generate_fields=REGENERATE_NOTE_FIELDS in workflow.steps,
             )
             synced.update(notes)
             action = "to create" if dry_run else "created"
@@ -137,7 +148,9 @@ def run_workflow(
             print_summary(
                 result,
                 dry_run,
-                deck.rules.generated_field if "fields" in workflow.steps else None,
+                deck.rules.generated_field
+                if REGENERATE_NOTE_FIELDS in workflow.steps
+                else None,
             )
         except (anki.AnkiError, OSError, ValueError) as exc:
             print(f"  Error: {exc}", file=sys.stderr)

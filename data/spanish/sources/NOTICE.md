@@ -2,17 +2,28 @@
 
 ## Word list
 
-The supplied project list contained 5,000 distinct spellings. Its upstream source and license were not identified. The edited list keeps 4,830 of those spellings in their original relative order and adds 414, including corrections and replacements. Its 5,244 entries form a learner checklist. Position is an approximate priority, not a measured frequency rank or a CEFR level.
+The [checklist](frequent_words.txt) contains 3,000 headwords in approximate frequency order, with a preference for everyday Mexican Spanish. It retains 2,901 entries from the previous 5,244-word project list and adds 99. The original 5,000-word source predates that list. Its upstream source and license remain unidentified.
 
-The review checked each retained or added spelling against Spanish entries from English and Spanish Wiktionary. All occur in at least one extract. Dictionary presence alone cannot establish meaning, frequency or usefulness. The review removed names such as `Catherine`, corrected spelling errors such as `escalofío` → `escalofrío`, and consolidated verb forms such as `tenía` and `tuviera` under `tener`. It keeps common nouns, lexicalized plurals, useful adjectives and pronominal verbs that can carry distinct meanings, including `gafas`, `gracias`, `dormido`, `ir` and `irse`.
+## Selection and order
 
-Additional candidates came from the top 5,000 Spanish forms in [wordfreq 3.1.1](https://github.com/rspeer/wordfreq) and manual review of everyday vocabulary, including pronouns, greetings, numbers, weekdays and months. New words with a rank in that sample were interleaved at the corresponding positions in the edited sequence. Other additions follow the original entries.
+The ranking gives 60% weight to Mexican film dialogue and 40% to broader Spanish usage. Both inputs were scaled to occurrences per million words before combining them.
 
-Spelling references include the RAE and ASALE *Diccionario panhispánico de dudas* entries for [guion](https://www.rae.es/dpd/guion), [pícnic](https://www.rae.es/dpd/p%C3%ADcnic), [sexi](https://www.rae.es/dpd/sexi), [video](https://www.rae.es/dpd/video), [chofer](https://www.rae.es/dpd/chofer), [período](https://www.rae.es/dpd/per%C3%ADodo) and [fútbol](https://www.rae.es/dpd/f%C3%BAtbol). Each of these has a single target spelling in the list. Comparisons also accept selected regional or older spellings.
+- **Mexican speech** uses the Mexican column (`mx_orf`) in the [plain](https://github.com/francojc/activ-es/blob/activ-es-v.02/activ-es-v.02/wordlists/plain/aes1grams.csv) and [part-of-speech tagged](https://github.com/francojc/activ-es/blob/activ-es-v.02/activ-es-v.02/wordlists/tagged/aes1tagged.csv) unigram tables from [ACTIV-ES v0.2](https://doi.org/10.5281/zenodo.1492613), Francom, Hulden and Ussishkin ([2014](https://aclanthology.org/L14-1543/)). Film dialogue favours conversational vocabulary and can overrepresent particular settings and slang.
+- **General Spanish** uses the Spanish frequency estimates in [wordfreq 3.1.1](https://github.com/rspeer/wordfreq). This adds evidence for words less common in film dialogue, including work, technology and public services.
+
+The review grouped inflections under headwords using the project's verb lookup, [spaCy's Spanish lemma data](https://github.com/explosion/spacy-lookups-data/blob/master/spacy_lookups_data/data/es_lemma_lookup.json), and manual corrections. The tagged counts helped distinguish verbs from other uses. Ambiguous forms, accents in subtitles and inconsistent tagging can affect the order.
+
+The selection excludes proper names, fragments, repetitive verb forms and predictable adverbs such as `rápidamente` alongside `rápido`. It keeps distinct meanings such as `ir` and `irse`, `comer` and `comida`, and accent contrasts such as `si` and `sí`. Mexican usage takes priority in choices such as `ustedes`, `platicar`, `computadora`, `celular` and `jitomate`. The list includes informal and potentially offensive language.
+
+Manual selections preserve useful everyday topics such as directions, food, calendar words and numbers even when their frequency falls below the cutoff. The result is a learner priority list. Individual positions should not be read as national frequency ranks or CEFR levels. All 3,000 spellings occur as Spanish entries in the English Wiktionary extract described below.
+
+Spelling references include the RAE and ASALE *Diccionario panhispánico de dudas* entries for [guion](https://www.rae.es/dpd/guion), [video](https://www.rae.es/dpd/video), [chofer](https://www.rae.es/dpd/chofer), [periodo](https://www.rae.es/dpd/per%C3%ADodo) and [fútbol](https://www.rae.es/dpd/f%C3%BAtbol). Comparisons also accept selected regional or older spellings.
 
 ## Credits and lookup
 
-Frequency data © 2022 Robyn Speer, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The data incorporates OpenSubtitles, Google Books Ngram Viewer, and freely available SUBTLEX lists by Marc Brysbaert and colleagues among other sources. See the [wordfreq notices](https://github.com/rspeer/wordfreq/blob/master/NOTICE.md) for credits and terms.
+The [ACTIV-ES repository](https://github.com/francojc/activ-es/tree/activ-es-v.02) includes its [license](https://github.com/francojc/activ-es/blob/activ-es-v.02/LICENSE). Only the frequency estimates informed the ranking. The corpus and tables are not bundled.
+
+wordfreq data © 2022 Robyn Speer, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The data incorporates OpenSubtitles, Google Books Ngram Viewer, and freely available SUBTLEX lists by Marc Brysbaert and colleagues among other sources. See the [wordfreq notices](https://github.com/rspeer/wordfreq/blob/master/NOTICE.md) for credits and terms.
 
 The dictionary checks and verb lookup use [English Wiktionary](https://en.wiktionary.org/) and [Spanish Wiktionary](https://es.wiktionary.org/) contributors' data, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), extracted by [Wiktextract](https://github.com/tatuylonen/wiktextract) via [Kaikki](https://kaikki.org/dictionary/Spanish/index.html). The frequency and dictionary adaptations are shared under that license.
 

@@ -25,8 +25,8 @@ Duplicate tags and vocabulary exports always use written forms. Case and equival
 
 The [list map](../word-lists.json) points to the editable checklists. Keep one unique entry per line and preserve the intended report order. Review source notices before rebuilding or sharing data.
 
-- [English sources](../data/english/sources/NOTICE.md) · Alphabetical learner vocabulary.
-- [Spanish sources and verb lookup](../data/spanish/sources/NOTICE.md) · 5,244 entries and 41,702 verb forms.
+- [English sources](../data/english/sources/NOTICE.md) · Alphabetical learner vocabulary with Australian spelling and usage.
+- [Spanish sources and verb lookup](../data/spanish/sources/NOTICE.md) · 3,000 headwords in approximate frequency order, favouring Mexican Spanish, and 39,041 verb forms.
 - [Indonesian sources and lookup](../data/indonesian/sources/NOTICE.md) · Approximate learner frequency order.
 - [Russian sources and build](../data/russian/sources/NOTICE.md) · 3,800 entries from ranked and frequency data.
 - [2025 HSK syllabus](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf) · Levels 1–6 in syllabus order, with repeated spellings combined.

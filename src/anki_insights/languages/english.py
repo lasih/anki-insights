@@ -1,7 +1,7 @@
 import unicodedata
 
 from ..text import front_text
-from .base import Language, spacy_model
+from .base import Language, spacy_model, written_words
 
 
 def english_lemmas_many(texts, source=False):
@@ -14,6 +14,12 @@ def english_lemmas_many(texts, source=False):
     normalized = (text.replace("’", "'") for text in texts)
     for doc in spacy_model("en_core_web_sm").pipe(normalized, batch_size=128):
         lemmas = set()
+        if "-" in doc.text:
+            # spaCy splits compounds such as "break-up" into separate tokens.
+            lemmas.update(word for word in written_words(doc.text) if "-" in word)
+            if source and doc.text.strip().casefold() in lemmas:
+                yield lemmas
+                continue
         for token in doc:
             candidates = (
                 getLemma(token.text, token.pos_, lemmatize_oov=False)

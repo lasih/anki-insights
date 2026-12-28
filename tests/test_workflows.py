@@ -7,6 +7,9 @@ from anki_insights.languages.english import english_lemmas_many
 from anki_insights.languages.mandarin import PinyinConverter
 
 pytestmark = pytest.mark.usefixtures("five_decks")
+ENGLISH_SOURCE = (
+    Path(__file__).resolve().parents[1] / "data/english/sources/frequent_words.txt"
+)
 
 
 def note(id, front, tags=(), pinyin=""):
@@ -73,21 +76,84 @@ def test_english_phrases_use_individual_written_words(tmp_path, monkeypatch):
 
 
 def test_english_source_contains_bare_words():
-    source = (
-        Path(__file__).resolve().parents[1] / "data/english/sources/frequent_words.txt"
-    )
-    entries = source.read_text(encoding="utf-8").splitlines()
+    entries = ENGLISH_SOURCE.read_text(encoding="utf-8").splitlines()
     assert entries == sorted(set(entries))
     assert all(workflows.tokens(entry, "en") == {entry} for entry in entries)
-    assert workflows.compare(source, "en") == set(entries)
+    assert workflows.compare(ENGLISH_SOURCE, "en") == set(entries)
     assert all(
         word in matches
         for word, matches in zip(entries, english_lemmas_many(entries), strict=True)
     )
-    assert {"allow", "action", "come", "be", "person", "australian", "wound"} <= set(
+    assert {"allow", "action", "come", "be", "person", "australian", "wind"} <= set(
         entries
     )
     assert not {"allowed", "actions", "came", "was", "went", "people"} & set(entries)
+
+
+def test_english_list_prefers_australian_headwords():
+    entries = set(ENGLISH_SOURCE.read_text(encoding="utf-8").splitlines())
+    preferred = {
+        "apologize": "apologise",
+        "behavior": "behaviour",
+        "center": "centre",
+        "color": "colour",
+        "criticize": "criticise",
+        "defense": "defence",
+        "emphasize": "emphasise",
+        "favor": "favour",
+        "favorite": "favourite",
+        "flavor": "flavour",
+        "harbor": "harbour",
+        "honor": "honour",
+        "jewelry": "jewellery",
+        "labor": "labour",
+        "mom": "mum",
+        "neighbor": "neighbour",
+        "offense": "offence",
+        "organization": "organisation",
+        "organize": "organise",
+        "realize": "realise",
+        "recognize": "recognise",
+        "rumor": "rumour",
+    }
+    assert entries.isdisjoint(preferred)
+    assert set(preferred.values()) <= entries
+
+
+def test_english_list_avoids_redundant_verb_and_adverb_forms():
+    from lemminflect import getAllLemmas
+
+    entries = set(ENGLISH_SOURCE.read_text(encoding="utf-8").splitlines())
+    # These words have unrelated everyday meanings despite the dictionary match.
+    exceptions = {("evening", "even"), ("feed", "fee")}
+    overlaps = {
+        (word, base)
+        for word in entries
+        for base in getAllLemmas(word).get("VERB", ())
+        if word != base and base in entries
+    }
+    assert not overlaps - exceptions
+    assert {"frighten", "fuck", "build", "see", "think", "evening", "feed"} <= entries
+    assert entries.isdisjoint(
+        {"frightening", "fucking", "building", "saw", "thought", "wound"}
+    )
+    assert {
+        "dishonest",
+        "happy",
+        "comfortable",
+        "automatic",
+        "early",
+        "hardly",
+    } <= entries
+    assert entries.isdisjoint(
+        {"dishonestly", "happily", "comfortably", "automatically"}
+    )
+
+
+def test_english_hyphenated_targets_are_distinct_from_separate_words():
+    assert list(english_lemmas_many(["break-up"], source=True)) == [{"break-up"}]
+    compound, phrase = english_lemmas_many(["After the break-up.", "They break up."])
+    assert "break-up" in compound and "break-up" not in phrase
 
 
 def test_english_comparison_lemmatizes_without_changing_duplicates(
@@ -624,6 +690,28 @@ def test_curated_spanish_headwords_preserve_source_order():
         for word in entries
     )
     words = set(entries)
+    assert len(entries) == len(words) == 3000
+    assert {"ser", "estar", "tener", "hacer", "ir", "decir"} <= set(entries[:50])
+    assert {
+        "ustedes",
+        "ahorita",
+        "platicar",
+        "celular",
+        "computadora",
+        "carro",
+        "camión",
+        "boleto",
+        "banqueta",
+        "jitomate",
+        "tortilla",
+        "chamba",
+        "güey",
+    } <= words
+    assert words.isdisjoint(
+        {"vosotros", "vosotras", "vuestro", "ordenador", "móvil", "zumo"}
+    )
+    assert {"rápido", "feliz", "probable"} <= words
+    assert words.isdisjoint({"rápidamente", "felizmente", "probablemente"})
     assert {"hola", "gracias", "adiós", "lunes", "miércoles", "diciembre"} <= words
     assert {"sí", "si", "él", "el", "aún", "aun", "qué", "que", "ir", "irse"} <= words
     assert {"guion", "criar", "escalofrío", "desmayarse", "rendir", "tener"} <= words
@@ -679,6 +767,8 @@ def test_spanish_verb_lookup_has_only_distinct_listed_targets():
     assert {"fui", "fuimos", "cobras", "casa", "vino"}.isdisjoint(lookup)
     assert lookup["deberíamos"] == "deber"
     assert lookup["irnos"] == "ir"
+    assert lookup["platiqué"] == "platicar"
+    assert lookup["rentamos"] == "rentar"
     assert lookup["olvides"] == "olvidar"
     assert lookup["tenía"] == lookup["tuviera"] == "tener"
     assert lookup["comen"] == "comer"

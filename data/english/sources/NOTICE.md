@@ -1,5 +1,9 @@
 # English word list sources
 
+The checklist uses Australian spelling and vocabulary, including `honour`, `organise` and `petrol`. It keeps distinct Australian uses such as `licence` (noun) and `license` (verb), or `metre` (length) and `meter` (measuring device).
+
+The checklist favours one entry per verb, including irregular forms. It keeps `frighten`, `think` and `see` and omits `frightening`, `thought` and `saw`, even when the latter can also be nouns. It also keeps the adjective in pairs such as `dishonest` and `dishonestly`. Unrelated matches such as `even` and `evening` stay separate. These choices affect the checklist only. The comparison tool still interprets note text in context.
+
 The original project list was compared with a [similar learner word list](https://github.com/gokhanyavas/Oxford-3000-Word-List/blob/master/Oxford%203000%20Word%20List.txt) to repair joined phrases and restore omitted single words. The project list also contains other words, so it is not an exact reproduction of that list or a verified official Oxford list.
 
 Common written forms were selected from the 2,000 most frequent English entries in [wordfreq](https://github.com/rspeer/wordfreq), version 3.1.1, and filtered using the Debian `wamerican` word list and a review of names and fragments. The resulting list was reduced to base forms. It is a modified selection, not a frequency ranking. The frequency data reflects several text sources through approximately 2021, not Australian English specifically.

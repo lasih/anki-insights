@@ -5,8 +5,11 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+from ..languages.english import SINGLE_L_VERBS, english_spelling_words
+
 VARIANTS = {
     "en-AU": {
+        **{verb + "l": verb for verb in SINGLE_L_VERBS},
         "analyze": "analyse",
         "apologize": "apologise",
         "behavior": "behaviour",
@@ -99,6 +102,8 @@ def spelling_checker(language, targets):
             return repeated
         if language != "en" or len(word) < 5 or getAllLemmas(word):
             return None
+        if word in english_spelling_words():
+            return None
         if word in deletions:
             return deletions[word][0]
         for i, key in enumerate(_edits(word)):
@@ -123,6 +128,10 @@ def _excluded_spellings(locale):
     for word, preferred in VARIANTS[locale].items():
         reason = f"{word} → {preferred}"
         index[word] = reason
+        if preferred in SINGLE_L_VERBS:
+            # Both spellings share forms like "fulfilled" and "fulfilling".
+            index[word + "s"] = f"{word}s → {preferred}s"
+            continue
         for inflections in getAllInflections(word).values():
             for spelling in inflections:
                 index[spelling] = reason
@@ -166,8 +175,11 @@ class Quality:
             if word in self.exclusions:
                 continue
             suggestion = self.suggest(word)
-            if suggestion:
-                typos.append(f"possible typo: {word} → {suggestion}")
+            # A regular plural like "gamers" may be absent from the dictionary
+            # even though the sentence matcher correctly identified "gamer".
+            if not suggestion or (suggestion in hits and word == suggestion + "s"):
+                continue
+            typos.append(f"possible typo: {word} → {suggestion}")
         cost = (
             len(issues),
             len(typos),

@@ -1,12 +1,33 @@
 # English word list sources
 
+The [foundation](frequent_words.txt) and [advanced](advanced_words.txt) checklists contain 3,065 and 6,935 distinct headwords respectively. Both are alphabetical. The advanced list excludes all foundation headwords. Words used incidentally on foundation cards remain eligible.
+
 The checklist uses Australian spelling and vocabulary, including `honour`, `organise` and `petrol`. It keeps distinct Australian uses such as `licence` (noun) and `license` (verb), or `metre` (length) and `meter` (measuring device).
 
 The checklist favours one entry per verb, including irregular forms. It keeps `frighten`, `think` and `see` and omits `frightening`, `thought` and `saw`, even when the latter can also be nouns. It also keeps the adjective in pairs such as `dishonest` and `dishonestly`. Unrelated matches such as `even` and `evening` stay separate. These choices affect the checklist only. The comparison tool still interprets note text in context.
 
+## Foundation
+
 The original project list was compared with a [similar learner word list](https://github.com/gokhanyavas/Oxford-3000-Word-List/blob/master/Oxford%203000%20Word%20List.txt) to repair joined phrases and restore omitted single words. The project list also contains other words, so it is not an exact reproduction of that list or a verified official Oxford list.
 
 Common written forms were selected from the 2,000 most frequent English entries in [wordfreq](https://github.com/rspeer/wordfreq), version 3.1.1, and filtered using the Debian `wamerican` word list and a review of names and fragments. The resulting list was reduced to base forms. It is a modified selection, not a frequency ranking. The frequency data reflects several text sources through approximately 2021, not Australian English specifically.
+
+## Advanced
+
+The [builder](../../../scripts/build_english_words.py) starts with the first 60,000 English entries in wordfreq 3.1.1. It filters candidates with the same dictionary and reviewed additions, groups inflections and common adverbs under their headwords, converts spelling variants and sums the frequencies of the grouped forms. Reviewed exclusions remove names, fragments, redundant forms and some terms specific to the US.
+
+The selection reserves 193 places for everyday and Australian vocabulary such as `footpath`, `bushfire` and `superannuation`. It fills the remaining places in descending frequency order, breaking ties alphabetically and skipping entries that the English source reader splits or changes. The 10,000 words form a learner selection based on general English frequency and editorial judgement. Their order does not indicate difficulty.
+
+The review keeps plural nouns such as `goggles`, `tongs` and `sunglasses` in the forms learners use. It also keeps compounds such as `part-time` and `self-esteem`. The latter already credits `esteem` in sentence matching, so the advanced list counts the compound alone.
+
+To reproduce the advanced file, use Debian `wamerican` 2020.12.07-2 at `/usr/share/dict/american-english`. Run these commands from the project root in a virtual environment. Only the rebuild needs wordfreq and the Debian dictionary.
+
+```bash
+python -m pip install -e '.[en]' wordfreq==3.1.1 lemminflect==0.2.4 spacy==3.8.21
+python scripts/build_english_words.py
+```
+
+## Data notices
 
 Word frequency data: Copyright 2022 Robyn Speer; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It includes data from OpenSubtitles, Google Books Ngram Viewer, and the freely available SUBTLEX lists by Marc Brysbaert and colleagues. See the [wordfreq notices](https://github.com/rspeer/wordfreq/blob/master/NOTICE.md) for all sources and terms.
 

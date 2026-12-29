@@ -1,8 +1,59 @@
 import unicodedata
-from functools import lru_cache, partial
+from functools import cache, lru_cache, partial
 
 from ..text import front_text
 from .base import Language, spacy_model, written_words
+
+# These forms are frequently misanalysed in ordinary sentences, e.g. a
+# computer gamer becomes a comparative of "game" and cola becomes "colon".
+_HEADWORDS = {
+    "alas",
+    "amen",
+    "chilli",
+    "cola",
+    "crew",
+    "gamer",
+    "gel",
+    "graffiti",
+    "groundbreaking",
+    "oops",
+    "sunglasses",
+    "tongs",
+}
+_FORMS = {
+    "chillies": "chilli",
+    "dens": "den",
+    "gelled": "gel",
+    "gelling": "gel",
+    "gels": "gel",
+}
+
+# Australian and US base forms differ, but the past tense and -ing forms
+# coincide. Resolve shared forms against the requested list, once per batch.
+SINGLE_L_VERBS = ("appal", "distil", "enrol", "fulfil", "instil")
+
+
+@cache
+def english_spelling_words():
+    """Supplement lemminflect with known words such as fridge and beside."""
+    model = spacy_model("en_core_web_sm")
+    lookups = model.get_pipe("lemmatizer").lookups
+    index = lookups.get_table("lemma_index", {})
+    return frozenset(model.Defaults.stop_words).union(*index.values())
+
+
+def _preferred_forms(targets):
+    forms = {word: word for word in _HEADWORDS}
+    forms.update(_FORMS)
+    for base in SINGLE_L_VERBS:
+        forms[base] = forms[base + "s"] = base
+        if base in targets:
+            forms[base + "led"] = forms[base + "ling"] = base
+    if "axe" in targets:
+        forms["axed"] = forms["axing"] = "axe"
+    if "cafe" in targets and "café" not in targets:
+        forms["café"] = forms["cafés"] = "cafe"
+    return forms
 
 
 @lru_cache(maxsize=32768)
@@ -17,13 +68,14 @@ def _dictionary_lemma(word, pos):
     return candidates[0] if candidates else None
 
 
-def english_lemmas_many(texts, source=False, *, ignored_spellings=()):
+def english_lemmas_many(texts, source=False, *, ignored_spellings=(), targets=()):
     try:
         from lemminflect import getAllLemmas
     except ImportError as exc:
         raise ValueError(
             "Install the project dependencies: pip install -e '.[en]'"
         ) from exc
+    preferred = _preferred_forms(targets)
     normalized = (text.replace("’", "'") for text in texts)
     for doc in spacy_model("en_core_web_sm").pipe(normalized, batch_size=128):
         lemmas = set()
@@ -42,6 +94,9 @@ def english_lemmas_many(texts, source=False, *, ignored_spellings=()):
             # Keep the full sentence for context. Skip only the US spelling
             # before lemmatisation can merge forms like traveled and travelled.
             if token.lower_ in ignored_spellings:
+                continue
+            if token.lower_ in preferred:
+                lemmas.add(preferred[token.lower_])
                 continue
             contracted = token.i + 1 < len(doc) and doc[token.i + 1].text in {
                 "n't",
@@ -76,7 +131,9 @@ class English(Language):
         }
 
     def comparison_matcher(self, targets):
-        return english_lemmas_many
+        return partial(english_lemmas_many, targets=targets)
 
     def frequency_matcher(self, targets, ignored_spellings):
-        return partial(english_lemmas_many, ignored_spellings=ignored_spellings)
+        return partial(
+            english_lemmas_many, targets=targets, ignored_spellings=ignored_spellings
+        )

@@ -10,6 +10,7 @@ pytestmark = pytest.mark.usefixtures("five_decks")
 ENGLISH_SOURCE = (
     Path(__file__).resolve().parents[1] / "data/english/sources/frequent_words.txt"
 )
+ENGLISH_ADVANCED = ENGLISH_SOURCE.with_name("advanced_words.txt")
 
 
 def note(id, front, tags=(), pinyin=""):
@@ -90,6 +91,29 @@ def test_english_source_contains_bare_words():
     assert not {"allowed", "actions", "came", "was", "went", "people"} & set(entries)
 
 
+def test_advanced_english_completes_ten_thousand_targets():
+    from anki_insights.frequency.quality import Preferences, Quality
+
+    foundation = set(ENGLISH_SOURCE.read_text(encoding="utf-8").splitlines())
+    entries = ENGLISH_ADVANCED.read_text(encoding="utf-8").splitlines()
+    advanced = set(entries)
+    assert entries == sorted(advanced)
+    assert len(advanced) == 6935
+    assert foundation.isdisjoint(advanced)
+    assert len(foundation | advanced) == 10_000
+    assert all(workflows.tokens(word, "en") == {word} for word in entries)
+    assert workflows.compare(ENGLISH_ADVANCED, "en") == advanced
+    assert all(
+        word in matches
+        for word, matches in zip(entries, english_lemmas_many(entries), strict=True)
+    )
+    assert not Quality("en", advanced, Preferences()).spelling_warnings(advanced)
+    assert {"bushfire", "fibre", "organiser", "suburb", "superannuation"} <= advanced
+    assert advanced.isdisjoint({"fiber", "organizer", "downloaded", "happily"})
+    assert {"goggles", "tongs", "sunglasses", "self-esteem", "well-known"} <= advanced
+    assert advanced.isdisjoint({"outgo", "impend", "goggle", "tong", "known"})
+
+
 def test_english_list_prefers_australian_headwords():
     entries = set(ENGLISH_SOURCE.read_text(encoding="utf-8").splitlines())
     preferred = {
@@ -124,6 +148,7 @@ def test_english_list_avoids_redundant_verb_and_adverb_forms():
     from lemminflect import getAllLemmas
 
     entries = set(ENGLISH_SOURCE.read_text(encoding="utf-8").splitlines())
+    entries.update(ENGLISH_ADVANCED.read_text(encoding="utf-8").splitlines())
     # These words have unrelated everyday meanings despite the dictionary match.
     exceptions = {("evening", "even"), ("feed", "fee")}
     overlaps = {

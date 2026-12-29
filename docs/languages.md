@@ -25,7 +25,7 @@ Set the profile in [your workflow](workflows.md). Install extras from the reposi
 
 The [list map](../word-lists.json) points to the editable checklists. Keep one unique entry per line and preserve the intended report order. Review source notices before rebuilding or sharing data.
 
-- [English sources](../data/english/sources/NOTICE.md) · Australian English has 10,000 distinct targets across two alphabetical lists. The default [foundation](../data/english/sources/frequent_words.txt) has 3,065 words. The [advanced list](../data/english/sources/advanced_words.txt) adds 6,935. A word can appear in a foundation sentence and still be an advanced target.
+- [English sources](../data/english/sources/NOTICE.md) · The default [Australian English 10,000](../data/english/sources/australian_10000.txt) combines the [3,065 foundation](../data/english/sources/frequent_words.txt) and [6,935 advanced](../data/english/sources/advanced_words.txt) targets. An advanced word used in a foundation sentence counts towards overall coverage.
 - [Spanish sources and verb lookup](../data/spanish/sources/NOTICE.md) · 3,000 headwords in approximate frequency order, favouring Mexican Spanish, and 39,041 verb forms.
 - [Indonesian sources and lookup](../data/indonesian/sources/NOTICE.md) · Approximate learner frequency order.
 - [Russian sources and build](../data/russian/sources/NOTICE.md) · 3,800 entries from ranked and frequency data.
@@ -35,12 +35,11 @@ The [list map](../word-lists.json) points to the editable checklists. Keep one u
 
 Before drafting, run `python -m pytest -q tests/test_english_advanced.py` with the English extra installed. The checks put each target in a short test frame and require exactly one advanced match. They also check tricky usages in sentences. To verify actual deck coverage, audit the advanced draft on its own against the 6,935 targets, then audit the combined deck against all 10,000. Review the meaning of each match, especially ambiguous forms such as `axes` for `axe` or `axis`.
 
-Use a one-off list override to preview the advanced targets or all 10,000 with Anki open. The default workflow keeps using the foundation list.
+With Anki open, preview the combined list or use a one-off override for either level. The [comparison-only workflow](../examples/english-coverage.json) writes `vocabulary/en_missing.txt` for the 🇦🇺 deck with no maintenance steps or flips. It leaves notes, tags and scheduling unchanged.
 
 ```bash
+anki-insights --deck en --compare --dry-run
+anki-insights --config examples/english-coverage.json --deck en --compare
+anki-insights --deck en --compare-en data/english/sources/frequent_words.txt --dry-run
 anki-insights --deck en --compare-en data/english/sources/advanced_words.txt --dry-run
-
-mkdir -p vocabulary
-LC_ALL=C sort data/english/sources/frequent_words.txt data/english/sources/advanced_words.txt > vocabulary/en_10000.txt
-anki-insights --deck en --compare-en vocabulary/en_10000.txt --dry-run
 ```

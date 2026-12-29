@@ -1,5 +1,5 @@
 {
-  "en": "data/english/sources/frequent_words.txt",
+  "en": "data/english/sources/australian_10000.txt",
   "es": "data/spanish/sources/frequent_words.txt",
   "id": "data/indonesian/sources/frequent_words.txt",
   "zh": "data/mandarin/sources/hsk_6.txt",

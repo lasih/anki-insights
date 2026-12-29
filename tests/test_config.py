@@ -433,7 +433,7 @@ def test_new_profile_and_generated_field_on_flipped_notes(monkeypatch, capsys):
     assert Path("vocabulary/b_words.txt").read_text() == "x\ny\nz\n"
 
 
-def test_unpaired_workflow_can_disable_all_maintenance(monkeypatch):
+def test_unpaired_workflow_can_disable_all_maintenance(monkeypatch, capsys):
     save({"decks": {"fr": "French"}, "steps": []})
     assert command(monkeypatch, "--deck", "all") == 0
     assert not Path("vocabulary").exists()
@@ -442,6 +442,7 @@ def test_unpaired_workflow_can_disable_all_maintenance(monkeypatch):
         anki, "notes_in_deck", {"French": [note(1, "Soleil")]}.__getitem__
     )
     assert command(monkeypatch, "--compare-fr", "words.txt") == 0
+    assert "1/2 covered (50.00%)" in capsys.readouterr().out
     assert Path("vocabulary/fr_missing.txt").read_text() == "lune\n"
     assert not Path("vocabulary/fr_words.txt").exists()
 

@@ -8,7 +8,9 @@ Import [Australian English → Spanish](data/english/decks/en-AU-to-es/foundatio
 
 Leave **Allow HTML in fields** enabled for this file. The `#html:true` header keeps apostrophes in contractions such as `hadn't` readable in the AnkiDroid editor. Plain-text import can store `hadn&#x27;t` even though the review screen displays the word correctly.
 
-The 1,721 pairs cover all 3,065 Australian English targets. You can [verify the import offline](docs/extending.md#verify-changes) before changing any cards. The source archive includes the decks, word lists and review guide. The wheel installs the CLI and its runtime data.
+The 1,721 pairs cover all 3,065 [foundation targets](data/english/sources/frequent_words.txt). You can [verify the import offline](docs/extending.md#verify-changes) before changing any cards. The source archive includes the decks, word lists and review guide. The wheel installs the CLI and its runtime data.
+
+English comparisons use the [Australian English 10,000](data/english/sources/australian_10000.txt), which combines the foundation with [6,935 advanced targets](data/english/sources/advanced_words.txt). With Anki open, run `anki-insights --deck en --compare --dry-run` to see coverage. The [comparison-only workflow](docs/languages.md#english-comparisons) saves the missing words without changing Anki.
 
 Each language keeps its word lists in `data/<language>/sources/` and its finished decks in `data/<language>/decks/<front>-to-<back>/foundation.tsv`. The folder name gives the study direction. Git tracks revisions to the same file. Reports, backups and review history stay local under `vocabulary/`.
 

@@ -4,11 +4,25 @@ from pathlib import Path
 
 from lemminflect import getAllLemmas
 
+from anki_insights.config import word_list_paths
 from anki_insights.frequency.plan import FrequencyPlan
 from anki_insights.frequency.quality import Preferences
 from anki_insights.languages.english import English
 
-SOURCE = Path(__file__).resolve().parents[1] / "data/english/sources/advanced_words.txt"
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "data/english/sources/advanced_words.txt"
+
+
+def test_default_english_list_is_the_complete_australian_vocabulary():
+    path = word_list_paths(ROOT / "word-lists.json")["en"]
+    assert path == SOURCE.with_name("australian_10000.txt")
+    combined = path.read_text(encoding="utf-8")
+    foundation = SOURCE.with_name("frequent_words.txt").read_text(encoding="utf-8")
+    advanced = SOURCE.read_text(encoding="utf-8")
+    expected = foundation.splitlines() + advanced.splitlines()
+    assert combined.splitlines() == sorted(expected)
+    assert len(set(expected)) == len(expected) == 10_000
+    assert English().read_source(combined) == set(expected)
 
 
 def _probe(word):
@@ -83,6 +97,24 @@ def test_shared_verb_forms_respect_the_requested_spelling():
     match = english.comparison_matcher({"fulfill"})
     (forms,) = match(["They fulfilled the order"])
     assert "fulfill" in forms and "fulfil" not in forms
+
+
+def test_spreadsheet_name_does_not_cover_the_verb_excel():
+    english = English()
+    targets = english.read_source("excel\nexport\ntable")
+    assert targets == {"excel", "export", "table"}
+    plan = FrequencyPlan("en", english, targets, Preferences())
+    fronts = [
+        "Can I export this table to Excel?",
+        "She used to excel at tennis",
+        "She really excels at maths",
+    ]
+    for match in (english.comparison_matcher(targets), plan.match):
+        assert [forms & targets for forms in match(fronts)] == [
+            {"export", "table"},
+            {"excel"},
+            {"excel"},
+        ]
 
 
 def test_advanced_selection_allows_foundation_vocabulary_and_plurals():

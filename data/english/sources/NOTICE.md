@@ -1,6 +1,8 @@
 # English word list sources
 
-The [foundation](frequent_words.txt) and [advanced](advanced_words.txt) checklists contain 3,065 and 6,935 distinct headwords respectively. Both are alphabetical. The advanced list excludes all foundation headwords. Words used incidentally on foundation cards remain eligible.
+The [Australian English 10,000](australian_10000.txt) is the final vocabulary list for version 1 of the 🇦🇺 deck. It is the alphabetical union of the [foundation](frequent_words.txt) and [advanced](advanced_words.txt) checklists, with 3,065 and 6,935 distinct headwords respectively. The two levels share no headwords. The list stays fixed as new phrases cover the remaining targets.
+
+The SHA-256 digest of the version 1 file in UTF-8 with LF line endings is `6b97c553ad85dbf5c27804b281022b4f808675c974722aaa3f91a51a59f56ca5`.
 
 The checklist uses Australian spelling and vocabulary, including `honour`, `organise` and `petrol`. It keeps distinct Australian uses such as `licence` (noun) and `license` (verb), or `metre` (length) and `meter` (measuring device).
 
@@ -20,7 +22,7 @@ The selection reserves 193 places for everyday and Australian vocabulary such as
 
 The review keeps plural nouns such as `goggles`, `tongs` and `sunglasses` in the forms learners use. It also keeps compounds such as `part-time` and `self-esteem`. The latter already credits `esteem` in sentence matching, so the advanced list counts the compound alone.
 
-To reproduce the advanced file, use Debian `wamerican` 2020.12.07-2 at `/usr/share/dict/american-english`. Run these commands from the project root in a virtual environment. Only the rebuild needs wordfreq and the Debian dictionary.
+To reproduce the advanced and combined files, use Debian `wamerican` 2020.12.07-2 at `/usr/share/dict/american-english`. Run these commands from the project root in a virtual environment. Only the rebuild needs wordfreq and the Debian dictionary.
 
 ```bash
 python -m pip install -e '.[en]' wordfreq==3.1.1 lemminflect==0.2.4 spacy==3.8.21

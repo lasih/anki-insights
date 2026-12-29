@@ -101,7 +101,7 @@ def sync_decks(workflow, codes, dry_run):
     return synced, skipped
 
 
-def print_summary(result, dry_run, generated):
+def print_summary(result, dry_run, generated, target_count=0):
     print(f"  {result['notes']} notes, {result['words']} unique vocabulary items")
     suffix = " after changes" if dry_run else ""
     if result["duplicates"] is not None:
@@ -121,7 +121,7 @@ def print_summary(result, dry_run, generated):
         method = "exact" if freq["exact"] else "greedy"
         print(
             f"  Frequent words: {freq['covered']}/{freq['targets']} covered "
-            f"({freq['covered'] / freq['targets']:.1%})"
+            f"({freq['covered'] / freq['targets']:.2%})"
         )
         if freq["shortfalls"]:
             print(
@@ -135,6 +135,11 @@ def print_summary(result, dry_run, generated):
         print(
             f"  Overflow: {freq['overflow']} ({freq['overflow'] / result['notes']:.1%}), review: {freq['review']}, "
             f"tag changes: {freq['tag_changes']}"
+        )
+    elif target_count and result["missing"] is not None:
+        covered = target_count - result["missing"]
+        print(
+            f"  Word list: {covered}/{target_count} covered ({covered / target_count:.2%})"
         )
     if result["missing"] is not None:
         print(f"  {result['missing']} missing words")
@@ -196,6 +201,7 @@ def run_workflow(
                 deck.rules.generated_field
                 if REGENERATE_NOTE_FIELDS in workflow.steps
                 else None,
+                target_count=len(comparisons.get(code, ())),
             )
         except EmptyDeckError:
             print("  Empty deck. Skipped maintenance and kept existing reports.")

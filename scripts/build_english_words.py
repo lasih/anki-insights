@@ -1,4 +1,4 @@
-"""Build the Australian English advanced checklist. See data/english/sources/NOTICE.md."""
+"""Build the Australian English advanced and combined lists. See the source notice."""
 
 import re
 from collections import Counter
@@ -254,4 +254,7 @@ if __name__ == "__main__":
     advanced = advanced_words(foundation)
     (SOURCES / "advanced_words.txt").write_text(
         "\n".join(advanced) + "\n", encoding="utf-8"
+    )
+    (SOURCES / "australian_10000.txt").write_text(
+        "\n".join(sorted(foundation.union(advanced))) + "\n", encoding="utf-8"
     )

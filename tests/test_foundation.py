@@ -44,6 +44,15 @@ def test_australian_foundation(tmp_path, monkeypatch, capsys):
         )
     (tmp_path / "notes.json").write_text(json.dumps(notes), encoding="utf-8")
     (tmp_path / "cards.json").write_text("[]", encoding="utf-8")
+    # Audit this level independently of the combined live English checklist.
+    foundation = ROOT / "data/english/sources/frequent_words.txt"
+    (tmp_path / "lists.json").write_text(
+        json.dumps({"en": str(foundation)}), encoding="utf-8"
+    )
+    (tmp_path / "workflow.json").write_text(
+        json.dumps({"decks": {"en": "🇦🇺"}, "word_lists": "lists.json"}),
+        encoding="utf-8",
+    )
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(
         sys,
@@ -54,8 +63,6 @@ def test_australian_foundation(tmp_path, monkeypatch, capsys):
             "notes.json",
             "cards.json",
             "report",
-            "--config",
-            str(ROOT / "examples/frequent-words.json"),
         ],
     )
     runpy.run_path(str(AUDIT), run_name="__main__")

@@ -3,7 +3,7 @@ include examples/*.json
 include docs/*.md
 include scripts/build_*.py
 include tests/*.py
-recursive-include data frequent_words.txt advanced_words.txt hsk_6.txt foundation.tsv
+recursive-include data frequent_words.txt advanced_words.txt australian_10000.txt hsk_6.txt foundation.tsv
 recursive-include skills SKILL.md openai.yaml
 include skills/*/references/*.md
 include skills/*/scripts/*.py

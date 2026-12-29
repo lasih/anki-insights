@@ -95,6 +95,9 @@ def english_lemmas_many(texts, source=False, *, ignored_spellings=(), targets=()
             # before lemmatisation can merge forms like traveled and travelled.
             if token.lower_ in ignored_spellings:
                 continue
+            # The spreadsheet application does not demonstrate the verb.
+            if len(doc) > 1 and token.text == "Excel" and token.pos_ == "PROPN":
+                continue
             if token.lower_ in preferred:
                 lemmas.add(preferred[token.lower_])
                 continue

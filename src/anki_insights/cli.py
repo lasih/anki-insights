@@ -9,6 +9,7 @@ from .config import (
     MINIMIZE,
     REGENERATE_NOTE_FIELDS,
     UPDATE_DUPLICATE_TAGS,
+    Workflow,
     load_workflow,
 )
 from .flip import plan_flip
@@ -30,10 +31,10 @@ def run_flip(workflow, pair, dry_run, interactive):
             print(f"{i}. {name}{label}")
 
         def choose(prompt):
-            number = int(input(prompt))
-            if not 1 <= number <= len(names):
+            number = input(prompt).strip()
+            if not number.isdecimal() or not 1 <= int(number) <= len(names):
                 raise ValueError(f"Choose a deck number from 1 to {len(names)}")
-            return names[number - 1]
+            return names[int(number) - 1]
 
         source = choose("From deck number: ")
         target = choose("To deck number: ")
@@ -199,7 +200,24 @@ def main():
             else:
                 save_default(config.config)
             return
-        run_selected(load_workflow(config.config))
+        try:
+            workflow = load_workflow(config.config)
+        except (OSError, ValueError) as exc:
+            if not {"--help", "-h"}.intersection(remaining):
+                raise
+            print(f"Showing general help. Cannot load workflow: {exc}", file=sys.stderr)
+            parser(Workflow.empty()).print_help()
+            return
+        run_selected(workflow)
+    except EOFError:
+        print(
+            "Input closed. Use --dry-run for a non-interactive preview.",
+            file=sys.stderr,
+        )
+        raise SystemExit(1) from None
+    except KeyboardInterrupt:
+        print("\nInterrupted. Preview again before applying changes.", file=sys.stderr)
+        raise SystemExit(130) from None
     except (OSError, ValueError, anki.AnkiError) as exc:
         print(f"Config error: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc
@@ -214,7 +232,7 @@ def run_selected(workflow):
         or args.minimize
         or args.compare
         or args.flip
-        or any(getattr(args, f"compare_{code}") for code in workflow.decks)
+        or any(getattr(args, f"compare_{code}") is not None for code in workflow.decks)
     ):
         p.error("Use --menu separately from run options.")
     if not workflow.decks and (
@@ -229,6 +247,8 @@ def run_selected(workflow):
         return
     if source := workflow_source(workflow):
         print(source, flush=True)
+    if args.word_lists:
+        print(f"Word list override: {args.word_lists}", flush=True)
     if (len(sys.argv) == 1 or args.menu) and workflow.decks:
         can_save = args.config and not LOCAL_CONFIG.exists()
         print(
@@ -245,14 +265,13 @@ def run_selected(workflow):
         if can_save and choice == "6":
             save_default(args.config)
             return
-        if choice != "3":
-            args.word_lists = None
         if choice == "5":
             return
         if choice == "4":
+            args.word_lists = None
             raise SystemExit(run(args, interactive_flip=True, workflow=workflow))
         if choice not in {"1", "2", "3"}:
             p.error("Choose one of the listed numbers")
         args.dry_run = choice == "2"
-        args.compare = choice == "3"
+        args.compare = choice == "3" or (args.dry_run and args.word_lists is not None)
     raise SystemExit(run(args, workflow=workflow))

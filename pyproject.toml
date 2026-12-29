@@ -4,7 +4,7 @@ version = "3.0.0"
 description = "Maintain Anki vocabulary decks and add missing reverse cards"
 readme = "README.md"
 requires-python = ">=3.10"
-license-files = ["data/*/sources/NOTICE.md"]
+license-files = ["LICENSE", "data/*/sources/NOTICE.md"]
 
 [project.optional-dependencies]
 en = [

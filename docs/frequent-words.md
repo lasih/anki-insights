@@ -34,7 +34,11 @@ The flag skips flips, duplicate tagging, field changes and vocabulary exports. I
 | --- | --- |
 | `freq_word_overflow` | The note covers no targets or adds no required coverage. |
 | `freq_word_review` | A selected note contains a possible typo or regional variant. Check the suggestion in the report. |
-| `freq_word_protected` | Keeps a favourite even if it covers no targets. |
+| `foundation` | Keeps the core and skips automatic field regeneration when enabled. |
+| `protected` | Keeps a supplementary example when enabled. |
+| `freq_word_protected` | Keeps a favourite for minimisation alone, independent of the two priority switches. |
+
+[Priority tags](workflows.md#priority-tags) default to enabled. Both give full credit for their target matches even if the note is newer or longer. Each note counts once. The report's `protected` total includes the `foundation` subset. Foundation rows use reason `foundation`. An exact result is minimal subject to these constraints. To measure a new core's independent minimum, preview it before assigning priority tags.
 
 Use `deck:"🇦🇺" -tag:freq_word_overflow` in Browse or a filtered deck to find the English selection. Search `tag:freq_word_review` for notes to check. Tags alone leave normal scheduling unchanged. Each run considers the whole exact deck, including suspended cards and previous overflow. It adds and removes the first two tags as needed and leaves unrelated tags, including `!DUPLICATED`, alone.
 

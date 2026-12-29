@@ -69,7 +69,7 @@ def _check_decks(source, target):
 def _plan(
     target, source_notes, destination, default_model="Basic", required_field=None
 ):
-    existing, models = set(), set()
+    existing, models, suffixed = set(), set(), set()
     for note in destination:
         existing.add(phrase_key(anki.field_value(note, "Front")))
         if required_field:
@@ -77,6 +77,8 @@ def _plan(
         if not isinstance(note.get("modelName"), str) or not note["modelName"]:
             raise anki.AnkiError(f"Missing note type for note {note['noteId']}")
         models.add(note["modelName"])
+        if note["modelName"].startswith(default_model + "-"):
+            suffixed.add(note["noteId"])
     model = models.pop() if len(models) == 1 else default_model
     plan = FlipPlan(target, model)
     pending = set()
@@ -94,7 +96,18 @@ def _plan(
             plan.additions.append({"Front": front, "Back": back})
 
     if plan.additions:
-        fields = anki.call("modelFieldNames", modelName=model)
+        try:
+            fields = anki.call("modelFieldNames", modelName=model)
+        except anki.AnkiError as exc:
+            if (
+                model == default_model
+                or not suffixed
+                or "model was not found" not in str(exc)
+                or not anki.confirmed_model(target, model, default_model, suffixed)
+            ):
+                raise
+            plan.model = model = default_model
+            fields = anki.call("modelFieldNames", modelName=model)
         templates = anki.call("modelTemplates", modelName=model)
         if (
             not isinstance(fields, list)
@@ -128,6 +141,9 @@ def sync_pair(
     """Plan both directions from the same original notes before writing either."""
     _check_decks(first, second)
     notes = {deck: anki.notes_in_deck(deck) for deck in (first, second)}
+    for deck, group in notes.items():
+        for note in group:
+            anki.note_tags(note, deck)
     profiles = profiles or {}
     plans = []
     for source, target in ((first, second), (second, first)):

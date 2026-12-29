@@ -80,7 +80,11 @@ def main():
     lists, _ = resolve_lists(workflow, [args.code], {}, True, None)
     targets = compare(lists[args.code], deck.language)
     plan = FrequencyPlan(
-        deck.language, deck.rules, targets, workflow.frequency_selection
+        deck.language,
+        deck.rules,
+        targets,
+        workflow.frequency_selection,
+        deck.priority_tags,
     )
     fronts, backs = [
         [front_text(n["fields"][field]["value"]) for n in notes]

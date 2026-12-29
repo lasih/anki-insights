@@ -18,10 +18,16 @@ from .config import (
 from .frequency.plan import FrequencyPlan
 from .frequency.quality import Preferences
 from .languages import profile
+from .priority import DEFAULT_PRIORITY_TAGS, Priority
+from .reports import write_report
 from .text import front_text
 from .tokenizers import words, words_many
 
 TAG = "!DUPLICATED"
+
+
+class EmptyDeckError(ValueError):
+    """There are no notes directly in this deck."""
 
 
 def tokens(text, language):
@@ -29,8 +35,7 @@ def tokens(text, language):
 
 
 def write_words(path, values):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(f"{word}\n" for word in values), encoding="utf-8")
+    write_report(path, (f"{word}\n" for word in values))
 
 
 def compare(path, language):
@@ -48,17 +53,17 @@ class Maintenance:
     duplicates: int = 0
     ready: int = 0
 
-    def check_duplicate(self, note, current):
+    def check_duplicate(self, note, current, priority):
         nid = note["noteId"]
         # Anki preserves the first spelling of a tag, but matches it without case.
         tagged = any(tag.casefold() == TAG.casefold() for tag in note["tags"])
-        if not current:
+        if not current and priority == Priority.REGULAR:
             self.problems.append(
                 f"{nid}: Front has no words; duplicate tag left unchanged"
             )
             self.duplicates += tagged
             return
-        duplicate = current <= self.words
+        duplicate = priority == Priority.REGULAR and current <= self.words
         self.duplicates += duplicate
         if duplicate != tagged:
             (self.add if duplicate else self.remove).append(nid)
@@ -85,8 +90,7 @@ class Maintenance:
         for action, ids in (("addTags", self.add), ("removeTags", self.remove)):
             for group in anki.batches(ids):
                 anki.call(action, notes=group, tags=TAG)
-        for update in self.updates:
-            anki.call("updateNoteFields", note=update)
+        anki.update_fields(self.updates)
 
 
 def _note_groups(deck, notes, minimize):
@@ -105,18 +109,24 @@ def _note_groups(deck, notes, minimize):
         yield ordered
 
 
-def _validated_fronts(deck, group, generated, check_tags):
+def _priorities(deck, group, priority_tags):
+    priorities = {}
+    for note in group:
+        tags = anki.note_tags(note, deck)
+        if tags and priority_tags is not None:
+            priority = priority_tags.classify(tags)
+            if priority != Priority.REGULAR:
+                priorities[note["noteId"]] = priority
+    return priorities
+
+
+def _validated_fronts(group, generated):
     fronts = []
     for note in group:
         fronts.append(front_text(anki.field_value(note, "Front")))
         anki.field_value(note, "Back")
         if generated:
             anki.field_value(note, generated.name)
-        if check_tags and (
-            not isinstance(note.get("tags"), (list, tuple))
-            or not all(isinstance(tag, str) for tag in note["tags"])
-        ):
-            raise anki.AnkiError(f"Invalid tags on note {note['noteId']} in {deck}")
     return fronts
 
 
@@ -132,6 +142,7 @@ def process(
     steps=STEPS,
     export_code=None,
     frequency_selection=None,
+    priority_tags=DEFAULT_PRIORITY_TAGS,
 ):
     code = export_code or language
     validate_code(code)
@@ -153,17 +164,28 @@ def process(
         source_words = compare(compare_file, language)
     prefs = frequency_selection or Preferences()
     frequency = (
-        FrequencyPlan(language, rules, source_words, prefs) if minimizing else None
+        FrequencyPlan(language, rules, source_words, prefs, priority_tags)
+        if minimizing
+        else None
     )
 
     plan = Maintenance()
     convert = generated.make_converter() if generated else None
     reviewed = None
     total = 0
-    check_tags = minimizing or UPDATE_DUPLICATE_TAGS in steps
+    dedup = UPDATE_DUPLICATE_TAGS in steps
+    rank_notes = dedup or (generated is not None and priority_tags.foundation)
     for group in _note_groups(deck, notes, minimizing):
         total += len(group)
-        fronts = _validated_fronts(deck, group, generated, check_tags)
+        priorities = {}
+        if minimizing or rank_notes:
+            priorities = _priorities(deck, group, priority_tags if rank_notes else None)
+        if dedup and priorities:
+            # One full deck, already in ID order. Keep that order within each tier.
+            group.sort(
+                key=lambda note: priorities.get(note["noteId"], Priority.REGULAR)
+            )
+        fronts = _validated_fronts(group, generated)
         plan.problems.extend(rules.review_fronts(fronts))
         written = words_many(fronts, language)
         if frequency:
@@ -176,14 +198,18 @@ def process(
                 reviewed = anki.reviewed_cards(deck)
             frequency.collect(group, fronts, written, reviewed or set())
         for note, current in zip(group, written, strict=True):
-            if UPDATE_DUPLICATE_TAGS in steps:
-                plan.check_duplicate(note, current)
+            priority = priorities.get(note["noteId"], Priority.REGULAR)
+            if dedup:
+                plan.check_duplicate(note, current, priority)
             else:
                 plan.words.update(current)
             if generated:
-                plan.generate(note, generated.name, convert)
+                if priority == Priority.FOUNDATION:
+                    plan.ready += bool(anki.field_value(note, generated.name))
+                else:
+                    plan.generate(note, generated.name, convert)
     if not total:
-        raise ValueError(f"No notes found in deck {deck!r}.")
+        raise EmptyDeckError(f"No notes found in deck {deck!r}.")
 
     missing = None
     if source_words is not None:
@@ -200,13 +226,12 @@ def process(
         missing = [word for word in ordered if word not in covered]
     if not dry_run:
         if frequency:
-            output.mkdir(parents=True, exist_ok=True)
             frequency.write(output / f"{code}_frequency.jsonl")
-        plan.apply(frequency)
         if EXPORT_VOCABULARY in steps:
             write_words(output / f"{code}_words.txt", sorted(plan.words))
         if missing is not None:
             write_words(output / f"{code}_missing.txt", missing)
+        plan.apply(frequency)
     result = {
         "notes": total,
         "words": len(plan.words),

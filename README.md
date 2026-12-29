@@ -2,6 +2,16 @@
 
 Maintain Anki vocabulary decks, create missing reverse cards and check vocabulary coverage. [First setup](#first-setup) · [All features](#all-features) · [Edit workflows](docs/workflows.md) · [Maintain the code](docs/extending.md)
 
+## Foundation decks
+
+Import [Australian English → Spanish](data/english/decks/en-AU-to-es/foundation.tsv) into Anki as a tab-separated text file. Its headers specify the 🇦🇺 deck, Basic note type, Front and Back fields and the `foundation` tag.
+
+Leave **Allow HTML in fields** enabled for this file. The `#html:true` header keeps apostrophes in contractions such as `hadn't` readable in the AnkiDroid editor. Plain-text import can store `hadn&#x27;t` even though the review screen displays the word correctly.
+
+The 1,721 pairs cover all 3,065 Australian English targets. You can [verify the import offline](docs/extending.md#verify-changes) before changing any cards. The source archive includes the decks, word lists and review guide. The wheel installs the CLI and its runtime data.
+
+Each language keeps its word lists in `data/<language>/sources/` and its finished decks in `data/<language>/decks/<front>-to-<back>/foundation.tsv`. The folder name gives the study direction. Git tracks revisions to the same file. Reports, backups and review history stay local under `vocabulary/`.
+
 ## Daily use
 
 Open Anki with AnkiConnect enabled. From the project directory, run `.venv/bin/anki-insights`.
@@ -24,8 +34,8 @@ The first three rows describe the [default maintenance steps in workflow.json](d
 
 | Feature | How to use it | What happens |
 | --- | --- | --- |
-| Update duplicate tags | `update_duplicate_tags` | Adds `!DUPLICATED` when every word on the front appeared earlier in that deck. Removes it when a word is new. |
-| Regenerate note fields | `regenerate_note_fields` | Rebuilds Mandarin `Pinyin` from `Front`. This can replace manual edits or clear a value if generation fails. Other bundled profiles skip this step. |
+| Update duplicate tags | `update_duplicate_tags` | Counts [priority tags](docs/workflows.md#priority-tags) first. Marks an ordinary note `!DUPLICATED` only when all its written words are already covered. |
+| Regenerate note fields | `regenerate_note_fields` | Rebuilds Mandarin `Pinyin` from `Front`, skipping enabled foundation notes. This can replace manual edits or clear a value if generation fails. Other bundled profiles skip this step. |
 | Export vocabulary | `export_vocabulary` | Writes unique words from note fronts to `CODE_words.txt`, one per line. |
 | [Minimize a frequent-word deck](docs/frequent-words.md) | `--minimize` or `minimize_frequent_word_deck` | Matches individual words against the list and tags unnecessary notes `freq_word_overflow`. The CLI flag skips flips and all other steps. |
 | Pair decks | `"flip_pairs": [["en", "es"]]` | Creates missing reverse notes in both directions before maintenance on all-deck runs. |

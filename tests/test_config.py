@@ -494,6 +494,7 @@ def test_combining_marks_stay_with_words_in_all_stages(
     "args",
     [
         ("--config", ""),
+        ("--output", ""),
         ("--word-lists", "lists.json"),
         ("--compare", "--word-lists", ""),
         ("--flip", "fr", "it", "--word-lists", "lists.json"),
@@ -548,3 +549,81 @@ def test_frequency_example_import_preserves_preferences_and_list_paths(monkeypat
     sources, _ = config.resolve_lists(workflow, list(workflow.decks), {}, False, None)
     assert set(sources) == {"en", "es", "zh", "ru", "id"}
     assert all(path.is_file() for path in sources.values())
+
+
+@pytest.mark.parametrize("choice", ["1", "2"])
+def test_menu_uses_overridden_list_for_minimization(choice, monkeypatch, capsys):
+    save(
+        {
+            "decks": {"fr": "French"},
+            "steps": [config.MINIMIZE],
+            "word_lists": "missing.json",
+        }
+    )
+    save({"fr": "words.txt"}, "other.json")
+    Path("words.txt").write_text("salut\n")
+    monkeypatch.setattr(anki, "iter_notes_in_deck", lambda _: iter([note(1, "Salut")]))
+    monkeypatch.setattr("builtins.input", lambda _: choice)
+    assert command(monkeypatch, "--menu", "--word-lists", "other.json") == 0
+    assert "1/1 covered" in capsys.readouterr().out
+    assert Path("vocabulary/fr_frequency.jsonl").exists() == (choice == "1")
+
+
+def test_menu_can_preview_alternate_comparisons(monkeypatch, capsys):
+    save({"decks": {"fr": "French"}})
+    save({"fr": "words.txt"}, "other.json")
+    Path("words.txt").write_text("bonjour\nsalut\n")
+    monkeypatch.setattr(anki, "notes_in_deck", lambda _: [note(1, "Salut")])
+    monkeypatch.setattr("builtins.input", lambda _: "2")
+    assert command(monkeypatch, "--menu", "--word-lists", "other.json") == 0
+    assert "1 missing" in capsys.readouterr().out
+    assert not Path("vocabulary").exists()
+
+
+@pytest.mark.parametrize("error,code", [(EOFError, 1), (KeyboardInterrupt, 130)])
+def test_menu_interruption_is_handled(monkeypatch, capsys, error, code):
+    save({"decks": {"fr": "French"}})
+
+    def cancel(prompt):
+        raise error()
+
+    monkeypatch.setattr("builtins.input", cancel)
+    assert command(monkeypatch, "--menu") == code
+    assert "preview" in capsys.readouterr().err.lower()
+    assert not Path("vocabulary").exists()
+
+
+@pytest.mark.parametrize("exists", [True, False])
+def test_distinguish_empty_deck_from_missing_deck(monkeypatch, capsys, exists):
+    save({"decks": {"fr": "French"}})
+    Path("words").write_text("salut\n")
+    output = Path("vocabulary")
+    output.mkdir()
+    report = output / "fr_missing.txt"
+    report.write_text("original\n")
+
+    def read(action, **params):
+        assert action in {"findCards", "deckNames"}
+        return ["French"] if action == "deckNames" and exists else []
+
+    monkeypatch.setattr(anki, "call", read)
+    status = command(monkeypatch, "--compare-fr", "words")
+    messages = capsys.readouterr()
+    if exists:
+        assert (
+            status == 0 and "Empty deck" in messages.out and "1 missing" in messages.out
+        )
+    else:
+        assert status == 1 and "does not exist" in messages.err
+    assert report.read_text() == "original\n"
+    assert not (output / "fr_words.txt").exists()
+
+
+def test_general_help_remains_available_with_malformed_config(monkeypatch, capsys):
+    Path("workflow.json").write_text('{\n  "decks": }')
+    assert command(monkeypatch, "--help") == 0
+    captured = capsys.readouterr()
+    assert "--init" in captured.out
+    assert "workflow.json at line 2" in captured.err
+    assert command(monkeypatch, "--dry-run") == 1
+    assert "workflow.json at line 2" in capsys.readouterr().err

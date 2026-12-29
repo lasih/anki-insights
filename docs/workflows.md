@@ -50,6 +50,7 @@ Only `decks` is required. Deck order controls maintenance order.
 | Remove | Delete the deck entry and its pair. Existing notes, tags and reports remain. |
 | Reuse rules | A matching code selects its [profile](languages.md). Other codes use `plain`. Set `profile` explicitly to reuse rules across decks. |
 | Pair decks | One partner per deck. Backs must already be in the partner language. Omit `flip_pairs` or use `[]` to disable. |
+| Keep a core set | Configure [priority tags](#priority-tags) for the workflow or individual decks. |
 | Choose steps | List the [maintenance steps](#maintenance-steps) to run on each selected deck. |
 | Flip only | Use `aliases` or exact names with `--flip SOURCE TARGET`. |
 
@@ -61,8 +62,8 @@ A structured workflow stands alone. Legacy flat `--config` maps rename matching 
 
 | Step | Previous name | Effect |
 | --- | --- | --- |
-| `update_duplicate_tags` | `duplicates` | Checks notes oldest first. Adds or removes `!DUPLICATED` based on whether the front introduces any new words in the deck. A wordless front keeps its current tag. |
-| `regenerate_note_fields` | `fields` | Recomputes fields defined by the deck's profile from `Front`. Among bundled profiles, only Mandarin generates a field, `Pinyin`. A run can overwrite manual readings and clear values when conversion fails. |
+| `update_duplicate_tags` | `duplicates` | Counts enabled priority notes first, then checks ordinary notes oldest first. Adds or removes `!DUPLICATED` based on whether the front introduces any new words in the deck. An ordinary wordless front keeps its current tag. |
+| `regenerate_note_fields` | `fields` | Recomputes fields defined by the deck's profile from `Front`, skipping enabled foundation notes. Among bundled profiles, only Mandarin generates a field, `Pinyin`. A run can overwrite manual readings and clear values when conversion fails. |
 | `export_vocabulary` | `export` | Saves sorted, unique written forms from note fronts in `vocabulary/CODE_words.txt`. A new export replaces the previous report. |
 | `minimize_frequent_word_deck` | — | [Selects notes for frequent-word coverage](frequent-words.md) and tags overflow. Requires a list per selected deck. Use this in place of `update_duplicate_tags`. |
 
@@ -76,6 +77,40 @@ To keep your own Pinyin readings while still updating tags and exporting vocabul
 }
 ```
 
+## Priority tags
+
+Use `foundation` for a verified core and `protected` for extra examples worth keeping, such as a familiar verb used in a new idiom. Both are enabled by default. The workflow recognises existing tags and leaves membership under your control. It never automatically promotes future additions. Matching ignores case and requires the whole tag, so `foundation::draft` is separate.
+
+| Enabled tag | Duplicate tagging | Frequent-word selection | Field regeneration |
+| --- | --- | --- | --- |
+| `foundation` | Always keep, count first | Always keep | Skip |
+| `protected` | Always keep, count second | Always keep | Use configured steps |
+| Neither | Check oldest first after both groups | Compete for remaining coverage | Use configured steps |
+
+Add this setting at the top level of `workflow.json` to ignore both tags and restore ordinary processing. Existing tags stay in Anki.
+
+```json
+{
+  "priority_tags": {"foundation": false, "protected": false}
+}
+```
+
+Each switch is independent. A deck can override either switch and inherit the other. Here both decks respect `foundation` and only the second respects `protected`.
+
+```json
+{
+  "priority_tags": {"protected": false},
+  "decks": {
+    "en": "English",
+    "travel": {"name": "Travel Spanish", "profile": "es", "priority_tags": {"protected": true}}
+  }
+}
+```
+
+A note with both tags uses the highest enabled priority. Each exact deck has its own vocabulary. If the core covers *red* and *car*, an ordinary front *red car* is redundant even if older. *Red truck* stays if *truck* is new. Deduplication compares written words. Minimisation uses the language profile and configured list, so it can mark a note with new off-list words as overflow.
+
+Run `anki-insights --deck en --dry-run` and `anki-insights --deck en --minimize --dry-run` to preview both decisions. Duplicate tagging clears stale `!DUPLICATED` on priority notes. Minimisation independently clears their `freq_word_overflow`. Neither changes review schedules. A priority tag leaves manual edits and unrelated tools unrestricted.
+
 ## Word lists
 
 Save one UTF-8 file per deck, one entry per line. Map the deck codes in `lists.json`.
@@ -87,6 +122,7 @@ Save one UTF-8 file per deck, one entry per line. Map the deck codes in `lists.j
 `word_lists` is relative to the workflow file. List paths are relative to the map. CLI paths start in the working directory.
 
 - Each of `--compare` and `--minimize` needs a list for each selected deck. Override the map with `--word-lists FILE`.
+- With `--menu --word-lists FILE`, choose **2** to preview comparisons using the override or **3** to apply them. In a minimisation workflow, **1** also uses the override.
 - `--deck fr --compare-fr FILE` compares just French. Without `--deck fr`, other decks still undergo maintenance.
 - Comparisons write `CODE_missing.txt` even with `export_vocabulary` off. Keep source lists outside the output directory.
 
@@ -101,7 +137,11 @@ anki-insights --config examples/five-decks.json --save-default
 
 ## Check the results
 
+The preview shows the report directory without creating files. A missing deck is an error. Check its exact name and the active Anki profile. An existing deck with no notes directly in it is skipped. Its reports stay untouched even when every word is missing.
+
+Each report replaces the previous file only after the new file is complete. Reports describe the plan for the deck. A later Anki error can leave some changes unapplied. Field updates run in groups of up to 50. Check the reported note and preview again after a failure.
+
 - **Flips** use the original notes in both directions. The oldest valid source wins. Empty sides and existing fronts are skipped. Phrase matching ignores case, spacing, markup, sound markers and cloze hints. Accents, punctuation and order matter. Deleting a reverse note can cause the next run to recreate it.
 - **New notes** keep formatting and media, start fresh schedules and inherit no tags. A single destination note type is reused. Empty or mixed decks use `Basic` or the profile fallback. The type needs one card template, `Front` first and `Back`.
-- **Duplicates** are checked oldest first within each exact deck. `!DUPLICATED` means every front word appeared earlier. The tag is removed when a note introduces a word. Wordless fronts keep their current tag. Notes spanning decks are rejected.
+- **Duplicates** are checked in [priority order](#priority-tags) within each exact deck. `!DUPLICATED` means every front word was already covered. The tag is removed when a note introduces a word. Ordinary wordless fronts keep their current tag. Notes spanning decks are rejected.
 - **After an error**, check Anki and preview again. A failed pair skips both decks while independent decks continue. Earlier batches can remain. The tool never deletes notes or creates backups.

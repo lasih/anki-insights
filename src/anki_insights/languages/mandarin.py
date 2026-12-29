@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from functools import cache
 
 from ..text import front_text, normalize_whitespace
 from .base import GeneratedField, Language
@@ -92,14 +93,22 @@ class MandarinTokenizer:
         return self._tokenizer.lcut(text)
 
 
+@cache
+def _load_readings():
+    # These dictionaries are process-wide. Loading them again is expensive.
+    from pypinyin import load_phrases_dict
+    from pypinyin_dict.phrase_pinyin_data import large_pinyin
+
+    large_pinyin.load()
+    load_phrases_dict({"认识": [["rèn"], ["shi"]], "認識": [["rèn"], ["shi"]]})
+
+
 class PinyinConverter:
     def __init__(self) -> None:
         try:
-            from pypinyin import Style, lazy_pinyin, load_phrases_dict
-            from pypinyin_dict.phrase_pinyin_data import large_pinyin
+            from pypinyin import Style, lazy_pinyin
 
-            large_pinyin.load()
-            load_phrases_dict({"认识": [["rèn"], ["shi"]], "認識": [["rèn"], ["shi"]]})
+            _load_readings()
             self._tokenizer = MandarinTokenizer()
         except ImportError as exc:
             raise ValueError(

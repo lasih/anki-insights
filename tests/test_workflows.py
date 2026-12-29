@@ -322,7 +322,9 @@ def test_repeated_front_is_tagged(tmp_path, monkeypatch):
     assert not result["problems"]
 
 
-def test_three_independent_decks_update_and_repeat_idempotently(tmp_path, monkeypatch):
+def test_three_independent_decks_update_and_repeat_idempotently(
+    tmp_path, monkeypatch, mock_actions
+):
     import copy
 
     decks = {
@@ -350,7 +352,7 @@ def test_three_independent_decks_update_and_repeat_idempotently(tmp_path, monkey
     monkeypatch.setattr(
         workflows.anki, "notes_in_deck", lambda deck: copy.deepcopy(decks[deck])
     )
-    monkeypatch.setattr(workflows.anki, "call", call)
+    mock_actions(call)
     sources = {"en": "coffee\ntea\n", "id": "coffee\ntea\n", "zh": "你好\n谢谢\n"}
     for language, text in sources.items():
         (tmp_path / f"{language}.txt").write_text(text, encoding="utf-8")
@@ -376,13 +378,13 @@ def test_three_independent_decks_update_and_repeat_idempotently(tmp_path, monkey
     assert not calls
 
 
-def test_mandarin_comparison_preserves_source_words(tmp_path, monkeypatch):
+def test_mandarin_comparison_preserves_source_words(
+    tmp_path, monkeypatch, mock_actions
+):
     notes = [note(1, "我不客气了"), note(2, "大学生"), note(3, "我不客气了")]
     monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: notes)
     calls = []
-    monkeypatch.setattr(
-        workflows.anki, "call", lambda action, **params: calls.append((action, params))
-    )
+    mock_actions(lambda action, **params: calls.append((action, params)))
     source = tmp_path / "source.txt"
     source.write_text("不客气\n后年\n本1\n学生\n后年\n本2\n", encoding="utf-8")
     result = workflows.process("Mandarin", "zh", tmp_path, compare_file=source)
@@ -404,16 +406,14 @@ def test_mandarin_comparison_requires_one_word_per_line(tmp_path, monkeypatch):
         workflows.process("Mandarin", "zh", tmp_path, compare_file=source)
 
 
-def test_pinyin_preview_and_regeneration(tmp_path, monkeypatch):
+def test_pinyin_preview_and_regeneration(tmp_path, monkeypatch, mock_actions):
     monkeypatch.setattr(
         workflows.anki,
         "notes_in_deck",
         lambda deck: [note(1, "我很好"), note(2, "你好", pinyin="manual")],
     )
     calls = []
-    monkeypatch.setattr(
-        workflows.anki, "call", lambda action, **params: calls.append((action, params))
-    )
+    mock_actions(lambda action, **params: calls.append((action, params)))
     result = workflows.process("Mandarin", "zh", tmp_path, dry_run=True)
     assert (
         result["field_updates"] == 2
@@ -521,13 +521,13 @@ def test_failed_deck_does_not_stop_the_other_decks(monkeypatch, no_new_flips):
     assert calls == ["🇦🇺", "🇪🇸", "🇮🇩", "🇨🇳", "🇷🇺"]
 
 
-def test_stale_pinyin_is_cleared_if_front_cannot_be_read(tmp_path, monkeypatch):
+def test_stale_pinyin_is_cleared_if_front_cannot_be_read(
+    tmp_path, monkeypatch, mock_actions
+):
     notes = [note(1, "<br>", pinyin="ni3 hao3"), note(2, "hello", pinyin="ni3")]
     calls = []
     monkeypatch.setattr(workflows.anki, "notes_in_deck", lambda deck: notes)
-    monkeypatch.setattr(
-        workflows.anki, "call", lambda action, **params: calls.append((action, params))
-    )
+    mock_actions(lambda action, **params: calls.append((action, params)))
     result = workflows.process("Mandarin", "zh", tmp_path)
     assert [
         params["note"]["fields"]["Pinyin"]
@@ -838,3 +838,26 @@ def test_mandarin_source_matches_itself_without_modifying_standard_segmentation(
     groups = workflows.words_many(entries, "zh", set(entries))
     assert all(word in group for word, group in zip(entries, groups, strict=True))
     assert workflows.tokens("不是很好", "zh") == before
+
+
+def test_plain_comparison_reuses_written_forms(monkeypatch, tmp_path):
+    from anki_insights.languages import PLAIN
+
+    calls = []
+    original = PLAIN.split
+
+    def split(text):
+        calls.append(text)
+        return original(text)
+
+    monkeypatch.setattr(PLAIN, "split", split)
+    result = workflows.process(
+        "A",
+        "plain",
+        tmp_path,
+        dry_run=True,
+        notes=[note(1, "Bonjour")],
+        source_words=["bonjour", "salut"],
+    )
+    assert calls == ["Bonjour"]
+    assert result["missing"] == 1

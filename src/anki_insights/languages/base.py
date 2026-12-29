@@ -109,6 +109,7 @@ class Language:
         return self.comparison_matcher(targets)
 
     def comparison_forms(self, fronts, written, targets):
-        return {
-            word for group in self.comparison_matcher(targets)(fronts) for word in group
-        }
+        match = self.comparison_matcher(targets)
+        if match == self.words_many:
+            return written
+        return {word for group in match(fronts) for word in group}

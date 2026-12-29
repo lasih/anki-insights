@@ -14,7 +14,7 @@ from .config import (
     resolve_lists,
 )
 from .flip import sync_pair
-from .workflows import compare, process
+from .workflows import EmptyDeckError, compare, process
 
 
 def needs_maintenance(workflow, deck, comparisons):
@@ -29,6 +29,8 @@ def needs_maintenance(workflow, deck, comparisons):
 
 
 def prepare(workflow, selected, compare_all, word_lists, overrides, output):
+    if not str(output).strip():
+        raise ValueError("--output needs a directory path")
     if not workflow.decks:
         raise ValueError(
             "No workflow selected. Use --config FILE --save-default to import one, "
@@ -128,7 +130,7 @@ def print_summary(result, dry_run, generated):
             )
         print(
             f"  Selected {freq['selected']}/{result['notes']} notes ({method}), "
-            f"{freq['mandatory']} mandatory, {freq['protected']} protected"
+            f"{freq['mandatory']} mandatory, {freq['protected']} protected (including {freq['foundation']} foundation)"
         )
         print(
             f"  Overflow: {freq['overflow']} ({freq['overflow'] / result['notes']:.1%}), review: {freq['review']}, "
@@ -154,7 +156,21 @@ def run_workflow(
     codes, comparisons = prepare(
         workflow, selected, compare_all, word_lists, overrides or {}, output
     )
+    if dry_run:
+        print("Preview only. No changes will be saved.")
+    if comparisons or EXPORT_VOCABULARY in workflow.steps:
+        print(f"Report directory: {Path(output).expanduser().resolve()}")
     synced, skipped = sync_decks(workflow, codes, dry_run)
+    if (
+        not synced
+        and not skipped
+        and not any(
+            needs_maintenance(workflow, workflow.decks[code], comparisons)
+            for code in codes
+        )
+    ):
+        print("No actions selected. Check the workflow steps, flip pairs or --compare.")
+        return 0
     failed = bool(skipped)
     for code in codes:
         deck = workflow.decks[code]
@@ -171,6 +187,7 @@ def run_workflow(
                 export_code=code,
                 steps=workflow.steps,
                 frequency_selection=workflow.frequency_selection,
+                priority_tags=deck.priority_tags,
                 source_words=comparisons.get(code),
             )
             print_summary(
@@ -180,6 +197,10 @@ def run_workflow(
                 if REGENERATE_NOTE_FIELDS in workflow.steps
                 else None,
             )
+        except EmptyDeckError:
+            print("  Empty deck. Skipped maintenance and kept existing reports.")
+            if code in comparisons:
+                print(f"  {len(comparisons[code])} missing words")
         except (anki.AnkiError, OSError, ValueError) as exc:
             print(f"  Error: {exc}", file=sys.stderr)
             failed = True

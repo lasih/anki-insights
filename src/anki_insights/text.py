@@ -68,10 +68,15 @@ def normalize_whitespace(text):
 
 
 def visible_text(text):
-    parser = VisibleText()
-    parser.feed(text or "")
-    parser.close()
-    return re.sub(r"\[sound:[^\]]*\]", " ", "".join(parser.parts))
+    text = text or ""
+    if "<" in text or "&" in text:
+        parser = VisibleText()
+        parser.feed(text)
+        parser.close()
+        text = "".join(parser.parts)
+    if "[sound:" in text:
+        text = re.sub(r"\[sound:[^\]]*\]", " ", text)
+    return text
 
 
 def cloze_text(text):

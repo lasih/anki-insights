@@ -26,3 +26,23 @@ def five_decks(monkeypatch, tmp_path, tmp_path_factory):
     local = tmp_path_factory.mktemp("local") / "workflow.json"
     local.write_text(json.dumps(data), encoding="utf-8")
     monkeypatch.setattr(config, "LOCAL_CONFIG", local)
+
+
+@pytest.fixture
+def mock_actions(monkeypatch):
+    """Run individual mock Anki actions, including those inside a v6 multi request."""
+
+    def install(handle):
+        def call(action, **params):
+            if action != "multi":
+                return handle(action, **params)
+            replies = []
+            for item in params["actions"]:
+                assert item["version"] == 6
+                value = handle(item["action"], **item["params"])
+                replies.append({"result": value, "error": None})
+            return replies
+
+        monkeypatch.setattr(anki, "call", call)
+
+    return install

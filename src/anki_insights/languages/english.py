@@ -1,13 +1,25 @@
 import unicodedata
-from functools import partial
+from functools import lru_cache, partial
 
 from ..text import front_text
 from .base import Language, spacy_model, written_words
 
 
+@lru_cache(maxsize=32768)
+def _dictionary_lemma(word, pos):
+    from lemminflect import getAllLemmas, getLemma
+
+    candidates = getLemma(word, pos, lemmatize_oov=False)
+    if not candidates:
+        known = getAllLemmas(word)
+        if len(known) == 1:
+            candidates = next(iter(known.values()))
+    return candidates[0] if candidates else None
+
+
 def english_lemmas_many(texts, source=False, *, ignored_spellings=()):
     try:
-        from lemminflect import getAllLemmas, getLemma
+        from lemminflect import getAllLemmas
     except ImportError as exc:
         raise ValueError(
             "Install the project dependencies: pip install -e '.[en]'"
@@ -17,7 +29,12 @@ def english_lemmas_many(texts, source=False, *, ignored_spellings=()):
         lemmas = set()
         if "-" in doc.text:
             # spaCy splits compounds such as "break-up" into separate tokens.
-            lemmas.update(word for word in written_words(doc.text) if "-" in word)
+            lemmas.update(
+                word
+                for word in written_words(doc.text)
+                if "-" in word
+                and not any(part in ignored_spellings for part in word.split("-"))
+            )
             if source and doc.text.strip().casefold() in lemmas:
                 yield lemmas
                 continue
@@ -26,18 +43,13 @@ def english_lemmas_many(texts, source=False, *, ignored_spellings=()):
             # before lemmatisation can merge forms like traveled and travelled.
             if token.lower_ in ignored_spellings:
                 continue
-            candidates = (
-                getLemma(token.text, token.pos_, lemmatize_oov=False)
-                if token.pos_ in {"NOUN", "VERB", "ADJ", "ADV"}
-                else ()
-            )
-            if not candidates and token.pos_ in {"NOUN", "VERB", "ADJ", "ADV"}:
-                known = getAllLemmas(token.text)
-                if len(known) == 1:
-                    candidates = next(iter(known.values()))
-            if token.i + 1 < len(doc) and doc[token.i + 1].text in {"n't", "n’t"}:
-                candidates = ()
-            lemma = candidates[0] if candidates else token.lemma_
+            contracted = token.i + 1 < len(doc) and doc[token.i + 1].text in {
+                "n't",
+                "n’t",
+            }
+            lemma = token.lemma_
+            if not contracted and token.pos_ in {"NOUN", "VERB", "ADJ", "ADV"}:
+                lemma = _dictionary_lemma(token.text, token.pos_) or lemma
             lemma = unicodedata.normalize("NFC", lemma).casefold()
             if len(doc) == 1 and token.pos_ == "VERB":
                 word = unicodedata.normalize("NFC", token.text).casefold()

@@ -2,11 +2,12 @@
 
 import json
 import re
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 
 from .frequency.quality import VARIANTS, Preferences
 from .languages import PROFILES, profile
+from .priority import DEFAULT_PRIORITY_TAGS, PriorityTags
 
 LOCAL_CONFIG = Path("workflow.json")
 SETTINGS = {
@@ -16,6 +17,7 @@ SETTINGS = {
     "steps",
     "word_lists",
     "frequency_selection",
+    "priority_tags",
 }
 UPDATE_DUPLICATE_TAGS = "update_duplicate_tags"
 REGENERATE_NOTE_FIELDS = "regenerate_note_fields"
@@ -44,9 +46,14 @@ def read_mapping(path):
             result[key] = value
         return result
 
-    data = json.loads(
-        path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys
-    )
+    try:
+        data = json.loads(
+            path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys
+        )
+    except json.JSONDecodeError as exc:
+        raise ConfigError(
+            f"Invalid JSON in {path} at line {exc.lineno}, column {exc.colno}. {exc.msg}"
+        ) from exc
     if not isinstance(data, dict):
         raise ConfigError(f"Expected a JSON object in {path}")
     return data
@@ -64,6 +71,7 @@ class Deck:
     code: str
     name: str
     language: str
+    priority_tags: PriorityTags = DEFAULT_PRIORITY_TAGS
 
     @property
     def rules(self):
@@ -74,12 +82,24 @@ class Deck:
         return self.rules.name or self.code
 
 
-def parse_deck(code, entry):
+def parse_priority_tags(data, defaults=DEFAULT_PRIORITY_TAGS):
+    if not isinstance(data, dict) or data.keys() - {"foundation", "protected"}:
+        raise ConfigError("priority_tags accepts foundation and protected")
+    if any(type(value) is not bool for value in data.values()):
+        raise ConfigError("priority_tags values must be true or false")
+    return replace(defaults, **data)
+
+
+def parse_deck(code, entry, priority_tags=DEFAULT_PRIORITY_TAGS):
     validate_code(code)
     language = code
     if isinstance(entry, dict):
-        if entry.keys() - {"name", "profile"}:
-            raise ConfigError(f"Only name and profile are supported for deck {code}")
+        if entry.keys() - {"name", "profile", "priority_tags"}:
+            raise ConfigError(
+                f"Only name, profile and priority_tags are supported for deck {code}"
+            )
+        if "priority_tags" in entry:
+            priority_tags = parse_priority_tags(entry["priority_tags"], priority_tags)
         if "profile" in entry:
             language = entry["profile"]
             if not isinstance(language, str) or language not in PROFILES:
@@ -87,7 +107,7 @@ def parse_deck(code, entry):
         entry = entry.get("name")
     if not isinstance(entry, str) or not entry.strip():
         raise ConfigError(f"Missing deck name for {code}")
-    return Deck(code, entry, language)
+    return Deck(code, entry, language, priority_tags)
 
 
 @dataclass(frozen=True)
@@ -99,6 +119,10 @@ class Workflow:
     inputs: tuple[Path, ...]
     word_lists: Path | None = None
     frequency_selection: Preferences = field(default_factory=Preferences)
+
+    @classmethod
+    def empty(cls):
+        return cls({}, (), {}, frozenset(), ())
 
     def description(self):
         pairs = ", ".join(
@@ -192,7 +216,10 @@ def parse_workflow(data, inputs=()):
     entries = data.get("decks")
     if not isinstance(entries, dict) or not entries:
         raise ConfigError("Provide at least one entry in decks")
-    decks = {code: parse_deck(code, entry) for code, entry in entries.items()}
+    priority_tags = parse_priority_tags(data.get("priority_tags", {}))
+    decks = {
+        code: parse_deck(code, entry, priority_tags) for code, entry in entries.items()
+    }
     aliases = data.get("aliases", {})
     if not isinstance(aliases, dict) or aliases.keys() & decks.keys():
         raise ConfigError("Aliases must be a separate mapping with unique names")
@@ -237,7 +264,7 @@ def load_workflow(config=None):
     if config is not None and not str(config).strip():
         raise ConfigError("--config needs a workflow path")
     if config is None and not LOCAL_CONFIG.exists():
-        return Workflow({}, (), {}, frozenset(), ())
+        return Workflow.empty()
     path = Path(config).expanduser() if config else LOCAL_CONFIG
     data = read_mapping(path)
     inputs = (path,)

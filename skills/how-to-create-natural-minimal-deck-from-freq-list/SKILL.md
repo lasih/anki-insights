@@ -67,6 +67,18 @@ Re-run after edits, removals and additions. Drop redundant new candidates, keep 
 ## 5. Finish and verify
 
 - For a draft or review, deliver the proposed selection and findings offline. For authorised live changes, follow [the Anki procedure](references/anki.md) and verify again using actual note IDs.
-- Save a UTF-8 two-column selected TSV, a review ledger for **all** notes and a coverage table with each original target, its matched form, distinct selected note count, example pair and note ID. Flag uncertain meanings. Keep backups and learner data under the ignored `vocabulary/` directory.
+- Save a UTF-8 two-column selected TSV, a review ledger for **all** notes and a coverage table with each original target, its matched form, distinct selected note count, example pair and note ID. Flag uncertain meanings. Keep drafts, backups, audit reports and learner history under the ignored `vocabulary/` directory.
 - For practice, group retained pairs by form in a TSV or local HTML page. Include counts, examples and verified Anki searches. Allow the translation to be shown first for recall without creating reverse cards.
 - Report the full and retained totals, changed and new notes, overflow, coverage numerator and denominator, shortfalls, outstanding issues, sentence mix and underrepresented forms. State whether the solver found an exact minimum for this candidate pool and constraints or used a greedy approximation. Distinguish automatic coverage from linguistic review. Never promise that a numerical score proves native usage.
+
+## 6. Preserve a verified foundation
+
+In Anki Insights, save the finished import at `data/<language>/decks/<front>-to-<back>/foundation.tsv`, alongside the study language's existing `sources/` folder. Use language codes with the relevant locale, as in `data/english/decks/en-AU-to-es/foundation.tsv`. Keep the filename stable across revisions. Verify that the Anki headers include the correct deck, note type, fields and `#tags:foundation`, and compare every pair with the verified selection. Keep note IDs and scheduling data out of this Git-tracked file.
+
+Use `#html:true` for the prepared TSV and keep apostrophes literal so contractions remain readable in AnkiDroid's editor. Follow the [field encoding guidance](references/anki.md) for plain sentences and test the stored fields after import.
+
+For a foundational deck, finish with a versioned snapshot and an explicit membership check. Read the effective `priority_tags` switches in the workflow and deck entry. Both `foundation` and `protected` default to enabled. Respect opt-outs. A new deck's audit must demonstrate independent coverage and minimality before locking any notes. For an existing foundation, audit a separate offline copy without priority constraints when measuring redundancy.
+
+When authorised to establish the core, tag only the verified selected IDs with `foundation`. Record the original IDs, exact pairs, coverage, grammar counts and a scheduling-inclusive backup. Verify membership and both workflow previews after tagging. Check the [live procedure](references/anki.md) for readback. A later review may suggest corrections, but routine additions must leave foundation content and membership intact. Make any revision a deliberate new version.
+
+Use `protected` for supplementary learning value when requested. It keeps notes through both selection methods. Field regeneration skips enabled foundation notes only. Keep the existing minimisation-only `freq_word_protected` separate. Never promote an entire evolving deck, or assume a previously exported note ID still identifies the same pair after reimport.

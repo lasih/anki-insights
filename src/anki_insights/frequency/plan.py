@@ -3,6 +3,8 @@
 import json
 from collections import defaultdict
 
+from ..priority import DEFAULT_PRIORITY_TAGS, Priority
+from ..reports import write_report
 from .quality import Quality
 from .selection import Candidate, select
 
@@ -12,9 +14,18 @@ PROTECTED = "freq_word_protected"
 
 
 class FrequencyPlan:
-    def __init__(self, language, rules, source_words, preferences):
+    def __init__(
+        self,
+        language,
+        rules,
+        source_words,
+        preferences,
+        priority_tags=DEFAULT_PRIORITY_TAGS,
+    ):
         if not source_words:
             raise ValueError("Minimization requires a nonempty frequent-word list")
+        self.priority_tags = priority_tags
+        self.foundation = set()
         self.minimum = preferences.minimum_coverage
         self.targets = {word: word for word in source_words}
         vocabulary = set(self.targets)
@@ -36,7 +47,11 @@ class FrequencyPlan:
                     ids.add(nid)
             # Share the list's strings across notes, even for large collections.
             hits = tuple(sorted(self.targets[w] for w in forms if w in self.targets))
-            if not hits and PROTECTED not in tags:
+            priority = self.priority_tags.classify(tags)
+            if priority == Priority.FOUNDATION:
+                self.foundation.add(nid)
+            protected = priority != Priority.REGULAR or PROTECTED in tags
+            if not hits and not protected:
                 # This note cannot be selected, so skip spelling and ranking.
                 self.notes.append(Candidate(nid, hits))
                 continue
@@ -49,7 +64,7 @@ class FrequencyPlan:
             )
             if issues:
                 self.issues[nid] = issues
-            self.notes.append(Candidate(nid, hits, cost, PROTECTED in tags))
+            self.notes.append(Candidate(nid, hits, cost, protected))
 
     def finish(self):
         self.selection = result = select(self.notes, self.minimum)
@@ -75,6 +90,7 @@ class FrequencyPlan:
                 if result.available[w] < self.minimum
             },
             "mandatory": len(result.mandatory),
+            "foundation": len(self.foundation),
             "protected": sum(n.protected for n in self.notes),
             "selected": len(result.kept),
             "overflow": len(self.notes) - len(result.kept),
@@ -103,7 +119,9 @@ class FrequencyPlan:
         for note in self.notes:
             nid = note.note_id
             kept = nid in result.kept
-            if note.protected:
+            if nid in self.foundation:
+                reason = "foundation"
+            elif note.protected:
                 reason = "protected"
             elif nid in result.mandatory:
                 reason = "mandatory"
@@ -123,6 +141,6 @@ class FrequencyPlan:
             }
 
     def write(self, path):
-        with path.open("w", encoding="utf-8") as file:
-            for row in self.rows():
-                file.write(json.dumps(row, ensure_ascii=False) + "\n")
+        write_report(
+            path, (json.dumps(row, ensure_ascii=False) + "\n" for row in self.rows())
+        )

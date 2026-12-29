@@ -374,3 +374,50 @@ def test_sync_refuses_to_tag_a_previously_existing_note(collection, monkeypatch)
     monkeypatch.setattr(anki, "call", call)
     with pytest.raises(anki.AnkiError, match="existing note ID"):
         sync_pair("🇦🇺", "🇪🇸", False)
+
+
+def test_sync_rejects_malformed_tags_before_creating_notes(collection):
+    from anki_insights.flip import sync_pair
+
+    decks, writes = collection
+    decks["🇦🇺"] = [note(1, "Hello", "Hola")]
+    decks["🇦🇺"][0]["tags"] = "foundation"
+    with pytest.raises(anki.AnkiError, match="Invalid tags"):
+        sync_pair("🇦🇺", "🇪🇸", False)
+    assert not writes
+
+
+@pytest.mark.parametrize(
+    "existing,matched,valid",
+    [
+        ({"Basic": 42}, [2, 3], True),
+        ({"Basic": 42}, [2], False),
+        ({"Basic": 42, "Basic-a58f3": 43}, [2, 3], False),
+        ({"Basic": True}, [2, 3], False),
+    ],
+)
+def test_export_alias_requires_confirmed_model_for_every_note(
+    collection, monkeypatch, existing, matched, valid
+):
+    decks, writes = collection
+    decks["🇦🇺"] = [note(1, "Hello", "Hola")]
+    decks["🇪🇸"] = [note(2, "A", "B", "Basic-a58f3"), note(3, "C", "D", "Basic-a58f3")]
+    call = anki.call
+
+    def read(action, **params):
+        if action == "modelFieldNames" and params["modelName"] == "Basic-a58f3":
+            raise anki.AnkiError("modelFieldNames: model was not found: Basic-a58f3")
+        if action == "modelNamesAndIds":
+            return existing
+        if action == "findNotes":
+            assert params["query"] == 'deck:"🇪🇸" mid:42'
+            return matched
+        return call(action, **params)
+
+    monkeypatch.setattr(anki, "call", read)
+    if valid:
+        assert plan_flip("🇦🇺", "🇪🇸").model == "Basic"
+    else:
+        with pytest.raises(anki.AnkiError, match="model was not found"):
+            plan_flip("🇦🇺", "🇪🇸")
+    assert not writes

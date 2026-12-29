@@ -18,10 +18,13 @@ def call(action, **params):
         ) as response:
             result = json.load(response)
     except (OSError, URLError, ValueError) as exc:
-        raise AnkiError(f"Cannot reach AnkiConnect: {exc}") from exc
+        raise AnkiError(
+            f"Cannot reach AnkiConnect. Check that Anki is open and AnkiConnect "
+            f"is enabled on port 8765. {exc}"
+        ) from exc
     if not isinstance(result, dict) or "error" not in result or "result" not in result:
         raise AnkiError(f"{action}: invalid response from AnkiConnect")
-    if result["error"]:
+    if result["error"] is not None:
         raise AnkiError(f"{action}: {result['error']}")
     return result["result"]
 
@@ -29,6 +32,42 @@ def call(action, **params):
 def batches(items, size=500):
     for i in range(0, len(items), size):
         yield items[i : i + size]
+
+
+def update_fields(updates):
+    """Request v6 replies for every action so failures cannot look like success."""
+    for group in batches(updates, size=50):
+        if len(group) == 1:
+            call("updateNoteFields", note=group[0])
+            continue
+        actions = [
+            {"action": "updateNoteFields", "version": 6, "params": {"note": note}}
+            for note in group
+        ]
+        replies = call("multi", actions=actions)
+        if not isinstance(replies, list) or len(replies) != len(group):
+            raise AnkiError(
+                "Incomplete field update response. Check Anki and preview again."
+            )
+        for note, reply in zip(group, replies, strict=True):
+            if not isinstance(reply, dict) or not {"error", "result"} <= reply.keys():
+                raise AnkiError(
+                    f"Unconfirmed field update for note {note['id']}. Check Anki and preview again."
+                )
+            if reply["error"] is not None:
+                raise AnkiError(
+                    f"Field update failed for note {note['id']}: {reply['error']}. "
+                    "Other updates may have succeeded. Preview again."
+                )
+
+
+def note_tags(note, deck):
+    tags = note.get("tags")
+    if not isinstance(tags, (list, tuple)) or not all(
+        isinstance(tag, str) for tag in tags
+    ):
+        raise AnkiError(f"Invalid tags on note {note['noteId']} in {deck}")
+    return tags
 
 
 def _ids(values, action):
@@ -60,10 +99,26 @@ def _cards_in_deck(deck, group):
     return by_deck.get(deck, [])
 
 
+def _deck_query(deck):
+    escaped = deck.replace("\\", "\\\\").replace('"', '\\"')
+    return f'deck:"{escaped}"'
+
+
+def confirmed_model(deck, reported, expected, note_ids):
+    """Some exports leave a stale suffixed name in notesInfo. Verify the actual model ID."""
+    models = call("modelNamesAndIds")
+    if not isinstance(models, dict) or reported in models:
+        return False
+    mid = models.get(expected)
+    if type(mid) is not int or mid <= 0:
+        return False
+    matching = call("findNotes", query=f"{_deck_query(deck)} mid:{mid}")
+    return bool(note_ids) and note_ids.issubset(_ids(matching, "findNotes"))
+
+
 def iter_notes_in_deck(deck):
     """Read exact-deck notes oldest first without rendering or retaining every card."""
-    escaped = deck.replace("\\", "\\\\").replace('"', '\\"')
-    ids = _ids(call("findCards", query=f'deck:"{escaped}"'), "findCards")
+    ids = _ids(call("findCards", query=_deck_query(deck)), "findCards")
     selected_cards, note_ids = set(), set()
     for group in batches(ids):
         cards = _cards_in_deck(deck, group)
@@ -71,7 +126,14 @@ def iter_notes_in_deck(deck):
             selected_cards.update(cards)
             note_ids.update(_ids(call("cardsToNotes", cards=cards), "cardsToNotes"))
 
-    for group in batches(sorted(note_ids)):
+    del ids
+    if not selected_cards and deck not in call("deckNames"):
+        raise AnkiError(
+            f"Deck {deck!r} does not exist in Anki. Check the workflow and active profile."
+        )
+    ordered = sorted(note_ids)
+    del note_ids
+    for group in batches(ordered):
         batch = call("notesInfo", notes=group)
         if (
             not isinstance(batch, list)
@@ -105,6 +167,5 @@ def notes_in_deck(deck):
 
 def reviewed_cards(deck):
     """Use one search instead of downloading card rendering and review logs."""
-    escaped = deck.replace("\\", "\\\\").replace('"', '\\"')
-    ids = call("findCards", query=f'deck:"{escaped}" prop:reps>0')
+    ids = call("findCards", query=f"{_deck_query(deck)} prop:reps>0")
     return set(_ids(ids, "findCards"))

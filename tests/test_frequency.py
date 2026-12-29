@@ -501,3 +501,15 @@ def test_australian_spelling_checks_whole_words_and_compounds(tmp_path):
     )
     assert result["frequency"]["review"] == 1
     assert result["frequency"]["covered"] == 3
+
+
+def test_australian_exclusions_apply_to_compound_targets(tmp_path):
+    kwargs = {
+        "notes": [note(1, "That map is color-coded")],
+        "dry_run": True,
+        "source_words": ["color-coded", "map"],
+    }
+    assert (
+        workflows.process("Maps", "en", tmp_path, steps=STEPS, **kwargs)["missing"] == 1
+    )
+    assert workflows.process("Maps", "en", tmp_path, steps=[], **kwargs)["missing"] == 0

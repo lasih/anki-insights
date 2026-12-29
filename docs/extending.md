@@ -41,7 +41,8 @@ To retire a profile, remove workflow references, its registry entry and import, 
 | Commands and setup | [cli.py](../src/anki_insights/cli.py), [setup.py](../src/anki_insights/setup.py) |
 | Options and step selection | [config.py](../src/anki_insights/config.py), [runner.py](../src/anki_insights/runner.py) |
 | Reverse notes and AnkiConnect | [flip.py](../src/anki_insights/flip.py), [anki.py](../src/anki_insights/anki.py) |
-| Per-deck analysis, writes and reports | [workflows.py](../src/anki_insights/workflows.py) |
+| Per-deck analysis and report writes | [workflows.py](../src/anki_insights/workflows.py) and [reports.py](../src/anki_insights/reports.py) |
+| Foundation and protected tags | [priority.py](../src/anki_insights/priority.py) |
 | Frequent-word selection | [selection.py](../src/anki_insights/frequency/selection.py) takes candidates with distinct targets, a cost tuple and a protected flag. It needs no language or Anki libraries. |
 | Selection preferences and reports | [quality.py](../src/anki_insights/frequency/quality.py) supplies spelling rules and ranks matching notes. [plan.py](../src/anki_insights/frequency/plan.py) computes tag changes and report rows. |
 | Packaged lists and examples | [MANIFEST.in](../MANIFEST.in), [data sources](languages.md) |
@@ -65,3 +66,5 @@ python -m pytest -q
 ```
 
 Tests block live AnkiConnect calls. Cover written forms, comparison forms, report ordering, preview and a second run with no new changes. CI also tests the packaged example with the base installation.
+
+Run `python -m pytest -q tests/test_foundation.py` for the published Australian deck alone. The test reads the TSV with its import headers and runs the offline audit with all protection removed. It checks unique pairs, punctuation, sentence counts, practice with *hadn't*, complete coverage and the contribution of every note. Review naturalness and translation accuracy separately when revising the deck. Update the expected counts only after reviewing a deliberate revision.

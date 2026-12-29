@@ -40,4 +40,10 @@ Use the same explicit `--config` on all commands if a specific workflow was chos
 - Check `CODE_frequency.jsonl`, `CODE_missing.txt` and every `freq_word_review` warning. The report records the plan before tag writes. Confirm that the actual selected ID set matches it. Re-run the offline check on that subset alone. Require full coverage and zero shortfalls for a completed run.
 - Retain `freq_word_protected` notes and preserve unrelated tags such as `!DUPLICATED`. Existing redundant notes receive `freq_word_overflow`. Tags leave scheduling intact. Never delete, suspend, move or recreate studied cards as part of minimisation.
 - For the Aussie deck the selection search is `deck:"🇦🇺" -tag:freq_word_overflow`. Substitute the exact configured deck and check returned IDs, especially with subdecks. For each practice group use an exact ID search such as `deck:"🇦🇺" nid:123,456` and verify the result set through `findNotes`. Replace sample IDs with real IDs.
-- Compare the final selected TSV with the verified pairs. For a plain Basic deck, Anki import headers can specify `#separator:tab`, `#html:false`, the actual note type and deck, and `#columns:Front` followed by a tab and `Back`. Keep that export separate from the backup containing review history.
+- Compare the final selected TSV with the verified pairs. For a Basic foundation deck use `#separator:tab`, `#html:true`, the actual note type and deck, `#tags:foundation` and `#columns:Front` followed by a tab and `Back`. Keep that export separate from the backup containing review history.
+
+## Field encoding
+
+For new plain sentences, use `html.escape(text, quote=False)` once when preparing HTML fields for AnkiConnect or an HTML-enabled TSV. This escapes literal `&`, `<` and `>` while preserving apostrophes. Use a TSV writer for field quoting. Preserve existing HTML and media separately.
+
+Leave **Allow HTML in fields** enabled for this prepared file. Plain-text import can turn `hadn't` into `hadn&#x27;t`. Review displays both alike, so check the raw Front and Back fields in a disposable import before publishing. Avoid reimporting a changed first field to repair existing notes because it can affect duplicate matching.

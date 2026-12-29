@@ -1,0 +1,4 @@
+interface:
+  display_name: "Natural Minimal Anki Decks"
+  short_description: "Review and balance native sentences for full word coverage"
+  default_prompt: "Use $how-to-create-natural-minimal-deck-from-freq-list to audit my Spanish deck and draft a balanced minimal selection before editing Anki."

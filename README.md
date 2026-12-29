@@ -6,6 +6,8 @@ Maintain Anki vocabulary decks, create missing reverse cards and check vocabular
 
 Open Anki with AnkiConnect enabled. From the project directory, run `.venv/bin/anki-insights`.
 
+To write and review the sentences themselves, see [How to create a natural minimal deck from a frequency list](skills/how-to-create-natural-minimal-deck-from-freq-list/SKILL.md). The guide includes an offline draft check and examples for Australian English, Spanish and Indonesian.
+
 **Preview first.** Choose **2** to preview or **1** to apply your workflow. CLI maintenance and flips apply immediately when you remove `--dry-run`. Use your deck codes and activate the environment once per terminal.
 
 ```bash

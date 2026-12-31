@@ -42,7 +42,7 @@ To retire a profile, remove workflow references, its registry entry and import, 
 | Options and step selection | [config.py](../src/anki_insights/config.py), [runner.py](../src/anki_insights/runner.py) |
 | Reverse notes and AnkiConnect | [flip.py](../src/anki_insights/flip.py), [anki.py](../src/anki_insights/anki.py) |
 | Per-deck analysis and report writes | [workflows.py](../src/anki_insights/workflows.py) and [reports.py](../src/anki_insights/reports.py) |
-| Foundation and protected tags | [priority.py](../src/anki_insights/priority.py) |
+| Priority tags | [priority.py](../src/anki_insights/priority.py) |
 | Frequent-word selection | [selection.py](../src/anki_insights/frequency/selection.py) takes candidates with distinct targets, a cost tuple and a protected flag. It needs no language or Anki libraries. |
 | Selection preferences and reports | [quality.py](../src/anki_insights/frequency/quality.py) supplies spelling rules and ranks matching notes. [plan.py](../src/anki_insights/frequency/plan.py) computes tag changes and report rows. |
 | Packaged lists and examples | [MANIFEST.in](../MANIFEST.in), [data sources](languages.md) |

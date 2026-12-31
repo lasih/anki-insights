@@ -35,7 +35,20 @@ For example, *I hadn't locked the door when you called* teaches a past perfect n
 - Count direct questions first, including negative questions and tags. Count negative statements and prohibitions next. Put the remaining statements and positive commands in the affirmative group. Track negative questions and tags separately as overlapping subsets.
 - Aim for thirds, within one note where natural. Check for overused openings, subjects, topics, question words and verbs. Give each important construction several different everyday contexts where possible. Avoid making all questions yes/no questions or expressing every negative with the same auxiliary.
 - Maintain a table of forms with baseline and draft counts for both the full and retained sets, plus example IDs. Cross-check person, time or aspect, mood, polarity, voice and communicative purpose. A contraction count alone cannot show whether learners practise both meanings of *I'd*. Check ambiguous cases in context.
+- For Australian English, audit the foundation, each new retained batch on its own and the cumulative deck. Apply the [contracted form review](references/languages.md#contracted-form-review) before approving a batch. Read the pairs again after changes and correct stale grammar labels. Never infer that coverage, balance or a passing test establishes grammatical correctness.
 - Work on gaps in the retained set first. If a form keeps disappearing into overflow, find an essential note where that form fits the situation. Recheck the translation and all dependent targets. Never use protection tags, forced negatives or filler cards to engineer a ratio.
+
+### Mandatory release checks for Australian English
+
+Block the batch if any retained pair fails any check or lacks a decision. A reviewer independent of the editor must read every final pair and check Mexican Spanish against the English. Record the editor and reviewer, exact wording, targets, sentence type and grammar tags. Reopen changed material and obtain a fresh decision before release. Never infer approval from a script or batch score.
+
+1. Identify a plausible speaker, listener and reason to say the whole sentence in everyday Australia. Rewrite headlines, impersonal summaries, stiff translations and forced clusters of targets. Use genuine work or study conversations for specialised vocabulary.
+2. Check grammatical accuracy and the sequence of events. Every past perfect, including a continuous or contracted form, needs a recoverable past reference, reported event, wish or counterfactual. Confirm that the Spanish conveys the same sequence.
+3. Expand each contraction aloud in context. Reject unnatural reductions, wrong auxiliaries and misplaced stress. Rework the situation when a quota would force the wrong wording.
+4. Check the Spanish independently for meaning, tense, person, certainty, register and idiomatic Mexican usage. Resolve every objection against the actual final wording.
+5. Require four distinct retained examples per tracked construction, contraction and tracked expansion in each advanced batch, including the last one. Check each label against its example. Previous batches, repeated tags and overflow cannot fill a shortfall.
+
+In this repository follow `docs/advanced.md` and use the advanced builder for publication. Its pending review report and form counts supplement the offline audit below.
 
 ## 4. Test each draft offline
 
@@ -56,7 +69,7 @@ The helper runs the project's `FrequencyPlan` locally. It prints selection stati
 | File | How to use it |
 | --- | --- |
 | `audit.tsv` | Read all pairs, check repeated fields, punctuation, sentence labels and essential targets. Keep manual decisions separately so another pass preserves them. |
-| `forms.tsv` | Compare counts of notes containing each listed surface form, including zeroes. Expand this starter inventory for the language. Check meanings and multiword constructions manually. |
+| `forms.tsv` | Compare distinct front counts, including zeroes. For English check the practice minimum and shortfall. Expand ambiguous auxiliaries with the retained IDs and fronts in `form-examples.tsv`. Review multiword constructions separately. |
 | `plan.jsonl` | Inspect the summary, each note's matches, selection reason, dependencies and warnings. |
 | `missing.txt` | Review uncovered targets. Also check `shortfalls` when the required count exceeds one. |
 

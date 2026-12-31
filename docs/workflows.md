@@ -79,23 +79,24 @@ To keep your own Pinyin readings while still updating tags and exporting vocabul
 
 ## Priority tags
 
-Use `foundation` for a verified core and `protected` for extra examples worth keeping, such as a familiar verb used in a new idiom. Both are enabled by default. The workflow recognises existing tags and leaves membership under your control. It never automatically promotes future additions. Matching ignores case and requires the whole tag, so `foundation::draft` is separate.
+Use `foundation` for a verified core and `protected` for extra examples worth keeping, such as a familiar verb used in a new idiom. Use `advanced` for the curated expansion. All three are enabled by default. The workflow recognises existing tags and leaves membership under your control. It never automatically promotes future additions. Matching ignores case and requires the whole tag, so `foundation::draft` is separate.
 
 | Enabled tag | Duplicate tagging | Frequent-word selection | Field regeneration |
 | --- | --- | --- | --- |
-| `foundation` | Always keep, count first | Always keep | Skip |
-| `protected` | Always keep, count second | Always keep | Use configured steps |
-| Neither | Check oldest first after both groups | Compete for remaining coverage | Use configured steps |
+| `protected` | Always keep, count first | Always keep | Use configured steps |
+| `foundation` | Always keep, count second | Always keep | Skip |
+| `advanced` | Always keep, count third | Always keep | Use configured steps |
+| Other | Check oldest first after all three groups | Compete for remaining coverage | Use configured steps |
 
-Add this setting at the top level of `workflow.json` to ignore both tags and restore ordinary processing. Existing tags stay in Anki.
+Add this setting at the top level of `workflow.json` to ignore all three tags and restore ordinary processing. Existing tags stay in Anki.
 
 ```json
 {
-  "priority_tags": {"foundation": false, "protected": false}
+  "priority_tags": {"protected": false, "foundation": false, "advanced": false}
 }
 ```
 
-Each switch is independent. A deck can override either switch and inherit the other. Here both decks respect `foundation` and only the second respects `protected`.
+Each switch is independent. A deck can override individual switches and inherit the others. Here both decks respect `foundation` and only the second respects `protected`.
 
 ```json
 {
@@ -107,7 +108,7 @@ Each switch is independent. A deck can override either switch and inherit the ot
 }
 ```
 
-A note with both tags uses the highest enabled priority. Each exact deck has its own vocabulary. If the core covers *red* and *car*, an ordinary front *red car* is redundant even if older. *Red truck* stays if *truck* is new. Deduplication compares written words. Minimisation uses the language profile and configured list, so it can mark a note with new off-list words as overflow.
+A note with several tags uses the highest enabled priority. An enabled foundation tag still prevents field regeneration on such a note. Each exact deck has its own vocabulary. If the core covers *red* and *car*, an ordinary front *red car* is redundant even if older. *Red truck* stays if *truck* is new. Deduplication compares written words. Minimisation uses the language profile and configured list, so it can mark a note with new off-list words as overflow.
 
 Run `anki-insights --deck en --dry-run` and `anki-insights --deck en --minimize --dry-run` to preview both decisions. Duplicate tagging clears stale `!DUPLICATED` on priority notes. Minimisation independently clears their `freq_word_overflow`. Neither changes review schedules. A priority tag leaves manual edits and unrelated tools unrestricted.
 

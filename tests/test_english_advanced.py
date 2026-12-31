@@ -77,6 +77,7 @@ def test_english_matches_in_context_without_false_credit():
         "She works in telecommunications": "telecommunications",
         "The foxes have built dens under the shed": "den",
         "Everyone said amen": "amen",
+        "We waited with bated breath": "bate",
     }
     targets = set(cases.values()) | {"game", "colon", "chile", "jell", "ax"}
     plan = FrequencyPlan("en", english, targets, Preferences())

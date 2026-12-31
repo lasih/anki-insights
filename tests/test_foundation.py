@@ -88,3 +88,9 @@ def test_australian_foundation(tmp_path, monkeypatch, capsys):
             for r in csv.DictReader(stream, delimiter="\t")
         }
     assert forms["hadn't"] == 36
+    assert forms["she'd"] == 5
+    assert forms["they'd"] == 2
+    assert forms["he'll"] == 2
+    with open("report/form-examples.tsv", encoding="utf-8", newline="") as stream:
+        examples = list(csv.DictReader(stream, delimiter="\t"))
+    assert len({r["note_id"] for r in examples if r["form"] == "they'd"}) == 2

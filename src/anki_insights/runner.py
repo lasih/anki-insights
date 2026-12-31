@@ -130,7 +130,7 @@ def print_summary(result, dry_run, generated, target_count=0):
             )
         print(
             f"  Selected {freq['selected']}/{result['notes']} notes ({method}), "
-            f"{freq['mandatory']} mandatory, {freq['protected']} protected (including {freq['foundation']} foundation)"
+            f"{freq['mandatory']} mandatory, {freq['protected']} protected (including {freq['foundation']} foundation and {freq['advanced']} advanced)"
         )
         print(
             f"  Overflow: {freq['overflow']} ({freq['overflow'] / result['notes']:.1%}), review: {freq['review']}, "

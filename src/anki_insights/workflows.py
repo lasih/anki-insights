@@ -204,7 +204,9 @@ def process(
             else:
                 plan.words.update(current)
             if generated:
-                if priority == Priority.FOUNDATION:
+                if priority_tags.foundation and any(
+                    tag.casefold() == "foundation" for tag in note["tags"]
+                ):
                     plan.ready += bool(anki.field_value(note, generated.name))
                 else:
                     plan.generate(note, generated.name, convert)

@@ -12,6 +12,20 @@ The 1,721 pairs cover all 3,065 [foundation targets](data/english/sources/freque
 
 English comparisons use the [Australian English 10,000](data/english/sources/australian_10000.txt), which combines the foundation with [6,935 advanced targets](data/english/sources/advanced_words.txt). With Anki open, run `anki-insights --deck en --compare --dry-run` to see coverage. The [comparison-only workflow](docs/languages.md#english-comparisons) saves the missing words without changing Anki.
 
+## Advanced Australian English
+
+After the foundation, import [advanced.tsv](data/english/decks/en-AU-to-es/advanced.tsv) for all published advanced cards. If you already have earlier batches, import only the [new batches](data/english/decks/en-AU-to-es/advanced-batches/). Both options use the same 🇦🇺 deck and the `advanced` tag. Leave **Allow HTML in fields** enabled.
+
+The 1,721 foundation pairs and 5,609 advanced pairs cover **10,000 of 10,000** targets in the [offline audit](docs/advanced.md). The foundation already covers 159 advanced targets. The table counts a target the first time it appears, including recognised inflections.
+
+| Import | Pairs | New targets | Total covered |
+| --- | ---: | ---: | ---: |
+| [Foundation](data/english/decks/en-AU-to-es/foundation.tsv) | 1,721 | 3,224 | 3,224 |
+| [Batch 1](data/english/decks/en-AU-to-es/advanced-batches/batch-01.tsv) | 1,318 | 2,132 | 5,356 |
+| [Batch 2](data/english/decks/en-AU-to-es/advanced-batches/batch-02.tsv) | 1,771 | 2,037 | 7,393 |
+| [Batch 3](data/english/decks/en-AU-to-es/advanced-batches/batch-03.tsv) | 1,917 | 2,004 | 9,397 |
+| [Batch 4](data/english/decks/en-AU-to-es/advanced-batches/batch-04.tsv) | 603 | 603 | 10,000 |
+
 Each language keeps its word lists in `data/<language>/sources/` and its finished decks in `data/<language>/decks/<front>-to-<back>/foundation.tsv`. The folder name gives the study direction. Git tracks revisions to the same file. Reports, backups and review history stay local under `vocabulary/`.
 
 ## Daily use

@@ -26,6 +26,7 @@ class FrequencyPlan:
             raise ValueError("Minimization requires a nonempty frequent-word list")
         self.priority_tags = priority_tags
         self.foundation = set()
+        self.advanced = set()
         self.minimum = preferences.minimum_coverage
         self.targets = {word: word for word in source_words}
         vocabulary = set(self.targets)
@@ -50,6 +51,8 @@ class FrequencyPlan:
             priority = self.priority_tags.classify(tags)
             if priority == Priority.FOUNDATION:
                 self.foundation.add(nid)
+            elif priority == Priority.ADVANCED:
+                self.advanced.add(nid)
             protected = priority != Priority.REGULAR or PROTECTED in tags
             if not hits and not protected:
                 # This note cannot be selected, so skip spelling and ranking.
@@ -91,6 +94,7 @@ class FrequencyPlan:
             },
             "mandatory": len(result.mandatory),
             "foundation": len(self.foundation),
+            "advanced": len(self.advanced),
             "protected": sum(n.protected for n in self.notes),
             "selected": len(result.kept),
             "overflow": len(self.notes) - len(result.kept),
@@ -121,6 +125,8 @@ class FrequencyPlan:
             kept = nid in result.kept
             if nid in self.foundation:
                 reason = "foundation"
+            elif nid in self.advanced:
+                reason = "advanced"
             elif note.protected:
                 reason = "protected"
             elif nid in result.mandatory:

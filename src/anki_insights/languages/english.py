@@ -21,6 +21,7 @@ _HEADWORDS = {
     "tongs",
 }
 _FORMS = {
+    "bated": "bate",
     "chillies": "chilli",
     "dens": "den",
     "gelled": "gel",

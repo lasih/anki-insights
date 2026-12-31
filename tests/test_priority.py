@@ -83,6 +83,7 @@ def test_priority_before_chronology_and_repeated_runs(tmp_path, writes):
         note(9, "two", "Foundation"),
         note(10, "four", "protected"),
         note(11, "four one"),
+        note(12, "one", "Advanced", "!DUPLICATED"),
     ]
 
     def run(preview):
@@ -100,7 +101,7 @@ def test_priority_before_chronology_and_repeated_runs(tmp_path, writes):
     assert run(False) == preview
     assert writes == [
         ("addTags", {"notes": [1, 3, 7, 11], "tags": "!DUPLICATED"}),
-        ("removeTags", {"notes": [4, 8, 5], "tags": "!DUPLICATED"}),
+        ("removeTags", {"notes": [5, 4, 8, 12], "tags": "!DUPLICATED"}),
     ]
     assert (tmp_path / "plain_words.txt").read_text().split() == [
         "four",
@@ -190,3 +191,34 @@ def test_foundation_fields_stay_unchanged_even_without_dedup(
         priority_tags=PriorityTags(foundation=enabled),
     )
     assert [p["note"]["id"] for _, p in writes] == updated
+
+
+def test_advanced_priority_and_overlapping_tags(tmp_path, writes):
+    notes = [
+        note(1, "red", "advanced::draft"),
+        note(2, "red", "ADVANCED"),
+        note(3, "red", "advanced", "foundation"),
+        note(4, "red", "protected", "foundation", "advanced"),
+    ]
+    workflows.process(
+        "A",
+        "plain",
+        tmp_path,
+        notes=notes,
+        steps=[config.MINIMIZE],
+        source_words=["red"],
+    )
+    summary, *rows = map(
+        json.loads, (tmp_path / "plain_frequency.jsonl").read_text().splitlines()
+    )
+    assert [r["reason"] for r in rows] == [
+        "redundant",
+        "advanced",
+        "foundation",
+        "protected",
+    ]
+    assert summary["summary"]["protected"] == 3
+    assert summary["summary"]["advanced"] == 1
+    assert config.parse_priority_tags({"advanced": False}).classify(
+        ["advanced"]
+    ) == PriorityTags().classify([])

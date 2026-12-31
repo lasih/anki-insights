@@ -83,8 +83,8 @@ class Deck:
 
 
 def parse_priority_tags(data, defaults=DEFAULT_PRIORITY_TAGS):
-    if not isinstance(data, dict) or data.keys() - {"foundation", "protected"}:
-        raise ConfigError("priority_tags accepts foundation and protected")
+    if not isinstance(data, dict) or data.keys() - {"protected", "foundation", "advanced"}:
+        raise ConfigError("priority_tags accepts protected, foundation and advanced")
     if any(type(value) is not bool for value in data.values()):
         raise ConfigError("priority_tags values must be true or false")
     return replace(defaults, **data)

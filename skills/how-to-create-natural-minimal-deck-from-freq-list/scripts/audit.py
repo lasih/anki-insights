@@ -11,6 +11,12 @@ from unicodedata import normalize
 from anki_insights.config import load_workflow, resolve_lists
 from anki_insights.frequency.plan import FrequencyPlan
 from anki_insights.languages.base import written_words
+from anki_insights.languages.english_practice import (
+    CONTRACTIONS,
+    CORE,
+    PRACTICE_MINIMUM,
+    SENSES,
+)
 from anki_insights.text import front_text
 from anki_insights.workflows import compare
 
@@ -20,10 +26,7 @@ NEGATIVE = {
     "id": r"\b(?:tidak|tak|bukan|belum|jangan|nggak|enggak|gak|ga|ngga|tanpa)\b",
 }
 FORMS = {
-    "en": """I'm you're he's she's it's we're they're who's that's there's I'd I'll
-             don't doesn't didn't isn't aren't wasn't weren't haven't hasn't hadn't
-             can't couldn't won't wouldn't shouldn't could've would've should've
-             might've must've never neither nobody""",
+    "en": " ".join(CONTRACTIONS) + " never neither nobody",
     "es": """no ni nunca jamás nadie nada ningún tampoco hay había habían hubiera
              hubieras hubieran habría he has han estoy está están voy vamos podemos
              podría puedes que qué sí si tú usted ustedes se le les lo la al del""",
@@ -39,16 +42,43 @@ def key(text):
 
 def form_counts(path, language, notes, fronts, kept):
     full, selected = Counter(), Counter()
+    examples = []
     for note, front in zip(notes, fronts, strict=True):
         tokens = set(written_words(key(front)))
         full.update(tokens)
         if note["noteId"] in kept:
             selected.update(tokens)
+            if language == "en":
+                for token in sorted(tokens.intersection(CORE)):
+                    examples.append(
+                        [
+                            token,
+                            note["noteId"],
+                            front,
+                            " / ".join(SENSES.get(token, ())),
+                        ]
+                    )
+    if language == "en":
+        with path.with_name("form-examples.tsv").open(
+            "w", encoding="utf-8", newline=""
+        ) as stream:
+            writer = csv.writer(stream, delimiter="\t")
+            writer.writerow(["form", "note_id", "front", "expand_in_context"])
+            writer.writerows(sorted(examples))
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t")
-        writer.writerow(["form", "full", "selected"])
+        writer.writerow(["form", "full", "selected", "practice_minimum", "short_by"])
         for form in FORMS[language].split():
-            writer.writerow([form, full[key(form)], selected[key(form)]])
+            minimum = PRACTICE_MINIMUM if language == "en" and key(form) in CORE else 0
+            writer.writerow(
+                [
+                    form,
+                    full[key(form)],
+                    selected[key(form)],
+                    minimum,
+                    max(0, minimum - selected[key(form)]),
+                ]
+            )
 
 
 def validate_snapshot(notes, cards, deck):

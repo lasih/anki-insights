@@ -6,7 +6,7 @@
     "zh": "🇨🇳",
     "ru": "🇷🇺"
   },
-  "priority_tags": {"foundation": true, "protected": true},
+  "priority_tags": {"protected": true, "foundation": true, "advanced": true},
   "word_lists": "../word-lists.json",
   "steps": ["update_duplicate_tags", "regenerate_note_fields", "export_vocabulary"]
 }
